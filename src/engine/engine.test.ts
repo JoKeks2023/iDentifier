@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { catalogs } from '../data/catalogs'
-import type { Catalog, Device, DeviceColor } from '../data/types'
+import { traitOf, type Catalog, type Device, type DeviceColor } from '../data/types'
 import { colorDistance } from './color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from './engine'
 
@@ -8,7 +8,7 @@ function truth(q: Question, device: Device, color: DeviceColor): string {
   if (q.id === COLOR) return color.families[0]
   if (q.id === SHADE)
     return q.options.reduce((a, b) => (colorDistance(b.value, color.hex) < colorDistance(a.value, color.hex) ? b : a)).value
-  const t = device.traits[q.id]
+  const t = traitOf(device, q.id, color)
   const value = Array.isArray(t) ? t[0] : t
   return value !== undefined && q.options.some((o) => o.value === value) ? value : UNKNOWN
 }
@@ -28,7 +28,7 @@ function looksSame(a: Device, b: Device, color: DeviceColor): boolean {
   const compatible = (x?: string | string[], y?: string | string[]) =>
     x === undefined || y === undefined || [x].flat().some((v) => [y].flat().includes(v))
   const ids = new Set([...Object.keys(a.traits), ...Object.keys(b.traits)])
-  return [...ids].every((id) => compatible(a.traits[id], b.traits[id])) && b.colors.some((c) => colorDistance(c.hex, color.hex) < 15)
+  return b.colors.some((c) => colorDistance(c.hex, color.hex) < 15 && [...ids].every((id) => compatible(traitOf(a, id, color), traitOf(b, id, c))))
 }
 
 it('verwendet Modellnummern nur innerhalb einer Produktreihe', () => {
@@ -98,6 +98,14 @@ describe.each(catalogs.map((c) => [c.label, c] as const))('%s', (label, catalog)
     const d = catalog.devices[0]
     expect(play(catalog, d, d.colors[0], () => UNKNOWN).answers.length).toBeLessThan(30)
   })
+})
+
+it('berücksichtigt Merkmale, die von der Farbe abhängen', () => {
+  // Silber mit schwarzem Displayrand gibt es nur bei der 9. Generation
+  const catalog = catalogs.find((c) => c.id === 'ipad')!
+  const answers = { front: 'home', size: 'm', screen: '10.2', [COLOR]: 'silver', bezel: 'black' }
+  const result = getResult(catalog, Object.entries(answers).map(([questionId, value]) => ({ questionId, value })))
+  expect(result.map((r) => r.device.id)).toEqual(['ipad-9'])
 })
 
 describe('Suche per Nummer', () => {

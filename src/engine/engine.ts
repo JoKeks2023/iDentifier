@@ -1,4 +1,4 @@
-import type { Catalog, ColorFamily, Device, DeviceColor, TraitQuestion } from '../data/types'
+import { traitOf, type Catalog, type ColorFamily, type Device, type DeviceColor, type TraitQuestion } from '../data/types'
 import { colorDistance, FAMILY_INFO } from './color'
 
 /**
@@ -57,9 +57,9 @@ const RELEVANT = 0.003
 export const MAX_MATCHES = 10
 const FAMILIES = Object.keys(FAMILY_INFO) as ColorFamily[]
 
-function traitLikelihood(q: TraitQuestion, device: Device, value: string): number {
+function traitLikelihood(q: TraitQuestion, h: Hypothesis, value: string): number {
   const n = q.options.length
-  const trait = device.traits[q.id]
+  const trait = traitOf(h.device, q.id, h.color)
   if (trait === undefined) return 1 / n
   const values = Array.isArray(trait) ? trait : [trait]
   if (values.includes(value)) return (1 - ERROR) / values.length
@@ -84,7 +84,7 @@ function likelihood(catalog: Catalog, h: Hypothesis, a: Answer): number {
   if (a.questionId === COLOR) return familyLikelihood(h.color, a.value)
   if (a.questionId === SHADE) return shadeLikelihood(h.color, a.value, a.shades ?? [a.value])
   const q = catalog.questions.find((x) => x.id === a.questionId)
-  return q ? traitLikelihood(q, h.device, a.value) : 1
+  return q ? traitLikelihood(q, h, a.value) : 1
 }
 
 function posterior(catalog: Catalog, answers: Answer[]): Hypothesis[] {

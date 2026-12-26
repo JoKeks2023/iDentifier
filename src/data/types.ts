@@ -10,7 +10,12 @@ export interface DeviceColor {
   hex: string
   /** Wie die Farbe wahrgenommen wird; die naheliegendste zuerst */
   families: ColorFamily[]
+  /** Merkmale, die nur bei dieser Farbe gelten, z. B. ein weißer Displayrand */
+  traits?: Record<string, string>
 }
+
+/** Der Wert eines Merkmals für ein Gerät in einer bestimmten Farbe */
+export const traitOf = (device: Device, id: string, color?: DeviceColor) => color?.traits?.[id] ?? device.traits[id]
 
 export interface Device {
   id: string

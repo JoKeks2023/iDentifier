@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { catalogs } from '../data/catalogs'
-import type { Catalog, Device, DeviceColor } from '../data/types'
+import { catalogOf, catalogs } from '../data/catalogs'
+import { traitOf, type Catalog, type Device, type DeviceColor } from '../data/types'
 import { colorDistance, FAMILY_INFO } from '../engine/color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
 import { lookOf, OptionArt, Phone } from './Phone'
+import { Tablet, tabletLook, tabletLookOf, TabletOptionArt, type TabletLook } from './Tablet'
 
 const START_COLOR = '#ffd84d'
 
@@ -18,7 +19,7 @@ interface Match {
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 const isDark = (hex: string) => colorDistance(hex, '#000000') < colorDistance(hex, '#ffffff')
-const isPhone = (device: Device) => catalogs[0].devices.includes(device)
+const OPTION_ART: Record<string, typeof OptionArt> = { iphone: OptionArt, ipad: TabletOptionArt, macbook: LaptopOptionArt }
 
 /** Bühne in einer Farbe, vor der sich das Gerät in seiner eigenen Farbe noch abhebt. */
 function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
@@ -31,8 +32,12 @@ function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
   )
 }
 
+const TabletPair = ({ look }: { look: TabletLook }) => <><Tablet side="front" look={look} /><Tablet side="back" look={look} /></>
+
 function DeviceDrawing({ device, hex }: { device: Device; hex?: string }) {
-  if (!isPhone(device)) return <Laptop look={laptopLookOf(device, hex)} />
+  const { id } = catalogOf(device)
+  if (id === 'macbook') return <Laptop look={laptopLookOf(device, hex)} />
+  if (id === 'ipad') return <TabletPair look={tabletLookOf(device, hex)} />
   const look = lookOf(device, hex)
   return <><Phone side="front" look={look} /><Phone side="back" look={look} /></>
 }
@@ -43,10 +48,11 @@ function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; 
     const answer = valueOf(steps, id)
     if (answer) return answer
     // Haben alle möglichen Geräte dasselbe Merkmal, steht es auch ohne eigene Antwort fest.
-    const values = new Set(candidates.flatMap(({ device }) => device.traits[id]))
+    const values = new Set(candidates.flatMap(({ device, color }) => traitOf(device, id, color)))
     return values.size === 1 ? [...values][0] : undefined
   }
   if (catalog.id === 'macbook') return <Laptop look={laptopLook(trait, hex)} />
+  if (catalog.id === 'ipad') return <TabletPair look={tabletLook(trait, hex)} />
   const look = { front: trait('front'), camera: trait('camera'), size: trait('size'), hex }
   return <><Phone side="front" look={look} /><Phone side="back" look={look} /></>
 }
@@ -85,8 +91,8 @@ function NumberForm({ help, onFound }: { help: string; onFound: (d: Device[]) =>
 function QuestionView({ catalog, question, onAnswer }: { catalog: Catalog; question: Question; onAnswer: (value: string, label: string) => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus(), [question.id])
-  const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : ['front', 'camera', 'top'].includes(question.id) ? 'pictures' : 'list'
-  const Art = catalog.id === 'macbook' ? LaptopOptionArt : OptionArt
+  const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : ['front', 'camera', 'top', 'frontCamera'].includes(question.id) ? 'pictures' : 'list'
+  const Art = OPTION_ART[catalog.id]
   return (
     <>
       <h1 ref={heading} tabIndex={-1}>{question.text}</h1>
@@ -139,7 +145,7 @@ function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; by
         <p className="lead">{byNumber ? 'Laut Nummer ist es ein' : 'Das ist sehr wahrscheinlich ein'}</p>
         <h1 ref={heading} tabIndex={-1} className="result" data-long={device.name.length > 18}>{device.name}</h1>
         <DeviceFacts device={device} color={color} />
-        {device.tip && !byNumber && isPhone(device) && <p className="tip"><b>Zur Sicherheit:</b> {device.tip}</p>}
+        {device.tip && !byNumber && catalogOf(device).id !== 'macbook' && <p className="tip"><b>Zur Sicherheit:</b> {device.tip}</p>}
       </>
     )
   }
@@ -152,7 +158,8 @@ function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; by
       <ul className="matches">
         {sorted.map(({ device, color }) => (
           <li key={device.id}>
-            {isPhone(device) && <Phone look={lookOf(device, color?.hex)} side="back" />}
+            {catalogOf(device).id === 'iphone' && <Phone look={lookOf(device, color?.hex)} side="back" />}
+            {catalogOf(device).id === 'ipad' && <Tablet look={tabletLookOf(device, color?.hex)} side="back" />}
             <div>
               <b>{device.name}</b>
               <span>{device.year}{color && ` · ${color.name}`}{device.modelNumbers.length > 0 && ` · ${device.modelNumbers.join(', ')}`}</span>
@@ -196,7 +203,7 @@ export function App() {
           </div>
           <NumberForm help="Sie steht auf dem Gerät oder in den Einstellungen und führt am schnellsten zum Ergebnis." onFound={setFound} />
           <footer>
-            Kennt {catalogs.map((c) => `${c.devices.length} ${c.label}s`).join(' und ')}. Unabhängiges Projekt, nicht mit Apple verbunden.
+            Kennt {new Intl.ListFormat('de').format(catalogs.map((c) => `${c.devices.length} ${c.label}s`))}. Unabhängiges Projekt, nicht mit Apple verbunden.
           </footer>
         </section>
       </main>
@@ -207,7 +214,7 @@ export function App() {
   // Bei mehreren baugleichen Geräten steht das erste stellvertretend für alle.
   const shown = matches && matches.length <= MAX_MATCHES ? matches[0] : null
   const hex = shown ? (shown.color ?? shown.device.colors[0]).hex : answeredHex
-  const numberHelp = (catalog ?? catalogs[isPhone(found![0]) ? 0 : 1]).numberHelp
+  const numberHelp = (catalog ?? catalogOf(found![0])).numberHelp
 
   return (
     <main>
