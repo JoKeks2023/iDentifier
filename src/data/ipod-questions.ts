@@ -154,6 +154,22 @@ export const ipodQuestions: TraitQuestion[] = [
     ],
   },
   {
+    id: 'engraved',
+    text: 'Steht hinten eine Speichergröße, etwa „4GB“?',
+    topic: 'Speicher eingraviert',
+    ease: 0.9,
+    options: yesNo,
+  },
+  {
+    id: 'thick',
+    text: 'Wie dick ist er?',
+    ease: 0.8,
+    options: [
+      { value: 'thin', label: 'Gut 10 mm' },
+      { value: 'thick', label: 'Gut 13 mm' },
+    ],
+  },
+  {
     id: 'capacity',
     text: 'Welche Speichergröße steht hinten?',
     topic: 'Speicher',

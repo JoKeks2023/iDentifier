@@ -100,6 +100,14 @@ export function PodsOptionArt({ question, value }: { question: string; value: st
         <circle cx="52" cy={value === 'front' ? 34 : 18.5} r="3.2" fill="#35c759" />
       </svg>
     )
+  if (question === 'print')
+    return (
+      <svg viewBox="0 0 150 92" aria-hidden="true" textAnchor="middle" fill="#55585f" fontWeight="600">
+        <rect x="6" y="4" width="138" height="84" rx="30" fill={hex} stroke="#55585f" strokeWidth="2.5" />
+        <rect x="50" y="21" width="50" height="8" rx="2" fill="#c6c8cf" stroke="#55585f" strokeWidth="1.5" />
+        {value === 'short' ? <text x="75" y="49" fontSize="13">Apple • AirPods</text> : <><text x="75" y="46" fontSize="8.5">Designed by Apple in California</text><text x="75" y="58" fontSize="8.5">Assembled in …</text></>}
+      </svg>
+    )
   if (question === 'speaker')
     return (
       <svg viewBox="0 0 104 44" aria-hidden="true">

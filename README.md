@@ -28,12 +28,13 @@
 | iMac, Mac mini, Mac Studio, Mac Pro | 62 | 2009 bis 2026 |
 | Apple Watch, SE, Ultra | 20 | 2015 bis 2026 |
 | AirPods, AirPods Pro, AirPods Max | 14 | 2016 bis 2026 |
-| iPod, iPod mini, nano, shuffle, touch | 37 | 2001 bis 2019 |
+| iPod, iPod mini, nano, shuffle, touch | 38 | 2001 bis 2019 |
 | Apple TV | 9 | 2007 bis 2026 |
 | HomePod, HomePod mini | 4 | 2018 bis 2026 |
 
 - **Kurz:** im Schnitt zwei bis sechs Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
+- **Achtet auf Kleinigkeiten:** Bei fast baugleichen Modellen fragt es nach Details wie dem Aufdruck auf dem Ladecase.
 - **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
 - **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen.
 - **Nummernsuche:** Modellnummer (`A2882`), bei AirPods auch die vom Ladecase, bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`).

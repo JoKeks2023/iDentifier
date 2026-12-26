@@ -55,6 +55,16 @@ const questions: TraitQuestion[] = [
     ],
   },
   {
+    id: 'logo',
+    text: 'Was steht oben auf der Box?',
+    topic: 'Oben',
+    ease: 0.9,
+    options: [
+      { value: 'tv', label: 'Apfel und „tv“' },
+      { value: 'apple', label: 'Nur der Apfel' },
+    ],
+  },
+  {
     id: 'light',
     text: 'Wo leuchtet vorne das Lämpchen?',
     topic: 'Lämpchen',
@@ -69,7 +79,7 @@ const questions: TraitQuestion[] = [
 
 const black: DeviceColor[] = [{ name: 'Schwarz', hex: '#26262a', families: ['black'] }]
 const silver: DeviceColor[] = [{ name: 'Silber', hex: '#d5d7da', families: ['silver', 'white'] }]
-const flat: Device['traits'] = { box: 'flat', ports: 'optical', remote: 'alu' }
+const flat: Device['traits'] = { box: 'flat', logo: 'tv', ports: 'optical', remote: 'alu' }
 const TIP_2_3 = 'Apple TV 2 und 3 sehen gleich aus. Die Modellnummer steht auf der Unterseite.'
 const TIP_4K = 'Die Modellnummer steht auf der Unterseite der Box.'
 
@@ -80,14 +90,14 @@ export const appleTvCatalog: Catalog = {
   numberHelp: 'Sie steht auf der Unterseite der Box.',
   questions,
   devices: [
-    { id: 'tv-1', name: 'Apple TV (1. Generation)', year: 2007, modelNumbers: ['A1218'], colors: silver, traits: { box: 'silver', ports: 'component', remote: 'white' } },
+    { id: 'tv-1', name: 'Apple TV (1. Generation)', year: 2007, modelNumbers: ['A1218'], colors: silver, traits: { box: 'silver', logo: 'tv', ports: 'component', remote: 'white' } },
     { id: 'tv-2', name: 'Apple TV (2. Generation)', year: 2010, modelNumbers: ['A1378'], colors: black, traits: flat, tip: TIP_2_3 },
     { id: 'tv-3', name: 'Apple TV (3. Generation)', year: 2012, modelNumbers: ['A1427', 'A1469'], colors: black, traits: flat, tip: TIP_2_3 },
-    { id: 'tv-hd', name: 'Apple TV HD', year: 2015, modelNumbers: ['A1625'], colors: black, traits: { box: 'tall', ports: 'usbc', remote: ['glass', 'pad'], charge: 'lightning' } },
-    { id: 'tv-4k-1', name: 'Apple TV 4K (1. Generation)', year: 2017, modelNumbers: ['A1842'], colors: black, traits: { box: 'tall', ports: 'eth', remote: 'glass', charge: 'lightning' }, tip: TIP_4K },
-    { id: 'tv-4k-2', name: 'Apple TV 4K (2. Generation)', year: 2021, modelNumbers: ['A2169'], colors: black, traits: { box: 'tall', ports: 'eth', remote: 'pad', charge: 'lightning' }, tip: TIP_4K },
-    { id: 'tv-4k-3-wifi', name: 'Apple TV 4K (3. Generation, Wi-Fi)', year: 2022, modelNumbers: ['A2737'], colors: black, traits: { box: 'small', ports: 'hdmi', remote: 'pad', charge: 'usbc', light: 'right' } },
-    { id: 'tv-4k-3', name: 'Apple TV 4K (3. Generation, Wi-Fi + Ethernet)', year: 2022, modelNumbers: ['A2843'], colors: black, traits: { box: 'small', ports: 'eth', remote: 'pad', charge: 'usbc', light: 'right' }, tip: TIP_4K },
+    { id: 'tv-hd', name: 'Apple TV HD', year: 2015, modelNumbers: ['A1625'], colors: black, traits: { box: 'tall', logo: 'tv', ports: 'usbc', remote: ['glass', 'pad'], charge: 'lightning' } },
+    { id: 'tv-4k-1', name: 'Apple TV 4K (1. Generation)', year: 2017, modelNumbers: ['A1842'], colors: black, traits: { box: 'tall', logo: 'tv', ports: 'eth', remote: 'glass', charge: 'lightning' }, tip: TIP_4K },
+    { id: 'tv-4k-2', name: 'Apple TV 4K (2. Generation)', year: 2021, modelNumbers: ['A2169'], colors: black, traits: { box: 'tall', logo: 'tv', ports: 'eth', remote: 'pad', charge: 'lightning' }, tip: TIP_4K },
+    { id: 'tv-4k-3-wifi', name: 'Apple TV 4K (3. Generation, Wi-Fi)', year: 2022, modelNumbers: ['A2737'], colors: black, traits: { box: 'small', logo: 'apple', ports: 'hdmi', remote: 'pad', charge: 'usbc', light: 'right' } },
+    { id: 'tv-4k-3', name: 'Apple TV 4K (3. Generation, Wi-Fi + Ethernet)', year: 2022, modelNumbers: ['A2843'], colors: black, traits: { box: 'small', logo: 'apple', ports: 'eth', remote: 'pad', charge: 'usbc', light: 'right' }, tip: TIP_4K },
     { id: 'tv-4k-4', name: 'Apple TV 4K (4. Generation)', year: 2026, modelNumbers: ['A3593'], colors: black, traits: { box: 'small', ports: 'eth', remote: 'pad', charge: 'usbc', light: 'center' }, tip: TIP_4K },
   ],
 }

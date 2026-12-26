@@ -31,6 +31,7 @@ const TIP_NUMBER = 'Die Modellnummer steht winzig auf der Rückseite.'
 const TIP_TOUCH_2_3 = `iPod touch 2 und 3 sehen gleich aus. ${TIP_NUMBER}`
 const TIP_TOUCH_6_7 = `iPod touch 6 und 7 sehen gleich aus. ${TIP_NUMBER}`
 const TIP_CAPACITY = 'Bei diesen Modellen verrät am ehesten die Speichergröße auf der Rückseite den Jahrgang.'
+const TIP_CLASSIC = 'Der iPod classic mit 160 GB von 2007 ist gut 13 mm dick, der von 2009 nur gut 10 mm.'
 const TIP_COLOR = 'Diese Jahrgänge unterscheiden sich nur in den Farben.'
 
 const d = (id: string, name: string, year: number, modelNumbers: string[], colors: DeviceColor[], traits: Traits, tip?: string): Device => ({
@@ -47,12 +48,13 @@ export const ipods: Device[] = [
   d('ipod-u2', 'iPod U2 Special Edition', 2004, ['A1059', 'A1099', 'A1136'], [c('Schwarz mit rotem Rad', '#232326', 'black', 'red')], { ...big, redwheel: 'yes', wide: ['no', 'yes'], display: ['no', 'yes'], capacity: ['20', '30'] }, 'Die U2-Ausgabe gab es dreimal: 2004 mit einfarbigem Display (A1059), 2005 mit Farbdisplay (A1099) und 2006 mit breitem Display (A1136).'),
   d('ipod-5', 'iPod (5. Generation, Video)', 2005, ['A1136', 'A1238'], [white, black], { ...video, capacity: ['30', '60'] }, TIP_CAPACITY),
   d('ipod-5-late', 'iPod (5. Generation, Ende 2006)', 2006, ['A1136', 'A1238'], [white, black], { ...video, capacity: ['30', '80'] }, TIP_CAPACITY),
-  d('classic-2007', 'iPod classic (80 oder 160 GB)', 2007, ['A1238'], [silver, black], { ...classic, capacity: ['80', '160'] }, TIP_CAPACITY),
-  d('classic-2008', 'iPod classic (120 GB)', 2008, ['A1238'], [silver, black], { ...classic, capacity: '120' }, TIP_CAPACITY),
-  d('classic-2009', 'iPod classic (160 GB, Ende 2009)', 2009, ['A1238'], [silver, black], { ...classic, capacity: '160' }, 'Der iPod classic mit 160 GB von 2007 ist gut 13 mm dick, der von 2009 nur gut 10 mm.'),
+  d('classic-2007', 'iPod classic (80 GB)', 2007, ['A1238'], [silver, black], { ...classic, capacity: '80', thick: 'thin' }, TIP_CAPACITY),
+  d('classic-2007-160', 'iPod classic (160 GB, 2007)', 2007, ['A1238'], [silver, black], { ...classic, capacity: '160', thick: 'thick' }, TIP_CLASSIC),
+  d('classic-2008', 'iPod classic (120 GB)', 2008, ['A1238'], [silver, black], { ...classic, capacity: '120', thick: 'thin' }, TIP_CAPACITY),
+  d('classic-2009', 'iPod classic (160 GB, Ende 2009)', 2009, ['A1238'], [silver, black], { ...classic, capacity: '160', thick: 'thin' }, TIP_CLASSIC),
 
-  d('mini-1', 'iPod mini (1. Generation)', 2004, ['A1051'], [silver, c('Gold', '#d8c58a', 'gold', 'yellow'), c('Pink', '#dfa3b4', 'pink'), c('Blau', '#93b7cf', 'blue'), c('Grün', '#b5c98f', 'green')], { ...mini, labels: 'gray' }, 'Nur beim iPod mini der 2. Generation steht hinten die Speichergröße.'),
-  d('mini-2', 'iPod mini (2. Generation)', 2005, ['A1051'], [{ ...silver, traits: { labels: 'gray' } }, c('Pink', '#e58bab', 'pink'), c('Blau', '#6fb0dc', 'blue'), c('Grün', '#a9d162', 'green')], { ...mini, labels: 'match' }, 'Nur beim iPod mini der 2. Generation steht hinten die Speichergröße.'),
+  d('mini-1', 'iPod mini (1. Generation)', 2004, ['A1051'], [silver, c('Gold', '#d8c58a', 'gold', 'yellow'), c('Pink', '#dfa3b4', 'pink'), c('Blau', '#93b7cf', 'blue'), c('Grün', '#b5c98f', 'green')], { ...mini, labels: 'gray', engraved: 'no' }, 'Nur beim iPod mini der 2. Generation steht hinten die Speichergröße.'),
+  d('mini-2', 'iPod mini (2. Generation)', 2005, ['A1051'], [{ ...silver, traits: { labels: 'gray' } }, c('Pink', '#e58bab', 'pink'), c('Blau', '#6fb0dc', 'blue'), c('Grün', '#a9d162', 'green')], { ...mini, labels: 'match', engraved: 'yes' }, 'Nur beim iPod mini der 2. Generation steht hinten die Speichergröße.'),
 
   d('nano-1', 'iPod nano (1. Generation)', 2005, ['A1137'], [white, black], { ...nano, shell: 'plastic', capacity: ['1', '2', '4'] }),
   d('nano-2', 'iPod nano (2. Generation)', 2006, ['A1199'], [silver, c('Pink', '#e8569a', 'pink'), c('Grün', '#8fc63f', 'green'), c('Blau', '#3fa9d8', 'blue'), black, red], { ...nano, capacity: ['2', '4', '8'] }),

@@ -62,6 +62,17 @@ export const airpodsQuestions: TraitQuestion[] = [
     options: yesNo,
   },
   {
+    id: 'print',
+    text: 'Was steht hinten auf dem Ladecase?',
+    topic: 'Aufdruck',
+    help: 'Kleine graue Schrift unter dem Scharnier. Welches Land dort steht, ist egal.',
+    ease: 0.92,
+    options: [
+      { value: 'long', label: 'Langer Text', hint: '„Designed by Apple in California“ und darunter das Land' },
+      { value: 'short', label: 'Kurzer Text', hint: 'Nur „Apple • AirPods“' },
+    ],
+  },
+  {
     id: 'light',
     text: 'Wo ist das Lämpchen am Ladecase?',
     topic: 'Lämpchen',

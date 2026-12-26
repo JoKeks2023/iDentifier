@@ -56,6 +56,7 @@ nav button { background: none; padding: 6px 8px; min-height: 44px; }
 .pictures[data-question='frontCamera'] svg { width: 62px; }
 .pictures[data-question='top'] svg { width: 118px; }
 .pictures[data-catalog='desktop'] svg, .pictures[data-catalog='appletv'] svg, .pictures[data-catalog='homepod'] svg { width: 112px; }
+.pictures[data-question='print'] svg { width: 100%; max-width: 160px; }
 .list[data-question='ports'] svg { width: 92px; }
 .list[data-question='capacity'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .swatches { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
