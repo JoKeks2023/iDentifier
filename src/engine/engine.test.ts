@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { catalogs } from '../data/catalogs'
+import { brandOf, catalogs } from '../data/catalogs'
 import { traitOf, type Catalog, type Device, type DeviceColor } from '../data/types'
 import { colorDistance } from './color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from './engine'
@@ -31,6 +31,11 @@ function looksSame(a: Device, b: Device, color: DeviceColor): boolean {
   return b.colors.some((c) => colorDistance(c.hex, color.hex) < 15 && [...ids].every((id) => compatible(traitOf(a, id, color), traitOf(b, id, c))))
 }
 
+const NUMBER: Record<string, RegExp> = {
+  apple: /^[AM]\d{4}$/, // vor 2003 begannen die Nummern mit M
+  google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$/,
+}
+
 it('verwendet Modellnummern nur innerhalb einer Produktreihe', () => {
   const numbers = catalogs.flatMap((c) => [...new Set(c.devices.flatMap((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])]))])
   expect(new Set(numbers).size).toBe(numbers.length)
@@ -43,7 +48,7 @@ describe.each(catalogs.map((c) => [c.label, c] as const))('%s', (label, catalog)
     const ids = catalog.devices.map((d) => d.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const d of catalog.devices) {
-      for (const n of d.modelNumbers) expect(n).toMatch(/^[AM]\d{4}$/) // vor 2003 begannen die Nummern mit M
+      for (const n of d.modelNumbers) expect(n).toMatch(NUMBER[brandOf(catalog).id])
       for (const [id, trait] of Object.entries(d.traits)) {
         const q = catalog.questions.find((x) => x.id === id)
         expect(q, `${d.name}: ${id}`).toBeDefined()
@@ -130,7 +135,13 @@ describe('Suche per Nummer', () => {
     expect(find('A3122')).toEqual(['airpods-pro-3'])
     expect(find('A1602')).toEqual(['airpods-1', 'airpods-2'])
   })
+  it('erkennt Pixel-Nummern, auch wenn O und 0 verwechselt werden', () => {
+    expect(find('gur25')).toEqual(['pixel-9'])
+    for (const input of ['G8V0U', 'G8VOU']) expect(find(input)).toEqual(['pixel-6-pro'])
+    for (const input of ['GZPFO', 'GZPF0']) expect(find(input)).toEqual(['pixel-8'])
+    for (const input of ['G-2PW4100', 'g2pw4100']) expect(find(input)).toEqual(['pixel-1'])
+  })
   it('liefert nichts bei unbekannten Eingaben', () => {
-    for (const input of ['', 'A9999', 'iPhone', 'MacBook', 'Mac99,9']) expect(find(input)).toEqual([])
+    for (const input of ['', 'A9999', 'iPhone', 'MacBook', 'Mac99,9', 'GXXXX']) expect(find(input)).toEqual([])
   })
 })

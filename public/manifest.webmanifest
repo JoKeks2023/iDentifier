@@ -1,7 +1,7 @@
 {
   "name": "iDentifier",
   "short_name": "iDentifier",
-  "description": "Welches Apple-Gerät ist das?",
+  "description": "Welches Gerät ist das?",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

@@ -18,7 +18,7 @@ Kennungen und Teilenummern der Macs stehen in `macbook-codes.ts` und `desktop-co
 ## Eine Produktreihe ergänzen
 
 1. Einen `Catalog` mit Fragen und Geräten anlegen, siehe `src/data/types.ts`.
-2. In `src/data/catalogs.ts` eintragen. Fragelogik und Tests laufen damit ohne Änderung.
+2. In `src/data/catalogs.ts` bei der passenden Marke eintragen. Eine neue Marke bekommt dort einen eigenen Eintrag. Fragelogik und Tests laufen damit ohne Änderung.
 3. Eine Zeichnung in `src/ui/` ergänzen und in `art.tsx` einbinden.
 
 ## Lizenz

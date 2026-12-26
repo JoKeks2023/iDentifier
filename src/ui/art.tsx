@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { catalogOf } from '../data/catalogs'
-import type { Device } from '../data/types'
+import { traitOf, type Device } from '../data/types'
 import { Desktop, DesktopOptionArt } from './Desktop'
 import { Display, DisplayOptionArt } from './Display'
 import { Extra, ExtraOptionArt } from './Extras'
@@ -8,6 +8,7 @@ import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
 import { Ipod, IpodOptionArt } from './Ipod'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
 import { lookOf, OptionArt, Phone } from './Phone'
+import { Pixel, PixelOptionArt } from './Pixel'
 import { Pods, podsLook, podsLookOf, PodsOptionArt, type PodsLook } from './Pods'
 import { Retro, RetroOptionArt } from './Retro'
 import { Tablet, tabletLook, tabletLookOf, TabletOptionArt, type TabletLook } from './Tablet'
@@ -30,6 +31,9 @@ const TabletPair = ({ look }: { look: TabletLook }) => <><Tablet side="front" lo
 const WatchPair = ({ look }: { look: WatchLook }) => <><Watch side="front" look={look} /><Watch side="back" look={look} /></>
 const PodsPair = ({ look }: { look: PodsLook }) => <><Pods side="buds" look={look} />{look.type !== 'over' && <Pods side="case" look={look} />}</>
 const PhonePair = ({ look }: { look: ReturnType<typeof lookOf> }) => <><Phone side="front" look={look} /><Phone side="back" look={look} /></>
+
+const PixelPair = ({ trait, hex }: { trait: Trait; hex?: string }) => <><Pixel side="front" trait={trait} hex={hex} /><Pixel side="back" trait={trait} hex={hex} /></>
+const pixelTrait = (d: Device, hex = d.colors[0].hex): Trait => (id) => [traitOf(d, id, d.colors.find((c) => c.hex === hex))].flat()[0]
 
 /** Für Reihen, deren Zeichnung nur Merkmale und Farbe braucht */
 function simple(Drawing: (props: { trait: Trait; hex?: string }) => ReactNode, Option: typeof OptionArt): Art {
@@ -66,6 +70,12 @@ const ART: Record<string, Art> = {
     device: (d, hex) => <PodsPair look={podsLookOf(d, hex)} />,
     thumb: (d, hex) => <Pods side="buds" look={podsLookOf(d, hex)} />,
     Option: PodsOptionArt,
+  },
+  pixel: {
+    answers: (trait, hex) => <PixelPair trait={trait} hex={hex} />,
+    device: (d, hex = d.colors[0].hex) => <PixelPair trait={pixelTrait(d, hex)} hex={hex} />,
+    thumb: (d, hex = d.colors[0].hex) => <Pixel side="back" trait={pixelTrait(d, hex)} hex={hex} />,
+    Option: PixelOptionArt,
   },
   desktop: simple(Desktop, DesktopOptionArt),
   ipod: simple(Ipod, IpodOptionArt),

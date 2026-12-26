@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { catalogOf, catalogs } from '../data/catalogs'
-import { traitOf, type Catalog, type Device, type DeviceColor } from '../data/types'
+import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
+import { traitOf, type Brand, type Catalog, type Device, type DeviceColor } from '../data/types'
 import { colorDistance, FAMILY_INFO } from '../engine/color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
 import { artFor, artOf } from './art'
 import { Laptop } from './Laptop'
 import { Phone } from './Phone'
+import { Pixel } from './Pixel'
 
 const START_COLOR = '#ffd84d'
 
@@ -20,7 +21,7 @@ interface Match {
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 const isDark = (hex: string) => colorDistance(hex, '#000000') < colorDistance(hex, '#ffffff')
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
-const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText']
+const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor']
 
 /** Bühne in einer Farbe, vor der sich das Gerät in seiner eigenen Farbe noch abhebt. */
 function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
@@ -45,7 +46,7 @@ function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; 
   return <>{artFor(catalog.id).answers(trait, hex)}</>
 }
 
-function NumberForm({ help, onFound }: { help: string; onFound: (d: Device[]) => void }) {
+function NumberForm({ help, example, onFound }: { help: string; example: string; onFound: (d: Device[]) => void }) {
   const [input, setInput] = useState('')
   const [failed, setFailed] = useState(false)
   const submit = (e: FormEvent) => {
@@ -62,7 +63,7 @@ function NumberForm({ help, onFound }: { help: string; onFound: (d: Device[]) =>
           id="model-number"
           value={input}
           onChange={(e) => { setInput(e.target.value); setFailed(false) }}
-          placeholder="z. B. A2882"
+          placeholder={`z. B. ${example}`}
           autoComplete="off"
           autoCapitalize="characters"
           aria-describedby="model-help"
@@ -70,7 +71,7 @@ function NumberForm({ help, onFound }: { help: string; onFound: (d: Device[]) =>
         <button type="submit" className="secondary">Suchen</button>
       </div>
       <p id="model-help" role={failed ? 'alert' : undefined} className={failed ? 'error' : undefined}>
-        {failed ? 'Diese Nummer kenne ich nicht. Gesucht ist ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A).' : help}
+        {failed ? 'Diese Nummer kenne ich nicht. Bei Apple ist es ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A). Bei Google sind es fünf Zeichen, vorne ein „G“.' : help}
       </p>
     </form>
   )
@@ -131,13 +132,13 @@ function NumberChoice({ matches, onFound }: { matches: Match[]; onFound: (d: Dev
   if (!numbers.some((n) => owners(n).length < devices.length)) return null
   return (
     <div className="numbers">
-      <h2>Welche Nummer steht auf dem Gerät?</h2>
+      <h2>Welche Modellnummer hat dein Gerät?</h2>
       <div>{numbers.map((n) => <button key={n} onClick={() => onFound(owners(n))}>{n}</button>)}</div>
     </div>
   )
 }
 
-function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; byNumber: boolean; help: string; onFound: (d: Device[]) => void }) {
+function ResultView({ matches, byNumber, help, example, onFound }: { matches: Match[]; byNumber: boolean; help: string; example: string; onFound: (d: Device[]) => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus(), [matches])
   if (matches.length > MAX_MATCHES)
@@ -145,7 +146,7 @@ function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; by
       <>
         <h1 ref={heading} tabIndex={-1}>Das reicht noch nicht</h1>
         <p className="help">Mit diesen Antworten kommen noch {matches.length} Modelle in Frage. Geh ein paar Fragen zurück oder such über die Modellnummer.</p>
-        <NumberForm help={help} onFound={onFound} />
+        <NumberForm help={help} example={example} onFound={onFound} />
       </>
     )
   if (matches.length === 1) {
@@ -178,13 +179,14 @@ function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; by
         ))}
       </ul>
       {tips.map((t) => <p className="tip" key={t}><b>Unterschied:</b> {t}</p>)}
-      <NumberForm help={help} onFound={onFound} />
+      <NumberForm help={help} example={example} onFound={onFound} />
     </>
   )
 }
 
 /** Was gerade zu sehen ist. Liegt im Browserverlauf, damit „Zurück“ eine Frage zurückgeht und Neuladen nichts verliert. */
 interface View {
+  brandId?: string
   catalogId?: string
   steps: Step[]
   /** Über die Nummer gefunden: „Reihe/Gerät“ */
@@ -194,6 +196,34 @@ const START: View = { steps: [] }
 const keyOf = (device: Device) => `${catalogOf(device).id}/${device.id}`
 const deviceOf = (key: string) => catalogs.flatMap((c) => c.devices).find((d) => keyOf(d) === key)
 const saved = () => window.history.state as { view: View; depth: number } | null
+
+const listFormat = new Intl.ListFormat('de')
+const countOf = (brand: Brand) => brand.catalogs.reduce((n, c) => n + c.devices.length, 0)
+
+/** Startseite: erst die Marke, dann das Gerät */
+function BrandStart({ onPick, onFound }: { onPick: (b: Brand) => void; onFound: (d: Device[]) => void }) {
+  const pixel: Record<string, string> = { camera: 'pill', lenses: '3', bar: 'part', size: 'l' }
+  return (
+    <main className="start home">
+      <Stage>
+        <Phone side="back" look={{ camera: 'triple-bar', size: 'l', hex: '#f77e2d' }} />
+        <Pixel side="back" trait={(id) => pixel[id]} hex="#5468b8" />
+      </Stage>
+      <section className="panel">
+        <h1>Welches Gerät ist das?</h1>
+        <p className="help">Beantworte ein paar Fragen zu Aussehen und Farbe. Das Gerät muss dafür nicht eingeschaltet sein. Von welcher Marke ist es?</p>
+        <div className="choose">
+          {brands.map((b) => <button key={b.id} className="primary" onClick={() => onPick(b)}>{b.label}<small>{b.hint}</small></button>)}
+        </div>
+        <NumberForm example={brands[0].numberExample} help="Sie steht auf dem Gerät oder in den Einstellungen und führt am schnellsten zum Ergebnis." onFound={onFound} />
+        <footer>
+          Kennt {listFormat.format(brands.map((b) => `${countOf(b)} ${b.plural}`))}. Unabhängiges Projekt, nicht mit Apple oder Google verbunden.{' '}
+          <a href="https://github.com/JoKeks2023/iDentifier">Code und Daten</a> sind frei nutzbar.
+        </footer>
+      </section>
+    </main>
+  )
+}
 
 function useView() {
   const [view, setView] = useState<View>(() => saved()?.view ?? START)
@@ -226,7 +256,10 @@ export function App() {
   const candidates = useMemo(() => (catalog ? getResult(catalog, steps) : []), [catalog, steps])
   const matches = useMemo<Match[] | null>(() => (found ? found.map((device) => ({ device })) : question ? null : candidates), [found, question, candidates])
 
-  if (!catalog && !found)
+  const brand = brands.find((b) => b.id === view.brandId)
+  if (!catalog && !found && !brand)
+    return <BrandStart onFound={setFound} onPick={(b) => go(b.catalogs.length === 1 ? { catalogId: b.catalogs[0].id, steps: [] } : { brandId: b.id, steps: [] })} />
+  if (!catalog && !found && brand)
     return (
       <main className="start">
         <Stage>
@@ -234,16 +267,13 @@ export function App() {
           <Phone side="back" look={{ camera: 'triple-bar', size: 'l', hex: '#f77e2d' }} />
         </Stage>
         <section className="panel">
-          <h1>Welches Apple-Gerät ist das?</h1>
-          <p className="help">Beantworte ein paar Fragen zu Aussehen und Farbe. Das Gerät muss dafür nicht eingeschaltet sein. Was hast du vor dir?</p>
+          <nav><button onClick={back}>← Zurück</button></nav>
+          <h1>Was hast du vor dir?</h1>
           <div className="choose">
-            {catalogs.map((c) => <button key={c.id} className="primary" onClick={() => go({ catalogId: c.id, steps: [] })}>{c.label}{c.hint && <small>{c.hint}</small>}</button>)}
+            {brand.catalogs.map((c) => <button key={c.id} className="primary" onClick={() => go({ brandId: brand.id, catalogId: c.id, steps: [] })}>{c.label}{c.hint && <small>{c.hint}</small>}</button>)}
           </div>
-          <NumberForm help="Sie steht auf dem Gerät oder in den Einstellungen und führt am schnellsten zum Ergebnis." onFound={setFound} />
-          <footer>
-            Kennt {new Intl.ListFormat('de').format(catalogs.map((c) => `${c.devices.length} ${c.plural ?? `${c.label}s`}`))}. Unabhängiges Projekt, nicht mit Apple verbunden.{' '}
-            <a href="https://github.com/JoKeks2023/iDentifier">Code und Daten</a> sind frei nutzbar.
-          </footer>
+          <NumberForm example={brand.numberExample} help="Sie steht auf dem Gerät oder in den Einstellungen." onFound={setFound} />
+          <footer>Kennt {listFormat.format(brand.catalogs.map((c) => `${c.devices.length} ${c.plural ?? `${c.label}s`}`))}.</footer>
         </section>
       </main>
     )
@@ -253,7 +283,7 @@ export function App() {
   // Bei mehreren baugleichen Geräten steht das erste stellvertretend für alle.
   const shown = matches && matches.length <= MAX_MATCHES ? matches[0] : null
   const hex = shown ? (shown.color ?? shown.device.colors[0]).hex : answeredHex
-  const numberHelp = (catalog ?? catalogOf(found![0])).numberHelp
+  const shownCatalog = catalog ?? catalogOf(found![0])
 
   return (
     <main>
@@ -267,7 +297,7 @@ export function App() {
           <button onClick={reset}>Von vorn</button>
         </nav>
         {matches ? (
-          <ResultView matches={matches} byNumber={!!found} help={numberHelp} onFound={setFound} />
+          <ResultView matches={matches} byNumber={!!found} help={shownCatalog.numberHelp} example={brandOf(shownCatalog).numberExample} onFound={setFound} />
         ) : (
           catalog && question && (
             <QuestionView

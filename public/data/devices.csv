@@ -1,440 +1,478 @@
-series,id,name,year,model_numbers,case_numbers,identifiers,part_numbers,colors
-iphone,iphone-1,iPhone (1. Generation),2007,A1203,,,,Silber mit schwarzem Streifen
-iphone,iphone-3g,iPhone 3G,2008,A1241 | A1324,,,,Schwarz | Weiß
-iphone,iphone-3gs,iPhone 3GS,2009,A1303 | A1325,,,,Schwarz | Weiß
-iphone,iphone-4,iPhone 4,2010,A1332 | A1349,,,,Schwarz | Weiß
-iphone,iphone-4s,iPhone 4s,2011,A1387 | A1431,,,,Schwarz | Weiß
-iphone,iphone-5,iPhone 5,2012,A1428 | A1429 | A1442,,,,Schwarz | Weiß
-iphone,iphone-5c,iPhone 5c,2013,A1456 | A1507 | A1516 | A1529 | A1532,,,,Weiß | Blau | Grün | Gelb | Pink
-iphone,iphone-5s,iPhone 5s,2013,A1453 | A1457 | A1518 | A1528 | A1530 | A1533,,,,Space Grau | Silber | Gold
-iphone,iphone-6,iPhone 6,2014,A1549 | A1586 | A1589,,,,Space Grau | Silber | Gold
-iphone,iphone-6-plus,iPhone 6 Plus,2014,A1522 | A1524 | A1593,,,,Space Grau | Silber | Gold
-iphone,iphone-6s,iPhone 6s,2015,A1633 | A1688 | A1700,,,,Space Grau | Silber | Gold | Roségold
-iphone,iphone-6s-plus,iPhone 6s Plus,2015,A1634 | A1687 | A1699,,,,Space Grau | Silber | Gold | Roségold
-iphone,iphone-se-1,iPhone SE (1. Generation),2016,A1662 | A1723 | A1724,,,,Space Grau | Silber | Gold | Roségold
-iphone,iphone-7,iPhone 7,2016,A1660 | A1778 | A1779,,,,Schwarz | Diamantschwarz | Silber | Gold | Roségold | (PRODUCT)RED
-iphone,iphone-7-plus,iPhone 7 Plus,2016,A1661 | A1784 | A1785,,,,Schwarz | Diamantschwarz | Silber | Gold | Roségold | (PRODUCT)RED
-iphone,iphone-8,iPhone 8,2017,A1863 | A1905 | A1906,,,,Space Grau | Silber | Gold | (PRODUCT)RED
-iphone,iphone-8-plus,iPhone 8 Plus,2017,A1864 | A1897 | A1898,,,,Space Grau | Silber | Gold | (PRODUCT)RED
-iphone,iphone-x,iPhone X,2017,A1865 | A1901 | A1902,,,,Space Grau | Silber
-iphone,iphone-xr,iPhone XR,2018,A1984 | A2105 | A2106 | A2107 | A2108,,,,Schwarz | Weiß | Blau | Gelb | Koralle | (PRODUCT)RED
-iphone,iphone-xs,iPhone XS,2018,A1920 | A2097 | A2098 | A2099 | A2100,,,,Space Grau | Silber | Gold
-iphone,iphone-xs-max,iPhone XS Max,2018,A1921 | A2101 | A2102 | A2103 | A2104,,,,Space Grau | Silber | Gold
-iphone,iphone-11,iPhone 11,2019,A2111 | A2221 | A2223,,,,Schwarz | Weiß | Grün | Gelb | Violett | (PRODUCT)RED
-iphone,iphone-11-pro,iPhone 11 Pro,2019,A2160 | A2215 | A2217,,,,Nachtgrün | Silber | Space Grau | Gold
-iphone,iphone-11-pro-max,iPhone 11 Pro Max,2019,A2161 | A2218 | A2220,,,,Nachtgrün | Silber | Space Grau | Gold
-iphone,iphone-se-2,iPhone SE (2. Generation),2020,A2275 | A2296 | A2298,,,,Schwarz | Weiß | (PRODUCT)RED
-iphone,iphone-12-mini,iPhone 12 mini,2020,A2176 | A2398 | A2399 | A2400,,,,Schwarz | Weiß | (PRODUCT)RED | Grün | Blau | Violett
-iphone,iphone-12,iPhone 12,2020,A2172 | A2402 | A2403 | A2404,,,,Schwarz | Weiß | (PRODUCT)RED | Grün | Blau | Violett
-iphone,iphone-12-pro,iPhone 12 Pro,2020,A2341 | A2406 | A2407 | A2408,,,,Silber | Graphit | Gold | Pazifikblau
-iphone,iphone-12-pro-max,iPhone 12 Pro Max,2020,A2342 | A2410 | A2411 | A2412,,,,Silber | Graphit | Gold | Pazifikblau
-iphone,iphone-13-mini,iPhone 13 mini,2021,A2481 | A2626 | A2628 | A2629 | A2630,,,,Mitternacht | Polarstern | Blau | Rosé | Grün | (PRODUCT)RED
-iphone,iphone-13,iPhone 13,2021,A2482 | A2631 | A2633 | A2634 | A2635,,,,Mitternacht | Polarstern | Blau | Rosé | Grün | (PRODUCT)RED
-iphone,iphone-13-pro,iPhone 13 Pro,2021,A2483 | A2636 | A2638 | A2639 | A2640,,,,Graphit | Gold | Silber | Sierrablau | Alpingrün
-iphone,iphone-13-pro-max,iPhone 13 Pro Max,2021,A2484 | A2641 | A2643 | A2644 | A2645,,,,Graphit | Gold | Silber | Sierrablau | Alpingrün
-iphone,iphone-se-3,iPhone SE (3. Generation),2022,A2595 | A2782 | A2783 | A2784 | A2785,,,,Mitternacht | Polarstern | (PRODUCT)RED
-iphone,iphone-14,iPhone 14,2022,A2649 | A2881 | A2882 | A2883 | A2884,,,,Mitternacht | Polarstern | Blau | Violett | Gelb | (PRODUCT)RED
-iphone,iphone-14-plus,iPhone 14 Plus,2022,A2632 | A2885 | A2886 | A2887 | A2888,,,,Mitternacht | Polarstern | Blau | Violett | Gelb | (PRODUCT)RED
-iphone,iphone-14-pro,iPhone 14 Pro,2022,A2650 | A2889 | A2890 | A2891 | A2892,,,,Space Schwarz | Silber | Gold | Dunkellila
-iphone,iphone-14-pro-max,iPhone 14 Pro Max,2022,A2651 | A2893 | A2894 | A2895 | A2896,,,,Space Schwarz | Silber | Gold | Dunkellila
-iphone,iphone-15,iPhone 15,2023,A2846 | A3089 | A3090 | A3092,,,,Schwarz | Blau | Grün | Gelb | Rosé
-iphone,iphone-15-plus,iPhone 15 Plus,2023,A2847 | A3093 | A3094 | A3096,,,,Schwarz | Blau | Grün | Gelb | Rosé
-iphone,iphone-15-pro,iPhone 15 Pro,2023,A2848 | A3101 | A3102 | A3104,,,,Titan Natur | Titan Blau | Titan Weiß | Titan Schwarz
-iphone,iphone-15-pro-max,iPhone 15 Pro Max,2023,A2849 | A3105 | A3106 | A3108,,,,Titan Natur | Titan Blau | Titan Weiß | Titan Schwarz
-iphone,iphone-16,iPhone 16,2024,A3081 | A3286 | A3287 | A3288,,,,Schwarz | Weiß | Pink | Blaugrün | Ultramarin
-iphone,iphone-16-plus,iPhone 16 Plus,2024,A3082 | A3289 | A3290 | A3291,,,,Schwarz | Weiß | Pink | Blaugrün | Ultramarin
-iphone,iphone-16-pro,iPhone 16 Pro,2024,A3083 | A3292 | A3293 | A3294,,,,Titan Schwarz | Titan Natur | Titan Weiß | Titan Wüstensand
-iphone,iphone-16-pro-max,iPhone 16 Pro Max,2024,A3084 | A3295 | A3296 | A3297,,,,Titan Schwarz | Titan Natur | Titan Weiß | Titan Wüstensand
-iphone,iphone-16e,iPhone 16e,2025,A3212 | A3408 | A3409 | A3410,,,,Schwarz | Weiß
-iphone,iphone-17,iPhone 17,2025,A3258 | A3519 | A3520 | A3521,,,,Schwarz | Weiß | Nebelblau | Salbei | Lavendel
-iphone,iphone-air,iPhone Air,2025,A3260 | A3516 | A3517 | A3518,,,,Space Schwarz | Wolkenweiß | Lichtgold | Himmelblau
-iphone,iphone-17-pro,iPhone 17 Pro,2025,A3256 | A3522 | A3523 | A3524,,,,Silber | Cosmic Orange | Tiefblau
-iphone,iphone-17-pro-max,iPhone 17 Pro Max,2025,A3257 | A3525 | A3526 | A3527,,,,Silber | Cosmic Orange | Tiefblau
-iphone,iphone-17e,iPhone 17e,2026,A3575 | A3634 | A3635,,,,Schwarz | Weiß | Hellrosa
-iphone,iphone-18-pro,iPhone 18 Pro,2026,A3472 | A3713 | A3714 | A3715,,,,Schwarz | Silber | Gletscher | Burgunderrot
-iphone,iphone-18-pro-max,iPhone 18 Pro Max,2026,A3473 | A3716 | A3717 | A3718,,,,Schwarz | Silber | Gletscher | Burgunderrot
-iphone,iphone-duo,iPhone Duo,2026,A3447 | A3719 | A3720 | A3721,,,,Nachthimmel | Sternenweiß
-ipad,ipad-1,iPad (1. Generation),2010,A1219 | A1337,,,,Silber
-ipad,ipad-2,iPad 2,2011,A1395 | A1396 | A1397,,,,Silber
-ipad,ipad-3,iPad (3. Generation),2012,A1403 | A1416 | A1430,,,,Silber
-ipad,ipad-4,iPad (4. Generation),2012,A1458 | A1459 | A1460,,,,Silber
-ipad,ipad-5,iPad (5. Generation),2017,A1822 | A1823,,,,Space Grau | Silber | Gold
-ipad,ipad-6,iPad (6. Generation),2018,A1893 | A1954,,,,Space Grau | Silber | Gold
-ipad,ipad-7,iPad (7. Generation),2019,A2197 | A2198 | A2200,,,,Space Grau | Silber | Gold
-ipad,ipad-8,iPad (8. Generation),2020,A2270 | A2428 | A2429 | A2430,,,,Space Grau | Silber | Gold
-ipad,ipad-9,iPad (9. Generation),2021,A2602 | A2603 | A2604 | A2605,,,,Space Grau | Silber
-ipad,ipad-10,iPad (10. Generation),2022,A2696 | A2757 | A2777 | A3162,,,,Silber | Blau | Pink | Gelb
-ipad,ipad-a16,iPad (A16),2025,A3354 | A3355 | A3356,,,,Silber | Blau | Pink | Gelb
-ipad,ipad-mini-1,iPad mini (1. Generation),2012,A1432 | A1454 | A1455,,,,Schwarz & Graphit | Space Grau | Weiß & Silber
-ipad,ipad-mini-2,iPad mini 2,2013,A1489 | A1490 | A1491,,,,Space Grau | Silber
-ipad,ipad-mini-3,iPad mini 3,2014,A1599 | A1600,,,,Space Grau | Silber | Gold
-ipad,ipad-mini-4,iPad mini 4,2015,A1538 | A1550,,,,Space Grau | Silber | Gold
-ipad,ipad-mini-5,iPad mini (5. Generation),2019,A2124 | A2125 | A2126 | A2133,,,,Space Grau | Silber | Gold
-ipad,ipad-mini-6,iPad mini (6. Generation),2021,A2567 | A2568 | A2569,,,,Space Grau | Rosé | Violett | Polarstern
-ipad,ipad-mini-a17,iPad mini (A17 Pro),2024,A2993 | A2995 | A2996,,,,Space Grau | Blau | Violett | Polarstern
-ipad,ipad-mini-a20,iPad mini (A20 Pro),2026,A3595 | A3596 | A3597,,,,Mitternacht | Polarstern
-ipad,ipad-air-1,iPad Air (1. Generation),2013,A1474 | A1475 | A1476,,,,Space Grau | Silber
-ipad,ipad-air-2,iPad Air 2,2014,A1566 | A1567,,,,Space Grau | Silber | Gold
-ipad,ipad-air-3,iPad Air (3. Generation),2019,A2123 | A2152 | A2153 | A2154,,,,Space Grau | Silber | Gold
-ipad,ipad-air-4,iPad Air (4. Generation),2020,A2072 | A2316 | A2324 | A2325,,,,Space Grau | Silber | Roségold | Grün | Sky Blau
-ipad,ipad-air-5,iPad Air (5. Generation),2022,A2588 | A2589 | A2591,,,,Space Grau | Polarstern | Rosé | Violett | Blau
-ipad,ipad-air-11-m2,"iPad Air (11″, M2)",2024,A2902 | A2903 | A2904,,,,Space Grau | Blau | Violett | Polarstern
-ipad,ipad-air-13-m2,"iPad Air (13″, M2)",2024,A2898 | A2899 | A2900,,,,Space Grau | Blau | Violett | Polarstern
-ipad,ipad-air-11-m3,"iPad Air (11″, M3)",2025,A3266 | A3267 | A3270,,,,Space Grau | Blau | Violett | Polarstern
-ipad,ipad-air-13-m3,"iPad Air (13″, M3)",2025,A3268 | A3269 | A3271,,,,Space Grau | Blau | Violett | Polarstern
-ipad,ipad-air-11-m4,"iPad Air (11″, M4)",2026,A3459 | A3460 | A3463,,,,Space Grau | Blau | Violett | Polarstern
-ipad,ipad-air-13-m4,"iPad Air (13″, M4)",2026,A3461 | A3462 | A3464,,,,Space Grau | Blau | Violett | Polarstern
-ipad,ipad-pro-12-1,"iPad Pro (12,9″, 1. Generation)",2015,A1584 | A1652,,,,Space Grau | Silber | Gold
-ipad,ipad-pro-9,"iPad Pro (9,7″)",2016,A1673 | A1674 | A1675,,,,Space Grau | Silber | Gold | Roségold
-ipad,ipad-pro-12-2,"iPad Pro (12,9″, 2. Generation)",2017,A1670 | A1671 | A1821,,,,Space Grau | Silber | Gold
-ipad,ipad-pro-10,"iPad Pro (10,5″)",2017,A1701 | A1709 | A1852,,,,Space Grau | Silber | Gold | Roségold
-ipad,ipad-pro-11-1,"iPad Pro (11″, 1. Generation)",2018,A1934 | A1979 | A1980 | A2013,,,,Space Grau | Silber
-ipad,ipad-pro-12-3,"iPad Pro (12,9″, 3. Generation)",2018,A1876 | A1895 | A1983 | A2014,,,,Space Grau | Silber
-ipad,ipad-pro-11-2,"iPad Pro (11″, 2. Generation)",2020,A2068 | A2228 | A2230 | A2231,,,,Space Grau | Silber
-ipad,ipad-pro-12-4,"iPad Pro (12,9″, 4. Generation)",2020,A2069 | A2229 | A2232 | A2233,,,,Space Grau | Silber
-ipad,ipad-pro-11-3,"iPad Pro (11″, 3. Generation)",2021,A2301 | A2377 | A2459 | A2460,,,,Space Grau | Silber
-ipad,ipad-pro-12-5,"iPad Pro (12,9″, 5. Generation)",2021,A2378 | A2379 | A2461 | A2462,,,,Space Grau | Silber
-ipad,ipad-pro-11-4,"iPad Pro (11″, 4. Generation)",2022,A2435 | A2759 | A2761 | A2762,,,,Space Grau | Silber
-ipad,ipad-pro-12-6,"iPad Pro (12,9″, 6. Generation)",2022,A2436 | A2437 | A2764 | A2766,,,,Space Grau | Silber
-ipad,ipad-pro-11-m4,"iPad Pro (11″, M4)",2024,A2836 | A2837 | A3006,,,,Space Schwarz | Silber
-ipad,ipad-pro-13-m4,"iPad Pro (13″, M4)",2024,A2925 | A2926 | A3007,,,,Space Schwarz | Silber
-ipad,ipad-pro-11-m5,"iPad Pro (11″, M5)",2025,A3357 | A3358 | A3359,,,,Space Schwarz | Silber
-ipad,ipad-pro-13-m5,"iPad Pro (13″, M5)",2025,A3360 | A3361 | A3362,,,,Space Schwarz | Silber
-macbook,mb-13-2006,"MacBook (13″, 2006 bis 2008)",2006,A1181,,"MacBook1,1 | MacBook2,1 | MacBook3,1 | MacBook4,1",,Weiß | Schwarz
-macbook,mb-13-late-2008,"MacBook (13″, Aluminium, Ende 2008)",2008,A1278,,"MacBook5,1",,Silber
-macbook,mb-13-early-2009,"MacBook (13″, Anfang 2009)",2009,A1181,,"MacBook5,2",MB881,Weiß
-macbook,mb-13-mid-2009,"MacBook (13″, Mitte 2009)",2009,A1181,,"MacBook5,2",MC240,Weiß
-macbook,mb-13-late-2009,"MacBook (13″, Ende 2009)",2009,A1342,,"MacBook6,1",MC207,Weiß
-macbook,mb-13-mid-2010,"MacBook (13″, Mitte 2010)",2010,A1342,,"MacBook7,1",MC516,Weiß
-macbook,mb-12-2015,"MacBook (Retina, 12″, Anfang 2015)",2015,A1534,,"MacBook8,1",MF855 | MF865 | MJY32 | MJY42 | MK4M2 | MK4N2,Space Grau | Gold | Silber
-macbook,mb-12-2016,"MacBook (Retina, 12″, Anfang 2016)",2016,A1534,,"MacBook9,1",MLH72 | MLH82 | MLHA2 | MLHC2 | MLHE2 | MLHF2 | MMGL2 | MMGM2,Roségold | Space Grau | Gold | Silber
-macbook,mb-12-2017,"MacBook (Retina, 12″, 2017)",2017,A1534,,"MacBook10,1",MNYF2 | MNYG2 | MNYH2 | MNYJ2 | MNYK2 | MNYL2 | MNYM2 | MNYN2,Roségold | Space Grau | Gold | Silber
-macbook,neo-13,"MacBook Neo (13″, A18 Pro)",2026,A3404,,,,Silber | Rosa | Zitrus | Indigo
-macbook,air-13-early-2008,MacBook Air (Anfang 2008),2008,A1237,,"MacBookAir1,1",,Silber
-macbook,air-13-late-2008,MacBook Air (Ende 2008),2008,A1304,,"MacBookAir2,1",,Silber
-macbook,air-13-mid-2009,MacBook Air (Mitte 2009),2009,A1304,,"MacBookAir2,1",MC233 | MC234 | MC505,Silber
-macbook,air-11-late-2010,"MacBook Air (11″, Ende 2010)",2010,A1370,,"MacBookAir3,1",MC505 | MC506,Silber
-macbook,air-13-late-2010,"MacBook Air (13″, Ende 2010)",2010,A1369,,"MacBookAir3,2",MC503 | MC504,Silber
-macbook,air-11-mid-2011,"MacBook Air (11″, Mitte 2011)",2011,A1370,,"MacBookAir4,1",MC968 | MC969,Silber
-macbook,air-13-mid-2011,"MacBook Air (13″, Mitte 2011)",2011,A1369,,"MacBookAir4,2",MC965 | MC966,Silber
-macbook,air-11-mid-2012,"MacBook Air (11″, Mitte 2012)",2012,A1465,,"MacBookAir5,1",MD223 | MD224,Silber
-macbook,air-13-mid-2012,"MacBook Air (13″, Mitte 2012)",2012,A1466,,"MacBookAir5,2",MD231 | MD232,Silber
-macbook,air-11-mid-2013,"MacBook Air (11″, Mitte 2013)",2013,A1465,,"MacBookAir6,1",MD711 | MD712,Silber
-macbook,air-13-mid-2013,"MacBook Air (13″, Mitte 2013)",2013,A1466,,"MacBookAir6,2",MD760 | MD761,Silber
-macbook,air-11-early-2014,"MacBook Air (11″, Anfang 2014)",2014,A1465,,"MacBookAir6,1",MD711 | MD712,Silber
-macbook,air-13-early-2014,"MacBook Air (13″, Anfang 2014)",2014,A1466,,"MacBookAir6,2",MD760 | MD761,Silber
-macbook,air-11-early-2015,"MacBook Air (11″, Anfang 2015)",2015,A1465,,"MacBookAir7,1",MJVM2 | MJVP2,Silber
-macbook,air-13-early-2015,"MacBook Air (13″, Anfang 2015)",2015,A1466,,"MacBookAir7,2",MJVE2 | MJVG2 | MMGF2 | MMGG2,Silber
-macbook,air-13-2017,"MacBook Air (13″, 2017)",2017,A1466,,"MacBookAir7,2",MQD32 | MQD42 | MQD52,Silber
-macbook,air-13-2018,"MacBook Air (Retina, 13″, 2018)",2018,A1932,,"MacBookAir8,1",MRE82 | MRE92 | MREA2 | MREC2 | MREE2 | MREF2 | MUQT2 | MUQU2 | MUQV2,Space Grau | Gold | Silber
-macbook,air-13-2019,"MacBook Air (Retina, 13″, 2019)",2019,A1932,,"MacBookAir8,2",MVFH2 | MVFJ2 | MVFK2 | MVFL2 | MVFM2 | MVFN2 | MVH62 | MVH82,Space Grau | Gold | Silber
-macbook,air-13-2020,"MacBook Air (Retina, 13″, 2020)",2020,A2179,,"MacBookAir9,1",MVH22 | MVH42 | MVH52 | MWTJ2 | MWTK2 | MWTL2,Space Grau | Gold | Silber
-macbook,air-13-m1,"MacBook Air (M1, 2020)",2020,A2337,,"MacBookAir10,1",MGN63 | MGN73 | MGN93 | MGNA3 | MGND3 | MGNE3,Space Grau | Gold | Silber
-macbook,air-13-m2,"MacBook Air (M2, 2022)",2022,A2681,,"Mac14,2",MLXW3 | MLXX3 | MLXY3 | MLY03 | MLY13 | MLY23 | MLY33 | MLY43,Silber | Polarstern | Space Grau | Mitternacht
-macbook,air-15-m2,"MacBook Air (15″, M2, 2023)",2023,A2941,,"Mac14,15",MQKP3 | MQKQ3 | MQKR3 | MQKT3 | MQKU3 | MQKV3 | MQKW3 | MQKX3,Silber | Polarstern | Space Grau | Mitternacht
-macbook,air-13-m3,"MacBook Air (13″, M3, 2024)",2024,A3113,,"Mac15,12",MRXN3 | MRXP3 | MRXQ3 | MRXR3 | MRXT3 | MRXU3 | MRXV3 | MRXW3 | MXCR3 | MXCT3 | MXCU3 | MXCV3,Silber | Polarstern | Space Grau | Mitternacht
-macbook,air-15-m3,"MacBook Air (15″, M3, 2024)",2024,A3114,,"Mac15,13",MRYM3 | MRYN3 | MRYP3 | MRYQ3 | MRYR3 | MRYT3 | MRYU3 | MRYV3 | MXD13 | MXD23 | MXD33 | MXD43,Silber | Polarstern | Space Grau | Mitternacht
-macbook,air-13-m4,"MacBook Air (13″, M4, 2025)",2025,A3240,,"Mac16,12",MC654 | MC6A4 | MC6C4 | MC6T4 | MC6U4 | MC6V4 | MDG24 | MDG54 | MDG64 | MW0W3 | MW0X3 | MW0Y3 | MW103 | MW123 | MW133,Silber | Polarstern | Himmelblau | Mitternacht
-macbook,air-15-m4,"MacBook Air (15″, M4, 2025)",2025,A3241,,"Mac16,13",MC6J4 | MC6K4 | MC6L4 | MC7A4 | MC7C4 | MC7D4 | MDG34 | MDG84 | MDG94 | MW1G3 | MW1H3 | MW1J3 | MW1K3 | MW1L3 | MW1M3,Silber | Polarstern | Himmelblau | Mitternacht
-macbook,air-13-m5,"MacBook Air (13″, M5)",2026,A3449,,"Mac17,3",MDH74 | MDH84 | MDHA4 | MDHC4 | MDHD4 | MDHE4 | MDHF4 | MDHG4 | MDHH4 | MDHJ4 | MDHK4,Silber | Polarstern | Himmelblau | Mitternacht
-macbook,air-15-m5,"MacBook Air (15″, M5)",2026,A3448,,"Mac17,4",MDV94 | MDVA4 | MDVC4 | MDVD4 | MDVE4 | MDVF4 | MDVH4 | MDVK4 | MDVN4 | MDVQ4 | MDVT4 | MDVU4,Silber | Polarstern | Himmelblau | Mitternacht
-macbook,pro-15-2006,"MacBook Pro (15″, 2006)",2006,A1150 | A1211,,"MacBookPro1,1 | MacBookPro2,2",,Silber
-macbook,pro-17-2006,"MacBook Pro (17″, 2006)",2006,A1151 | A1212,,"MacBookPro1,2 | MacBookPro2,1",,Silber
-macbook,pro-15-mid-2007,"MacBook Pro (15″, Mitte 2007)",2007,A1226,,"MacBookPro3,1",,Silber
-macbook,pro-17-mid-2007,"MacBook Pro (17″, Mitte 2007)",2007,A1229,,"MacBookPro3,1",,Silber
-macbook,pro-15-early-2008,"MacBook Pro (15″, Anfang 2008)",2008,A1260,,"MacBookPro4,1",MB133 | MB134,Silber
-macbook,pro-17-early-2008,"MacBook Pro (17″, Anfang 2008)",2008,A1261,,"MacBookPro4,1",MB166,Silber
-macbook,pro-15-late-2008,"MacBook Pro (15″, Ende 2008)",2008,A1286,,"MacBookPro5,1",MB470 | MB471,Silber
-macbook,pro-17-early-2009,"MacBook Pro (17″, Anfang 2009)",2009,A1297,,"MacBookPro5,2",MB604,Silber
-macbook,pro-13-mid-2009,"MacBook Pro (13″, Mitte 2009)",2009,A1278,,"MacBookPro5,5",MB990 | MB991,Silber
-macbook,pro-15-mid-2009,"MacBook Pro (15″, Mitte 2009)",2009,A1286,,"MacBookPro5,3",MB985 | MB986,Silber
-macbook,pro-15-253-mid-2009,"MacBook Pro (15″, 2,53 GHz, Mitte 2009)",2009,A1286,,"MacBookPro5,3",MC118,Silber
-macbook,pro-17-mid-2009,"MacBook Pro (17″, Mitte 2009)",2009,A1297,,"MacBookPro5,2",MC226,Silber
-macbook,pro-13-mid-2010,"MacBook Pro (13″, Mitte 2010)",2010,A1278,,"MacBookPro7,1",MC374 | MC375,Silber
-macbook,pro-15-mid-2010,"MacBook Pro (15″, Mitte 2010)",2010,A1286,,"MacBookPro6,2",MC371 | MC372 | MC373,Silber
-macbook,pro-17-mid-2010,"MacBook Pro (17″, Mitte 2010)",2010,A1297,,"MacBookPro6,1",MC024,Silber
-macbook,pro-13-early-2011,"MacBook Pro (13″, Anfang 2011)",2011,A1278,,"MacBookPro8,1",MC700 | MC724,Silber
-macbook,pro-15-early-2011,"MacBook Pro (15″, Anfang 2011)",2011,A1286,,"MacBookPro8,2",MC721 | MC723,Silber
-macbook,pro-17-early-2011,"MacBook Pro (17″, Anfang 2011)",2011,A1297,,"MacBookPro8,3",MC725,Silber
-macbook,pro-13-late-2011,"MacBook Pro (13″, Ende 2011)",2011,A1278,,"MacBookPro8,1",MD313 | MD314,Silber
-macbook,pro-15-late-2011,"MacBook Pro (15″, Ende 2011)",2011,A1286,,"MacBookPro8,2",MD318 | MD322,Silber
-macbook,pro-17-late-2011,"MacBook Pro (17″, Ende 2011)",2011,A1297,,"MacBookPro8,3",MD311,Silber
-macbook,pro-13-mid-2012,"MacBook Pro (13″, Mitte 2012)",2012,A1278,,"MacBookPro9,2",MD101 | MD102,Silber
-macbook,pro-15-mid-2012,"MacBook Pro (15″, Mitte 2012)",2012,A1286,,"MacBookPro9,1",MD103 | MD104,Silber
-macbook,pro-15r-mid-2012,"MacBook Pro (Retina, 15″, Mitte 2012)",2012,A1398,,"MacBookPro10,1",,Silber
-macbook,pro-13r-late-2012,"MacBook Pro (Retina, 13″, Ende 2012)",2012,A1425,,"MacBookPro10,2",MD212 | MD213,Silber
-macbook,pro-13r-early-2013,"MacBook Pro (Retina, 13″, Anfang 2013)",2013,A1425,,"MacBookPro10,2",MD212 | ME662,Silber
-macbook,pro-15r-early-2013,"MacBook Pro (Retina, 15″, Anfang 2013)",2013,A1398,,"MacBookPro10,1",ME664 | ME665,Silber
-macbook,pro-13r-late-2013,"MacBook Pro (Retina, 13″, Ende 2013)",2013,A1502,,"MacBookPro11,1",ME864 | ME865 | ME866,Silber
-macbook,pro-15r-late-2013,"MacBook Pro (Retina, 15″, Ende 2013)",2013,A1398,,"MacBookPro11,2 | MacBookPro11,3",ME293 | ME294,Silber
-macbook,pro-13r-mid-2014,"MacBook Pro (Retina, 13″, Mitte 2014)",2014,A1502,,"MacBookPro11,1",MGX72 | MGX82 | MGX92,Silber
-macbook,pro-15r-mid-2014,"MacBook Pro (Retina, 15″, Mitte 2014)",2014,A1398,,"MacBookPro11,2 | MacBookPro11,3",MGXA2 | MGXC2,Silber
-macbook,pro-13r-early-2015,"MacBook Pro (Retina, 13″, Anfang 2015)",2015,A1502,,"MacBookPro12,1",MF839 | MF840 | MF841 | MF843,Silber
-macbook,pro-15r-mid-2015,"MacBook Pro (Retina, 15″, Mitte 2015)",2015,A1398,,"MacBookPro11,4 | MacBookPro11,5",MJLQ2 | MJLT2 | MJLU2,Silber
-macbook,pro-13-2016-2p,"MacBook Pro (13″, 2016, zwei Thunderbolt-3-Anschlüsse)",2016,A1708,,"MacBookPro13,1",MLL42 | MLUQ2,Silber | Space Grau
-macbook,pro-13-2016-4p,"MacBook Pro (13″, 2016, vier Thunderbolt-3-Anschlüsse)",2016,A1706,,"MacBookPro13,2",MLH12 | MLVP2 | MNQF2 | MNQG2 | MPDK2 | MPDL2,Silber | Space Grau
-macbook,pro-15-2016,"MacBook Pro (15″, 2016)",2016,A1707,,"MacBookPro13,3",MLH32 | MLH42 | MLH52 | MLW72 | MLW82 | MLW92,Silber | Space Grau
-macbook,pro-13-2017-2p,"MacBook Pro (13″, 2017, zwei Thunderbolt-3-Anschlüsse)",2017,A1708,,"MacBookPro14,1",MPXQ2 | MPXR2 | MPXT2 | MPXU2,Silber | Space Grau
-macbook,pro-13-2017-4p,"MacBook Pro (13″, 2017, vier Thunderbolt-3-Anschlüsse)",2017,A1706,,"MacBookPro14,2",MPXV2 | MPXW2 | MPXX2 | MPXY2 | MQ002 | MQ012,Silber | Space Grau
-macbook,pro-15-2017,"MacBook Pro (15″, 2017)",2017,A1707,,"MacBookPro14,3",MPTR2 | MPTT2 | MPTU2 | MPTV2 | MPTW2 | MPTX2,Silber | Space Grau
-macbook,pro-13-2018-4p,"MacBook Pro (13″, 2018, vier Thunderbolt-3-Anschlüsse)",2018,A1989,,"MacBookPro15,2",MR9Q2 | MR9R2 | MR9T2 | MR9U2 | MR9V2,Silber | Space Grau
-macbook,pro-15-2018,"MacBook Pro (15″, 2018)",2018,A1990,,"MacBookPro15,1",MR932 | MR942 | MR952 | MR962 | MR972 | MUQH2,Silber | Space Grau
-macbook,pro-13-2019-2p,"MacBook Pro (13″, 2019, zwei Thunderbolt-3-Anschlüsse)",2019,A2159,,"MacBookPro15,4",MUHN2 | MUHP2 | MUHQ2 | MUHR2,Silber | Space Grau
-macbook,pro-13-2019-4p,"MacBook Pro (13″, 2019, vier Thunderbolt-3-Anschlüsse)",2019,A1989,,"MacBookPro15,2",MV962 | MV972 | MV982 | MV992 | MV9A2,Silber | Space Grau
-macbook,pro-15-2019,"MacBook Pro (15″, 2019)",2019,A1990,,"MacBookPro15,1 | MacBookPro15,3",MV902 | MV912 | MV922 | MV932 | MV942 | MV952,Silber | Space Grau
-macbook,pro-16-2019,"MacBook Pro (16″, 2019)",2019,A2141,,"MacBookPro16,1 | MacBookPro16,4",MVVJ2 | MVVK2 | MVVL2 | MVVM2,Silber | Space Grau
-macbook,pro-13-2020-2p,"MacBook Pro (13″, 2020, zwei Thunderbolt-3-Anschlüsse)",2020,A2289,,"MacBookPro16,3",MXK32 | MXK52 | MXK62 | MXK72,Silber | Space Grau
-macbook,pro-13-2020-4p,"MacBook Pro (13″, 2020, vier Thunderbolt-3-Anschlüsse)",2020,A2251,,"MacBookPro16,2",MWP42 | MWP52 | MWP62 | MWP72 | MWP82,Silber | Space Grau
-macbook,pro-13-m1,"MacBook Pro (13″, M1, 2020)",2020,A2338,,"MacBookPro17,1",MYD83 | MYD92 | MYDA2 | MYDC2,Silber | Space Grau
-macbook,pro-13-m2,"MacBook Pro (13″, M2, 2022)",2022,A2338,,"Mac14,7",MNEH3 | MNEJ3 | MNEP3 | MNEQ3,Silber | Space Grau
-macbook,pro-14-2021,"MacBook Pro (14″, 2021)",2021,A2442,,"MacBookPro18,3 | MacBookPro18,4",MKGP3 | MKGQ3 | MKGR3 | MKGT3,Silber | Space Grau
-macbook,pro-16-2021,"MacBook Pro (16″, 2021)",2021,A2485,,"MacBookPro18,1 | MacBookPro18,2",MK183 | MK193 | MK1A3 | MK1E3 | MK1F3 | MK1H3,Silber | Space Grau
-macbook,pro-14-2023,"MacBook Pro (14″, 2023)",2023,A2779,,"Mac14,5 | Mac14,9",MPHE3 | MPHF3 | MPHG3 | MPHH3 | MPHJ3 | MPHK3,Silber | Space Grau
-macbook,pro-16-2023,"MacBook Pro (16″, 2023)",2023,A2780,,"Mac14,6 | Mac14,10",MNW83 | MNW93 | MNWC3 | MNWD3 | MNWF3 | MNWG3 | MNWJ3 | MNWK3,Silber | Space Grau
-macbook,pro-14-m3,"MacBook Pro (14″, M3, Nov. 2023)",2023,A2918,,"Mac15,3",MR7J3 | MR7K3 | MRX23 | MTL73 | MTL83 | MTLC3 | MXE03 | MXE13,Silber | Space Grau
-macbook,pro-14-m3p,"MacBook Pro (14″, M3 Pro oder M3 Max, Nov. 2023)",2023,A2992,,"Mac15,6 | Mac15,8 | Mac15,10",FRX33 | FRX43 | FRX54 | FRX63 | FRX73 | FRX83 | MRX33 | MRX43 | MRX53 | MRX63 | MRX73 | MRX83,Silber | Space Schwarz
-macbook,pro-16-m3p,"MacBook Pro (16″, M3 Pro oder M3 Max, Nov. 2023)",2023,A2991,,"Mac15,7 | Mac15,9 | Mac15,11",FRW13 | FRW23 | FRW33 | FRW43 | FRW63 | FRW73 | FUW63 | FUW73 | MRW13 | MRW23 | MRW33 | MRW43 | MRW63 | MRW73,Silber | Space Schwarz
-macbook,pro-14-m4,"MacBook Pro (14″, M4, 2024)",2024,A3112,,"Mac16,1",MCX04 | MCX14 | MW2U3 | MW2V3 | MW2W3 | MW2X3 | MXCM3 | MXCN3,Silber | Space Schwarz
-macbook,pro-14-m4p,"MacBook Pro (14″, M4 Pro oder M4 Max, 2024)",2024,A3401 | A3185,,"Mac16,6 | Mac16,8",MX2E3 | MX2F3 | MX2G3 | MX2H3 | MX2J3 | MX2K3 | MXE63,Silber | Space Schwarz
-macbook,pro-16-m4p,"MacBook Pro (16″, M4 Pro oder M4 Max, 2024)",2024,A3403 | A3186,,"Mac16,7 | Mac16,5",MX2T3 | MX2U3 | MX2V3 | MX2W3 | MX2X3 | MX2Y3 | MX303 | MX313,Silber | Space Schwarz
-macbook,pro-14-m5,"MacBook Pro (14″, M5)",2025,A3434,,"Mac17,2",MDE04 | MDE14 | MDE34 | MDE44 | MDE54 | MDE64,Silber | Space Schwarz
-macbook,pro-14-m5p,"MacBook Pro (14″, M5 Pro oder M5 Max)",2026,A3426 | A3427,,"Mac17,7 | Mac17,9",MGDN4 | MGDP4 | MGDR4 | MGDT4 | MGDU4,Silber | Space Schwarz
-macbook,pro-16-m5p,"MacBook Pro (16″, M5 Pro oder M5 Max)",2026,A3428 | A3429,,"Mac17,6 | Mac17,8",MGE44 | MGE64 | MGE74 | MGE94 | MGEA4 | MGEC4 | MGED4 | MGEE4,Silber | Space Schwarz
-macbook,pro-14-m6,"MacBook Pro (14″, M6)",2026,A3536,,"Mac18,1",MHWT4 | MHWU4 | MHWV4 | MHWW4 | MHWX4 | MHWY4,Silber | Space Schwarz
-macbook,pro-14-proled,"MacBook Pro (14″ PROLED XDR, M5 Pro oder M5 Max)",2026,,,"Mac17,11 | Mac17,13",MJ2G4 | MJ2J4 | MJ2K4 | MJ2M4 | MJ2N4 | MJ2Q4 | MJ2T4 | MJ2V4 | MMF54 | MMF64,Silber | Space Schwarz
-macbook,pro-16-proled,"MacBook Pro (16″ PROLED XDR, M5 Pro oder M5 Max)",2026,,,"Mac17,10 | Mac17,12",MJ2W4 | MJ2X4 | MJ2Y4 | MJ304 | MJ314 | MJ334 | MMF94 | MMFA4,Silber | Space Schwarz
-desktop,imac-g5-17,iMac G5 (17″),2004,A1058,,,,Weiß
-desktop,imac-g5-20,iMac G5 (20″),2004,A1076,,,,Weiß
-desktop,imac-g5-isight-17,"iMac G5 (17″, iSight)",2005,A1144,,,,Weiß
-desktop,imac-g5-isight-20,"iMac G5 (20″, iSight)",2005,A1145,,,,Weiß
-desktop,imac-17-2006,"iMac (17″, 2006)",2006,A1173 | A1195 | A1208,,,,Weiß
-desktop,imac-20-2006,"iMac (20″, 2006)",2006,A1174 | A1207,,,,Weiß
-desktop,imac-24-2006,"iMac (24″, 2006)",2006,A1200,,,,Weiß
-desktop,imac-20-2007,"iMac (20″, 2007 oder 2008)",2007,A1224,,,,Silber
-desktop,imac-24-2007,"iMac (24″, 2007 oder 2008)",2007,A1225,,,,Silber
-desktop,imac-20-early-2009,"iMac (20″, Anfang 2009)",2009,A1224,,"iMac9,1",MB417 | MC019,Silber
-desktop,imac-24-early-2009,"iMac (24″, Anfang 2009)",2009,A1225,,"iMac9,1",MB418 | MB419,Silber
-desktop,imac-21-late-2009,"iMac (21,5″, Ende 2009)",2009,A1311,,"iMac10,1",MB950 | MC413,Silber
-desktop,imac-27-late-2009,"iMac (27″, Ende 2009)",2009,A1312,,"iMac10,1",MB952 | MB953,Silber
-desktop,imac-21-mid-2010,"iMac (21,5″, Mitte 2010)",2010,A1311,,"iMac11,2",MC508 | MC509,Silber
-desktop,imac-27-mid-2010,"iMac (27″, Mitte 2010)",2010,A1312,,"iMac11,3",MC510 | MC511,Silber
-desktop,imac-21-mid-2011,"iMac (21,5″, Mitte 2011)",2011,A1311,,"iMac12,1",MC309 | MC812,Silber
-desktop,imac-27-mid-2011,"iMac (27″, Mitte 2011)",2011,A1312,,"iMac12,2",MC813 | MC814,Silber
-desktop,imac-21-late-2012,"iMac (21,5″, Ende 2012)",2012,A1418,,"iMac13,1",MD093 | MD094,Silber
-desktop,imac-27-late-2012,"iMac (27″, Ende 2012)",2012,A1419,,"iMac13,2",MD095 | MD096,Silber
-desktop,imac-21-late-2013,"iMac (21,5″, Ende 2013)",2013,A1418,,"iMac14,1",ME086 | ME087,Silber
-desktop,imac-27-late-2013,"iMac (27″, Ende 2013)",2013,A1419,,"iMac14,2",ME086 | ME088,Silber
-desktop,imac-21-mid-2014,"iMac (21,5″, Mitte 2014)",2014,A1418,,"iMac14,4",MF883 | MG022,Silber
-desktop,imac-27-late-2014,"iMac (Retina 5K, 27″, Ende 2014)",2014,A1419,,"iMac15,1",MF886,Silber
-desktop,imac-27-mid-2015,"iMac (Retina 5K, 27″, Mitte 2015)",2015,A1419,,"iMac15,1",MF885,Silber
-desktop,imac-21-late-2015,"iMac (21,5″, Ende 2015)",2015,A1418,,"iMac16,1",MK142 | MK442,Silber
-desktop,imac-21-4k-2015,"iMac (Retina 4K, 21,5″, Ende 2015)",2015,A1418,,"iMac16,2",MK452,Silber
-desktop,imac-27-late-2015,"iMac (Retina 5K, 27″, Ende 2015)",2015,A1419,,"iMac17,1",MK462 | MK472 | MK482,Silber
-desktop,imac-21-2017,"iMac (21,5″, 2017)",2017,A1418,,"iMac18,1",MMQA2 | MHK03,Silber
-desktop,imac-21-4k-2017,"iMac (Retina 4K, 21,5″, 2017)",2017,A1418,,"iMac18,2",MNDY2 | MNE02,Silber
-desktop,imac-27-2017,"iMac (Retina 5K, 27″, 2017)",2017,A1419,,"iMac18,3",MNE92 | MNEA2 | MNED2,Silber
-desktop,imac-pro,iMac Pro (2017),2017,A1862,,"iMacPro1,1",MQ2Y2 | MHLV3,Space Grau
-desktop,imac-21-2019,"iMac (Retina 4K, 21,5″, 2019)",2019,A2116,,"iMac19,2",MRT32 | MRT42 | MHK23,Silber
-desktop,imac-27-2019,"iMac (Retina 5K, 27″, 2019)",2019,A2115,,"iMac19,1",MRQY2 | MRR02 | MRR12,Silber
-desktop,imac-27-2020,"iMac (Retina 5K, 27″, 2020)",2020,A2115,,"iMac20,1 | iMac20,2",MXWT2 | MXWU2 | MXWV2,Silber
-desktop,imac-24-m1-2,"iMac (24″, M1, zwei Anschlüsse)",2021,A2439,,"iMac21,2",MGTF3 | MJV83 | MJV93 | MJVA3,Silber | Rosé | Blau | Grün
-desktop,imac-24-m1-4,"iMac (24″, M1, vier Anschlüsse)",2021,A2438,,"iMac21,1",MGPC3 | MGPD3 | MGPF3 | MGPG3 | MGPH3 | MGPJ3 | MGPK3 | MGPL3 | MGPM3 | MGPN3 | MGPP3 | MGPQ3 | MGPR3 | MGPT3,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb
-desktop,imac-24-m3-2,"iMac (24″, M3, zwei Anschlüsse)",2023,A2874,,"Mac15,4",MQR93 | MQRA3 | MQRC3 | MQRD3,Silber | Rosé | Blau | Grün
-desktop,imac-24-m3-4,"iMac (24″, M3, vier Anschlüsse)",2023,A2873,,"Mac15,5",MQRJ3 | MQRK3 | MQRL3 | MQRM3 | MQRN3 | MQRP3 | MQRQ3 | MQRR3 | MQRT3 | MQRU3 | MQRV3 | MQRW3 | MQRX3 | MQRY3,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb
-desktop,imac-24-m4-2,"iMac (24″, M4, zwei Anschlüsse)",2024,A3247,,"Mac16,2",MWUD3 | MWUE3 | MWUF3 | MWUG3 | MWUH3 | MWUJ3 | MWUK3 | MWUL3 | MWUN3 | MWUP3 | MWUQ3 | MWUR3 | MWUT3,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb
-desktop,imac-24-m4-4,"iMac (24″, M4, vier Anschlüsse)",2024,A3137,,"Mac16,3",MCR24 | MD2P4 | MD2Q4 | MD2T4 | MD2U4 | MD2V4 | MD2W4 | MD2X4 | MD2Y4 | MD3A4 | MD3D4 | MD3E4 | MD3F4 | MD3G4 | MD3H4 | MWUU3 | MWUV3 | MWUW3 | MWUX3 | MWUY3 | MWV03 | MWV13 | MWV33 | MWV43 | MWV53 | MWV63 | MWV73 | MWV83 | MWV93 | MWVA3 | MWVC3 | MWVD3 | MWVE3 | MWVF3 | MWVG3 | MWVH3 | MWVJ3 | MWVK3 | MWVL3 | MWVN3 | MWVP3 | MWVQ3 | MWVR3,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb
-desktop,imac-24-m6-2,"iMac (24″, M6, zwei Anschlüsse)",2026,A3589,,"Mac18,3",MH064 | MH074 | MH084 | MH094 | MH0A4 | MH0D4 | MH0F4 | MH0G4 | MH0J4 | MH0M4 | MH0Q4 | MH0U4 | MH0V4 | MH0W4 | MH0X4 | MH104,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb
-desktop,imac-24-m6-4,"iMac (24″, M6, vier Anschlüsse)",2026,A3590,,"Mac18,4",MH114 | MH154 | MH164 | MH174 | MH184 | MH194 | MH1D4 | MH1F4 | MH1G4 | MH1H4 | MH1J4 | MH1N4 | MH1P4 | MH1Q4 | MH1R4 | MH1W4 | MH1X4 | MH204 | MH214 | MH224 | MH234 | MH244 | MH254 | MH264 | MH274 | MH284 | MH294 | MH2A4 | MH2C4 | MH2D4 | MH2E4 | MH2F4 | MH2G4 | MH2H4 | MH2J4 | MH2K4 | MH2L4 | MH2M4 | MH2N4 | MH2P4 | MH2Q4 | MH2T4 | MH2U4 | MH2V4 | MH2W4 | MH2X4 | MH2Y4,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb
-desktop,mini-g4,Mac mini G4,2005,A1103,,,,Silber
-desktop,mini-2006,Mac mini (2006 oder 2007),2006,A1176,,,,Silber
-desktop,mini-early-2009,Mac mini (Anfang 2009),2009,A1283,,"Macmini3,1",MB464 | MB463,Silber
-desktop,mini-late-2009,Mac mini (Ende 2009),2009,A1283,,"Macmini3,1",MC238 | MC239 | MC408,Silber
-desktop,mini-mid-2010,Mac mini (Mitte 2010),2010,A1347,,"Macmini4,1",MC438 | MC270,Silber
-desktop,mini-mid-2011,Mac mini (Mitte 2011),2011,A1347,,"Macmini5,1 | Macmini5,2",MC815 | MC816 | MC936,Silber
-desktop,mini-late-2012,Mac mini (Ende 2012),2012,A1347,,"Macmini6,1 | Macmini6,2",MD387 | MD388 | MD389,Silber
-desktop,mini-late-2014,Mac mini (Ende 2014),2014,A1347,,"Macmini7,1",MGEM2 | MGEN2 | MGEQ2,Silber
-desktop,mini-2018,Mac mini (2018),2018,A1993,,"Macmini8,1",MRTR2 | MRTT2 | MXNF2 | MXNG2,Space Grau
-desktop,mini-m1,Mac mini (M1),2020,A2348,,"Macmini9,1",MGNR3 | MGNT3,Silber
-desktop,mini-m2,Mac mini (M2),2023,A2686,,"Mac14,3",MMFJ3 | MMFK3,Silber
-desktop,mini-m2-pro,Mac mini (M2 Pro),2023,A2816,,"Mac14,12",MNH73,Silber
-desktop,mini-2024,Mac mini (M4 oder M4 Pro),2024,A3238 | A3239,,"Mac16,10 | Mac16,11",MCX44 | MCYT4 | MDAP4 | MDAQ4 | MDAY4 | MU9D3 | MU9E3,Silber
-desktop,mini-m5-pro,Mac mini (M5 Pro),2026,A3535,,"Mac17,16",MHQN4 | MHQU4,Silber
-desktop,mini-m6,Mac mini (M6),2026,A3534,,"Mac18,5",MHQK4 | MHQL4 | MHQM4 | MHQV4,Silber
-desktop,studio-m1-max,Mac Studio (M1 Max),2022,A2615,,"Mac13,1",MJMV2,Silber
-desktop,studio-m1-ultra,Mac Studio (M1 Ultra),2022,A2615,,"Mac13,2",MJMW3,Silber
-desktop,studio-m2-max,Mac Studio (M2 Max),2023,A2901,,"Mac14,13",MQH73,Silber
-desktop,studio-m2-ultra,Mac Studio (M2 Ultra),2023,A2901,,"Mac14,14",MQH63,Silber
-desktop,studio-m4-max,Mac Studio (M4 Max),2025,A3143,,"Mac16,9",MU963,Silber
-desktop,studio-m3-ultra,Mac Studio (M3 Ultra),2025,A3389,,"Mac15,14",MU973,Silber
-desktop,studio-m5-max,Mac Studio (M5 Max),2026,A3545,,"Mac17,14",MHL64,Silber
-desktop,studio-m5-ultra,Mac Studio (M5 Ultra),2026,A3546,,"Mac17,15",MHL74,Silber
-desktop,powermac-g5,Power Mac G5,2003,A1047 | A1093 | A1117 | A1177,,,,Silber
-desktop,pro-2006,Mac Pro (2006 bis 2008),2006,A1186,,,,Silber
-desktop,pro-early-2009,Mac Pro (Anfang 2009),2009,A1289,,"MacPro4,1",MB871 | MB535,Silber
-desktop,pro-mid-2010,Mac Pro (Mitte 2010),2010,A1289,,"MacPro5,1",MC250 | MC560 | MC561 | MC915,Silber
-desktop,pro-mid-2012,Mac Pro (Mitte 2012),2012,A1289,,"MacPro5,1",MD770 | MD771 | MD772,Silber
-desktop,pro-late-2013,Mac Pro (Ende 2013),2013,A1481,,"MacPro6,1",ME253 | MD878,Schwarz
-desktop,pro-2019,Mac Pro (2019),2019,A1991,,"MacPro7,1",,Silber
-desktop,pro-2019-rack,"Mac Pro (Rack, 2019)",2019,A2304,,"MacPro7,1",,Silber
-desktop,pro-2023,Mac Pro (M2 Ultra),2023,A2786,,"Mac14,8",,Silber
-desktop,pro-2023-rack,"Mac Pro (Rack, M2 Ultra)",2023,A2787,,"Mac14,8",,Silber
-watch,watch-1gen,Apple Watch (1. Generation),2015,A1553 | A1554,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Roségold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Gold (18 Karat) | Roségold (18 Karat)
-watch,watch-1,Apple Watch Series 1,2016,A1802 | A1803,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Roségold (Aluminium)
-watch,watch-2,Apple Watch Series 2,2016,A1757 | A1758 | A1816 | A1817,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Roségold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Weiß (Keramik)
-watch,watch-3,Apple Watch Series 3,2017,A1858 | A1859 | A1860 | A1861 | A1889 | A1890 | A1891 | A1892,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Weiß (Keramik) | Grau (Keramik)
-watch,watch-4,Apple Watch Series 4,2018,A1975 | A1976 | A1977 | A1978 | A2007 | A2008,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Gold (Edelstahl)
-watch,watch-5,Apple Watch Series 5,2019,A2092 | A2093 | A2094 | A2095 | A2156 | A2157,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Gold (Edelstahl) | Natur (Titan) | Space Schwarz (Titan) | Weiß (Keramik)
-watch,watch-se-1,Apple Watch SE (1. Generation),2020,A2351 | A2352 | A2353 | A2354 | A2355 | A2356,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium)
-watch,watch-6,Apple Watch Series 6,2020,A2291 | A2292 | A2293 | A2294 | A2375 | A2376,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Blau (Aluminium) | (PRODUCT)RED (Aluminium) | Silber (Edelstahl) | Graphit (Edelstahl) | Gold (Edelstahl) | Space Schwarz (Edelstahl) | Natur (Titan) | Space Schwarz (Titan)
-watch,watch-7,Apple Watch Series 7,2021,A2473 | A2474 | A2475 | A2476 | A2477 | A2478,,,,Mitternacht (Aluminium) | Polarstern (Aluminium) | Grün (Aluminium) | Blau (Aluminium) | (PRODUCT)RED (Aluminium) | Silber (Edelstahl) | Graphit (Edelstahl) | Gold (Edelstahl) | Space Schwarz (Edelstahl) | Natur (Titan) | Space Schwarz (Titan)
-watch,watch-8,Apple Watch Series 8,2022,A2770 | A2771 | A2772 | A2773 | A2774 | A2775 | A2857 | A2858,,,,Mitternacht (Aluminium) | Polarstern (Aluminium) | Silber (Aluminium) | (PRODUCT)RED (Aluminium) | Silber (Edelstahl) | Graphit (Edelstahl) | Gold (Edelstahl) | Space Schwarz (Edelstahl)
-watch,watch-se-2,Apple Watch SE (2. Generation),2022,A2722 | A2723 | A2724 | A2725 | A2726 | A2727 | A2855 | A2856,,,,Mitternacht (Aluminium) | Polarstern (Aluminium) | Silber (Aluminium)
-watch,watch-ultra-1,Apple Watch Ultra (1. Generation),2022,A2622 | A2684 | A2859,,,,Natur (Titan)
-watch,watch-9,Apple Watch Series 9,2023,A2978 | A2980 | A2982 | A2983 | A2984 | A2985,,,,Mitternacht (Aluminium) | Polarstern (Aluminium) | Silber (Aluminium) | Rosé (Aluminium) | (PRODUCT)RED (Aluminium) | Silber (Edelstahl) | Graphit (Edelstahl) | Gold (Edelstahl) | Space Schwarz (Edelstahl)
-watch,watch-ultra-2,Apple Watch Ultra 2,2023,A2986 | A2987,,,,Natur (Titan) | Schwarz (Titan)
-watch,watch-10,Apple Watch Series 10,2024,A2997 | A2998 | A2999 | A3000 | A3001 | A3002 | A3003 | A3206,,,,Diamantschwarz (Aluminium) | Roségold (Aluminium) | Silber (Aluminium) | Natur (Titan) | Schiefer (Titan) | Gold (Titan) | Silber (Titan)
-watch,watch-se-3,Apple Watch SE 3,2025,A3324 | A3325 | A3326 | A3327 | A3328 | A3329 | A3391 | A3392,,,,Mitternacht (Aluminium) | Polarstern (Aluminium)
-watch,watch-11,Apple Watch Series 11,2025,A3331 | A3333 | A3335 | A3337 | A3450 | A3451 | A3452 | A3453,,,,Diamantschwarz (Aluminium) | Space Grau (Aluminium) | Roségold (Aluminium) | Silber (Aluminium) | Natur (Titan) | Schiefer (Titan) | Gold (Titan) | Silber (Titan)
-watch,watch-ultra-3,Apple Watch Ultra 3,2025,A3281 | A3282,,,,Natur (Titan) | Schwarz (Titan)
-watch,watch-12,Apple Watch Series 12,2026,A3581 | A3582 | A3583 | A3584 | A3585 | A3586 | A3587 | A3588,,,,Space Grau (Aluminium) | Lichtgold (Aluminium) | Schwarz (Aluminium) | Dunkelbronze (Aluminium) | Natur (Titan) | Brillantgold (Titan) | Silber (Titan) | Perlweiß (Keramik) | Nachtblau (Keramik)
-watch,watch-ultra-4,Apple Watch Ultra 4,2026,A3579 | A3580,,,,Natur (Titan) | Schwarz (Titan)
-airpods,airpods-1,AirPods (1. Generation),2016,A1523 | A1722,A1602 | A1938,,,Weiß
-airpods,airpods-2,AirPods (2. Generation),2019,A2031 | A2032,A1602 | A1938,,,Weiß
-airpods,airpods-3,AirPods (3. Generation),2021,A2564 | A2565,A2566 | A2897,,,Weiß
-airpods,airpods-4,AirPods 4,2024,A3050 | A3053 | A3054,A3058,,,Weiß
-airpods,airpods-4-anc,AirPods 4 (ANC),2024,A3055 | A3056 | A3057,A3059,,,Weiß
-airpods,airpods-5,AirPods 5,2026,A3531 | A3532 | A3533,A3530,,,Weiß
-airpods,airpods-5-wireless,AirPods 5 (kabelloses Ladecase),2026,A3439 | A3440 | A3441,A3529,,,Weiß
-airpods,airpods-pro-1,AirPods Pro (1. Generation),2019,A2083 | A2084,A2190,,,Weiß
-airpods,airpods-pro-2-lightning,AirPods Pro 2 (Lightning),2022,A2698 | A2699 | A2931,A2700,,,Weiß
-airpods,airpods-pro-2-usbc,AirPods Pro 2 (USB-C),2023,A3047 | A3048 | A3049,A2968,,,Weiß
-airpods,airpods-pro-3,AirPods Pro 3,2025,A3063 | A3064 | A3065,A3122,,,Weiß
-airpods,airpods-max-1,AirPods Max (Lightning),2020,A2096,,,,Space Grau | Silber | Sky Blau | Pink | Grün
-airpods,airpods-max-usbc,AirPods Max (USB-C),2024,A3184,,,,Mitternacht | Polarstern | Blau | Violett | Orange
-airpods,airpods-max-2,AirPods Max 2,2026,A3454,,,,Mitternacht | Polarstern | Blau | Violett | Orange
-ipod,ipod-1,"iPod (1. Generation, Scroll Wheel)",2001,M8541,,,,Weiß
-ipod,ipod-2,"iPod (2. Generation, Touch Wheel)",2002,A1019,,,,Weiß
-ipod,ipod-3,"iPod (3. Generation, Dock Connector)",2003,A1040,,,,Weiß
-ipod,ipod-4,"iPod (4. Generation, Click Wheel)",2004,A1059,,,,Weiß
-ipod,ipod-photo,iPod photo,2004,A1099,,,,Weiß
-ipod,ipod-color,iPod mit Farbdisplay,2005,A1099,,,,Weiß
-ipod,ipod-u2,iPod U2 Special Edition,2004,A1059 | A1099 | A1136,,,,Schwarz mit rotem Rad
-ipod,ipod-5,"iPod (5. Generation, Video)",2005,A1136 | A1238,,,,Weiß | Schwarz
-ipod,ipod-5-late,"iPod (5. Generation, Ende 2006)",2006,A1136 | A1238,,,,Weiß | Schwarz
-ipod,classic-2007,iPod classic (80 GB),2007,A1238,,,,Silber | Schwarz
-ipod,classic-2007-160,"iPod classic (160 GB, 2007)",2007,A1238,,,,Silber | Schwarz
-ipod,classic-2008,iPod classic (120 GB),2008,A1238,,,,Silber | Schwarz
-ipod,classic-2009,"iPod classic (160 GB, Ende 2009)",2009,A1238,,,,Silber | Schwarz
-ipod,mini-1,iPod mini (1. Generation),2004,A1051,,,,Silber | Gold | Pink | Blau | Grün
-ipod,mini-2,iPod mini (2. Generation),2005,A1051,,,,Silber | Pink | Blau | Grün
-ipod,nano-1,iPod nano (1. Generation),2005,A1137,,,,Weiß | Schwarz
-ipod,nano-2,iPod nano (2. Generation),2006,A1199,,,,Silber | Pink | Grün | Blau | Schwarz | (PRODUCT)RED
-ipod,nano-3,iPod nano (3. Generation),2007,A1236,,,,Silber | Blau | Grün | Schwarz | (PRODUCT)RED | Pink
-ipod,nano-4,iPod nano (4. Generation),2008,A1285,,,,Silber | Schwarz | Violett | Blau | Grün | Gelb | Orange | Pink | (PRODUCT)RED
-ipod,nano-5,iPod nano (5. Generation),2009,A1320,,,,Silber | Schwarz | Violett | Blau | Grün | Gelb | Orange | Pink | (PRODUCT)RED
-ipod,nano-6,iPod nano (6. Generation),2010,A1366,,,,Silber | Graphit | Blau | Grün | Orange | Pink | (PRODUCT)RED
-ipod,nano-7,iPod nano (7. Generation),2012,A1446,,,,Silber | Graphit | Violett | Pink | Gelb | Grün | Blau | (PRODUCT)RED
-ipod,nano-7-2015,"iPod nano (7. Generation, Mitte 2015)",2015,A1446,,,,Space Grau | Silber | Gold | Pink | Blau | (PRODUCT)RED
-ipod,shuffle-1,iPod shuffle (1. Generation),2005,A1112,,,,Weiß
-ipod,shuffle-2,iPod shuffle (2. Generation),2006,A1204,,,,Silber | Pink | Orange | Grün | Blau | Violett | (PRODUCT)RED
-ipod,shuffle-3,iPod shuffle (3. Generation),2009,A1271,,,,Silber | Schwarz
-ipod,shuffle-3-late,"iPod shuffle (3. Generation, Ende 2009)",2009,A1271,,,,Silber | Schwarz | Pink | Blau | Grün | Edelstahl
-ipod,shuffle-4,iPod shuffle (4. Generation),2010,A1373,,,,Silber | Blau | Grün | Orange | Pink
-ipod,shuffle-4-2012,"iPod shuffle (4. Generation, Ende 2012)",2012,A1373,,,,Silber | Graphit | Violett | Pink | Gelb | Grün | Blau | (PRODUCT)RED
-ipod,shuffle-4-2015,"iPod shuffle (4. Generation, Mitte 2015)",2015,A1373,,,,Space Grau | Silber | Gold | Pink | Blau | (PRODUCT)RED
-ipod,touch-1,iPod touch (1. Generation),2007,A1213,,,,Schwarz
-ipod,touch-2,iPod touch (2. Generation),2008,A1288 | A1319,,,,Schwarz
-ipod,touch-3,iPod touch (3. Generation),2009,A1318,,,,Schwarz
-ipod,touch-4,iPod touch (4. Generation),2010,A1367,,,,Schwarz | Weiß
-ipod,touch-5,iPod touch (5. Generation),2012,A1421 | A1509,,,,Graphit | Silber | Pink | Gelb | Blau | (PRODUCT)RED
-ipod,touch-5-16,"iPod touch (5. Generation, 16 GB, Mitte 2013)",2013,A1509,,,,Silber
-ipod,touch-6,iPod touch (6. Generation),2015,A1574,,,,Space Grau | Silber | Gold | Pink | Blau | (PRODUCT)RED
-ipod,touch-7,iPod touch (7. Generation),2019,A2178,,,,Space Grau | Silber | Gold | Pink | Blau | (PRODUCT)RED
-retro,imac-g3-1998,iMac G3 (1998),1998,M4984,,,,Bondi Blue
-retro,imac-g3-early-1999,iMac G3 (Anfang 1999),1999,M4984,,,,Blueberry | Strawberry | Lime | Tangerine | Grape
-retro,imac-g3-late-1999,iMac G3 (Ende 1999),1999,M5521,,,,Blueberry | Strawberry | Lime | Tangerine | Grape | Graphite
-retro,imac-g3-2000,iMac G3 (Sommer 2000),2000,M5521,,,,Indigo | Ruby | Sage | Graphite | Snow
-retro,imac-g3-early-2001,iMac G3 (Anfang 2001),2001,M5521,,,,Indigo | Graphite | Blue Dalmatian | Flower Power
-retro,imac-g3-mid-2001,iMac G3 (Sommer 2001),2001,M5521,,,,Indigo | Graphite | Snow
-retro,emac,eMac (2002 bis 2005),2002,A1002,,,,Weiß
-retro,imac-g4-15,iMac G4 (15″),2002,M6498,,,,Weiß
-retro,imac-g4-17,iMac G4 (17″),2002,M6498,,,,Weiß
-retro,imac-g4-20,iMac G4 (20″),2003,A1065,,,,Weiß
-retro,powermac-g3,Power Mac G3 (blau-weiß),1999,M5183,,,,Blau und Weiß
-retro,powermac-g4,Power Mac G4 (Graphite),1999,M5183,,,,Graphite
-retro,powermac-g4-qs,Power Mac G4 (Quicksilver),2001,M8493,,,,Silber
-retro,powermac-g4-mdd,Power Mac G4 (Mirrored Drive Doors),2002,M8570,,,,Silber
-retro,cube,Power Mac G4 Cube,2000,M7886,,,,Silber
-retro,ibook-clam-1999,"iBook G3 (rund, 1999)",1999,M2453,,,,Blueberry | Tangerine | Graphite
-retro,ibook-clam-2000,"iBook G3 (rund, FireWire, 2000)",2000,M6411,,,,Indigo | Key Lime | Graphite
-retro,ibook-g3-12,"iBook G3 (12″, weiß)",2001,M6497 | A1005,,,,Weiß
-retro,ibook-g3-14,"iBook G3 (14″, weiß)",2002,A1007,,,,Weiß
-retro,ibook-g4-12,iBook G4 (12″),2003,A1054 | A1133,,,,Weiß
-retro,ibook-g4-14,iBook G4 (14″),2003,A1055 | A1134,,,,Weiß
-retro,pb-g3-1998,PowerBook G3 (1998),1998,M4753,,,,Schwarz
-retro,pb-g3-1999,PowerBook G3 (1999),1999,M5343,,,,Schwarz
-retro,pb-g3-2000,"PowerBook G3 (FireWire, 2000)",2000,M7572,,,,Schwarz
-retro,pb-g4-titan,"PowerBook G4 (15″, Titan)",2001,M5884 | M8407 | A1001 | A1025,,,,Titan
-retro,pb-g4-12,PowerBook G4 (12″),2003,A1010 | A1104,,,,Silber
-retro,pb-g4-15,"PowerBook G4 (15″, Aluminium)",2003,A1046 | A1095 | A1106 | A1138,,,,Silber
-retro,pb-g4-17,PowerBook G4 (17″),2003,A1013 | A1052 | A1085 | A1107 | A1139,,,,Silber
-appletv,tv-1,Apple TV (1. Generation),2007,A1218,,,,Silber
-appletv,tv-2,Apple TV (2. Generation),2010,A1378,,,,Schwarz
-appletv,tv-3,Apple TV (3. Generation),2012,A1427 | A1469,,,,Schwarz
-appletv,tv-hd,Apple TV HD,2015,A1625,,,,Schwarz
-appletv,tv-4k-1,Apple TV 4K (1. Generation),2017,A1842,,,,Schwarz
-appletv,tv-4k-2,Apple TV 4K (2. Generation),2021,A2169,,,,Schwarz
-appletv,tv-4k-3-wifi,"Apple TV 4K (3. Generation, Wi-Fi)",2022,A2737,,,,Schwarz
-appletv,tv-4k-3,"Apple TV 4K (3. Generation, Wi-Fi + Ethernet)",2022,A2843,,,,Schwarz
-appletv,tv-4k-4,Apple TV 4K (4. Generation),2026,A3593,,,,Schwarz
-homepod,homepod-1,HomePod (1. Generation),2018,A1639,,,,Weiß | Space Grau
-homepod,homepod-2,HomePod (2. Generation),2023,A2825,,,,Weiß | Mitternacht
-homepod,homepod-mini,HomePod mini,2020,A2374,,,,Weiß | Space Grau | Mitternacht | Gelb | Orange | Blau
-homepod,homepod-mini-2,HomePod mini 2,2026,A3374,,,,Weiß | Mitternacht | Rosa | Grün | Blau
-display,studio-xdr,Studio Display XDR,2026,A3348,,,MFEL4 | MFEN4 | MFEP4 | MFEQ4,Silber
-display,studio-2026,Studio Display (2026),2026,A3350,,,MFEW4 | MFEX4 | MFEY4 | MFF04 | MFF14 | MFF24,Silber
-display,studio-2022,Studio Display (2022),2022,A2525,,,MK0Q3 | MK0U3 | MMYQ3 | MMYV3 | MMYW3 | MMYX3 | MYJF3 | MYJG3 | MYJH3 | MYJJ3 | MYJK3 | MYJL3,Silber
-display,pro-xdr,Pro Display XDR,2019,A1999,,,MWPE2 | MWPF2 | MYLH3 | MYLJ3,Silber
-display,thunderbolt,Thunderbolt Display,2011,A1407,,,,Silber
-display,led-27,LED Cinema Display (27″),2010,A1316,,,,Silber
-display,led-24,LED Cinema Display (24″),2008,A1267,,,,Silber
-display,cinema-20,"Cinema Display (20″, Aluminium)",2004,A1081,,,,Silber
-display,cinema-23,"Cinema HD Display (23″, Aluminium)",2004,A1082,,,,Silber
-display,cinema-30,Cinema HD Display (30″),2004,A1083,,,,Silber
-display,clear-20,"Cinema Display (20″, Kunststoff)",2003,A1038,,,,Durchsichtig
-display,clear-23,"Cinema HD Display (23″, Kunststoff)",2002,M8536,,,,Durchsichtig
-display,clear-22,Cinema Display (22″),1999,M5662 | M8149,,,,Durchsichtig
-display,clear-17,"Studio Display (17″, Flachbildschirm)",2001,M7649,,,,Durchsichtig
-display,clear-15,"Studio Display (15″, Flachbildschirm)",2000,M2454,,,,Durchsichtig
-display,crt-17,"Studio Display (17″, Röhre)",2000,M7768,,,,Durchsichtig
-extras,pencil-1,Apple Pencil (1. Generation),2015,A1603,,,,Weiß
-extras,pencil-2,Apple Pencil (2. Generation),2018,A2051,,,,Weiß
-extras,pencil-usbc,Apple Pencil (USB-C),2023,A3085,,,,Weiß
-extras,pencil-pro,Apple Pencil Pro,2024,A2538,,,,Weiß
-extras,airtag-1,AirTag (1. Generation),2021,A2187,,,,Weiß
-extras,airtag-2,AirTag (2. Generation),2026,A2937,,,,Weiß
-extras,vision-m2,Apple Vision Pro (M2),2024,A2117,,,,Silber
-extras,vision-m5,Apple Vision Pro (M5),2025,A3416,,,,Silber
-extras,mighty,Mighty Mouse (mit Kabel),2005,A1152,,,,Weiß
-extras,mighty-wireless,Mighty Mouse (kabellos),2006,A1197,,,,Weiß
-extras,mouse-1,Magic Mouse (Batterien),2009,A1296,,,,Weiß
-extras,mouse-2,Magic Mouse 2 (Lightning),2015,A1657,,,,Weiß | Schwarz | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,mouse-usbc,Magic Mouse (USB-C),2024,A3204,,,,Weiß | Schwarz | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,trackpad-1,Magic Trackpad (Batterien),2010,A1339,,,,Silber
-extras,trackpad-2,Magic Trackpad 2 (2015),2015,A1535,,,,Weiß | Space Grau
-extras,trackpad-2021,"Magic Trackpad (Lightning, 2021)",2021,A1535,,,,Weiß | Schwarz | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,trackpad-usbc,Magic Trackpad (USB-C),2024,A3120,,,,Weiß | Schwarz | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,kb-white,"Apple Keyboard (weiß, mit Kabel)",2003,A1048,,,,Weiß
-extras,kb-white-bt,Apple Wireless Keyboard (weiß),2003,A1016,,,,Weiß
-extras,kb-alu,"Apple Keyboard (Aluminium, mit Ziffernblock)",2007,A1243,,,,Silber
-extras,kb-alu-small,"Apple Keyboard (Aluminium, kompakt)",2009,A1242,,,,Silber
-extras,kb-bt-3,Apple Wireless Keyboard (2007),2007,A1255,,,,Silber
-extras,kb-bt-2,Apple Wireless Keyboard (2009),2009,A1314,,,,Silber
-extras,mk-2015,Magic Keyboard (2015),2015,A1644,,,,Silber
-extras,mk-num,Magic Keyboard mit Ziffernblock,2017,A1843,,,,Silber | Space Grau
-extras,mk-2021,Magic Keyboard (2021),2021,A2450,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,mk-touch,Magic Keyboard mit Touch ID,2021,A2449,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,mk-touch-num,Magic Keyboard mit Touch ID und Ziffernblock,2021,A2520,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,mk-usbc,Magic Keyboard (USB-C),2024,A3203,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,mk-usbc-touch,Magic Keyboard mit Touch ID (USB-C),2024,A3118,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett
-extras,mk-usbc-touch-num,Magic Keyboard mit Touch ID und Ziffernblock (USB-C),2024,A3119,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett
+series,id,name,year,model_numbers,case_numbers,identifiers,part_numbers,colors,brand
+iphone,iphone-1,iPhone (1. Generation),2007,A1203,,,,Silber mit schwarzem Streifen,apple
+iphone,iphone-3g,iPhone 3G,2008,A1241 | A1324,,,,Schwarz | Weiß,apple
+iphone,iphone-3gs,iPhone 3GS,2009,A1303 | A1325,,,,Schwarz | Weiß,apple
+iphone,iphone-4,iPhone 4,2010,A1332 | A1349,,,,Schwarz | Weiß,apple
+iphone,iphone-4s,iPhone 4s,2011,A1387 | A1431,,,,Schwarz | Weiß,apple
+iphone,iphone-5,iPhone 5,2012,A1428 | A1429 | A1442,,,,Schwarz | Weiß,apple
+iphone,iphone-5c,iPhone 5c,2013,A1456 | A1507 | A1516 | A1529 | A1532,,,,Weiß | Blau | Grün | Gelb | Pink,apple
+iphone,iphone-5s,iPhone 5s,2013,A1453 | A1457 | A1518 | A1528 | A1530 | A1533,,,,Space Grau | Silber | Gold,apple
+iphone,iphone-6,iPhone 6,2014,A1549 | A1586 | A1589,,,,Space Grau | Silber | Gold,apple
+iphone,iphone-6-plus,iPhone 6 Plus,2014,A1522 | A1524 | A1593,,,,Space Grau | Silber | Gold,apple
+iphone,iphone-6s,iPhone 6s,2015,A1633 | A1688 | A1700,,,,Space Grau | Silber | Gold | Roségold,apple
+iphone,iphone-6s-plus,iPhone 6s Plus,2015,A1634 | A1687 | A1699,,,,Space Grau | Silber | Gold | Roségold,apple
+iphone,iphone-se-1,iPhone SE (1. Generation),2016,A1662 | A1723 | A1724,,,,Space Grau | Silber | Gold | Roségold,apple
+iphone,iphone-7,iPhone 7,2016,A1660 | A1778 | A1779,,,,Schwarz | Diamantschwarz | Silber | Gold | Roségold | (PRODUCT)RED,apple
+iphone,iphone-7-plus,iPhone 7 Plus,2016,A1661 | A1784 | A1785,,,,Schwarz | Diamantschwarz | Silber | Gold | Roségold | (PRODUCT)RED,apple
+iphone,iphone-8,iPhone 8,2017,A1863 | A1905 | A1906,,,,Space Grau | Silber | Gold | (PRODUCT)RED,apple
+iphone,iphone-8-plus,iPhone 8 Plus,2017,A1864 | A1897 | A1898,,,,Space Grau | Silber | Gold | (PRODUCT)RED,apple
+iphone,iphone-x,iPhone X,2017,A1865 | A1901 | A1902,,,,Space Grau | Silber,apple
+iphone,iphone-xr,iPhone XR,2018,A1984 | A2105 | A2106 | A2107 | A2108,,,,Schwarz | Weiß | Blau | Gelb | Koralle | (PRODUCT)RED,apple
+iphone,iphone-xs,iPhone XS,2018,A1920 | A2097 | A2098 | A2099 | A2100,,,,Space Grau | Silber | Gold,apple
+iphone,iphone-xs-max,iPhone XS Max,2018,A1921 | A2101 | A2102 | A2103 | A2104,,,,Space Grau | Silber | Gold,apple
+iphone,iphone-11,iPhone 11,2019,A2111 | A2221 | A2223,,,,Schwarz | Weiß | Grün | Gelb | Violett | (PRODUCT)RED,apple
+iphone,iphone-11-pro,iPhone 11 Pro,2019,A2160 | A2215 | A2217,,,,Nachtgrün | Silber | Space Grau | Gold,apple
+iphone,iphone-11-pro-max,iPhone 11 Pro Max,2019,A2161 | A2218 | A2220,,,,Nachtgrün | Silber | Space Grau | Gold,apple
+iphone,iphone-se-2,iPhone SE (2. Generation),2020,A2275 | A2296 | A2298,,,,Schwarz | Weiß | (PRODUCT)RED,apple
+iphone,iphone-12-mini,iPhone 12 mini,2020,A2176 | A2398 | A2399 | A2400,,,,Schwarz | Weiß | (PRODUCT)RED | Grün | Blau | Violett,apple
+iphone,iphone-12,iPhone 12,2020,A2172 | A2402 | A2403 | A2404,,,,Schwarz | Weiß | (PRODUCT)RED | Grün | Blau | Violett,apple
+iphone,iphone-12-pro,iPhone 12 Pro,2020,A2341 | A2406 | A2407 | A2408,,,,Silber | Graphit | Gold | Pazifikblau,apple
+iphone,iphone-12-pro-max,iPhone 12 Pro Max,2020,A2342 | A2410 | A2411 | A2412,,,,Silber | Graphit | Gold | Pazifikblau,apple
+iphone,iphone-13-mini,iPhone 13 mini,2021,A2481 | A2626 | A2628 | A2629 | A2630,,,,Mitternacht | Polarstern | Blau | Rosé | Grün | (PRODUCT)RED,apple
+iphone,iphone-13,iPhone 13,2021,A2482 | A2631 | A2633 | A2634 | A2635,,,,Mitternacht | Polarstern | Blau | Rosé | Grün | (PRODUCT)RED,apple
+iphone,iphone-13-pro,iPhone 13 Pro,2021,A2483 | A2636 | A2638 | A2639 | A2640,,,,Graphit | Gold | Silber | Sierrablau | Alpingrün,apple
+iphone,iphone-13-pro-max,iPhone 13 Pro Max,2021,A2484 | A2641 | A2643 | A2644 | A2645,,,,Graphit | Gold | Silber | Sierrablau | Alpingrün,apple
+iphone,iphone-se-3,iPhone SE (3. Generation),2022,A2595 | A2782 | A2783 | A2784 | A2785,,,,Mitternacht | Polarstern | (PRODUCT)RED,apple
+iphone,iphone-14,iPhone 14,2022,A2649 | A2881 | A2882 | A2883 | A2884,,,,Mitternacht | Polarstern | Blau | Violett | Gelb | (PRODUCT)RED,apple
+iphone,iphone-14-plus,iPhone 14 Plus,2022,A2632 | A2885 | A2886 | A2887 | A2888,,,,Mitternacht | Polarstern | Blau | Violett | Gelb | (PRODUCT)RED,apple
+iphone,iphone-14-pro,iPhone 14 Pro,2022,A2650 | A2889 | A2890 | A2891 | A2892,,,,Space Schwarz | Silber | Gold | Dunkellila,apple
+iphone,iphone-14-pro-max,iPhone 14 Pro Max,2022,A2651 | A2893 | A2894 | A2895 | A2896,,,,Space Schwarz | Silber | Gold | Dunkellila,apple
+iphone,iphone-15,iPhone 15,2023,A2846 | A3089 | A3090 | A3092,,,,Schwarz | Blau | Grün | Gelb | Rosé,apple
+iphone,iphone-15-plus,iPhone 15 Plus,2023,A2847 | A3093 | A3094 | A3096,,,,Schwarz | Blau | Grün | Gelb | Rosé,apple
+iphone,iphone-15-pro,iPhone 15 Pro,2023,A2848 | A3101 | A3102 | A3104,,,,Titan Natur | Titan Blau | Titan Weiß | Titan Schwarz,apple
+iphone,iphone-15-pro-max,iPhone 15 Pro Max,2023,A2849 | A3105 | A3106 | A3108,,,,Titan Natur | Titan Blau | Titan Weiß | Titan Schwarz,apple
+iphone,iphone-16,iPhone 16,2024,A3081 | A3286 | A3287 | A3288,,,,Schwarz | Weiß | Pink | Blaugrün | Ultramarin,apple
+iphone,iphone-16-plus,iPhone 16 Plus,2024,A3082 | A3289 | A3290 | A3291,,,,Schwarz | Weiß | Pink | Blaugrün | Ultramarin,apple
+iphone,iphone-16-pro,iPhone 16 Pro,2024,A3083 | A3292 | A3293 | A3294,,,,Titan Schwarz | Titan Natur | Titan Weiß | Titan Wüstensand,apple
+iphone,iphone-16-pro-max,iPhone 16 Pro Max,2024,A3084 | A3295 | A3296 | A3297,,,,Titan Schwarz | Titan Natur | Titan Weiß | Titan Wüstensand,apple
+iphone,iphone-16e,iPhone 16e,2025,A3212 | A3408 | A3409 | A3410,,,,Schwarz | Weiß,apple
+iphone,iphone-17,iPhone 17,2025,A3258 | A3519 | A3520 | A3521,,,,Schwarz | Weiß | Nebelblau | Salbei | Lavendel,apple
+iphone,iphone-air,iPhone Air,2025,A3260 | A3516 | A3517 | A3518,,,,Space Schwarz | Wolkenweiß | Lichtgold | Himmelblau,apple
+iphone,iphone-17-pro,iPhone 17 Pro,2025,A3256 | A3522 | A3523 | A3524,,,,Silber | Cosmic Orange | Tiefblau,apple
+iphone,iphone-17-pro-max,iPhone 17 Pro Max,2025,A3257 | A3525 | A3526 | A3527,,,,Silber | Cosmic Orange | Tiefblau,apple
+iphone,iphone-17e,iPhone 17e,2026,A3575 | A3634 | A3635,,,,Schwarz | Weiß | Hellrosa,apple
+iphone,iphone-18-pro,iPhone 18 Pro,2026,A3472 | A3713 | A3714 | A3715,,,,Schwarz | Silber | Gletscher | Burgunderrot,apple
+iphone,iphone-18-pro-max,iPhone 18 Pro Max,2026,A3473 | A3716 | A3717 | A3718,,,,Schwarz | Silber | Gletscher | Burgunderrot,apple
+iphone,iphone-duo,iPhone Duo,2026,A3447 | A3719 | A3720 | A3721,,,,Nachthimmel | Sternenweiß,apple
+ipad,ipad-1,iPad (1. Generation),2010,A1219 | A1337,,,,Silber,apple
+ipad,ipad-2,iPad 2,2011,A1395 | A1396 | A1397,,,,Silber,apple
+ipad,ipad-3,iPad (3. Generation),2012,A1403 | A1416 | A1430,,,,Silber,apple
+ipad,ipad-4,iPad (4. Generation),2012,A1458 | A1459 | A1460,,,,Silber,apple
+ipad,ipad-5,iPad (5. Generation),2017,A1822 | A1823,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-6,iPad (6. Generation),2018,A1893 | A1954,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-7,iPad (7. Generation),2019,A2197 | A2198 | A2200,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-8,iPad (8. Generation),2020,A2270 | A2428 | A2429 | A2430,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-9,iPad (9. Generation),2021,A2602 | A2603 | A2604 | A2605,,,,Space Grau | Silber,apple
+ipad,ipad-10,iPad (10. Generation),2022,A2696 | A2757 | A2777 | A3162,,,,Silber | Blau | Pink | Gelb,apple
+ipad,ipad-a16,iPad (A16),2025,A3354 | A3355 | A3356,,,,Silber | Blau | Pink | Gelb,apple
+ipad,ipad-mini-1,iPad mini (1. Generation),2012,A1432 | A1454 | A1455,,,,Schwarz & Graphit | Space Grau | Weiß & Silber,apple
+ipad,ipad-mini-2,iPad mini 2,2013,A1489 | A1490 | A1491,,,,Space Grau | Silber,apple
+ipad,ipad-mini-3,iPad mini 3,2014,A1599 | A1600,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-mini-4,iPad mini 4,2015,A1538 | A1550,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-mini-5,iPad mini (5. Generation),2019,A2124 | A2125 | A2126 | A2133,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-mini-6,iPad mini (6. Generation),2021,A2567 | A2568 | A2569,,,,Space Grau | Rosé | Violett | Polarstern,apple
+ipad,ipad-mini-a17,iPad mini (A17 Pro),2024,A2993 | A2995 | A2996,,,,Space Grau | Blau | Violett | Polarstern,apple
+ipad,ipad-mini-a20,iPad mini (A20 Pro),2026,A3595 | A3596 | A3597,,,,Mitternacht | Polarstern,apple
+ipad,ipad-air-1,iPad Air (1. Generation),2013,A1474 | A1475 | A1476,,,,Space Grau | Silber,apple
+ipad,ipad-air-2,iPad Air 2,2014,A1566 | A1567,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-air-3,iPad Air (3. Generation),2019,A2123 | A2152 | A2153 | A2154,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-air-4,iPad Air (4. Generation),2020,A2072 | A2316 | A2324 | A2325,,,,Space Grau | Silber | Roségold | Grün | Sky Blau,apple
+ipad,ipad-air-5,iPad Air (5. Generation),2022,A2588 | A2589 | A2591,,,,Space Grau | Polarstern | Rosé | Violett | Blau,apple
+ipad,ipad-air-11-m2,"iPad Air (11″, M2)",2024,A2902 | A2903 | A2904,,,,Space Grau | Blau | Violett | Polarstern,apple
+ipad,ipad-air-13-m2,"iPad Air (13″, M2)",2024,A2898 | A2899 | A2900,,,,Space Grau | Blau | Violett | Polarstern,apple
+ipad,ipad-air-11-m3,"iPad Air (11″, M3)",2025,A3266 | A3267 | A3270,,,,Space Grau | Blau | Violett | Polarstern,apple
+ipad,ipad-air-13-m3,"iPad Air (13″, M3)",2025,A3268 | A3269 | A3271,,,,Space Grau | Blau | Violett | Polarstern,apple
+ipad,ipad-air-11-m4,"iPad Air (11″, M4)",2026,A3459 | A3460 | A3463,,,,Space Grau | Blau | Violett | Polarstern,apple
+ipad,ipad-air-13-m4,"iPad Air (13″, M4)",2026,A3461 | A3462 | A3464,,,,Space Grau | Blau | Violett | Polarstern,apple
+ipad,ipad-pro-12-1,"iPad Pro (12,9″, 1. Generation)",2015,A1584 | A1652,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-pro-9,"iPad Pro (9,7″)",2016,A1673 | A1674 | A1675,,,,Space Grau | Silber | Gold | Roségold,apple
+ipad,ipad-pro-12-2,"iPad Pro (12,9″, 2. Generation)",2017,A1670 | A1671 | A1821,,,,Space Grau | Silber | Gold,apple
+ipad,ipad-pro-10,"iPad Pro (10,5″)",2017,A1701 | A1709 | A1852,,,,Space Grau | Silber | Gold | Roségold,apple
+ipad,ipad-pro-11-1,"iPad Pro (11″, 1. Generation)",2018,A1934 | A1979 | A1980 | A2013,,,,Space Grau | Silber,apple
+ipad,ipad-pro-12-3,"iPad Pro (12,9″, 3. Generation)",2018,A1876 | A1895 | A1983 | A2014,,,,Space Grau | Silber,apple
+ipad,ipad-pro-11-2,"iPad Pro (11″, 2. Generation)",2020,A2068 | A2228 | A2230 | A2231,,,,Space Grau | Silber,apple
+ipad,ipad-pro-12-4,"iPad Pro (12,9″, 4. Generation)",2020,A2069 | A2229 | A2232 | A2233,,,,Space Grau | Silber,apple
+ipad,ipad-pro-11-3,"iPad Pro (11″, 3. Generation)",2021,A2301 | A2377 | A2459 | A2460,,,,Space Grau | Silber,apple
+ipad,ipad-pro-12-5,"iPad Pro (12,9″, 5. Generation)",2021,A2378 | A2379 | A2461 | A2462,,,,Space Grau | Silber,apple
+ipad,ipad-pro-11-4,"iPad Pro (11″, 4. Generation)",2022,A2435 | A2759 | A2761 | A2762,,,,Space Grau | Silber,apple
+ipad,ipad-pro-12-6,"iPad Pro (12,9″, 6. Generation)",2022,A2436 | A2437 | A2764 | A2766,,,,Space Grau | Silber,apple
+ipad,ipad-pro-11-m4,"iPad Pro (11″, M4)",2024,A2836 | A2837 | A3006,,,,Space Schwarz | Silber,apple
+ipad,ipad-pro-13-m4,"iPad Pro (13″, M4)",2024,A2925 | A2926 | A3007,,,,Space Schwarz | Silber,apple
+ipad,ipad-pro-11-m5,"iPad Pro (11″, M5)",2025,A3357 | A3358 | A3359,,,,Space Schwarz | Silber,apple
+ipad,ipad-pro-13-m5,"iPad Pro (13″, M5)",2025,A3360 | A3361 | A3362,,,,Space Schwarz | Silber,apple
+macbook,mb-13-2006,"MacBook (13″, 2006 bis 2008)",2006,A1181,,"MacBook1,1 | MacBook2,1 | MacBook3,1 | MacBook4,1",,Weiß | Schwarz,apple
+macbook,mb-13-late-2008,"MacBook (13″, Aluminium, Ende 2008)",2008,A1278,,"MacBook5,1",,Silber,apple
+macbook,mb-13-early-2009,"MacBook (13″, Anfang 2009)",2009,A1181,,"MacBook5,2",MB881,Weiß,apple
+macbook,mb-13-mid-2009,"MacBook (13″, Mitte 2009)",2009,A1181,,"MacBook5,2",MC240,Weiß,apple
+macbook,mb-13-late-2009,"MacBook (13″, Ende 2009)",2009,A1342,,"MacBook6,1",MC207,Weiß,apple
+macbook,mb-13-mid-2010,"MacBook (13″, Mitte 2010)",2010,A1342,,"MacBook7,1",MC516,Weiß,apple
+macbook,mb-12-2015,"MacBook (Retina, 12″, Anfang 2015)",2015,A1534,,"MacBook8,1",MF855 | MF865 | MJY32 | MJY42 | MK4M2 | MK4N2,Space Grau | Gold | Silber,apple
+macbook,mb-12-2016,"MacBook (Retina, 12″, Anfang 2016)",2016,A1534,,"MacBook9,1",MLH72 | MLH82 | MLHA2 | MLHC2 | MLHE2 | MLHF2 | MMGL2 | MMGM2,Roségold | Space Grau | Gold | Silber,apple
+macbook,mb-12-2017,"MacBook (Retina, 12″, 2017)",2017,A1534,,"MacBook10,1",MNYF2 | MNYG2 | MNYH2 | MNYJ2 | MNYK2 | MNYL2 | MNYM2 | MNYN2,Roségold | Space Grau | Gold | Silber,apple
+macbook,neo-13,"MacBook Neo (13″, A18 Pro)",2026,A3404,,,,Silber | Rosa | Zitrus | Indigo,apple
+macbook,air-13-early-2008,MacBook Air (Anfang 2008),2008,A1237,,"MacBookAir1,1",,Silber,apple
+macbook,air-13-late-2008,MacBook Air (Ende 2008),2008,A1304,,"MacBookAir2,1",,Silber,apple
+macbook,air-13-mid-2009,MacBook Air (Mitte 2009),2009,A1304,,"MacBookAir2,1",MC233 | MC234 | MC505,Silber,apple
+macbook,air-11-late-2010,"MacBook Air (11″, Ende 2010)",2010,A1370,,"MacBookAir3,1",MC505 | MC506,Silber,apple
+macbook,air-13-late-2010,"MacBook Air (13″, Ende 2010)",2010,A1369,,"MacBookAir3,2",MC503 | MC504,Silber,apple
+macbook,air-11-mid-2011,"MacBook Air (11″, Mitte 2011)",2011,A1370,,"MacBookAir4,1",MC968 | MC969,Silber,apple
+macbook,air-13-mid-2011,"MacBook Air (13″, Mitte 2011)",2011,A1369,,"MacBookAir4,2",MC965 | MC966,Silber,apple
+macbook,air-11-mid-2012,"MacBook Air (11″, Mitte 2012)",2012,A1465,,"MacBookAir5,1",MD223 | MD224,Silber,apple
+macbook,air-13-mid-2012,"MacBook Air (13″, Mitte 2012)",2012,A1466,,"MacBookAir5,2",MD231 | MD232,Silber,apple
+macbook,air-11-mid-2013,"MacBook Air (11″, Mitte 2013)",2013,A1465,,"MacBookAir6,1",MD711 | MD712,Silber,apple
+macbook,air-13-mid-2013,"MacBook Air (13″, Mitte 2013)",2013,A1466,,"MacBookAir6,2",MD760 | MD761,Silber,apple
+macbook,air-11-early-2014,"MacBook Air (11″, Anfang 2014)",2014,A1465,,"MacBookAir6,1",MD711 | MD712,Silber,apple
+macbook,air-13-early-2014,"MacBook Air (13″, Anfang 2014)",2014,A1466,,"MacBookAir6,2",MD760 | MD761,Silber,apple
+macbook,air-11-early-2015,"MacBook Air (11″, Anfang 2015)",2015,A1465,,"MacBookAir7,1",MJVM2 | MJVP2,Silber,apple
+macbook,air-13-early-2015,"MacBook Air (13″, Anfang 2015)",2015,A1466,,"MacBookAir7,2",MJVE2 | MJVG2 | MMGF2 | MMGG2,Silber,apple
+macbook,air-13-2017,"MacBook Air (13″, 2017)",2017,A1466,,"MacBookAir7,2",MQD32 | MQD42 | MQD52,Silber,apple
+macbook,air-13-2018,"MacBook Air (Retina, 13″, 2018)",2018,A1932,,"MacBookAir8,1",MRE82 | MRE92 | MREA2 | MREC2 | MREE2 | MREF2 | MUQT2 | MUQU2 | MUQV2,Space Grau | Gold | Silber,apple
+macbook,air-13-2019,"MacBook Air (Retina, 13″, 2019)",2019,A1932,,"MacBookAir8,2",MVFH2 | MVFJ2 | MVFK2 | MVFL2 | MVFM2 | MVFN2 | MVH62 | MVH82,Space Grau | Gold | Silber,apple
+macbook,air-13-2020,"MacBook Air (Retina, 13″, 2020)",2020,A2179,,"MacBookAir9,1",MVH22 | MVH42 | MVH52 | MWTJ2 | MWTK2 | MWTL2,Space Grau | Gold | Silber,apple
+macbook,air-13-m1,"MacBook Air (M1, 2020)",2020,A2337,,"MacBookAir10,1",MGN63 | MGN73 | MGN93 | MGNA3 | MGND3 | MGNE3,Space Grau | Gold | Silber,apple
+macbook,air-13-m2,"MacBook Air (M2, 2022)",2022,A2681,,"Mac14,2",MLXW3 | MLXX3 | MLXY3 | MLY03 | MLY13 | MLY23 | MLY33 | MLY43,Silber | Polarstern | Space Grau | Mitternacht,apple
+macbook,air-15-m2,"MacBook Air (15″, M2, 2023)",2023,A2941,,"Mac14,15",MQKP3 | MQKQ3 | MQKR3 | MQKT3 | MQKU3 | MQKV3 | MQKW3 | MQKX3,Silber | Polarstern | Space Grau | Mitternacht,apple
+macbook,air-13-m3,"MacBook Air (13″, M3, 2024)",2024,A3113,,"Mac15,12",MRXN3 | MRXP3 | MRXQ3 | MRXR3 | MRXT3 | MRXU3 | MRXV3 | MRXW3 | MXCR3 | MXCT3 | MXCU3 | MXCV3,Silber | Polarstern | Space Grau | Mitternacht,apple
+macbook,air-15-m3,"MacBook Air (15″, M3, 2024)",2024,A3114,,"Mac15,13",MRYM3 | MRYN3 | MRYP3 | MRYQ3 | MRYR3 | MRYT3 | MRYU3 | MRYV3 | MXD13 | MXD23 | MXD33 | MXD43,Silber | Polarstern | Space Grau | Mitternacht,apple
+macbook,air-13-m4,"MacBook Air (13″, M4, 2025)",2025,A3240,,"Mac16,12",MC654 | MC6A4 | MC6C4 | MC6T4 | MC6U4 | MC6V4 | MDG24 | MDG54 | MDG64 | MW0W3 | MW0X3 | MW0Y3 | MW103 | MW123 | MW133,Silber | Polarstern | Himmelblau | Mitternacht,apple
+macbook,air-15-m4,"MacBook Air (15″, M4, 2025)",2025,A3241,,"Mac16,13",MC6J4 | MC6K4 | MC6L4 | MC7A4 | MC7C4 | MC7D4 | MDG34 | MDG84 | MDG94 | MW1G3 | MW1H3 | MW1J3 | MW1K3 | MW1L3 | MW1M3,Silber | Polarstern | Himmelblau | Mitternacht,apple
+macbook,air-13-m5,"MacBook Air (13″, M5)",2026,A3449,,"Mac17,3",MDH74 | MDH84 | MDHA4 | MDHC4 | MDHD4 | MDHE4 | MDHF4 | MDHG4 | MDHH4 | MDHJ4 | MDHK4,Silber | Polarstern | Himmelblau | Mitternacht,apple
+macbook,air-15-m5,"MacBook Air (15″, M5)",2026,A3448,,"Mac17,4",MDV94 | MDVA4 | MDVC4 | MDVD4 | MDVE4 | MDVF4 | MDVH4 | MDVK4 | MDVN4 | MDVQ4 | MDVT4 | MDVU4,Silber | Polarstern | Himmelblau | Mitternacht,apple
+macbook,pro-15-2006,"MacBook Pro (15″, 2006)",2006,A1150 | A1211,,"MacBookPro1,1 | MacBookPro2,2",,Silber,apple
+macbook,pro-17-2006,"MacBook Pro (17″, 2006)",2006,A1151 | A1212,,"MacBookPro1,2 | MacBookPro2,1",,Silber,apple
+macbook,pro-15-mid-2007,"MacBook Pro (15″, Mitte 2007)",2007,A1226,,"MacBookPro3,1",,Silber,apple
+macbook,pro-17-mid-2007,"MacBook Pro (17″, Mitte 2007)",2007,A1229,,"MacBookPro3,1",,Silber,apple
+macbook,pro-15-early-2008,"MacBook Pro (15″, Anfang 2008)",2008,A1260,,"MacBookPro4,1",MB133 | MB134,Silber,apple
+macbook,pro-17-early-2008,"MacBook Pro (17″, Anfang 2008)",2008,A1261,,"MacBookPro4,1",MB166,Silber,apple
+macbook,pro-15-late-2008,"MacBook Pro (15″, Ende 2008)",2008,A1286,,"MacBookPro5,1",MB470 | MB471,Silber,apple
+macbook,pro-17-early-2009,"MacBook Pro (17″, Anfang 2009)",2009,A1297,,"MacBookPro5,2",MB604,Silber,apple
+macbook,pro-13-mid-2009,"MacBook Pro (13″, Mitte 2009)",2009,A1278,,"MacBookPro5,5",MB990 | MB991,Silber,apple
+macbook,pro-15-mid-2009,"MacBook Pro (15″, Mitte 2009)",2009,A1286,,"MacBookPro5,3",MB985 | MB986,Silber,apple
+macbook,pro-15-253-mid-2009,"MacBook Pro (15″, 2,53 GHz, Mitte 2009)",2009,A1286,,"MacBookPro5,3",MC118,Silber,apple
+macbook,pro-17-mid-2009,"MacBook Pro (17″, Mitte 2009)",2009,A1297,,"MacBookPro5,2",MC226,Silber,apple
+macbook,pro-13-mid-2010,"MacBook Pro (13″, Mitte 2010)",2010,A1278,,"MacBookPro7,1",MC374 | MC375,Silber,apple
+macbook,pro-15-mid-2010,"MacBook Pro (15″, Mitte 2010)",2010,A1286,,"MacBookPro6,2",MC371 | MC372 | MC373,Silber,apple
+macbook,pro-17-mid-2010,"MacBook Pro (17″, Mitte 2010)",2010,A1297,,"MacBookPro6,1",MC024,Silber,apple
+macbook,pro-13-early-2011,"MacBook Pro (13″, Anfang 2011)",2011,A1278,,"MacBookPro8,1",MC700 | MC724,Silber,apple
+macbook,pro-15-early-2011,"MacBook Pro (15″, Anfang 2011)",2011,A1286,,"MacBookPro8,2",MC721 | MC723,Silber,apple
+macbook,pro-17-early-2011,"MacBook Pro (17″, Anfang 2011)",2011,A1297,,"MacBookPro8,3",MC725,Silber,apple
+macbook,pro-13-late-2011,"MacBook Pro (13″, Ende 2011)",2011,A1278,,"MacBookPro8,1",MD313 | MD314,Silber,apple
+macbook,pro-15-late-2011,"MacBook Pro (15″, Ende 2011)",2011,A1286,,"MacBookPro8,2",MD318 | MD322,Silber,apple
+macbook,pro-17-late-2011,"MacBook Pro (17″, Ende 2011)",2011,A1297,,"MacBookPro8,3",MD311,Silber,apple
+macbook,pro-13-mid-2012,"MacBook Pro (13″, Mitte 2012)",2012,A1278,,"MacBookPro9,2",MD101 | MD102,Silber,apple
+macbook,pro-15-mid-2012,"MacBook Pro (15″, Mitte 2012)",2012,A1286,,"MacBookPro9,1",MD103 | MD104,Silber,apple
+macbook,pro-15r-mid-2012,"MacBook Pro (Retina, 15″, Mitte 2012)",2012,A1398,,"MacBookPro10,1",,Silber,apple
+macbook,pro-13r-late-2012,"MacBook Pro (Retina, 13″, Ende 2012)",2012,A1425,,"MacBookPro10,2",MD212 | MD213,Silber,apple
+macbook,pro-13r-early-2013,"MacBook Pro (Retina, 13″, Anfang 2013)",2013,A1425,,"MacBookPro10,2",MD212 | ME662,Silber,apple
+macbook,pro-15r-early-2013,"MacBook Pro (Retina, 15″, Anfang 2013)",2013,A1398,,"MacBookPro10,1",ME664 | ME665,Silber,apple
+macbook,pro-13r-late-2013,"MacBook Pro (Retina, 13″, Ende 2013)",2013,A1502,,"MacBookPro11,1",ME864 | ME865 | ME866,Silber,apple
+macbook,pro-15r-late-2013,"MacBook Pro (Retina, 15″, Ende 2013)",2013,A1398,,"MacBookPro11,2 | MacBookPro11,3",ME293 | ME294,Silber,apple
+macbook,pro-13r-mid-2014,"MacBook Pro (Retina, 13″, Mitte 2014)",2014,A1502,,"MacBookPro11,1",MGX72 | MGX82 | MGX92,Silber,apple
+macbook,pro-15r-mid-2014,"MacBook Pro (Retina, 15″, Mitte 2014)",2014,A1398,,"MacBookPro11,2 | MacBookPro11,3",MGXA2 | MGXC2,Silber,apple
+macbook,pro-13r-early-2015,"MacBook Pro (Retina, 13″, Anfang 2015)",2015,A1502,,"MacBookPro12,1",MF839 | MF840 | MF841 | MF843,Silber,apple
+macbook,pro-15r-mid-2015,"MacBook Pro (Retina, 15″, Mitte 2015)",2015,A1398,,"MacBookPro11,4 | MacBookPro11,5",MJLQ2 | MJLT2 | MJLU2,Silber,apple
+macbook,pro-13-2016-2p,"MacBook Pro (13″, 2016, zwei Thunderbolt-3-Anschlüsse)",2016,A1708,,"MacBookPro13,1",MLL42 | MLUQ2,Silber | Space Grau,apple
+macbook,pro-13-2016-4p,"MacBook Pro (13″, 2016, vier Thunderbolt-3-Anschlüsse)",2016,A1706,,"MacBookPro13,2",MLH12 | MLVP2 | MNQF2 | MNQG2 | MPDK2 | MPDL2,Silber | Space Grau,apple
+macbook,pro-15-2016,"MacBook Pro (15″, 2016)",2016,A1707,,"MacBookPro13,3",MLH32 | MLH42 | MLH52 | MLW72 | MLW82 | MLW92,Silber | Space Grau,apple
+macbook,pro-13-2017-2p,"MacBook Pro (13″, 2017, zwei Thunderbolt-3-Anschlüsse)",2017,A1708,,"MacBookPro14,1",MPXQ2 | MPXR2 | MPXT2 | MPXU2,Silber | Space Grau,apple
+macbook,pro-13-2017-4p,"MacBook Pro (13″, 2017, vier Thunderbolt-3-Anschlüsse)",2017,A1706,,"MacBookPro14,2",MPXV2 | MPXW2 | MPXX2 | MPXY2 | MQ002 | MQ012,Silber | Space Grau,apple
+macbook,pro-15-2017,"MacBook Pro (15″, 2017)",2017,A1707,,"MacBookPro14,3",MPTR2 | MPTT2 | MPTU2 | MPTV2 | MPTW2 | MPTX2,Silber | Space Grau,apple
+macbook,pro-13-2018-4p,"MacBook Pro (13″, 2018, vier Thunderbolt-3-Anschlüsse)",2018,A1989,,"MacBookPro15,2",MR9Q2 | MR9R2 | MR9T2 | MR9U2 | MR9V2,Silber | Space Grau,apple
+macbook,pro-15-2018,"MacBook Pro (15″, 2018)",2018,A1990,,"MacBookPro15,1",MR932 | MR942 | MR952 | MR962 | MR972 | MUQH2,Silber | Space Grau,apple
+macbook,pro-13-2019-2p,"MacBook Pro (13″, 2019, zwei Thunderbolt-3-Anschlüsse)",2019,A2159,,"MacBookPro15,4",MUHN2 | MUHP2 | MUHQ2 | MUHR2,Silber | Space Grau,apple
+macbook,pro-13-2019-4p,"MacBook Pro (13″, 2019, vier Thunderbolt-3-Anschlüsse)",2019,A1989,,"MacBookPro15,2",MV962 | MV972 | MV982 | MV992 | MV9A2,Silber | Space Grau,apple
+macbook,pro-15-2019,"MacBook Pro (15″, 2019)",2019,A1990,,"MacBookPro15,1 | MacBookPro15,3",MV902 | MV912 | MV922 | MV932 | MV942 | MV952,Silber | Space Grau,apple
+macbook,pro-16-2019,"MacBook Pro (16″, 2019)",2019,A2141,,"MacBookPro16,1 | MacBookPro16,4",MVVJ2 | MVVK2 | MVVL2 | MVVM2,Silber | Space Grau,apple
+macbook,pro-13-2020-2p,"MacBook Pro (13″, 2020, zwei Thunderbolt-3-Anschlüsse)",2020,A2289,,"MacBookPro16,3",MXK32 | MXK52 | MXK62 | MXK72,Silber | Space Grau,apple
+macbook,pro-13-2020-4p,"MacBook Pro (13″, 2020, vier Thunderbolt-3-Anschlüsse)",2020,A2251,,"MacBookPro16,2",MWP42 | MWP52 | MWP62 | MWP72 | MWP82,Silber | Space Grau,apple
+macbook,pro-13-m1,"MacBook Pro (13″, M1, 2020)",2020,A2338,,"MacBookPro17,1",MYD83 | MYD92 | MYDA2 | MYDC2,Silber | Space Grau,apple
+macbook,pro-13-m2,"MacBook Pro (13″, M2, 2022)",2022,A2338,,"Mac14,7",MNEH3 | MNEJ3 | MNEP3 | MNEQ3,Silber | Space Grau,apple
+macbook,pro-14-2021,"MacBook Pro (14″, 2021)",2021,A2442,,"MacBookPro18,3 | MacBookPro18,4",MKGP3 | MKGQ3 | MKGR3 | MKGT3,Silber | Space Grau,apple
+macbook,pro-16-2021,"MacBook Pro (16″, 2021)",2021,A2485,,"MacBookPro18,1 | MacBookPro18,2",MK183 | MK193 | MK1A3 | MK1E3 | MK1F3 | MK1H3,Silber | Space Grau,apple
+macbook,pro-14-2023,"MacBook Pro (14″, 2023)",2023,A2779,,"Mac14,5 | Mac14,9",MPHE3 | MPHF3 | MPHG3 | MPHH3 | MPHJ3 | MPHK3,Silber | Space Grau,apple
+macbook,pro-16-2023,"MacBook Pro (16″, 2023)",2023,A2780,,"Mac14,6 | Mac14,10",MNW83 | MNW93 | MNWC3 | MNWD3 | MNWF3 | MNWG3 | MNWJ3 | MNWK3,Silber | Space Grau,apple
+macbook,pro-14-m3,"MacBook Pro (14″, M3, Nov. 2023)",2023,A2918,,"Mac15,3",MR7J3 | MR7K3 | MRX23 | MTL73 | MTL83 | MTLC3 | MXE03 | MXE13,Silber | Space Grau,apple
+macbook,pro-14-m3p,"MacBook Pro (14″, M3 Pro oder M3 Max, Nov. 2023)",2023,A2992,,"Mac15,6 | Mac15,8 | Mac15,10",FRX33 | FRX43 | FRX54 | FRX63 | FRX73 | FRX83 | MRX33 | MRX43 | MRX53 | MRX63 | MRX73 | MRX83,Silber | Space Schwarz,apple
+macbook,pro-16-m3p,"MacBook Pro (16″, M3 Pro oder M3 Max, Nov. 2023)",2023,A2991,,"Mac15,7 | Mac15,9 | Mac15,11",FRW13 | FRW23 | FRW33 | FRW43 | FRW63 | FRW73 | FUW63 | FUW73 | MRW13 | MRW23 | MRW33 | MRW43 | MRW63 | MRW73,Silber | Space Schwarz,apple
+macbook,pro-14-m4,"MacBook Pro (14″, M4, 2024)",2024,A3112,,"Mac16,1",MCX04 | MCX14 | MW2U3 | MW2V3 | MW2W3 | MW2X3 | MXCM3 | MXCN3,Silber | Space Schwarz,apple
+macbook,pro-14-m4p,"MacBook Pro (14″, M4 Pro oder M4 Max, 2024)",2024,A3401 | A3185,,"Mac16,6 | Mac16,8",MX2E3 | MX2F3 | MX2G3 | MX2H3 | MX2J3 | MX2K3 | MXE63,Silber | Space Schwarz,apple
+macbook,pro-16-m4p,"MacBook Pro (16″, M4 Pro oder M4 Max, 2024)",2024,A3403 | A3186,,"Mac16,7 | Mac16,5",MX2T3 | MX2U3 | MX2V3 | MX2W3 | MX2X3 | MX2Y3 | MX303 | MX313,Silber | Space Schwarz,apple
+macbook,pro-14-m5,"MacBook Pro (14″, M5)",2025,A3434,,"Mac17,2",MDE04 | MDE14 | MDE34 | MDE44 | MDE54 | MDE64,Silber | Space Schwarz,apple
+macbook,pro-14-m5p,"MacBook Pro (14″, M5 Pro oder M5 Max)",2026,A3426 | A3427,,"Mac17,7 | Mac17,9",MGDN4 | MGDP4 | MGDR4 | MGDT4 | MGDU4,Silber | Space Schwarz,apple
+macbook,pro-16-m5p,"MacBook Pro (16″, M5 Pro oder M5 Max)",2026,A3428 | A3429,,"Mac17,6 | Mac17,8",MGE44 | MGE64 | MGE74 | MGE94 | MGEA4 | MGEC4 | MGED4 | MGEE4,Silber | Space Schwarz,apple
+macbook,pro-14-m6,"MacBook Pro (14″, M6)",2026,A3536,,"Mac18,1",MHWT4 | MHWU4 | MHWV4 | MHWW4 | MHWX4 | MHWY4,Silber | Space Schwarz,apple
+macbook,pro-14-proled,"MacBook Pro (14″ PROLED XDR, M5 Pro oder M5 Max)",2026,,,"Mac17,11 | Mac17,13",MJ2G4 | MJ2J4 | MJ2K4 | MJ2M4 | MJ2N4 | MJ2Q4 | MJ2T4 | MJ2V4 | MMF54 | MMF64,Silber | Space Schwarz,apple
+macbook,pro-16-proled,"MacBook Pro (16″ PROLED XDR, M5 Pro oder M5 Max)",2026,,,"Mac17,10 | Mac17,12",MJ2W4 | MJ2X4 | MJ2Y4 | MJ304 | MJ314 | MJ334 | MMF94 | MMFA4,Silber | Space Schwarz,apple
+desktop,imac-g5-17,iMac G5 (17″),2004,A1058,,,,Weiß,apple
+desktop,imac-g5-20,iMac G5 (20″),2004,A1076,,,,Weiß,apple
+desktop,imac-g5-isight-17,"iMac G5 (17″, iSight)",2005,A1144,,,,Weiß,apple
+desktop,imac-g5-isight-20,"iMac G5 (20″, iSight)",2005,A1145,,,,Weiß,apple
+desktop,imac-17-2006,"iMac (17″, 2006)",2006,A1173 | A1195 | A1208,,,,Weiß,apple
+desktop,imac-20-2006,"iMac (20″, 2006)",2006,A1174 | A1207,,,,Weiß,apple
+desktop,imac-24-2006,"iMac (24″, 2006)",2006,A1200,,,,Weiß,apple
+desktop,imac-20-2007,"iMac (20″, 2007 oder 2008)",2007,A1224,,,,Silber,apple
+desktop,imac-24-2007,"iMac (24″, 2007 oder 2008)",2007,A1225,,,,Silber,apple
+desktop,imac-20-early-2009,"iMac (20″, Anfang 2009)",2009,A1224,,"iMac9,1",MB417 | MC019,Silber,apple
+desktop,imac-24-early-2009,"iMac (24″, Anfang 2009)",2009,A1225,,"iMac9,1",MB418 | MB419,Silber,apple
+desktop,imac-21-late-2009,"iMac (21,5″, Ende 2009)",2009,A1311,,"iMac10,1",MB950 | MC413,Silber,apple
+desktop,imac-27-late-2009,"iMac (27″, Ende 2009)",2009,A1312,,"iMac10,1",MB952 | MB953,Silber,apple
+desktop,imac-21-mid-2010,"iMac (21,5″, Mitte 2010)",2010,A1311,,"iMac11,2",MC508 | MC509,Silber,apple
+desktop,imac-27-mid-2010,"iMac (27″, Mitte 2010)",2010,A1312,,"iMac11,3",MC510 | MC511,Silber,apple
+desktop,imac-21-mid-2011,"iMac (21,5″, Mitte 2011)",2011,A1311,,"iMac12,1",MC309 | MC812,Silber,apple
+desktop,imac-27-mid-2011,"iMac (27″, Mitte 2011)",2011,A1312,,"iMac12,2",MC813 | MC814,Silber,apple
+desktop,imac-21-late-2012,"iMac (21,5″, Ende 2012)",2012,A1418,,"iMac13,1",MD093 | MD094,Silber,apple
+desktop,imac-27-late-2012,"iMac (27″, Ende 2012)",2012,A1419,,"iMac13,2",MD095 | MD096,Silber,apple
+desktop,imac-21-late-2013,"iMac (21,5″, Ende 2013)",2013,A1418,,"iMac14,1",ME086 | ME087,Silber,apple
+desktop,imac-27-late-2013,"iMac (27″, Ende 2013)",2013,A1419,,"iMac14,2",ME086 | ME088,Silber,apple
+desktop,imac-21-mid-2014,"iMac (21,5″, Mitte 2014)",2014,A1418,,"iMac14,4",MF883 | MG022,Silber,apple
+desktop,imac-27-late-2014,"iMac (Retina 5K, 27″, Ende 2014)",2014,A1419,,"iMac15,1",MF886,Silber,apple
+desktop,imac-27-mid-2015,"iMac (Retina 5K, 27″, Mitte 2015)",2015,A1419,,"iMac15,1",MF885,Silber,apple
+desktop,imac-21-late-2015,"iMac (21,5″, Ende 2015)",2015,A1418,,"iMac16,1",MK142 | MK442,Silber,apple
+desktop,imac-21-4k-2015,"iMac (Retina 4K, 21,5″, Ende 2015)",2015,A1418,,"iMac16,2",MK452,Silber,apple
+desktop,imac-27-late-2015,"iMac (Retina 5K, 27″, Ende 2015)",2015,A1419,,"iMac17,1",MK462 | MK472 | MK482,Silber,apple
+desktop,imac-21-2017,"iMac (21,5″, 2017)",2017,A1418,,"iMac18,1",MMQA2 | MHK03,Silber,apple
+desktop,imac-21-4k-2017,"iMac (Retina 4K, 21,5″, 2017)",2017,A1418,,"iMac18,2",MNDY2 | MNE02,Silber,apple
+desktop,imac-27-2017,"iMac (Retina 5K, 27″, 2017)",2017,A1419,,"iMac18,3",MNE92 | MNEA2 | MNED2,Silber,apple
+desktop,imac-pro,iMac Pro (2017),2017,A1862,,"iMacPro1,1",MQ2Y2 | MHLV3,Space Grau,apple
+desktop,imac-21-2019,"iMac (Retina 4K, 21,5″, 2019)",2019,A2116,,"iMac19,2",MRT32 | MRT42 | MHK23,Silber,apple
+desktop,imac-27-2019,"iMac (Retina 5K, 27″, 2019)",2019,A2115,,"iMac19,1",MRQY2 | MRR02 | MRR12,Silber,apple
+desktop,imac-27-2020,"iMac (Retina 5K, 27″, 2020)",2020,A2115,,"iMac20,1 | iMac20,2",MXWT2 | MXWU2 | MXWV2,Silber,apple
+desktop,imac-24-m1-2,"iMac (24″, M1, zwei Anschlüsse)",2021,A2439,,"iMac21,2",MGTF3 | MJV83 | MJV93 | MJVA3,Silber | Rosé | Blau | Grün,apple
+desktop,imac-24-m1-4,"iMac (24″, M1, vier Anschlüsse)",2021,A2438,,"iMac21,1",MGPC3 | MGPD3 | MGPF3 | MGPG3 | MGPH3 | MGPJ3 | MGPK3 | MGPL3 | MGPM3 | MGPN3 | MGPP3 | MGPQ3 | MGPR3 | MGPT3,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb,apple
+desktop,imac-24-m3-2,"iMac (24″, M3, zwei Anschlüsse)",2023,A2874,,"Mac15,4",MQR93 | MQRA3 | MQRC3 | MQRD3,Silber | Rosé | Blau | Grün,apple
+desktop,imac-24-m3-4,"iMac (24″, M3, vier Anschlüsse)",2023,A2873,,"Mac15,5",MQRJ3 | MQRK3 | MQRL3 | MQRM3 | MQRN3 | MQRP3 | MQRQ3 | MQRR3 | MQRT3 | MQRU3 | MQRV3 | MQRW3 | MQRX3 | MQRY3,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb,apple
+desktop,imac-24-m4-2,"iMac (24″, M4, zwei Anschlüsse)",2024,A3247,,"Mac16,2",MWUD3 | MWUE3 | MWUF3 | MWUG3 | MWUH3 | MWUJ3 | MWUK3 | MWUL3 | MWUN3 | MWUP3 | MWUQ3 | MWUR3 | MWUT3,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb,apple
+desktop,imac-24-m4-4,"iMac (24″, M4, vier Anschlüsse)",2024,A3137,,"Mac16,3",MCR24 | MD2P4 | MD2Q4 | MD2T4 | MD2U4 | MD2V4 | MD2W4 | MD2X4 | MD2Y4 | MD3A4 | MD3D4 | MD3E4 | MD3F4 | MD3G4 | MD3H4 | MWUU3 | MWUV3 | MWUW3 | MWUX3 | MWUY3 | MWV03 | MWV13 | MWV33 | MWV43 | MWV53 | MWV63 | MWV73 | MWV83 | MWV93 | MWVA3 | MWVC3 | MWVD3 | MWVE3 | MWVF3 | MWVG3 | MWVH3 | MWVJ3 | MWVK3 | MWVL3 | MWVN3 | MWVP3 | MWVQ3 | MWVR3,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb,apple
+desktop,imac-24-m6-2,"iMac (24″, M6, zwei Anschlüsse)",2026,A3589,,"Mac18,3",MH064 | MH074 | MH084 | MH094 | MH0A4 | MH0D4 | MH0F4 | MH0G4 | MH0J4 | MH0M4 | MH0Q4 | MH0U4 | MH0V4 | MH0W4 | MH0X4 | MH104,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb,apple
+desktop,imac-24-m6-4,"iMac (24″, M6, vier Anschlüsse)",2026,A3590,,"Mac18,4",MH114 | MH154 | MH164 | MH174 | MH184 | MH194 | MH1D4 | MH1F4 | MH1G4 | MH1H4 | MH1J4 | MH1N4 | MH1P4 | MH1Q4 | MH1R4 | MH1W4 | MH1X4 | MH204 | MH214 | MH224 | MH234 | MH244 | MH254 | MH264 | MH274 | MH284 | MH294 | MH2A4 | MH2C4 | MH2D4 | MH2E4 | MH2F4 | MH2G4 | MH2H4 | MH2J4 | MH2K4 | MH2L4 | MH2M4 | MH2N4 | MH2P4 | MH2Q4 | MH2T4 | MH2U4 | MH2V4 | MH2W4 | MH2X4 | MH2Y4,Silber | Rosé | Blau | Grün | Violett | Orange | Gelb,apple
+desktop,mini-g4,Mac mini G4,2005,A1103,,,,Silber,apple
+desktop,mini-2006,Mac mini (2006 oder 2007),2006,A1176,,,,Silber,apple
+desktop,mini-early-2009,Mac mini (Anfang 2009),2009,A1283,,"Macmini3,1",MB464 | MB463,Silber,apple
+desktop,mini-late-2009,Mac mini (Ende 2009),2009,A1283,,"Macmini3,1",MC238 | MC239 | MC408,Silber,apple
+desktop,mini-mid-2010,Mac mini (Mitte 2010),2010,A1347,,"Macmini4,1",MC438 | MC270,Silber,apple
+desktop,mini-mid-2011,Mac mini (Mitte 2011),2011,A1347,,"Macmini5,1 | Macmini5,2",MC815 | MC816 | MC936,Silber,apple
+desktop,mini-late-2012,Mac mini (Ende 2012),2012,A1347,,"Macmini6,1 | Macmini6,2",MD387 | MD388 | MD389,Silber,apple
+desktop,mini-late-2014,Mac mini (Ende 2014),2014,A1347,,"Macmini7,1",MGEM2 | MGEN2 | MGEQ2,Silber,apple
+desktop,mini-2018,Mac mini (2018),2018,A1993,,"Macmini8,1",MRTR2 | MRTT2 | MXNF2 | MXNG2,Space Grau,apple
+desktop,mini-m1,Mac mini (M1),2020,A2348,,"Macmini9,1",MGNR3 | MGNT3,Silber,apple
+desktop,mini-m2,Mac mini (M2),2023,A2686,,"Mac14,3",MMFJ3 | MMFK3,Silber,apple
+desktop,mini-m2-pro,Mac mini (M2 Pro),2023,A2816,,"Mac14,12",MNH73,Silber,apple
+desktop,mini-2024,Mac mini (M4 oder M4 Pro),2024,A3238 | A3239,,"Mac16,10 | Mac16,11",MCX44 | MCYT4 | MDAP4 | MDAQ4 | MDAY4 | MU9D3 | MU9E3,Silber,apple
+desktop,mini-m5-pro,Mac mini (M5 Pro),2026,A3535,,"Mac17,16",MHQN4 | MHQU4,Silber,apple
+desktop,mini-m6,Mac mini (M6),2026,A3534,,"Mac18,5",MHQK4 | MHQL4 | MHQM4 | MHQV4,Silber,apple
+desktop,studio-m1-max,Mac Studio (M1 Max),2022,A2615,,"Mac13,1",MJMV2,Silber,apple
+desktop,studio-m1-ultra,Mac Studio (M1 Ultra),2022,A2615,,"Mac13,2",MJMW3,Silber,apple
+desktop,studio-m2-max,Mac Studio (M2 Max),2023,A2901,,"Mac14,13",MQH73,Silber,apple
+desktop,studio-m2-ultra,Mac Studio (M2 Ultra),2023,A2901,,"Mac14,14",MQH63,Silber,apple
+desktop,studio-m4-max,Mac Studio (M4 Max),2025,A3143,,"Mac16,9",MU963,Silber,apple
+desktop,studio-m3-ultra,Mac Studio (M3 Ultra),2025,A3389,,"Mac15,14",MU973,Silber,apple
+desktop,studio-m5-max,Mac Studio (M5 Max),2026,A3545,,"Mac17,14",MHL64,Silber,apple
+desktop,studio-m5-ultra,Mac Studio (M5 Ultra),2026,A3546,,"Mac17,15",MHL74,Silber,apple
+desktop,powermac-g5,Power Mac G5,2003,A1047 | A1093 | A1117 | A1177,,,,Silber,apple
+desktop,pro-2006,Mac Pro (2006 bis 2008),2006,A1186,,,,Silber,apple
+desktop,pro-early-2009,Mac Pro (Anfang 2009),2009,A1289,,"MacPro4,1",MB871 | MB535,Silber,apple
+desktop,pro-mid-2010,Mac Pro (Mitte 2010),2010,A1289,,"MacPro5,1",MC250 | MC560 | MC561 | MC915,Silber,apple
+desktop,pro-mid-2012,Mac Pro (Mitte 2012),2012,A1289,,"MacPro5,1",MD770 | MD771 | MD772,Silber,apple
+desktop,pro-late-2013,Mac Pro (Ende 2013),2013,A1481,,"MacPro6,1",ME253 | MD878,Schwarz,apple
+desktop,pro-2019,Mac Pro (2019),2019,A1991,,"MacPro7,1",,Silber,apple
+desktop,pro-2019-rack,"Mac Pro (Rack, 2019)",2019,A2304,,"MacPro7,1",,Silber,apple
+desktop,pro-2023,Mac Pro (M2 Ultra),2023,A2786,,"Mac14,8",,Silber,apple
+desktop,pro-2023-rack,"Mac Pro (Rack, M2 Ultra)",2023,A2787,,"Mac14,8",,Silber,apple
+watch,watch-1gen,Apple Watch (1. Generation),2015,A1553 | A1554,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Roségold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Gold (18 Karat) | Roségold (18 Karat),apple
+watch,watch-1,Apple Watch Series 1,2016,A1802 | A1803,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Roségold (Aluminium),apple
+watch,watch-2,Apple Watch Series 2,2016,A1757 | A1758 | A1816 | A1817,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Roségold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Weiß (Keramik),apple
+watch,watch-3,Apple Watch Series 3,2017,A1858 | A1859 | A1860 | A1861 | A1889 | A1890 | A1891 | A1892,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Weiß (Keramik) | Grau (Keramik),apple
+watch,watch-4,Apple Watch Series 4,2018,A1975 | A1976 | A1977 | A1978 | A2007 | A2008,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Gold (Edelstahl),apple
+watch,watch-5,Apple Watch Series 5,2019,A2092 | A2093 | A2094 | A2095 | A2156 | A2157,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Silber (Edelstahl) | Space Schwarz (Edelstahl) | Gold (Edelstahl) | Natur (Titan) | Space Schwarz (Titan) | Weiß (Keramik),apple
+watch,watch-se-1,Apple Watch SE (1. Generation),2020,A2351 | A2352 | A2353 | A2354 | A2355 | A2356,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium),apple
+watch,watch-6,Apple Watch Series 6,2020,A2291 | A2292 | A2293 | A2294 | A2375 | A2376,,,,Space Grau (Aluminium) | Silber (Aluminium) | Gold (Aluminium) | Blau (Aluminium) | (PRODUCT)RED (Aluminium) | Silber (Edelstahl) | Graphit (Edelstahl) | Gold (Edelstahl) | Space Schwarz (Edelstahl) | Natur (Titan) | Space Schwarz (Titan),apple
+watch,watch-7,Apple Watch Series 7,2021,A2473 | A2474 | A2475 | A2476 | A2477 | A2478,,,,Mitternacht (Aluminium) | Polarstern (Aluminium) | Grün (Aluminium) | Blau (Aluminium) | (PRODUCT)RED (Aluminium) | Silber (Edelstahl) | Graphit (Edelstahl) | Gold (Edelstahl) | Space Schwarz (Edelstahl) | Natur (Titan) | Space Schwarz (Titan),apple
+watch,watch-8,Apple Watch Series 8,2022,A2770 | A2771 | A2772 | A2773 | A2774 | A2775 | A2857 | A2858,,,,Mitternacht (Aluminium) | Polarstern (Aluminium) | Silber (Aluminium) | (PRODUCT)RED (Aluminium) | Silber (Edelstahl) | Graphit (Edelstahl) | Gold (Edelstahl) | Space Schwarz (Edelstahl),apple
+watch,watch-se-2,Apple Watch SE (2. Generation),2022,A2722 | A2723 | A2724 | A2725 | A2726 | A2727 | A2855 | A2856,,,,Mitternacht (Aluminium) | Polarstern (Aluminium) | Silber (Aluminium),apple
+watch,watch-ultra-1,Apple Watch Ultra (1. Generation),2022,A2622 | A2684 | A2859,,,,Natur (Titan),apple
+watch,watch-9,Apple Watch Series 9,2023,A2978 | A2980 | A2982 | A2983 | A2984 | A2985,,,,Mitternacht (Aluminium) | Polarstern (Aluminium) | Silber (Aluminium) | Rosé (Aluminium) | (PRODUCT)RED (Aluminium) | Silber (Edelstahl) | Graphit (Edelstahl) | Gold (Edelstahl) | Space Schwarz (Edelstahl),apple
+watch,watch-ultra-2,Apple Watch Ultra 2,2023,A2986 | A2987,,,,Natur (Titan) | Schwarz (Titan),apple
+watch,watch-10,Apple Watch Series 10,2024,A2997 | A2998 | A2999 | A3000 | A3001 | A3002 | A3003 | A3206,,,,Diamantschwarz (Aluminium) | Roségold (Aluminium) | Silber (Aluminium) | Natur (Titan) | Schiefer (Titan) | Gold (Titan) | Silber (Titan),apple
+watch,watch-se-3,Apple Watch SE 3,2025,A3324 | A3325 | A3326 | A3327 | A3328 | A3329 | A3391 | A3392,,,,Mitternacht (Aluminium) | Polarstern (Aluminium),apple
+watch,watch-11,Apple Watch Series 11,2025,A3331 | A3333 | A3335 | A3337 | A3450 | A3451 | A3452 | A3453,,,,Diamantschwarz (Aluminium) | Space Grau (Aluminium) | Roségold (Aluminium) | Silber (Aluminium) | Natur (Titan) | Schiefer (Titan) | Gold (Titan) | Silber (Titan),apple
+watch,watch-ultra-3,Apple Watch Ultra 3,2025,A3281 | A3282,,,,Natur (Titan) | Schwarz (Titan),apple
+watch,watch-12,Apple Watch Series 12,2026,A3581 | A3582 | A3583 | A3584 | A3585 | A3586 | A3587 | A3588,,,,Space Grau (Aluminium) | Lichtgold (Aluminium) | Schwarz (Aluminium) | Dunkelbronze (Aluminium) | Natur (Titan) | Brillantgold (Titan) | Silber (Titan) | Perlweiß (Keramik) | Nachtblau (Keramik),apple
+watch,watch-ultra-4,Apple Watch Ultra 4,2026,A3579 | A3580,,,,Natur (Titan) | Schwarz (Titan),apple
+airpods,airpods-1,AirPods (1. Generation),2016,A1523 | A1722,A1602 | A1938,,,Weiß,apple
+airpods,airpods-2,AirPods (2. Generation),2019,A2031 | A2032,A1602 | A1938,,,Weiß,apple
+airpods,airpods-3,AirPods (3. Generation),2021,A2564 | A2565,A2566 | A2897,,,Weiß,apple
+airpods,airpods-4,AirPods 4,2024,A3050 | A3053 | A3054,A3058,,,Weiß,apple
+airpods,airpods-4-anc,AirPods 4 (ANC),2024,A3055 | A3056 | A3057,A3059,,,Weiß,apple
+airpods,airpods-5,AirPods 5,2026,A3531 | A3532 | A3533,A3530,,,Weiß,apple
+airpods,airpods-5-wireless,AirPods 5 (kabelloses Ladecase),2026,A3439 | A3440 | A3441,A3529,,,Weiß,apple
+airpods,airpods-pro-1,AirPods Pro (1. Generation),2019,A2083 | A2084,A2190,,,Weiß,apple
+airpods,airpods-pro-2-lightning,AirPods Pro 2 (Lightning),2022,A2698 | A2699 | A2931,A2700,,,Weiß,apple
+airpods,airpods-pro-2-usbc,AirPods Pro 2 (USB-C),2023,A3047 | A3048 | A3049,A2968,,,Weiß,apple
+airpods,airpods-pro-3,AirPods Pro 3,2025,A3063 | A3064 | A3065,A3122,,,Weiß,apple
+airpods,airpods-max-1,AirPods Max (Lightning),2020,A2096,,,,Space Grau | Silber | Sky Blau | Pink | Grün,apple
+airpods,airpods-max-usbc,AirPods Max (USB-C),2024,A3184,,,,Mitternacht | Polarstern | Blau | Violett | Orange,apple
+airpods,airpods-max-2,AirPods Max 2,2026,A3454,,,,Mitternacht | Polarstern | Blau | Violett | Orange,apple
+ipod,ipod-1,"iPod (1. Generation, Scroll Wheel)",2001,M8541,,,,Weiß,apple
+ipod,ipod-2,"iPod (2. Generation, Touch Wheel)",2002,A1019,,,,Weiß,apple
+ipod,ipod-3,"iPod (3. Generation, Dock Connector)",2003,A1040,,,,Weiß,apple
+ipod,ipod-4,"iPod (4. Generation, Click Wheel)",2004,A1059,,,,Weiß,apple
+ipod,ipod-photo,iPod photo,2004,A1099,,,,Weiß,apple
+ipod,ipod-color,iPod mit Farbdisplay,2005,A1099,,,,Weiß,apple
+ipod,ipod-u2,iPod U2 Special Edition,2004,A1059 | A1099 | A1136,,,,Schwarz mit rotem Rad,apple
+ipod,ipod-5,"iPod (5. Generation, Video)",2005,A1136 | A1238,,,,Weiß | Schwarz,apple
+ipod,ipod-5-late,"iPod (5. Generation, Ende 2006)",2006,A1136 | A1238,,,,Weiß | Schwarz,apple
+ipod,classic-2007,iPod classic (80 GB),2007,A1238,,,,Silber | Schwarz,apple
+ipod,classic-2007-160,"iPod classic (160 GB, 2007)",2007,A1238,,,,Silber | Schwarz,apple
+ipod,classic-2008,iPod classic (120 GB),2008,A1238,,,,Silber | Schwarz,apple
+ipod,classic-2009,"iPod classic (160 GB, Ende 2009)",2009,A1238,,,,Silber | Schwarz,apple
+ipod,mini-1,iPod mini (1. Generation),2004,A1051,,,,Silber | Gold | Pink | Blau | Grün,apple
+ipod,mini-2,iPod mini (2. Generation),2005,A1051,,,,Silber | Pink | Blau | Grün,apple
+ipod,nano-1,iPod nano (1. Generation),2005,A1137,,,,Weiß | Schwarz,apple
+ipod,nano-2,iPod nano (2. Generation),2006,A1199,,,,Silber | Pink | Grün | Blau | Schwarz | (PRODUCT)RED,apple
+ipod,nano-3,iPod nano (3. Generation),2007,A1236,,,,Silber | Blau | Grün | Schwarz | (PRODUCT)RED | Pink,apple
+ipod,nano-4,iPod nano (4. Generation),2008,A1285,,,,Silber | Schwarz | Violett | Blau | Grün | Gelb | Orange | Pink | (PRODUCT)RED,apple
+ipod,nano-5,iPod nano (5. Generation),2009,A1320,,,,Silber | Schwarz | Violett | Blau | Grün | Gelb | Orange | Pink | (PRODUCT)RED,apple
+ipod,nano-6,iPod nano (6. Generation),2010,A1366,,,,Silber | Graphit | Blau | Grün | Orange | Pink | (PRODUCT)RED,apple
+ipod,nano-7,iPod nano (7. Generation),2012,A1446,,,,Silber | Graphit | Violett | Pink | Gelb | Grün | Blau | (PRODUCT)RED,apple
+ipod,nano-7-2015,"iPod nano (7. Generation, Mitte 2015)",2015,A1446,,,,Space Grau | Silber | Gold | Pink | Blau | (PRODUCT)RED,apple
+ipod,shuffle-1,iPod shuffle (1. Generation),2005,A1112,,,,Weiß,apple
+ipod,shuffle-2,iPod shuffle (2. Generation),2006,A1204,,,,Silber | Pink | Orange | Grün | Blau | Violett | (PRODUCT)RED,apple
+ipod,shuffle-3,iPod shuffle (3. Generation),2009,A1271,,,,Silber | Schwarz,apple
+ipod,shuffle-3-late,"iPod shuffle (3. Generation, Ende 2009)",2009,A1271,,,,Silber | Schwarz | Pink | Blau | Grün | Edelstahl,apple
+ipod,shuffle-4,iPod shuffle (4. Generation),2010,A1373,,,,Silber | Blau | Grün | Orange | Pink,apple
+ipod,shuffle-4-2012,"iPod shuffle (4. Generation, Ende 2012)",2012,A1373,,,,Silber | Graphit | Violett | Pink | Gelb | Grün | Blau | (PRODUCT)RED,apple
+ipod,shuffle-4-2015,"iPod shuffle (4. Generation, Mitte 2015)",2015,A1373,,,,Space Grau | Silber | Gold | Pink | Blau | (PRODUCT)RED,apple
+ipod,touch-1,iPod touch (1. Generation),2007,A1213,,,,Schwarz,apple
+ipod,touch-2,iPod touch (2. Generation),2008,A1288 | A1319,,,,Schwarz,apple
+ipod,touch-3,iPod touch (3. Generation),2009,A1318,,,,Schwarz,apple
+ipod,touch-4,iPod touch (4. Generation),2010,A1367,,,,Schwarz | Weiß,apple
+ipod,touch-5,iPod touch (5. Generation),2012,A1421 | A1509,,,,Graphit | Silber | Pink | Gelb | Blau | (PRODUCT)RED,apple
+ipod,touch-5-16,"iPod touch (5. Generation, 16 GB, Mitte 2013)",2013,A1509,,,,Silber,apple
+ipod,touch-6,iPod touch (6. Generation),2015,A1574,,,,Space Grau | Silber | Gold | Pink | Blau | (PRODUCT)RED,apple
+ipod,touch-7,iPod touch (7. Generation),2019,A2178,,,,Space Grau | Silber | Gold | Pink | Blau | (PRODUCT)RED,apple
+retro,imac-g3-1998,iMac G3 (1998),1998,M4984,,,,Bondi Blue,apple
+retro,imac-g3-early-1999,iMac G3 (Anfang 1999),1999,M4984,,,,Blueberry | Strawberry | Lime | Tangerine | Grape,apple
+retro,imac-g3-late-1999,iMac G3 (Ende 1999),1999,M5521,,,,Blueberry | Strawberry | Lime | Tangerine | Grape | Graphite,apple
+retro,imac-g3-2000,iMac G3 (Sommer 2000),2000,M5521,,,,Indigo | Ruby | Sage | Graphite | Snow,apple
+retro,imac-g3-early-2001,iMac G3 (Anfang 2001),2001,M5521,,,,Indigo | Graphite | Blue Dalmatian | Flower Power,apple
+retro,imac-g3-mid-2001,iMac G3 (Sommer 2001),2001,M5521,,,,Indigo | Graphite | Snow,apple
+retro,emac,eMac (2002 bis 2005),2002,A1002,,,,Weiß,apple
+retro,imac-g4-15,iMac G4 (15″),2002,M6498,,,,Weiß,apple
+retro,imac-g4-17,iMac G4 (17″),2002,M6498,,,,Weiß,apple
+retro,imac-g4-20,iMac G4 (20″),2003,A1065,,,,Weiß,apple
+retro,powermac-g3,Power Mac G3 (blau-weiß),1999,M5183,,,,Blau und Weiß,apple
+retro,powermac-g4,Power Mac G4 (Graphite),1999,M5183,,,,Graphite,apple
+retro,powermac-g4-qs,Power Mac G4 (Quicksilver),2001,M8493,,,,Silber,apple
+retro,powermac-g4-mdd,Power Mac G4 (Mirrored Drive Doors),2002,M8570,,,,Silber,apple
+retro,cube,Power Mac G4 Cube,2000,M7886,,,,Silber,apple
+retro,ibook-clam-1999,"iBook G3 (rund, 1999)",1999,M2453,,,,Blueberry | Tangerine | Graphite,apple
+retro,ibook-clam-2000,"iBook G3 (rund, FireWire, 2000)",2000,M6411,,,,Indigo | Key Lime | Graphite,apple
+retro,ibook-g3-12,"iBook G3 (12″, weiß)",2001,M6497 | A1005,,,,Weiß,apple
+retro,ibook-g3-14,"iBook G3 (14″, weiß)",2002,A1007,,,,Weiß,apple
+retro,ibook-g4-12,iBook G4 (12″),2003,A1054 | A1133,,,,Weiß,apple
+retro,ibook-g4-14,iBook G4 (14″),2003,A1055 | A1134,,,,Weiß,apple
+retro,pb-g3-1998,PowerBook G3 (1998),1998,M4753,,,,Schwarz,apple
+retro,pb-g3-1999,PowerBook G3 (1999),1999,M5343,,,,Schwarz,apple
+retro,pb-g3-2000,"PowerBook G3 (FireWire, 2000)",2000,M7572,,,,Schwarz,apple
+retro,pb-g4-titan,"PowerBook G4 (15″, Titan)",2001,M5884 | M8407 | A1001 | A1025,,,,Titan,apple
+retro,pb-g4-12,PowerBook G4 (12″),2003,A1010 | A1104,,,,Silber,apple
+retro,pb-g4-15,"PowerBook G4 (15″, Aluminium)",2003,A1046 | A1095 | A1106 | A1138,,,,Silber,apple
+retro,pb-g4-17,PowerBook G4 (17″),2003,A1013 | A1052 | A1085 | A1107 | A1139,,,,Silber,apple
+appletv,tv-1,Apple TV (1. Generation),2007,A1218,,,,Silber,apple
+appletv,tv-2,Apple TV (2. Generation),2010,A1378,,,,Schwarz,apple
+appletv,tv-3,Apple TV (3. Generation),2012,A1427 | A1469,,,,Schwarz,apple
+appletv,tv-hd,Apple TV HD,2015,A1625,,,,Schwarz,apple
+appletv,tv-4k-1,Apple TV 4K (1. Generation),2017,A1842,,,,Schwarz,apple
+appletv,tv-4k-2,Apple TV 4K (2. Generation),2021,A2169,,,,Schwarz,apple
+appletv,tv-4k-3-wifi,"Apple TV 4K (3. Generation, Wi-Fi)",2022,A2737,,,,Schwarz,apple
+appletv,tv-4k-3,"Apple TV 4K (3. Generation, Wi-Fi + Ethernet)",2022,A2843,,,,Schwarz,apple
+appletv,tv-4k-4,Apple TV 4K (4. Generation),2026,A3593,,,,Schwarz,apple
+homepod,homepod-1,HomePod (1. Generation),2018,A1639,,,,Weiß | Space Grau,apple
+homepod,homepod-2,HomePod (2. Generation),2023,A2825,,,,Weiß | Mitternacht,apple
+homepod,homepod-mini,HomePod mini,2020,A2374,,,,Weiß | Space Grau | Mitternacht | Gelb | Orange | Blau,apple
+homepod,homepod-mini-2,HomePod mini 2,2026,A3374,,,,Weiß | Mitternacht | Rosa | Grün | Blau,apple
+display,studio-xdr,Studio Display XDR,2026,A3348,,,MFEL4 | MFEN4 | MFEP4 | MFEQ4,Silber,apple
+display,studio-2026,Studio Display (2026),2026,A3350,,,MFEW4 | MFEX4 | MFEY4 | MFF04 | MFF14 | MFF24,Silber,apple
+display,studio-2022,Studio Display (2022),2022,A2525,,,MK0Q3 | MK0U3 | MMYQ3 | MMYV3 | MMYW3 | MMYX3 | MYJF3 | MYJG3 | MYJH3 | MYJJ3 | MYJK3 | MYJL3,Silber,apple
+display,pro-xdr,Pro Display XDR,2019,A1999,,,MWPE2 | MWPF2 | MYLH3 | MYLJ3,Silber,apple
+display,thunderbolt,Thunderbolt Display,2011,A1407,,,,Silber,apple
+display,led-27,LED Cinema Display (27″),2010,A1316,,,,Silber,apple
+display,led-24,LED Cinema Display (24″),2008,A1267,,,,Silber,apple
+display,cinema-20,"Cinema Display (20″, Aluminium)",2004,A1081,,,,Silber,apple
+display,cinema-23,"Cinema HD Display (23″, Aluminium)",2004,A1082,,,,Silber,apple
+display,cinema-30,Cinema HD Display (30″),2004,A1083,,,,Silber,apple
+display,clear-20,"Cinema Display (20″, Kunststoff)",2003,A1038,,,,Durchsichtig,apple
+display,clear-23,"Cinema HD Display (23″, Kunststoff)",2002,M8536,,,,Durchsichtig,apple
+display,clear-22,Cinema Display (22″),1999,M5662 | M8149,,,,Durchsichtig,apple
+display,clear-17,"Studio Display (17″, Flachbildschirm)",2001,M7649,,,,Durchsichtig,apple
+display,clear-15,"Studio Display (15″, Flachbildschirm)",2000,M2454,,,,Durchsichtig,apple
+display,crt-17,"Studio Display (17″, Röhre)",2000,M7768,,,,Durchsichtig,apple
+extras,pencil-1,Apple Pencil (1. Generation),2015,A1603,,,,Weiß,apple
+extras,pencil-2,Apple Pencil (2. Generation),2018,A2051,,,,Weiß,apple
+extras,pencil-usbc,Apple Pencil (USB-C),2023,A3085,,,,Weiß,apple
+extras,pencil-pro,Apple Pencil Pro,2024,A2538,,,,Weiß,apple
+extras,airtag-1,AirTag (1. Generation),2021,A2187,,,,Weiß,apple
+extras,airtag-2,AirTag (2. Generation),2026,A2937,,,,Weiß,apple
+extras,vision-m2,Apple Vision Pro (M2),2024,A2117,,,,Silber,apple
+extras,vision-m5,Apple Vision Pro (M5),2025,A3416,,,,Silber,apple
+extras,mighty,Mighty Mouse (mit Kabel),2005,A1152,,,,Weiß,apple
+extras,mighty-wireless,Mighty Mouse (kabellos),2006,A1197,,,,Weiß,apple
+extras,mouse-1,Magic Mouse (Batterien),2009,A1296,,,,Weiß,apple
+extras,mouse-2,Magic Mouse 2 (Lightning),2015,A1657,,,,Weiß | Schwarz | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,mouse-usbc,Magic Mouse (USB-C),2024,A3204,,,,Weiß | Schwarz | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,trackpad-1,Magic Trackpad (Batterien),2010,A1339,,,,Silber,apple
+extras,trackpad-2,Magic Trackpad 2 (2015),2015,A1535,,,,Weiß | Space Grau,apple
+extras,trackpad-2021,"Magic Trackpad (Lightning, 2021)",2021,A1535,,,,Weiß | Schwarz | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,trackpad-usbc,Magic Trackpad (USB-C),2024,A3120,,,,Weiß | Schwarz | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,kb-white,"Apple Keyboard (weiß, mit Kabel)",2003,A1048,,,,Weiß,apple
+extras,kb-white-bt,Apple Wireless Keyboard (weiß),2003,A1016,,,,Weiß,apple
+extras,kb-alu,"Apple Keyboard (Aluminium, mit Ziffernblock)",2007,A1243,,,,Silber,apple
+extras,kb-alu-small,"Apple Keyboard (Aluminium, kompakt)",2009,A1242,,,,Silber,apple
+extras,kb-bt-3,Apple Wireless Keyboard (2007),2007,A1255,,,,Silber,apple
+extras,kb-bt-2,Apple Wireless Keyboard (2009),2009,A1314,,,,Silber,apple
+extras,mk-2015,Magic Keyboard (2015),2015,A1644,,,,Silber,apple
+extras,mk-num,Magic Keyboard mit Ziffernblock,2017,A1843,,,,Silber | Space Grau,apple
+extras,mk-2021,Magic Keyboard (2021),2021,A2450,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,mk-touch,Magic Keyboard mit Touch ID,2021,A2449,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,mk-touch-num,Magic Keyboard mit Touch ID und Ziffernblock,2021,A2520,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,mk-usbc,Magic Keyboard (USB-C),2024,A3203,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,mk-usbc-touch,Magic Keyboard mit Touch ID (USB-C),2024,A3118,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+extras,mk-usbc-touch-num,Magic Keyboard mit Touch ID und Ziffernblock (USB-C),2024,A3119,,,,Silber | Blau | Grün | Rosé | Gelb | Orange | Violett,apple
+pixel,pixel-1,Pixel (2016),2016,G-2PW4100 | G-2PW4200,,,,Quite Black | Very Silver | Really Blue,google
+pixel,pixel-1-xl,Pixel XL (2016),2016,G-2PW2100 | G-2PW2200,,,,Quite Black | Very Silver | Really Blue,google
+pixel,pixel-2,Pixel 2,2017,G011A,,,,Just Black | Clearly White | Kinda Blue,google
+pixel,pixel-2-xl,Pixel 2 XL,2017,G011C,,,,Just Black | Black & White,google
+pixel,pixel-3,Pixel 3,2018,G013A,,,,Just Black | Clearly White | Not Pink,google
+pixel,pixel-3-xl,Pixel 3 XL,2018,G013C,,,,Just Black | Clearly White | Not Pink,google
+pixel,pixel-3a,Pixel 3a,2019,G020E | G020F | G020G | G020H,,,,Just Black | Clearly White | Purple-ish,google
+pixel,pixel-3a-xl,Pixel 3a XL,2019,G020A | G020B | G020C | G020D,,,,Just Black | Clearly White | Purple-ish,google
+pixel,pixel-4,Pixel 4,2019,G020I | G020M | G020N,,,,Just Black | Clearly White | Oh So Orange,google
+pixel,pixel-4-xl,Pixel 4 XL,2019,G020P,,,,Just Black | Clearly White | Oh So Orange,google
+pixel,pixel-4a,Pixel 4a,2020,G025J | G025M | G025N,,,,Just Black | Barely Blue,google
+pixel,pixel-4a-5g,Pixel 4a (5G),2020,G025E | G025H | G025I | G6QU3,,,,Just Black | Clearly White,google
+pixel,pixel-5,Pixel 5,2020,GD1YQ | GTT9Q | G5NZ6,,,,Just Black | Sorta Sage,google
+pixel,pixel-5a,Pixel 5a,2021,G1F8F | G4S1M,,,,Mostly Black,google
+pixel,pixel-6,Pixel 6,2021,G9S9B | GB7N6 | GR1YH,,,,Stormy Black | Kinda Coral | Sorta Seafoam,google
+pixel,pixel-6-pro,Pixel 6 Pro,2021,G8V0U | GF5KQ | GLU0G,,,,Stormy Black | Cloudy White | Sorta Sunny,google
+pixel,pixel-6a,Pixel 6a,2022,GB62Z | GX7AS | G1AZG | GB17L,,,,Charcoal | Chalk | Sage,google
+pixel,pixel-7,Pixel 7,2022,GVU6C | GQML3 | G03Z5,,,,Obsidian | Snow | Lemongrass,google
+pixel,pixel-7-pro,Pixel 7 Pro,2022,GP4BC | GE2AE | GFE4J,,,,Obsidian | Snow | Hazel,google
+pixel,pixel-7a,Pixel 7a,2023,GWKK3 | GHL1X | G82U8 | G0DZQ,,,,Charcoal | Snow | Sea | Coral,google
+pixel,pixel-fold,Pixel Fold,2023,G9FPL,,,,Obsidian | Porcelain,google
+pixel,pixel-8,Pixel 8,2023,GKWS6 | G9BQD | GZPFO | GPJ41,,,,Obsidian | Hazel | Rose | Mint,google
+pixel,pixel-8-pro,Pixel 8 Pro,2023,G1MNW | GC3VE,,,,Obsidian | Porcelain | Bay | Mint,google
+pixel,pixel-8a,Pixel 8a,2024,GKV4X | G6GPR | G8HHN | G576D,,,,Obsidian | Porcelain | Bay | Aloe,google
+pixel,pixel-9,Pixel 9,2024,G2YBB | GUR25 | G1B60,,,,Obsidian | Porcelain | Wintergreen | Peony,google
+pixel,pixel-9-pro,Pixel 9 Pro,2024,GEC77 | GR83Y | GWVK6,,,,Obsidian | Porcelain | Hazel | Rose Quartz,google
+pixel,pixel-9-pro-xl,Pixel 9 Pro XL,2024,GGX8B | GZC4K | GQ57S,,,,Obsidian | Porcelain | Hazel | Rose Quartz,google
+pixel,pixel-9-pro-fold,Pixel 9 Pro Fold,2024,GGH2X | GC15S,,,,Obsidian | Porcelain,google
+pixel,pixel-9a,Pixel 9a,2025,GXQ96 | GTF7P | G3Y12,,,,Obsidian | Porcelain | Iris | Peony,google
+pixel,pixel-10,Pixel 10,2025,GLBW0 | GK2MP | GL066,,,,Obsidian | Frost | Lemongrass | Indigo,google
+pixel,pixel-10-pro,Pixel 10 Pro,2025,G4QUR | GEHN3 | GN4F5,,,,Obsidian | Porcelain | Moonstone | Jade,google
+pixel,pixel-10-pro-xl,Pixel 10 Pro XL,2025,GUL82 | G45RY | GYPW4,,,,Obsidian | Porcelain | Moonstone | Jade,google
+pixel,pixel-10-pro-fold,Pixel 10 Pro Fold,2025,GU0NP | GM66V,,,,Moonstone | Jade,google
+pixel,pixel-10a,Pixel 10a,2026,GE1GQ | G4H7L | GV0BP,,,,Obsidian | Fog | Lavender | Berry,google
+pixel,pixel-11,Pixel 11,2026,GPQQ7 | GUJ0N,,,,Obsidian | Frost | Pistachio | Hibiscus,google
+pixel,pixel-11-pro,Pixel 11 Pro,2026,G7SWN | GM45K,,,,Obsidian | Fog | Canyon | Olive,google
+pixel,pixel-11-pro-xl,Pixel 11 Pro XL,2026,GBC0H | G4HCD,,,,Obsidian | Fog | Canyon | Olive,google
+pixel,pixel-11-pro-fold,Pixel 11 Pro Fold,2026,GZDQ6,,,,Obsidian | Olive,google

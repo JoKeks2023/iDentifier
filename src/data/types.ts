@@ -23,7 +23,7 @@ export interface Device {
   id: string
   name: string
   year: number
-  /** Modellnummern, wie sie auf dem Gerät oder in den Einstellungen stehen */
+  /** Modellnummern, wie sie auf dem Gerät oder in den Einstellungen stehen, z. B. „A2882“ oder „GUR25“ */
   modelNumbers: string[]
   /** Modell-Identifizierung aus den Systeminformationen, z. B. „Mac16,12“ */
   identifiers?: string[]
@@ -74,4 +74,16 @@ export interface Catalog {
   numberHelp: string
   devices: Device[]
   questions: TraitQuestion[]
+}
+
+/** Eine Marke mit ihren Produktreihen. Gibt es nur eine, beginnen die Fragen sofort. */
+export interface Brand {
+  id: string
+  label: string
+  hint: string
+  /** „439 Apple-Geräte“ */
+  plural: string
+  /** Beispiel für das Suchfeld */
+  numberExample: string
+  catalogs: Catalog[]
 }

@@ -1,4 +1,4 @@
-import { catalogs } from './catalogs'
+import { brandOf, catalogs } from './catalogs'
 import type { Catalog, Device } from './types'
 
 /** Bei jeder Änderung an den Daten anpassen */
@@ -35,13 +35,13 @@ const list = (values: string[] = []) => values.join(' | ')
 export function exportFiles(): Record<string, string> {
   const files: Record<string, string> = {}
   for (const c of catalogs)
-    files[`${c.id}.json`] = document({ series: c.id, label: c.label }, { questions: c.questions.map(exportQuestion), devices: c.devices.map(exportDevice) })
+    files[`${c.id}.json`] = document({ brand: brandOf(c).id, series: c.id, label: c.label }, { questions: c.questions.map(exportQuestion), devices: c.devices.map(exportDevice) })
   files['all.json'] = document({}, {
-    series: catalogs.map((c) => ({ id: c.id, label: c.label, devices: c.devices.length, file: `${c.id}.json` })),
-    devices: catalogs.flatMap((c) => c.devices.map((d) => ({ series: c.id, ...exportDevice(d) }))),
+    series: catalogs.map((c) => ({ id: c.id, brand: brandOf(c).id, label: c.label, devices: c.devices.length, file: `${c.id}.json` })),
+    devices: catalogs.flatMap((c) => c.devices.map((d) => ({ brand: brandOf(c).id, series: c.id, ...exportDevice(d) }))),
   })
   const rows = catalogs.flatMap((c) =>
-    c.devices.map((d) => [c.id, d.id, d.name, d.year, list(d.modelNumbers), list(d.caseNumbers), list(d.identifiers), list(d.partNumbers), list(d.colors.map((x) => x.name))]))
-  files['devices.csv'] = [['series', 'id', 'name', 'year', 'model_numbers', 'case_numbers', 'identifiers', 'part_numbers', 'colors'], ...rows].map((r) => `${r.map(cell).join(',')}\n`).join('')
+    c.devices.map((d) => [c.id, d.id, d.name, d.year, list(d.modelNumbers), list(d.caseNumbers), list(d.identifiers), list(d.partNumbers), list(d.colors.map((x) => x.name)), brandOf(c).id]))
+  files['devices.csv'] = [['series', 'id', 'name', 'year', 'model_numbers', 'case_numbers', 'identifiers', 'part_numbers', 'colors', 'brand'], ...rows].map((r) => `${r.map(cell).join(',')}\n`).join('')
   return files
 }

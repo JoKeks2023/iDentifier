@@ -19,6 +19,11 @@ main { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
 .start .drawing svg:first-child { width: min(74vw, 46dvh, 460px); translate: 8% 0; }
 .start .drawing svg:last-child { width: min(25vw, 15dvh, 150px); translate: -42% 26%; }
 
+.home .drawing { gap: 5vw; }
+.home .drawing svg:first-child, .home .drawing svg:last-child { width: min(30vw, 22dvh, 200px); translate: none; }
+.home .choose { grid-template-columns: 1fr; }
+.home .choose button { min-height: 76px; font-size: 22px; }
+.home .choose small { font-size: 15px; }
 
 .choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .choose button:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -57,6 +62,7 @@ nav button { background: none; padding: 6px 8px; min-height: 44px; }
 .pictures[data-question='top'] svg { width: 118px; }
 .pictures[data-catalog='desktop'] svg, .pictures[data-catalog='appletv'] svg, .pictures[data-catalog='homepod'] svg, .pictures[data-catalog='retro'] svg, .pictures[data-catalog='display'] svg, .pictures[data-catalog='extras'] svg { width: 112px; }
 .pictures[data-question='print'] svg { width: 100%; max-width: 160px; }
+.pictures[data-catalog='pixel'][data-question='front'] svg { width: 58px; }
 .list[data-question='corner'] svg { width: 52px; }
 .list[data-question='ports'] svg { width: 92px; }
 .list[data-question='capacity'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -110,6 +116,8 @@ footer a { color: inherit; }
   .drawing svg[viewBox='-2 -2 154 210'] { width: min(19vw, 270px); }
   .start .drawing svg:first-child { width: min(33vw, 460px); }
   .start .drawing svg:last-child { width: min(11vw, 150px); }
+  .home .drawing { gap: 3vw; }
+  .home .drawing svg:first-child, .home .drawing svg:last-child { width: min(14vw, 220px); }
   .panel { align-self: center; padding: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

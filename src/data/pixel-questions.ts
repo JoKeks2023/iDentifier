@@ -1,0 +1,188 @@
+import type { TraitQuestion } from './types'
+
+export const pixelQuestions: TraitQuestion[] = [
+  {
+    id: 'front',
+    text: 'Wie sieht die Vorderseite aus?',
+    help: 'Achte auf die Frontkamera. Das geht auch, wenn das Handy aus ist.',
+    ease: 1,
+    options: [
+      { value: 'plain', label: 'Rand über dem Display', hint: 'Kein Loch, die Kamera sitzt im Rand' },
+      { value: 'notch', label: 'Tiefe Einkerbung', hint: 'Ragt von oben weit ins Display' },
+      { value: 'hole-left', label: 'Kleines Loch links' },
+      { value: 'hole', label: 'Kleines Loch in der Mitte' },
+      { value: 'fold', label: 'Zum Aufklappen', hint: 'Faltbares Display' },
+    ],
+  },
+  {
+    id: 'camera',
+    text: 'Wie sehen die Kameras hinten aus?',
+    ease: 1,
+    options: [
+      { value: 'single', label: 'Eine Linse oben links' },
+      { value: 'square-single', label: 'Quadrat mit einer Linse' },
+      { value: 'square-dual', label: 'Quadrat mit zwei Linsen' },
+      { value: 'bar-black', label: 'Schwarzer Balken', hint: 'Von Rand zu Rand' },
+      { value: 'bar-metal', label: 'Metallbalken', hint: 'Von Rand zu Rand, nur um die Linsen schwarz' },
+      { value: 'pill', label: 'Ovale Insel', hint: 'Steht vor und reicht nicht bis zum Rand' },
+      { value: 'flush', label: 'Flaches Oval', hint: 'Steht kaum oder gar nicht vor' },
+      { value: 'block', label: 'Ecke mit zwei Reihen', hint: 'Zwei schwarze Streifen übereinander' },
+    ],
+  },
+  {
+    id: 'lenses',
+    text: 'Wie viele Kameralinsen sind hinten?',
+    topic: 'Linsen',
+    help: 'Blitz und winzige Punkte zählen nicht mit.',
+    ease: 0.9,
+    options: [
+      { value: '1', label: 'Eine' },
+      { value: '2', label: 'Zwei' },
+      { value: '3', label: 'Drei' },
+    ],
+  },
+  {
+    id: 'size',
+    text: 'Wie hoch ist das Handy?',
+    help: 'Miss die lange Seite ohne Hülle, bei einem Klapphandy zugeklappt. Zum Vergleich: Eine Bankkarte ist 8,6 cm lang.',
+    ease: 0.65,
+    options: [
+      { value: 's', label: 'Unter 15 cm' },
+      { value: 'm', label: '15 bis 15,5 cm' },
+      { value: 'l', label: '15,5 bis 16 cm' },
+      { value: 'xl', label: 'Über 16 cm' },
+    ],
+  },
+  {
+    id: 'sensor',
+    text: 'Wo ist hinten der runde Fingerabdrucksensor?',
+    topic: 'Fingerabdrucksensor',
+    ease: 0.95,
+    options: [
+      { value: 'glass', label: 'Im glänzenden oberen Teil' },
+      { value: 'below', label: 'Auf der matten Fläche' },
+      { value: 'none', label: 'Hinten ist keiner' },
+    ],
+  },
+  {
+    id: 'jack',
+    text: 'Gibt es einen runden Kopfhöreranschluss?',
+    topic: 'Kopfhöreranschluss',
+    ease: 0.95,
+    options: [
+      { value: 'yes', label: 'Ja' },
+      { value: 'no', label: 'Nein' },
+    ],
+  },
+  {
+    id: 'grille',
+    text: 'Ist vorne unter dem Display ein Lautsprecherschlitz?',
+    topic: 'Schlitz unter dem Display',
+    ease: 0.9,
+    options: [
+      { value: 'yes', label: 'Ja' },
+      { value: 'no', label: 'Nein' },
+    ],
+  },
+  {
+    id: 'opening',
+    text: 'Sitzen alle Linsen in derselben schwarzen Öffnung?',
+    topic: 'Linsen zusammen',
+    ease: 0.9,
+    options: [
+      { value: 'yes', label: 'Ja, alle zusammen' },
+      { value: 'no', label: 'Nein, eine sitzt einzeln daneben' },
+    ],
+  },
+  {
+    id: 'bar',
+    text: 'Woraus ist die Kamerainsel?',
+    topic: 'Kamerainsel',
+    help: 'Schau auf die Fläche rechts neben den Linsen.',
+    ease: 0.85,
+    options: [
+      { value: 'full', label: 'Ganz aus schwarzem Glas' },
+      { value: 'part', label: 'Links schwarzes Glas, rechts Metall' },
+    ],
+  },
+  {
+    id: 'temp',
+    text: 'Ist neben den Linsen außer dem Blitz noch ein runder Sensor?',
+    topic: 'Runder Sensor am Blitz',
+    help: 'Der Temperatursensor sitzt direkt unter dem Blitz und ist fast so groß wie er.',
+    ease: 0.75,
+    options: [
+      { value: 'yes', label: 'Ja' },
+      { value: 'no', label: 'Nein, nur der Blitz' },
+    ],
+  },
+  {
+    id: 'finish',
+    text: 'Wie ist die große Fläche der Rückseite?',
+    topic: 'Rückseite',
+    ease: 0.8,
+    options: [
+      { value: 'glossy', label: 'Glänzend', hint: 'Spiegelt und zeigt Fingerabdrücke' },
+      { value: 'matte', label: 'Matt', hint: 'Samtig und kaum spiegelnd' },
+    ],
+  },
+  {
+    id: 'back',
+    text: 'Woraus ist die große Fläche der Rückseite?',
+    topic: 'Material',
+    help: 'Klopf leicht mit dem Fingernagel darauf.',
+    ease: 0.45,
+    error: 0.1,
+    options: [
+      { value: 'metal', label: 'Metall', hint: 'Wird schnell kühl' },
+      { value: 'glass', label: 'Glas', hint: 'Hart und glatt' },
+      { value: 'plastic', label: 'Kunststoff', hint: 'Klingt dumpf, fühlt sich wärmer an' },
+    ],
+  },
+  {
+    id: 'sim',
+    text: 'Wo ist der SIM-Karten-Einschub?',
+    topic: 'SIM-Einschub',
+    help: 'Erkennbar am winzigen Loch im Rahmen. Blick auf das Display.',
+    ease: 0.8,
+    options: [
+      { value: 'left', label: 'Linke Seite' },
+      { value: 'bottom', label: 'Unten' },
+      { value: 'top', label: 'Oben' },
+      { value: 'none', label: 'Es gibt keinen' },
+    ],
+  },
+  {
+    id: 'curved',
+    text: 'Ist das Display an den langen Seiten gebogen?',
+    topic: 'Gebogenes Display',
+    ease: 0.8,
+    options: [
+      { value: 'yes', label: 'Ja, das Glas läuft um die Kante' },
+      { value: 'no', label: 'Nein, es ist flach' },
+    ],
+  },
+  {
+    id: 'button',
+    text: 'Welche Farbe hat die Einschalttaste?',
+    topic: 'Einschalttaste',
+    help: 'Sie sitzt rechts über der Lautstärke.',
+    ease: 0.9,
+    options: [
+      { value: 'same', label: 'Wie das Gehäuse' },
+      { value: 'mint', label: 'Mintgrün' },
+      { value: 'orange', label: 'Orange' },
+      { value: 'yellow', label: 'Leuchtend gelb' },
+    ],
+  },
+  {
+    id: 'flash',
+    text: 'Wo sitzt der Blitz?',
+    topic: 'Blitz',
+    ease: 0.8,
+    options: [
+      { value: 'inside', label: 'In einem der schwarzen Streifen' },
+      { value: 'beside', label: 'Neben den Streifen' },
+    ],
+  },
+]

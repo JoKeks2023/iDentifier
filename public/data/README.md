@@ -1,6 +1,6 @@
 # Offene Gerätedaten
 
-*English: Open data on 439 Apple devices (model numbers, years, colours, visual traits) as JSON and CSV, MIT licensed. Keys are English, names and texts are German.*
+*English: Open data on 477 devices (439 Apple, 38 Google Pixel) (model numbers, years, colours, visual traits) as JSON and CSV, MIT licensed. Keys are English, names and texts are German.*
 
 Alle Geräte, die iDentifier kennt, zum Weiterverwenden in eigenen Projekten.
 
@@ -8,7 +8,7 @@ Alle Geräte, die iDentifier kennt, zum Weiterverwenden in eigenen Projekten.
 |---|---|
 | [`all.json`](all.json) | alle Geräte in einer Datei |
 | [`devices.csv`](devices.csv) | alle Geräte als Tabelle, ohne äußere Merkmale |
-| `iphone.json`, `ipad.json`, `macbook.json`, `desktop.json`, `watch.json`, `airpods.json`, `ipod.json`, `retro.json`, `appletv.json`, `homepod.json`, `display.json`, `extras.json` | eine Produktreihe mit ihren Fragen und Antworten |
+| `iphone.json`, `ipad.json`, `macbook.json`, `desktop.json`, `watch.json`, `airpods.json`, `ipod.json`, `retro.json`, `appletv.json`, `homepod.json`, `display.json`, `extras.json`, `pixel.json` | eine Produktreihe mit ihren Fragen und Antworten |
 
 Die Dateien lassen sich auch direkt laden, ohne Anmeldung oder Schlüssel:
 
@@ -23,10 +23,10 @@ Diese Adresse zeigt immer den neuesten Stand. Wer einen festen braucht, kopiert 
 
 | Feld | Bedeutung |
 |---|---|
-| `series` | Produktreihe (nur in `all.json` und der CSV) |
+| `brand`, `series` | Marke (`apple`, `google`) und Produktreihe (nur in `all.json` und der CSV) |
 | `id` | feste Kennung, eindeutig innerhalb der Reihe |
 | `name`, `year` | Name und Erscheinungsjahr |
-| `modelNumbers` | Nummern auf dem Gerät, z. B. `A2882`. Mehrere Geräte können sich eine teilen. Leer, wenn keine bekannt ist |
+| `modelNumbers` | Nummern auf dem Gerät, z. B. `A2882` oder `GUR25`. Mehrere Geräte können sich eine teilen. Leer, wenn keine bekannt ist |
 | `caseNumbers` | Nummern des Ladecase (AirPods) |
 | `identifiers` | Modell-Identifizierung, z. B. `Mac16,12` (Macs) |
 | `partNumbers` | Anfang der Teilenummer, z. B. `MC654` (Macs und Displays) |
@@ -42,6 +42,6 @@ Nicht jede Angabe ist einzeln belegt, vor allem bei alten Macs und Zubehör. Far
 
 ## Lizenz
 
-[MIT](https://github.com/JoKeks2023/iDentifier/blob/main/LICENSE): frei nutzbar, auch kommerziell, solange der Lizenzhinweis dabeibleibt. Unabhängiges Projekt, nicht mit Apple Inc. verbunden.
+[MIT](https://github.com/JoKeks2023/iDentifier/blob/main/LICENSE): frei nutzbar, auch kommerziell, solange der Lizenzhinweis dabeibleibt. Unabhängiges Projekt, nicht mit Apple Inc. oder Google LLC verbunden.
 
 Die Dateien werden aus `src/data/` erzeugt (`npm run data`), bitte nicht von Hand ändern.

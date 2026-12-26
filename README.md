@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://jokeks2023.github.io/iDentifier/"><img src="public/og.png" alt="iDentifier – Welches Apple-Gerät ist das?" width="820"></a>
+  <a href="https://jokeks2023.github.io/iDentifier/"><img src="public/og.png" alt="iDentifier – Welches Gerät ist das?" width="820"></a>
 </p>
 
 <p align="center">
@@ -8,10 +8,10 @@
 
 <h3 align="center"><a href="https://jokeks2023.github.io/iDentifier/">→ Jetzt ausprobieren</a></h3>
 
-„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
+„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät oder Google Pixel du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
 
 <p align="center">
-  <img src="docs/start.png" alt="Startseite mit Auswahl der Produktreihe" width="30%">
+  <img src="docs/start.png" alt="Startseite mit Auswahl der Marke" width="30%">
   &nbsp;
   <img src="docs/frage.png" alt="Frage nach der Anordnung der Kameras mit Zeichnungen" width="30%">
   &nbsp;
@@ -34,6 +34,7 @@
 | HomePod, HomePod mini | 4 | 2018 bis 2026 |
 | Studio Display, Cinema Display, Pro Display XDR | 16 | 1999 bis 2026 |
 | Apple Pencil, AirTag, Vision Pro, Maus, Tastatur, Trackpad | 31 | 2003 bis 2026 |
+| **Google Pixel**, alle Handys von Pixel bis Pixel 11 Pro Fold | 38 | 2016 bis 2026 |
 
 - **Kurz:** im Schnitt zwei bis sechs Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
@@ -76,4 +77,4 @@ Code und Daten stehen unter der [MIT-Lizenz](LICENSE): frei nutzbar, auch kommer
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple Inc. oder Google LLC verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google und Pixel sind Marken von Google LLC.</sub>
