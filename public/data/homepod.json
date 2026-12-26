@@ -1,0 +1,21 @@
+{
+  "series": "homepod",
+  "label": "HomePod",
+  "updated": "2026-12-26",
+  "license": "MIT",
+  "source": "https://github.com/JoKeks2023/iDentifier",
+  "questions": [
+    {"id":"body","text":"Wie groß ist er?","options":[{"value":"big","label":"Groß","hint":"Etwa 17 cm hoch, gut 2 kg schwer"},{"value":"mini","label":"Klein","hint":"Etwa 8 cm hoch, wie eine Orange"}]},
+    {"id":"cable","text":"Lässt sich das Stromkabel am Lautsprecher einfach abziehen?","help":"Nicht mit Gewalt ziehen. Beim ersten HomePod sitzt es fest.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"dish","text":"Liegt die Touch-Fläche oben etwas vertieft?","help":"Beim ersten HomePod schließt sie eben ab.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"base","text":"Wie ist das Apple-Logo auf der Unterseite gemacht?","help":"Fahr mit dem Finger über den Gummifuß.","options":[{"value":"printed","label":"Aufgedruckt","hint":"Glatt, nichts zu fühlen"},{"value":"molded","label":"Eingeprägt","hint":"Als Vertiefung im Gummi zu fühlen"}]},
+    {"id":"glow","text":"Leuchtet die Oberseite bei Musik passend zum Albumcover?","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"twotone","text":"Ist der Stoff zweifarbig?","help":"Schau genau hin: Unter dem Netz schimmert dann eine zweite Farbe durch.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]}
+  ],
+  "devices": [
+    {"id":"homepod-1","name":"HomePod (1. Generation)","year":2018,"modelNumbers":["A1639"],"colors":[{"name":"Weiß","hex":"#eceae6","families":["white","silver"]},{"name":"Space Grau","hex":"#4b4c50","families":["gray","black"]}],"traits":{"body":"big","cable":"no","dish":"no","twotone":"no"},"tip":"Den ersten HomePod gab es in Space Grau, den zweiten in Mitternacht. Die Modellnummer steht auf der Unterseite."},
+    {"id":"homepod-2","name":"HomePod (2. Generation)","year":2023,"modelNumbers":["A2825"],"colors":[{"name":"Weiß","hex":"#eceae6","families":["white","silver"]},{"name":"Mitternacht","hex":"#2b2e35","families":["black","blue"]}],"traits":{"body":"big","cable":"yes","dish":"yes","twotone":"no"},"tip":"Den ersten HomePod gab es in Space Grau, den zweiten in Mitternacht. Die Modellnummer steht auf der Unterseite."},
+    {"id":"homepod-mini","name":"HomePod mini","year":2020,"modelNumbers":["A2374"],"colors":[{"name":"Weiß","hex":"#eceae6","families":["white","silver"]},{"name":"Space Grau","hex":"#4b4c50","families":["gray","black"]},{"name":"Mitternacht","hex":"#2b2e35","families":["black","blue"]},{"name":"Gelb","hex":"#f0c33c","families":["yellow"]},{"name":"Orange","hex":"#ea6a3c","families":["orange","red"]},{"name":"Blau","hex":"#2f5d8c","families":["blue"]}],"traits":{"body":"mini","glow":"no","base":"printed","twotone":"no"},"tip":"In Weiß und Mitternacht sehen beide HomePod mini fast gleich aus. Beim neuen ist das Apple-Logo auf der Unterseite eingeprägt, beim alten aufgedruckt."},
+    {"id":"homepod-mini-2","name":"HomePod mini 2","year":2026,"modelNumbers":["A3374"],"colors":[{"name":"Weiß","hex":"#eceae6","families":["white","silver"]},{"name":"Mitternacht","hex":"#2b2e35","families":["black","blue"]},{"name":"Rosa","hex":"#eba9b4","families":["pink"],"traits":{"twotone":"yes"}},{"name":"Grün","hex":"#9dbb8f","families":["green"],"traits":{"twotone":"yes"}},{"name":"Blau","hex":"#7fa6cc","families":["blue"],"traits":{"twotone":"yes"}}],"traits":{"body":"mini","glow":"yes","base":"molded","twotone":"no"},"tip":"In Weiß und Mitternacht sehen beide HomePod mini fast gleich aus. Beim neuen ist das Apple-Logo auf der Unterseite eingeprägt, beim alten aufgedruckt."}
+  ]
+}

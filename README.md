@@ -46,6 +46,14 @@
 
 Es gibt keinen festen Fragebaum. Nach jeder Antwort berechnet die App neu, wie wahrscheinlich jedes Gerät in jeder Farbe ist, und stellt dann die Frage, die am meisten Klarheit bringt. Alles läuft im Browser, es gibt keinen Server und deine Antworten verlassen das Gerät nicht.
 
+## Offene Daten
+
+Alle Geräte mit Modellnummern, Jahren, Farben und äußeren Merkmalen gibt es auch als **[JSON und CSV](public/data/)**, zum Herunterladen oder direkt per Adresse:
+
+```
+https://jokeks2023.github.io/iDentifier/data/all.json
+```
+
 ## Falsch erkannt?
 
 Dann [melde es bitte](https://github.com/JoKeks2023/iDentifier/issues/new?template=falsch-erkannt.yml). Tests mit echten Geräten helfen am meisten.
@@ -56,10 +64,15 @@ Dann [melde es bitte](https://github.com/JoKeks2023/iDentifier/issues/new?templa
 npm install
 npm run dev      # Entwicklung
 npm test         # prüft Daten und Fragelogik
+npm run data     # erzeugt die offenen Daten in public/data/ neu
 npm run build    # fertige Seite in dist/
 ```
 
 Gebaut mit React, TypeScript und Vite. Wie du ein Gerät oder eine ganze Produktreihe ergänzt, steht in [CONTRIBUTING.md](CONTRIBUTING.md), woher die Daten stammen in [docs/daten.md](docs/daten.md).
+
+## Lizenz
+
+Code und Daten stehen unter der [MIT-Lizenz](LICENSE): frei nutzbar, auch kommerziell, solange der Lizenzhinweis dabeibleibt. Die Schrift Hanken Grotesk hat eine eigene Lizenz (SIL Open Font License 1.1).
 
 ---
 

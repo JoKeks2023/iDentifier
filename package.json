@@ -1,13 +1,15 @@
 {
   "name": "identifier",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "data": "vitest run src/data/export.test.ts -u"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^6.0.0",

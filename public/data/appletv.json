@@ -1,0 +1,26 @@
+{
+  "series": "appletv",
+  "label": "Apple TV",
+  "updated": "2026-12-26",
+  "license": "MIT",
+  "source": "https://github.com/JoKeks2023/iDentifier",
+  "questions": [
+    {"id":"box","text":"Wie groß ist die Box?","help":"Miss Breite und Höhe.","options":[{"value":"silver","label":"Groß und silbern","hint":"Fast 20 cm breit, knapp 3 cm hoch"},{"value":"flat","label":"Klein und flach","hint":"10 cm breit, gut 2 cm hoch"},{"value":"tall","label":"Klein und hoch","hint":"10 cm breit, 3,5 cm hoch"},{"value":"small","label":"Noch kleiner","hint":"Gut 9 cm breit, 3 cm hoch"}]},
+    {"id":"ports","text":"Welche Anschlüsse sind hinten?","help":"Der Stromanschluss zählt nicht mit.","options":[{"value":"hdmi","label":"Nur HDMI"},{"value":"eth","label":"HDMI und Netzwerk"},{"value":"usbc","label":"HDMI, Netzwerk und USB-C"},{"value":"optical","label":"HDMI, Netzwerk, Audio, Micro-USB"},{"value":"component","label":"Viele, auch bunte Cinch-Buchsen"}]},
+    {"id":"remote","text":"Welche Fernbedienung gehört dazu?","options":[{"value":"white","label":"Weißer Kunststoff","hint":"Kurz, mit wenigen Tasten"},{"value":"alu","label":"Schmales Aluminium","hint":"Schwarzer Ring, darunter zwei Tasten"},{"value":"glass","label":"Schwarz","hint":"Oben eine Touchfläche aus Glas"},{"value":"pad","label":"Silber mit Ring","hint":"Schwarzes Klickpad, Siri-Taste an der Seite"}]},
+    {"id":"charge","text":"Welchen Ladeanschluss hat die Fernbedienung?","help":"Er ist an der unteren Kante.","options":[{"value":"lightning","label":"Lightning","hint":"Schmal, wie bei älteren iPhones"},{"value":"usbc","label":"USB-C","hint":"Oval"}]},
+    {"id":"logo","text":"Was steht oben auf der Box?","options":[{"value":"tv","label":"Apfel und „tv“"},{"value":"apple","label":"Nur der Apfel"}]},
+    {"id":"light","text":"Wo leuchtet vorne das Lämpchen?","help":"Das siehst du nur, wenn die Box Strom hat.","options":[{"value":"right","label":"Rechts"},{"value":"center","label":"In der Mitte"}]}
+  ],
+  "devices": [
+    {"id":"tv-1","name":"Apple TV (1. Generation)","year":2007,"modelNumbers":["A1218"],"colors":[{"name":"Silber","hex":"#d5d7da","families":["silver","white"]}],"traits":{"box":"silver","logo":"tv","ports":"component","remote":"white"}},
+    {"id":"tv-2","name":"Apple TV (2. Generation)","year":2010,"modelNumbers":["A1378"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"flat","logo":"tv","ports":"optical","remote":"alu"},"tip":"Apple TV 2 und 3 sehen gleich aus. Die Modellnummer steht auf der Unterseite."},
+    {"id":"tv-3","name":"Apple TV (3. Generation)","year":2012,"modelNumbers":["A1427","A1469"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"flat","logo":"tv","ports":"optical","remote":"alu"},"tip":"Apple TV 2 und 3 sehen gleich aus. Die Modellnummer steht auf der Unterseite."},
+    {"id":"tv-hd","name":"Apple TV HD","year":2015,"modelNumbers":["A1625"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"tall","logo":"tv","ports":"usbc","remote":["glass","pad"],"charge":"lightning"}},
+    {"id":"tv-4k-1","name":"Apple TV 4K (1. Generation)","year":2017,"modelNumbers":["A1842"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"tall","logo":"tv","ports":"eth","remote":"glass","charge":"lightning"},"tip":"Die Modellnummer steht auf der Unterseite der Box."},
+    {"id":"tv-4k-2","name":"Apple TV 4K (2. Generation)","year":2021,"modelNumbers":["A2169"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"tall","logo":"tv","ports":"eth","remote":"pad","charge":"lightning"},"tip":"Die Modellnummer steht auf der Unterseite der Box."},
+    {"id":"tv-4k-3-wifi","name":"Apple TV 4K (3. Generation, Wi-Fi)","year":2022,"modelNumbers":["A2737"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"small","logo":"apple","ports":"hdmi","remote":"pad","charge":"usbc","light":"right"}},
+    {"id":"tv-4k-3","name":"Apple TV 4K (3. Generation, Wi-Fi + Ethernet)","year":2022,"modelNumbers":["A2843"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"small","logo":"apple","ports":"eth","remote":"pad","charge":"usbc","light":"right"},"tip":"Die Modellnummer steht auf der Unterseite der Box."},
+    {"id":"tv-4k-4","name":"Apple TV 4K (4. Generation)","year":2026,"modelNumbers":["A3593"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"small","ports":"eth","remote":"pad","charge":"usbc","light":"center"},"tip":"Die Modellnummer steht auf der Unterseite der Box."}
+  ]
+}

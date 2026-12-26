@@ -241,7 +241,8 @@ export function App() {
           </div>
           <NumberForm help="Sie steht auf dem Gerät oder in den Einstellungen und führt am schnellsten zum Ergebnis." onFound={setFound} />
           <footer>
-            Kennt {new Intl.ListFormat('de').format(catalogs.map((c) => `${c.devices.length} ${c.plural ?? `${c.label}s`}`))}. Unabhängiges Projekt, nicht mit Apple verbunden.
+            Kennt {new Intl.ListFormat('de').format(catalogs.map((c) => `${c.devices.length} ${c.plural ?? `${c.label}s`}`))}. Unabhängiges Projekt, nicht mit Apple verbunden.{' '}
+            <a href="https://github.com/JoKeks2023/iDentifier">Code und Daten</a> sind frei nutzbar.
           </footer>
         </section>
       </main>

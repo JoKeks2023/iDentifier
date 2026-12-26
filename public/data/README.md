@@ -1,0 +1,47 @@
+# Offene Gerätedaten
+
+*English: Open data on 439 Apple devices (model numbers, years, colours, visual traits) as JSON and CSV, MIT licensed. Keys are English, names and texts are German.*
+
+Alle Geräte, die iDentifier kennt, zum Weiterverwenden in eigenen Projekten.
+
+| Datei | Inhalt |
+|---|---|
+| [`all.json`](all.json) | alle Geräte in einer Datei |
+| [`devices.csv`](devices.csv) | alle Geräte als Tabelle, ohne äußere Merkmale |
+| `iphone.json`, `ipad.json`, `macbook.json`, `desktop.json`, `watch.json`, `airpods.json`, `ipod.json`, `retro.json`, `appletv.json`, `homepod.json`, `display.json`, `extras.json` | eine Produktreihe mit ihren Fragen und Antworten |
+
+Die Dateien lassen sich auch direkt laden, ohne Anmeldung oder Schlüssel:
+
+```js
+const { devices } = await (await fetch('https://jokeks2023.github.io/iDentifier/data/all.json')).json()
+devices.filter((d) => d.modelNumbers.includes('A2882')) // iPhone 14
+```
+
+Diese Adresse zeigt immer den neuesten Stand. Wer einen festen braucht, kopiert die Datei.
+
+## Felder eines Geräts
+
+| Feld | Bedeutung |
+|---|---|
+| `series` | Produktreihe (nur in `all.json` und der CSV) |
+| `id` | feste Kennung, eindeutig innerhalb der Reihe |
+| `name`, `year` | Name und Erscheinungsjahr |
+| `modelNumbers` | Nummern auf dem Gerät, z. B. `A2882`. Mehrere Geräte können sich eine teilen. Leer, wenn keine bekannt ist |
+| `caseNumbers` | Nummern des Ladecase (AirPods) |
+| `identifiers` | Modell-Identifizierung, z. B. `Mac16,12` (Macs) |
+| `partNumbers` | Anfang der Teilenummer, z. B. `MC654` (Macs und Displays) |
+| `colors` | Farbname, ungefährer Farbton (`hex`), Grundfarben (`families`), `rare` für seltene Ausführungen |
+| `traits` | äußere Merkmale. Was die Werte bedeuten, steht unter `questions` in der Datei der Reihe |
+| `tip` | woran man das Gerät von ähnlichen unterscheidet |
+
+In der CSV trennt ` | ` mehrere Werte in einer Zelle. Fehlt ein Feld oder Merkmal, ist es nicht bekannt oder nicht gesichert. Merkmale an einer Farbe (`colors[].traits`) gelten nur für sie und gehen vor.
+
+## Wie verlässlich ist das?
+
+Nicht jede Angabe ist einzeln belegt, vor allem bei alten Macs und Zubehör. Farbtöne sind Näherungen. Quellen und bekannte Lücken stehen in [docs/daten.md](https://github.com/JoKeks2023/iDentifier/blob/main/docs/daten.md). Fehler gefunden? [Melde ihn gern](https://github.com/JoKeks2023/iDentifier/issues).
+
+## Lizenz
+
+[MIT](https://github.com/JoKeks2023/iDentifier/blob/main/LICENSE): frei nutzbar, auch kommerziell, solange der Lizenzhinweis dabeibleibt. Unabhängiges Projekt, nicht mit Apple Inc. verbunden.
+
+Die Dateien werden aus `src/data/` erzeugt (`npm run data`), bitte nicht von Hand ändern.
