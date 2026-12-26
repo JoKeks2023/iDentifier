@@ -55,8 +55,9 @@ nav button { background: none; padding: 6px 8px; min-height: 44px; }
 .pictures[data-question='crown'] svg { width: 60px; }
 .pictures[data-question='frontCamera'] svg { width: 62px; }
 .pictures[data-question='top'] svg { width: 118px; }
-.pictures[data-catalog='desktop'] svg, .pictures[data-catalog='appletv'] svg, .pictures[data-catalog='homepod'] svg { width: 112px; }
+.pictures[data-catalog='desktop'] svg, .pictures[data-catalog='appletv'] svg, .pictures[data-catalog='homepod'] svg, .pictures[data-catalog='retro'] svg, .pictures[data-catalog='display'] svg, .pictures[data-catalog='extras'] svg { width: 112px; }
 .pictures[data-question='print'] svg { width: 100%; max-width: 160px; }
+.list[data-question='corner'] svg { width: 52px; }
 .list[data-question='ports'] svg { width: 92px; }
 .list[data-question='capacity'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .swatches { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
@@ -82,6 +83,10 @@ dd { margin: 0; }
 .colors { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .colors span { display: inline-flex; align-items: center; gap: 7px; }
 .colors i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(128 128 128 / .55); }
+h2 { font-size: 18px; line-height: 1.3; margin: 0 0 8px; }
+.numbers { margin: 0 0 22px; }
+.numbers div { display: flex; flex-wrap: wrap; gap: 8px; }
+.numbers button { min-height: 44px; font-weight: 640; }
 .tip { margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--fill); }
 .matches { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .matches li { display: flex; gap: 16px; align-items: center; padding: 12px 16px; border-radius: 14px; background: var(--fill); }

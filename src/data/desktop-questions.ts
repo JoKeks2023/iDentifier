@@ -26,11 +26,12 @@ export const desktopQuestions: TraitQuestion[] = [
     id: 'edge',
     text: 'Wie sieht er von der Seite aus?',
     ease: 1,
-    error: 0.06,
+    error: 0.1,
     options: [
       { value: 'flat', label: 'Überall flach', hint: 'Wie ein Tablet auf einem Fuß' },
       { value: 'thin', label: 'Dünner Rand', hint: 'Hinten in der Mitte gewölbt' },
-      { value: 'thick', label: 'Dicker Rand', hint: 'Mit Schlitz für CDs' },
+      { value: 'thick', label: 'Dicker Rand aus Alu', hint: 'Mit Schlitz für CDs' },
+      { value: 'plastic', label: 'Weißer Kunststoff', hint: 'Dick und eckig, auch vorne weiß' },
     ],
   },
   {
@@ -38,7 +39,9 @@ export const desktopQuestions: TraitQuestion[] = [
     text: 'Wie groß ist das Display?',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.8,
+    error: 0.08,
     options: [
+      { value: '17', label: '17 Zoll', hint: 'etwa 43 cm' },
       { value: '20', label: '20 Zoll', hint: 'etwa 51 cm' },
       { value: '21', label: '21,5 Zoll', hint: 'etwa 55 cm' },
       { value: '24', label: '24 Zoll', hint: 'etwa 60 cm' },
@@ -61,7 +64,7 @@ export const desktopQuestions: TraitQuestion[] = [
     topic: 'USB-C hinten',
     help: 'Klein und oval. Anschlüsse vorne oder oben zählen nicht mit.',
     ease: 0.85,
-    error: 0.06,
+    error: 0.1,
     options: [
       { value: '0', label: 'Keiner' },
       { value: '2', label: '2' },
@@ -83,9 +86,11 @@ export const desktopQuestions: TraitQuestion[] = [
     topic: 'Symbol',
     help: 'Er sitzt hinten zwischen Netzwerk und USB und ist etwa 7 mm breit.',
     ease: 0.75,
+    error: 0.08,
     options: [
       { value: 'bolt', label: 'Blitz', hint: 'Thunderbolt' },
       { value: 'display', label: 'Bildschirm', hint: 'Mini DisplayPort' },
+      { value: 'dvi', label: 'Es gibt keinen solchen', hint: 'Sondern einen breiteren mit vielen kleinen Löchern (DVI, Mini-DVI)' },
     ],
   },
   {
@@ -94,6 +99,32 @@ export const desktopQuestions: TraitQuestion[] = [
     topic: 'FireWire',
     help: 'Fast quadratisch, daneben ein Symbol wie ein dreiarmiger Stern.',
     ease: 0.75,
+    options: yesNo,
+  },
+  {
+    id: 'camera',
+    text: 'Ist über dem Display eine Kamera?',
+    topic: 'Kamera',
+    help: 'Ein kleines schwarzes Quadrat im Rahmen.',
+    ease: 0.95,
+    options: yesNo,
+  },
+  {
+    id: 'bays',
+    text: 'Wie viele Laufwerksschächte sind vorne?',
+    topic: 'Schächte',
+    ease: 0.95,
+    options: [
+      { value: '1', label: 'Einer' },
+      { value: '2', label: 'Zwei übereinander' },
+    ],
+  },
+  {
+    id: 'frontPorts',
+    text: 'Sehen die zwei FireWire-Anschlüsse vorne gleich aus?',
+    topic: 'FireWire vorne',
+    help: 'Sie sitzen neben den USB-Anschlüssen.',
+    ease: 0.85,
     options: yesNo,
   },
   {

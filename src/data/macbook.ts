@@ -22,7 +22,7 @@ const twelve4 = [c('Roségold', '#e6c4bb', 'pink', 'gold'), ...twelve3]
 /** Alles vor USB-C (bis 2015, Air bis 2017) */
 const classic: Traits = { top: 'none', usbc: '0', touchbar: 'no', esc: 'key', touchid: 'no', arrows: 'half', globe: 'no', keys: 'black', button: 'no', click: 'yes' }
 const whiteBook: Traits = { ...classic, name: 'macbook', size: '13', power: 'magsafe1', drive: 'yes', hdmi: 'no', sd: 'no', video: 'display', bezel: 'white', keys: 'white' }
-const preUnibody: Traits = { ...classic, name: 'pro', power: 'magsafe1', drive: 'yes', hdmi: 'no', sd: 'no', bezel: 'silver', keys: 'silver', button: 'yes' }
+const preUnibody: Traits = { ...classic, name: 'pro', power: 'magsafe1', drive: 'yes', hdmi: 'no', sd: 'no', bezel: 'silver', keys: 'silver', button: 'yes', video: 'dvi' }
 /** Aluminium-Pro mit Laufwerk; 15 und 17 Zoll gab es auch mit mattem Display und silbernem Rand */
 const unibody: Traits = { ...classic, name: 'pro', power: 'magsafe1', drive: 'yes', hdmi: 'no', sd: 'yes', bezel: ['black', 'silver'] }
 const oldAir: Traits = { ...classic, name: 'air', drive: 'no', hdmi: 'no', bezel: 'silver', sd: 'yes', size: '13' }
@@ -46,8 +46,11 @@ const d = (id: string, name: string, year: number, modelNumbers: string[], color
 
 export const macbooks: Device[] = [
   // MacBook
-  d('mb-13-early-2009', 'MacBook (13″, Anfang 2009)', 2009, ['A1181'], white, { ...whiteBook, button: 'yes' }),
-  d('mb-13-mid-2009', 'MacBook (13″, Mitte 2009)', 2009, ['A1181'], white, { ...whiteBook, button: 'yes' }),
+  // Beim schwarzen MacBook sind auch Rand und Tasten schwarz
+  { ...d('mb-13-2006', 'MacBook (13″, 2006 bis 2008)', 2006, ['A1181'], [...white, { ...c('Schwarz', '#2f2f31', 'black'), traits: { bezel: 'black', keys: 'black' } }], { ...whiteBook, button: 'yes', video: 'dvi' }), identifiers: ['MacBook1,1', 'MacBook2,1', 'MacBook3,1', 'MacBook4,1'] },
+  { ...d('mb-13-late-2008', 'MacBook (13″, Aluminium, Ende 2008)', 2008, ['A1278'], aluminium, { ...unibody, name: 'macbook', size: '13', sd: 'no', video: 'display', bezel: 'black' }), identifiers: ['MacBook5,1'] },
+  d('mb-13-early-2009', 'MacBook (13″, Anfang 2009)', 2009, ['A1181'], white, { ...whiteBook, button: 'yes', video: 'dvi' }),
+  d('mb-13-mid-2009', 'MacBook (13″, Mitte 2009)', 2009, ['A1181'], white, { ...whiteBook, button: 'yes', video: 'dvi' }),
   d('mb-13-late-2009', 'MacBook (13″, Ende 2009)', 2009, ['A1342'], white, whiteBook),
   d('mb-13-mid-2010', 'MacBook (13″, Mitte 2010)', 2010, ['A1342'], white, whiteBook),
   d('mb-12-2015', 'MacBook (Retina, 12″, Anfang 2015)', 2015, ['A1534'], twelve3, { ...twelve, ctrl: 'no' }),
@@ -56,6 +59,8 @@ export const macbooks: Device[] = [
   d('neo-13', 'MacBook Neo (13″, A18 Pro)', 2026, ['A3404'], [c('Silber', '#e2e3e4', 'silver', 'white'), c('Rosa', '#efd1ce', 'pink'), c('Zitrus', '#dfe07a', 'yellow', 'green'), c('Indigo', '#4b5878', 'blue', 'purple')], { ...usbc, size: '13', usbc: '2', touchid: ['yes', 'no'], arrows: 'half', globe: 'yes', keys: ['tint', 'white'], click: 'yes', bezel: 'black', ctrl: 'yes' }, 'Das Neo hat kein MagSafe, keine Notch und helle, zum Gehäuse passende Tasten.'),
 
   // MacBook Air
+  { ...d('air-13-early-2008', 'MacBook Air (Anfang 2008)', 2008, ['A1237'], aluminium, { ...oldAir, power: 'magsafe1', video: 'dvi', sd: 'no', button: 'yes' }), identifiers: ['MacBookAir1,1'] },
+  { ...d('air-13-late-2008', 'MacBook Air (Ende 2008)', 2008, ['A1304'], aluminium, { ...oldAir, power: 'magsafe1', video: 'display', sd: 'no', button: 'yes' }), identifiers: ['MacBookAir2,1'] },
   d('air-13-mid-2009', 'MacBook Air (Mitte 2009)', 2009, ['A1304'], aluminium, { ...oldAir, power: 'magsafe1', video: 'display', sd: 'no', button: 'yes' }),
   d('air-11-late-2010', 'MacBook Air (11″, Ende 2010)', 2010, ['A1370'], aluminium, { ...oldAir, size: '11', sd: 'no', power: 'magsafe1', video: 'display' }),
   d('air-13-late-2010', 'MacBook Air (13″, Ende 2010)', 2010, ['A1369'], aluminium, { ...oldAir, power: 'magsafe1', video: 'display' }),
@@ -88,6 +93,10 @@ export const macbooks: Device[] = [
   d('air-15-m5', 'MacBook Air (15″, M5)', 2026, ['A3448'], airM4, { ...airNotch, size: '15' }),
 
   // MacBook Pro mit Laufwerk
+  { ...d('pro-15-2006', 'MacBook Pro (15″, 2006)', 2006, ['A1150', 'A1211'], aluminium, { ...preUnibody, size: '15' }), identifiers: ['MacBookPro1,1', 'MacBookPro2,2'] },
+  { ...d('pro-17-2006', 'MacBook Pro (17″, 2006)', 2006, ['A1151', 'A1212'], aluminium, { ...preUnibody, size: '17' }), identifiers: ['MacBookPro1,2', 'MacBookPro2,1'] },
+  { ...d('pro-15-mid-2007', 'MacBook Pro (15″, Mitte 2007)', 2007, ['A1226'], aluminium, { ...preUnibody, size: '15' }), identifiers: ['MacBookPro3,1'] },
+  { ...d('pro-17-mid-2007', 'MacBook Pro (17″, Mitte 2007)', 2007, ['A1229'], aluminium, { ...preUnibody, size: '17' }), identifiers: ['MacBookPro3,1'] },
   d('pro-15-early-2008', 'MacBook Pro (15″, Anfang 2008)', 2008, ['A1260'], aluminium, { ...preUnibody, size: '15' }),
   d('pro-17-early-2008', 'MacBook Pro (17″, Anfang 2008)', 2008, ['A1261'], aluminium, { ...preUnibody, size: '17' }),
   d('pro-15-late-2008', 'MacBook Pro (15″, Ende 2008)', 2008, ['A1286'], aluminium, { ...unibody, size: '15', sd: 'no', video: 'display', bezel: 'black' }),

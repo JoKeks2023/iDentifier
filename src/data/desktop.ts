@@ -13,6 +13,8 @@ const four = [silver[0], c('Rosé', '#d8596a', 'pink', 'red'), c('Blau', '#33658
 const seven = [...four, c('Violett', '#6a66a8', 'purple', 'blue'), c('Orange', '#e8703a', 'orange'), c('Gelb', '#f0b43c', 'yellow', 'orange')]
 
 // Merkmale, die sich ganze Baureihen teilen
+const plastic: Traits = { form: 'imac', edge: 'plastic', usbc: '0', video: 'dvi', firewire: 'yes', retina: 'no', mouse: 'battery', camera: 'yes' }
+const aluOld: Traits = { form: 'imac', edge: 'thick', usbc: '0', video: 'dvi', firewire: 'yes', retina: 'no', mouse: 'battery' }
 const flat: Traits = { form: 'imac', edge: 'flat', size: '24', retina: 'yes' }
 const thin: Traits = { form: 'imac', edge: 'thin', usbc: '0', video: 'bolt', firewire: 'no', retina: 'no', mouse: 'battery' }
 const retina: Traits = { ...thin, retina: 'yes' }
@@ -24,7 +26,9 @@ const mini2009: Traits = { ...miniOld, width: '16', drive: 'yes', video: 'displa
 const miniSmall: Traits = { ...mini, width: '13', usbc: '3' }
 const studioMax: Traits = { form: 'studio', usbc: '4', weight: 'light' }
 const studioUltra: Traits = { form: 'studio', usbc: '4', weight: 'heavy' }
-const tower: Traits = { form: 'tower', usbc: '0' }
+const tower: Traits = { form: 'tower', usbc: '0', bays: '2', frontPorts: 'yes' }
+
+const white = [c('Weiß', '#f4f5f6', 'white')]
 
 const TIP = 'Diese Jahrgänge sind von außen baugleich. Sicher unterscheiden lassen sie sich über „Über diesen Mac“, die Seriennummer oder die Nummer auf der Unterseite.'
 
@@ -34,6 +38,15 @@ const d = (id: string, name: string, year: number, modelNumbers: string[], color
 
 export const desktops: Device[] = [
   // iMac
+  d('imac-g5-17', 'iMac G5 (17″)', 2004, ['A1058'], white, { ...plastic, camera: 'no', size: '17' }),
+  d('imac-g5-20', 'iMac G5 (20″)', 2004, ['A1076'], white, { ...plastic, camera: 'no', size: '20' }),
+  d('imac-g5-isight-17', 'iMac G5 (17″, iSight)', 2005, ['A1144'], white, { ...plastic, size: '17' }),
+  d('imac-g5-isight-20', 'iMac G5 (20″, iSight)', 2005, ['A1145'], white, { ...plastic, size: '20' }),
+  d('imac-17-2006', 'iMac (17″, 2006)', 2006, ['A1173', 'A1195', 'A1208'], white, { ...plastic, size: '17' }),
+  d('imac-20-2006', 'iMac (20″, 2006)', 2006, ['A1174', 'A1207'], white, { ...plastic, size: '20' }),
+  d('imac-24-2006', 'iMac (24″, 2006)', 2006, ['A1200'], white, { ...plastic, size: '24' }),
+  d('imac-20-2007', 'iMac (20″, 2007 oder 2008)', 2007, ['A1224'], silver, { ...aluOld, size: '20' }),
+  d('imac-24-2007', 'iMac (24″, 2007 oder 2008)', 2007, ['A1225'], silver, { ...aluOld, size: '24' }),
   d('imac-20-early-2009', 'iMac (20″, Anfang 2009)', 2009, ['A1224'], silver, { ...thick, size: '20' }),
   d('imac-24-early-2009', 'iMac (24″, Anfang 2009)', 2009, ['A1225'], silver, { ...thick, size: '24' }),
   d('imac-21-late-2009', 'iMac (21,5″, Ende 2009)', 2009, ['A1311'], silver, { ...thick, size: '21' }),
@@ -69,6 +82,8 @@ export const desktops: Device[] = [
   d('imac-24-m6-4', 'iMac (24″, M6, vier Anschlüsse)', 2026, ['A3590'], seven, { ...flat, usbc: '4', mouse: 'usbc' }),
 
   // Mac mini
+  d('mini-g4', 'Mac mini G4', 2005, ['A1103'], silver, { ...mini2009, video: 'dvi' }),
+  d('mini-2006', 'Mac mini (2006 oder 2007)', 2006, ['A1176'], silver, { ...mini2009, video: 'dvi' }),
   d('mini-early-2009', 'Mac mini (Anfang 2009)', 2009, ['A1283'], silver, mini2009),
   d('mini-late-2009', 'Mac mini (Ende 2009)', 2009, ['A1283'], silver, mini2009),
   d('mini-mid-2010', 'Mac mini (Mitte 2010)', 2010, ['A1347'], silver, { ...miniOld, drive: 'yes', video: 'display' }),
@@ -93,7 +108,9 @@ export const desktops: Device[] = [
   d('studio-m5-max', 'Mac Studio (M5 Max)', 2026, ['A3545'], silver, studioMax),
   d('studio-m5-ultra', 'Mac Studio (M5 Ultra)', 2026, ['A3546'], silver, studioUltra),
 
-  // Mac Pro
+  // Power Mac und Mac Pro
+  d('powermac-g5', 'Power Mac G5', 2003, ['A1047', 'A1093', 'A1117', 'A1177'], silver, { form: 'tower', usbc: '0', bays: '1' }),
+  d('pro-2006', 'Mac Pro (2006 bis 2008)', 2006, ['A1186'], silver, { ...tower, frontPorts: 'no' }),
   d('pro-early-2009', 'Mac Pro (Anfang 2009)', 2009, ['A1289'], silver, tower),
   d('pro-mid-2010', 'Mac Pro (Mitte 2010)', 2010, ['A1289'], silver, tower),
   d('pro-mid-2012', 'Mac Pro (Mitte 2012)', 2012, ['A1289'], silver, tower),

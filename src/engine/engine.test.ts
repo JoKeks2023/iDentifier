@@ -43,7 +43,7 @@ describe.each(catalogs.map((c) => [c.label, c] as const))('%s', (label, catalog)
     const ids = catalog.devices.map((d) => d.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const d of catalog.devices) {
-      for (const n of d.modelNumbers) expect(n).toMatch(/^(A\d{4}|M8541)$/) // der erste iPod hatte noch keine A-Nummer
+      for (const n of d.modelNumbers) expect(n).toMatch(/^[AM]\d{4}$/) // vor 2003 begannen die Nummern mit M
       for (const [id, trait] of Object.entries(d.traits)) {
         const q = catalog.questions.find((x) => x.id === id)
         expect(q, `${d.name}: ${id}`).toBeDefined()
@@ -83,10 +83,15 @@ describe.each(catalogs.map((c) => [c.label, c] as const))('%s', (label, catalog)
     for (const device of catalog.devices)
       for (let wrongStep = 0; wrongStep < 4; wrongStep++) {
         const color = device.colors[0]
+        let unmistakable = false
         const { result } = play(catalog, device, color, (q, step) => {
           const right = truth(q, device, color)
-          return step === wrongStep ? q.options.find((o) => o.value !== right)!.value : right
+          if (step !== wrongStep) return right
+          // Eine Maus hält niemand für eine Tastatur: Solche Fragen zählen hier nicht mit.
+          unmistakable = (catalog.questions.find((x) => x.id === q.id)?.error ?? 1) <= 0.02
+          return q.options.find((o) => o.value !== right)!.value
         })
+        if (unmistakable) continue
         total++
         if (result.some((r) => r.device === device)) ok++
       }

@@ -20,7 +20,7 @@ interface Match {
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 const isDark = (hex: string) => colorDistance(hex, '#000000') < colorDistance(hex, '#ffffff')
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
-const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print']
+const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText']
 
 /** Bühne in einer Farbe, vor der sich das Gerät in seiner eigenen Farbe noch abhebt. */
 function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
@@ -117,9 +117,24 @@ function DeviceFacts({ device, color }: Match) {
 }
 
 function leadText(device: Device, byNumber: boolean) {
-  const { isPlural, article = 'ein' } = catalogOf(device)
+  const { isPlural, article: usual = 'ein' } = catalogOf(device)
+  const article = device.article ?? usual
   if (isPlural) return byNumber ? 'Laut Nummer sind es' : 'Das sind sehr wahrscheinlich'
   return `${byNumber ? 'Laut Nummer ist es' : 'Das ist sehr wahrscheinlich'} ${article}`
+}
+
+/** Unterscheidet baugleiche Geräte über die Nummer, die auf ihnen steht. */
+function NumberChoice({ matches, onFound }: { matches: Match[]; onFound: (d: Device[]) => void }) {
+  const devices = matches.map((m) => m.device)
+  const numbers = [...new Set(devices.flatMap((d) => d.modelNumbers))].sort()
+  const owners = (n: string) => devices.filter((d) => d.modelNumbers.includes(n))
+  if (!numbers.some((n) => owners(n).length < devices.length)) return null
+  return (
+    <div className="numbers">
+      <h2>Welche Nummer steht auf dem Gerät?</h2>
+      <div>{numbers.map((n) => <button key={n} onClick={() => onFound(owners(n))}>{n}</button>)}</div>
+    </div>
+  )
 }
 
 function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; byNumber: boolean; help: string; onFound: (d: Device[]) => void }) {
@@ -150,6 +165,7 @@ function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; by
     <>
       <h1 ref={heading} tabIndex={-1}>Es ist eins von diesen {matches.length}</h1>
       <p className="help">{byNumber ? 'Diese Nummer gilt für mehrere Modelle.' : 'Von außen sehen sie fast gleich aus.'}</p>
+      {!byNumber && <NumberChoice matches={matches} onFound={onFound} />}
       <ul className="matches">
         {sorted.map(({ device, color }) => (
           <li key={device.id}>
@@ -167,20 +183,48 @@ function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; by
   )
 }
 
+/** Was gerade zu sehen ist. Liegt im Browserverlauf, damit „Zurück“ eine Frage zurückgeht und Neuladen nichts verliert. */
+interface View {
+  catalogId?: string
+  steps: Step[]
+  /** Über die Nummer gefunden: „Reihe/Gerät“ */
+  found?: string[]
+}
+const START: View = { steps: [] }
+const keyOf = (device: Device) => `${catalogOf(device).id}/${device.id}`
+const deviceOf = (key: string) => catalogs.flatMap((c) => c.devices).find((d) => keyOf(d) === key)
+const saved = () => window.history.state as { view: View; depth: number } | null
+
+function useView() {
+  const [view, setView] = useState<View>(() => saved()?.view ?? START)
+  useEffect(() => {
+    const onPop = () => setView(saved()?.view ?? START)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+  const go = (next: View) => {
+    window.history.pushState({ view: next, depth: (saved()?.depth ?? 0) + 1 }, '')
+    setView(next)
+  }
+  const back = () => (saved()?.depth ? window.history.back() : setView(START))
+  return { view, go, back }
+}
+
 export function App() {
-  const [catalog, setCatalog] = useState<Catalog | null>(null)
-  const [steps, setSteps] = useState<Step[]>([])
-  const [found, setFound] = useState<Device[] | null>(null)
+  const { view, go, back } = useView()
+  const { steps } = view
+  const catalog = catalogs.find((c) => c.id === view.catalogId) ?? null
+  const found = useMemo(() => {
+    const devices = view.found?.map(deviceOf).filter((d) => d !== undefined)
+    return devices?.length ? devices : null
+  }, [view])
+  const setFound = (devices: Device[]) => go({ ...view, found: devices.map(keyOf) })
+  const setSteps = (next: Step[]) => go({ ...view, steps: next })
+  const reset = () => go(START)
 
   const question = useMemo(() => catalog && nextQuestion(catalog, steps), [catalog, steps])
   const candidates = useMemo(() => (catalog ? getResult(catalog, steps) : []), [catalog, steps])
   const matches = useMemo<Match[] | null>(() => (found ? found.map((device) => ({ device })) : question ? null : candidates), [found, question, candidates])
-  const reset = () => { setCatalog(null); setSteps([]); setFound(null) }
-  const back = () => {
-    if (found) setFound(null)
-    else if (steps.length) setSteps(steps.slice(0, -1))
-    else setCatalog(null)
-  }
 
   if (!catalog && !found)
     return (
@@ -193,7 +237,7 @@ export function App() {
           <h1>Welches Apple-Gerät ist das?</h1>
           <p className="help">Beantworte ein paar Fragen zu Aussehen und Farbe. Das Gerät muss dafür nicht eingeschaltet sein. Was hast du vor dir?</p>
           <div className="choose">
-            {catalogs.map((c) => <button key={c.id} className="primary" onClick={() => setCatalog(c)}>{c.label}{c.hint && <small>{c.hint}</small>}</button>)}
+            {catalogs.map((c) => <button key={c.id} className="primary" onClick={() => go({ catalogId: c.id, steps: [] })}>{c.label}{c.hint && <small>{c.hint}</small>}</button>)}
           </div>
           <NumberForm help="Sie steht auf dem Gerät oder in den Einstellungen und führt am schnellsten zum Ergebnis." onFound={setFound} />
           <footer>

@@ -152,6 +152,8 @@ export const ipadQuestions: TraitQuestion[] = [
     ease: 0.9,
     options: [
       { value: 'pro', label: '„iPad Pro“' },
+      { value: 'air', label: '„iPad Air“' },
+      { value: 'mini', label: '„iPad mini“' },
       { value: 'ipad', label: 'Nur „iPad“' },
       { value: 'none', label: 'Kein Schriftzug' },
     ],

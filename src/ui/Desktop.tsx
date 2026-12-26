@@ -8,11 +8,12 @@ const DARK = '#17181b'
 const range = (n: number) => Array.from({ length: n }, (_, i) => i)
 const Unknown = ({ x, y }: { x: number; y: number }) => <text x={x} y={y} textAnchor="middle" fontSize="34" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>
 
-const IMAC_SCALE: Record<string, number> = { '20': 0.84, '21': 0.87, '24': 0.92, '27': 1 }
+const IMAC_SCALE: Record<string, number> = { '17': 0.76, '20': 0.84, '21': 0.87, '24': 0.92, '27': 1 }
 
 function IMac({ trait, hex }: { trait: Trait; hex: string }) {
   const edge = trait('edge')
   const flat = edge === 'flat'
+  const plastic = edge === 'plastic'
   // Farbige iMacs sind vorne heller als hinten
   const chin = flat ? `color-mix(in oklab, ${hex} 55%, #fff)` : hex
   const scale = IMAC_SCALE[trait('size') ?? '24']
@@ -21,7 +22,8 @@ function IMac({ trait, hex }: { trait: Trait; hex: string }) {
       {flat ? <path d="M78 116h44v31H78z" fill={chin} {...LINE} /> : <path d="M80 116h40l6 28H74z" fill={hex} {...LINE} />}
       <rect x={flat ? 70 : 62} y="145" width={flat ? 60 : 76} height="5" rx="2" fill={flat ? chin : hex} {...LINE} />
       <rect x="12" y="6" width="176" height="114" rx={flat ? 6 : 5} fill={chin} {...LINE} />
-      <path d={`M13 ${flat ? 98 : 96}V12q0-5 5-5h164q5 0 5 5v${flat ? 86 : 84}z`} fill={flat ? '#fafafa' : DARK} />
+      {!plastic && <path d={`M13 ${flat ? 98 : 96}V12q0-5 5-5h164q5 0 5 5v${flat ? 86 : 84}z`} fill={flat ? '#fafafa' : DARK} />}
+      {trait('camera') === 'yes' && <rect x="97" y="7.5" width="6" height="4" fill={DARK} />}
       <rect x="19" y="13" width="162" height={flat ? 80 : 78} fill="#cfe3ff" />
       <path d={`M19 66q60-34 162 6v${flat ? 21 : 19}H19z`} fill="#8fb4ee" />
       {edge === undefined && <Unknown x={100} y={62} />}
@@ -57,12 +59,12 @@ const Studio = ({ hex }: { hex: string }) => (
   </g>
 )
 
-const Tower = ({ hex }: { hex: string }) => (
+const Tower = ({ hex, bays }: { hex: string; bays?: string }) => (
   <g>
     <path d="M58 24V9h84v15M58 136v13h84v-13" fill="none" stroke="#000" strokeOpacity=".35" strokeWidth="7" strokeLinejoin="round" />
     <path d="M58 24V9h84v15M58 136v13h84v-13" fill="none" stroke={hex} strokeWidth="4.5" strokeLinejoin="round" />
     <rect x="56" y="21" width="88" height="116" fill={hex} {...LINE} />
-    {[30, 40].map((y) => <rect key={y} x="68" y={y} width="64" height="5" rx="1" fill="none" stroke="#000" strokeOpacity=".4" />)}
+    {(bays === '1' ? [30] : [30, 40]).map((y) => <rect key={y} x="68" y={y} width="64" height="5" rx="1" fill="none" stroke="#000" strokeOpacity=".4" />)}
     {range(19).map((r) => <path key={r} d={`M66 ${54 + r * 4.2}h69`} stroke="#000" strokeOpacity=".5" strokeWidth="1.8" strokeDasharray="0 4" strokeLinecap="round" />)}
   </g>
 )
@@ -116,7 +118,7 @@ export function Desktop({ trait, hex = '#ffffff' }: { trait: Trait; hex?: string
     imac: () => <IMac trait={trait} hex={hex} />,
     mini: () => <Mini trait={trait} hex={hex} />,
     studio: () => <Studio hex={hex} />,
-    tower: () => <Tower hex={hex} />,
+    tower: () => <Tower hex={hex} bays={trait('bays')} />,
     lattice: () => <Lattice hex={hex} />,
     rack: () => <Rack hex={hex} />,
     cylinder: () => <Cylinder hex={hex} />,
@@ -138,6 +140,7 @@ export function DesktopOptionArt({ question, value }: { question: string; value:
         <path d="M74 146h62" strokeWidth="7" strokeLinecap="round" />
         {value === 'flat' && <rect x="94" y="8" width="8" height="116" rx="3" />}
         {value === 'thin' && <path d="M95 8h3q30 28 30 58t-30 58h-3z" />}
+        {value === 'plastic' && <><path d="M86 8h26v116H86z" fill="#fbfbfa" /><path d="M105 26v44" stroke="#17181b" strokeWidth="4" strokeLinecap="round" /></>}
         {value === 'thick' && <><path d="M88 8h22q16 28 16 58t-16 58H88z" /><path d="M99 34v52" stroke="#17181b" strokeWidth="4" strokeLinecap="round" /></>}
       </svg>
     )

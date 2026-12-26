@@ -37,6 +37,8 @@ export interface Device {
    * Fehlt ein Merkmal, ist es nicht gesichert und zählt weder dafür noch dagegen.
    */
   traits: Record<string, string | string[]>
+  /** Eigener Artikel, falls er vom Rest der Reihe abweicht („eine Magic Mouse“) */
+  article?: string
   /** Woran man das Gerät von sehr ähnlichen Modellen unterscheidet */
   tip?: string
 }

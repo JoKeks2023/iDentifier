@@ -152,6 +152,7 @@ export const macbookQuestions: TraitQuestion[] = [
     options: [
       { value: 'bolt', label: 'Ein Blitz', hint: 'Thunderbolt' },
       { value: 'display', label: 'Ein Bildschirm', hint: 'Mini DisplayPort' },
+      { value: 'dvi', label: 'Es gibt keinen solchen', hint: 'Sondern einen breiteren mit vielen kleinen Löchern (DVI, Mini-DVI)' },
     ],
   },
   {

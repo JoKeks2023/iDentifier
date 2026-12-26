@@ -2,11 +2,14 @@ import type { ReactNode } from 'react'
 import { catalogOf } from '../data/catalogs'
 import type { Device } from '../data/types'
 import { Desktop, DesktopOptionArt } from './Desktop'
+import { Display, DisplayOptionArt } from './Display'
+import { Extra, ExtraOptionArt } from './Extras'
 import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
 import { Ipod, IpodOptionArt } from './Ipod'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
 import { lookOf, OptionArt, Phone } from './Phone'
 import { Pods, podsLook, podsLookOf, PodsOptionArt, type PodsLook } from './Pods'
+import { Retro, RetroOptionArt } from './Retro'
 import { Tablet, tabletLook, tabletLookOf, TabletOptionArt, type TabletLook } from './Tablet'
 import { Watch, watchLook, watchLookOf, WatchOptionArt, type WatchLook } from './Watch'
 
@@ -68,6 +71,9 @@ const ART: Record<string, Art> = {
   ipod: simple(Ipod, IpodOptionArt),
   appletv: simple(AppleTv, AppleTvOptionArt),
   homepod: simple(HomePod, HomePodOptionArt),
+  retro: simple(Retro, RetroOptionArt),
+  display: simple(Display, DisplayOptionArt),
+  extras: simple(Extra, ExtraOptionArt),
 }
 
 export const artOf = (device: Device) => ART[catalogOf(device).id]

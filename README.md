@@ -24,19 +24,22 @@
 |---|---:|---|
 | iPhone | 55 | 2007 bis 2026 |
 | iPad, iPad mini, iPad Air, iPad Pro | 46 | 2010 bis 2026 |
-| MacBook, MacBook Air, MacBook Pro, MacBook Neo | 95 | 2008 bis 2026 |
-| iMac, Mac mini, Mac Studio, Mac Pro | 62 | 2009 bis 2026 |
+| MacBook, MacBook Air, MacBook Pro, MacBook Neo | 103 | 2006 bis 2026 |
+| iMac, Mac mini, Mac Studio, Mac Pro | 75 | 2003 bis 2026 |
 | Apple Watch, SE, Ultra | 20 | 2015 bis 2026 |
 | AirPods, AirPods Pro, AirPods Max | 14 | 2016 bis 2026 |
 | iPod, iPod mini, nano, shuffle, touch | 38 | 2001 bis 2019 |
+| iMac G3 und G4, eMac, iBook, PowerBook, Power Mac | 28 | 1998 bis 2005 |
 | Apple TV | 9 | 2007 bis 2026 |
 | HomePod, HomePod mini | 4 | 2018 bis 2026 |
+| Studio Display, Cinema Display, Pro Display XDR | 16 | 1999 bis 2026 |
+| Apple Pencil, AirTag, Vision Pro, Maus, Tastatur, Trackpad | 31 | 2003 bis 2026 |
 
 - **Kurz:** im Schnitt zwei bis sechs Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
 - **Achtet auf Kleinigkeiten:** Bei fast baugleichen Modellen fragt es nach Details wie dem Aufdruck auf dem Ladecase.
 - **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
-- **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen.
+- **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen, und du tippst die Nummer an, die auf deinem steht.
 - **Nummernsuche:** Modellnummer (`A2882`), bei AirPods auch die vom Ladecase, bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`).
 
 ## Wie es funktioniert
@@ -60,4 +63,4 @@ Gebaut mit React, TypeScript und Vite. Wie du ein Gerät oder eine ganze Produkt
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV und HomePod sind Marken von Apple Inc.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc.</sub>
