@@ -8,7 +8,7 @@
 
 <h3 align="center"><a href="https://jokeks2023.github.io/iDentifier/">→ Jetzt ausprobieren</a></h3>
 
-„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät oder Google Pixel du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
+„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät, Google Pixel oder welche Spielkonsole du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
 
 <p align="center">
   <img src="docs/start.png" alt="Startseite mit Auswahl der Marke" width="30%">
@@ -35,13 +35,21 @@
 | Studio Display, Cinema Display, Pro Display XDR | 16 | 1999 bis 2026 |
 | Apple Pencil, AirTag, Vision Pro, Maus, Tastatur, Trackpad | 31 | 2003 bis 2026 |
 | **Google Pixel**, alle Handys von Pixel bis Pixel 11 Pro Fold | 38 | 2016 bis 2026 |
+| Pixel Watch | 8 | 2022 bis 2026 |
+| Pixel Buds | 6 | 2017 bis 2025 |
+| Pixel Tablet, Pixelbook, Chromebook Pixel | 7 | 2013 bis 2023 |
+| **Nintendo** für den Fernseher: NES bis Wii U | 11 | 1987 bis 2017 |
+| Nintendo zum Mitnehmen: Game Boy, DS, 3DS, Switch | 22 | 1990 bis 2025 |
+| **PlayStation** 1 bis 5 | 20 | 1995 bis 2024 |
+| PSP, PS Vita, PlayStation Portal | 8 | 2005 bis 2023 |
+| **Xbox**, alle Generationen und ROG Xbox Ally | 13 | 2001 bis 2025 |
 
 - **Kurz:** im Schnitt zwei bis sechs Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
 - **Achtet auf Kleinigkeiten:** Bei fast baugleichen Modellen fragt es nach Details wie dem Aufdruck auf dem Ladecase.
 - **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
 - **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen, und du tippst die Nummer an, die auf deinem steht.
-- **Nummernsuche:** Modellnummer (`A2882`), bei AirPods auch die vom Ladecase, bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`).
+- **Nummernsuche:** Modellnummer (`A2882`), bei AirPods auch die vom Ladecase, bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`), bei Konsolen die Nummer vom Aufkleber (`CUH-1216A`).
 
 ## Wie es funktioniert
 
@@ -77,4 +85,4 @@ Code und Daten stehen unter der [MIT-Lizenz](LICENSE): frei nutzbar, auch kommer
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple Inc. oder Google LLC verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google und Pixel sind Marken von Google LLC.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple, Google, Nintendo, Sony, Microsoft oder ASUS verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google und Pixel sind Marken von Google LLC. Nintendo, Game Boy, Wii und Nintendo Switch sind Marken von Nintendo, PlayStation, PSP und PS Vita Marken von Sony Interactive Entertainment, Xbox eine Marke von Microsoft, ROG eine Marke von ASUS.</sub>

@@ -21,9 +21,12 @@ main { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
 
 .home .drawing { gap: 5vw; }
 .home .drawing svg:first-child, .home .drawing svg:last-child { width: min(30vw, 22dvh, 200px); translate: none; }
-.home .choose { grid-template-columns: 1fr; }
-.home .choose button { min-height: 76px; font-size: 22px; }
-.home .choose small { font-size: 15px; }
+.home .choose button:nth-child(-n+2), .home .choose button:last-child { grid-column: 1 / -1; }
+.home .choose button { min-height: 70px; font-size: 21px; }
+.home .choose small { font-size: 14px; }
+.pictures[data-question='box'] svg, .pictures[data-question='held'] svg { width: 124px; }
+.duo .drawing { gap: 2vw; }
+.duo .drawing svg:first-child, .duo .drawing svg:last-child { width: min(44vw, 30dvh, 300px); translate: none; }
 
 .choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .choose button:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -118,6 +121,7 @@ footer a { color: inherit; }
   .start .drawing svg:last-child { width: min(11vw, 150px); }
   .home .drawing { gap: 3vw; }
   .home .drawing svg:first-child, .home .drawing svg:last-child { width: min(14vw, 220px); }
+  .duo .drawing svg:first-child, .duo .drawing svg:last-child { width: min(20vw, 300px); }
   .panel { align-self: center; padding: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

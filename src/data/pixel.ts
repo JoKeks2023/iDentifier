@@ -93,7 +93,8 @@ export const pixels: Device[] = [
 export const pixelCatalog: Catalog = {
   id: 'pixel',
   label: 'Pixel',
-  plural: 'Google-Pixel-Handys',
+  hint: 'Handy',
+  plural: 'Pixel-Handys',
   colorHelp: 'Gemeint ist die Farbe der Rückseite, ohne Hülle.',
   numberHelp: 'Sie steht in den Einstellungen unter „Über das Telefon“ und auf der Verpackung.',
   devices: pixels,

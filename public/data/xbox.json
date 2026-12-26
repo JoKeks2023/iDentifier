@@ -1,0 +1,29 @@
+{
+  "brand": "xbox",
+  "series": "xbox",
+  "label": "Xbox",
+  "updated": "2026-12-26",
+  "license": "MIT",
+  "source": "https://github.com/JoKeks2023/iDentifier",
+  "questions": [
+    {"id":"drive","text":"Wo kommt die Disc hinein?","options":[{"value":"tray","label":"In eine Schublade","hint":"Sie fährt vorne heraus"},{"value":"slot","label":"In einen Schlitz","hint":"Die Disc wird eingezogen"},{"value":"none","label":"Kein Laufwerk"}]},
+    {"id":"box","text":"Welcher Konsole sieht sie am ähnlichsten?","help":"Die Farbe ist hier noch egal.","options":[{"value":"xbox","label":"Großes X auf dem Deckel","hint":"Schwer, mit grünem Kreis in der Mitte"},{"value":"360","label":"Nach innen gewölbt","hint":"Runde Einschalttaste mit Leuchtring"},{"value":"360s","label":"Kantig und glänzend","hint":"Mit großem Lüftungsgitter an der Seite"},{"value":"360e","label":"Flach und eckig","hint":"Vorne zweigeteilt, matt und glänzend"},{"value":"one","label":"Breite schwarze Kiste","hint":"Halb glänzend, halb Lüftungsschlitze"},{"value":"ones","label":"Kiste mit runden Löchern","hint":"Eine Hälfte ist gelocht"},{"value":"onex","label":"Kompakt und glatt","hint":"Schlitz unter einer Kante"},{"value":"seriesx","label":"Turm","hint":"Oben gewölbtes Gitter"},{"value":"seriess","label":"Schmal mit rundem Gitter","hint":"Großer Kreis auf einer Seite"},{"value":"ally","label":"Zum Mitnehmen","hint":"Bildschirm zwischen zwei Griffen"}]},
+    {"id":"usb","text":"Wo ist der erste USB-Anschluss?","options":[{"value":"front","label":"Vorne"},{"value":"side","label":"An der Seite"},{"value":"none","label":"Es gibt keinen","hint":"Nur vier große Controller-Buchsen"}]},
+    {"id":"power","text":"Ist das Netzteil ein eigener Kasten im Kabel?","options":[{"value":"brick","label":"Ja"},{"value":"inside","label":"Nein, nur ein Kabel"}]}
+  ],
+  "devices": [
+    {"id":"xbox-2001","name":"Xbox (2001)","year":2001,"modelNumbers":[],"colors":[{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Crystal","hex":"#dfe3e6","families":["white","silver"],"rare":true}],"traits":{"drive":"tray","box":"xbox","usb":"none","power":"inside"}},
+    {"id":"xbox-360","name":"Xbox 360","year":2005,"modelNumbers":[],"colors":[{"name":"Weiß","hex":"#f1f1f0","families":["white"]},{"name":"Schwarz","hex":"#2a2b2e","families":["black"]}],"traits":{"drive":"tray","box":"360","usb":"front","power":"brick"},"tip":"Schwarz ist meist die Xbox 360 Elite."},
+    {"id":"xbox-360-s","name":"Xbox 360 S","year":2010,"modelNumbers":["1439"],"colors":[{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Weiß","hex":"#f1f1f0","families":["white"],"rare":true}],"traits":{"drive":"tray","box":"360s","usb":"front","power":"brick"},"tip":"Die Xbox 360 S hat ein großes Gitter an der Seite. Die Xbox 360 E ist flacher und eckiger, ähnlich wie die Xbox One."},
+    {"id":"xbox-360-e","name":"Xbox 360 E","year":2013,"modelNumbers":["1538"],"colors":[{"name":"Schwarz","hex":"#2a2b2e","families":["black"]}],"traits":{"drive":"tray","box":"360e","usb":"front","power":"brick"}},
+    {"id":"xbox-one","name":"Xbox One","year":2013,"modelNumbers":["1540"],"colors":[{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Weiß","hex":"#f1f1f0","families":["white"],"rare":true}],"traits":{"drive":"slot","box":"one","usb":"side","power":"brick"}},
+    {"id":"xbox-one-s","name":"Xbox One S","year":2016,"modelNumbers":["1681"],"colors":[{"name":"Weiß","hex":"#f1f1f0","families":["white"]},{"name":"Storm Grey","hex":"#63666b","families":["gray"],"rare":true},{"name":"Deep Blue","hex":"#2f5fa8","families":["blue"],"rare":true},{"name":"Military Green","hex":"#5d6148","families":["green"],"rare":true}],"traits":{"drive":"slot","box":"ones","usb":"front","power":"inside"},"tip":"Beide Ausführungen der One S haben dieselbe Modellnummer 1681. Die All-Digital Edition hat keinen Disc-Schlitz."},
+    {"id":"xbox-one-s-digital","name":"Xbox One S All-Digital Edition","year":2019,"modelNumbers":["1681"],"colors":[{"name":"Weiß","hex":"#f1f1f0","families":["white"]}],"traits":{"drive":"none","box":"ones","usb":"front","power":"inside"},"tip":"Beide Ausführungen der One S haben dieselbe Modellnummer 1681. Die All-Digital Edition hat keinen Disc-Schlitz."},
+    {"id":"xbox-one-x","name":"Xbox One X","year":2017,"modelNumbers":["1787"],"colors":[{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Weiß","hex":"#f1f1f0","families":["white"],"rare":true}],"traits":{"drive":"slot","box":"onex","usb":"front","power":"inside"}},
+    {"id":"xbox-series-s","name":"Xbox Series S","year":2020,"modelNumbers":["1883"],"colors":[{"name":"Weiß","hex":"#f1f1f0","families":["white"]},{"name":"Carbon Black","hex":"#2a2b2e","families":["black"]}],"traits":{"drive":"none","box":"seriess","usb":"front","power":"inside"}},
+    {"id":"xbox-series-x","name":"Xbox Series X","year":2020,"modelNumbers":["1882"],"colors":[{"name":"Schwarz","hex":"#2a2b2e","families":["black"]}],"traits":{"drive":"slot","box":"seriesx","usb":"front","power":"inside"},"tip":"Die Series X in Weiß gibt es nur ohne Laufwerk. Die Modellnummer ist bei beiden 1882."},
+    {"id":"xbox-series-x-digital","name":"Xbox Series X Digital Edition","year":2024,"modelNumbers":["1882"],"colors":[{"name":"Robot White","hex":"#f1f1f0","families":["white"]}],"traits":{"drive":"none","box":"seriesx","usb":"front","power":"inside"},"tip":"Die Series X in Weiß gibt es nur ohne Laufwerk. Die Modellnummer ist bei beiden 1882."},
+    {"id":"rog-ally","name":"ROG Xbox Ally","year":2025,"modelNumbers":["RC73YA"],"colors":[{"name":"Weiß","hex":"#f1f1f0","families":["white"]}],"traits":{"drive":"none","box":"ally"}},
+    {"id":"rog-ally-x","name":"ROG Xbox Ally X","year":2025,"modelNumbers":["RC73XA"],"colors":[{"name":"Schwarz","hex":"#2a2b2e","families":["black"]}],"traits":{"drive":"none","box":"ally"}}
+  ]
+}

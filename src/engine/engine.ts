@@ -227,15 +227,35 @@ export function getResult(catalog: Catalog, answers: Answer[]): Candidate[] {
  * (Mac16,12) oder Teilenummer (MC654D/A). Pixel-Nummern (G8V0U) werden auch
  * mit dem Buchstaben O statt der Null gefunden. Manche Nummern gelten für mehrere Geräte.
  */
+const plain = (n: string) => n.toUpperCase().replace(/\((EUR|USA|JPN|UKV|AUS|FRG)\)/, '').replace(/[^A-Z0-9]/g, '').replaceAll('O', '0')
+
+/** Bei PlayStations stehen die letzten Ziffern für Land und Ausstattung: CUH-1216A gehört zu CUH-1200, CECHC04 zu CECHC. */
+function playstationFamily(text: string): [string, string] | null {
+  const early = plain(text).match(/^(CECH[A-Q])\d\d[A-Z]?$/)
+  if (early) return [early[1], '']
+  const m = plain(text).match(/^(SCPH|CECH|CUH|CFIY?|PSP[NE]?|PCH|VTE)(\d{3,5})([A-Z]?)[A-Z0-9]{0,3}$/)
+  if (!m) return null
+  const keep = m[1] === 'SCPH' && m[2].length < 5 ? m[2].length - 1 : m[2].length - 2
+  return [m[1] + m[2].slice(0, keep).padEnd(m[2].length, '0'), m[3]]
+}
+
+/** Ohne Bindestriche und Klammern; O und 0 gelten als gleich */
 export function findByNumber(catalogs: Catalog[], input: string): Device[] {
   const text = input.toUpperCase().replace(/\s/g, '')
   const devices = catalogs.flatMap((c) => c.devices)
   const model = text.match(/^A?(\d{4})$/)
-  if (model) return devices.filter((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])].includes(`A${model[1]}`))
+  if (model) return devices.filter((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])].some((n) => n === `A${model[1]}` || n === text))
   if (text.includes(',')) return devices.filter((d) => d.identifiers?.some((i) => i.toUpperCase() === text))
-  const google = text.replace(/^G2PW/, 'G-2PW').replaceAll('O', '0')
-  const pixels = /^G/.test(google) ? devices.filter((d) => d.modelNumbers.some((n) => n.replaceAll('O', '0') === google)) : []
-  if (pixels.length) return pixels
+  const exact = text ? devices.filter((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])].some((n) => plain(n) === plain(text))) : []
+  if (exact.length) return exact
+  const family = playstationFamily(text)
+  if (family) {
+    const [base, suffix] = family
+    for (const matches of [(n: string) => n === base + suffix, (n: string) => n === base, (n: string) => !suffix && n.replace(/[A-Z]$/, '') === base]) {
+      const hits = devices.filter((d) => d.modelNumbers.some((n) => matches(plain(n))))
+      if (hits.length) return hits
+    }
+  }
   const part = text.match(/^([A-Z0-9]{5})(?:[A-Z]{1,2}\/[A-Z])?$/)
   return part ? devices.filter((d) => d.partNumbers?.includes(part[1]) || d.modelNumbers.includes(part[1])) : []
 }

@@ -4,6 +4,7 @@ import { traitOf, type Brand, type Catalog, type Device, type DeviceColor } from
 import { colorDistance, FAMILY_INFO } from '../engine/color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
 import { artFor, artOf } from './art'
+import { Console } from './Consoles'
 import { Laptop } from './Laptop'
 import { Phone } from './Phone'
 import { Pixel } from './Pixel'
@@ -21,7 +22,7 @@ interface Match {
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 const isDark = (hex: string) => colorDistance(hex, '#000000') < colorDistance(hex, '#ffffff')
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
-const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor']
+const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body']
 
 /** Bühne in einer Farbe, vor der sich das Gerät in seiner eigenen Farbe noch abhebt. */
 function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
@@ -71,7 +72,7 @@ function NumberForm({ help, example, onFound }: { help: string; example: string;
         <button type="submit" className="secondary">Suchen</button>
       </div>
       <p id="model-help" role={failed ? 'alert' : undefined} className={failed ? 'error' : undefined}>
-        {failed ? 'Diese Nummer kenne ich nicht. Bei Apple ist es ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A). Bei Google sind es fünf Zeichen, vorne ein „G“.' : help}
+        {failed ? 'Diese Nummer kenne ich nicht. Bei Apple ist es ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A). Bei Google sind es fünf Zeichen, vorne ein „G“. Bei Konsolen hilft der Aufkleber hinten oder unten, zum Beispiel HAC-001 oder CUH-2016A.' : help}
       </p>
     </form>
   )
@@ -80,7 +81,7 @@ function NumberForm({ help, example, onFound }: { help: string; example: string;
 function QuestionView({ catalog, question, onAnswer }: { catalog: Catalog; question: Question; onAnswer: (value: string, label: string) => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus(), [question.id])
-  const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : PICTURES.includes(question.id) ? 'pictures' : 'list'
+  const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : PICTURES.includes(question.id) || PICTURES.includes(`${catalog.id}:${question.id}`) ? 'pictures' : 'list'
   const Art = artFor(catalog.id).Option
   return (
     <>
@@ -200,14 +201,25 @@ const saved = () => window.history.state as { view: View; depth: number } | null
 const listFormat = new Intl.ListFormat('de')
 const countOf = (brand: Brand) => brand.catalogs.reduce((n, c) => n + c.devices.length, 0)
 
+const heroPixel: Record<string, string> = { camera: 'pill', lenses: '3', bar: 'part', size: 'l' }
+const PixelHero = () => <Pixel side="back" trait={(id) => heroPixel[id]} hex="#5468b8" />
+
+const hero = (traits: Record<string, string>, hex: string) => <Console trait={(id) => traits[id]} hex={hex} />
+/** Zwei typische Geräte je Marke für deren Auswahlseite: erst das große, dann das kleine */
+const BRAND_ART: Record<string, () => ReactNode> = {
+  apple: () => <><Laptop look={{ top: 'notch', size: '17', hex: '#c8d6e2' }} /><Phone side="back" look={{ camera: 'triple-bar', size: 'l', hex: '#f77e2d' }} /></>,
+  google: () => <><Laptop look={{ top: 'plain', size: '17', hex: '#eccdc2' }} /><PixelHero /></>,
+  nintendo: () => <>{hero({ held: 'wide', joycon: 'yes', stand: 'narrow' }, '#1fb6d9')}{hero({ box: 'cube' }, '#5a5596')}</>,
+  playstation: () => <>{hero({ box: 'ps5' }, '#f1f1f0')}{hero({ held: 'psp', mic: 'yes' }, '#2a2b2e')}</>,
+}
+
 /** Startseite: erst die Marke, dann das Gerät */
 function BrandStart({ onPick, onFound }: { onPick: (b: Brand) => void; onFound: (d: Device[]) => void }) {
-  const pixel: Record<string, string> = { camera: 'pill', lenses: '3', bar: 'part', size: 'l' }
   return (
     <main className="start home">
       <Stage>
         <Phone side="back" look={{ camera: 'triple-bar', size: 'l', hex: '#f77e2d' }} />
-        <Pixel side="back" trait={(id) => pixel[id]} hex="#5468b8" />
+        <PixelHero />
       </Stage>
       <section className="panel">
         <h1>Welches Gerät ist das?</h1>
@@ -217,7 +229,7 @@ function BrandStart({ onPick, onFound }: { onPick: (b: Brand) => void; onFound: 
         </div>
         <NumberForm example={brands[0].numberExample} help="Sie steht auf dem Gerät oder in den Einstellungen und führt am schnellsten zum Ergebnis." onFound={onFound} />
         <footer>
-          Kennt {listFormat.format(brands.map((b) => `${countOf(b)} ${b.plural}`))}. Unabhängiges Projekt, nicht mit Apple oder Google verbunden.{' '}
+          Kennt {listFormat.format(brands.map((b) => `${countOf(b)} ${b.plural}`))}. Unabhängiges Projekt, nicht mit den Herstellern verbunden.{' '}
           <a href="https://github.com/JoKeks2023/iDentifier">Code und Daten</a> sind frei nutzbar.
         </footer>
       </section>
@@ -261,10 +273,9 @@ export function App() {
     return <BrandStart onFound={setFound} onPick={(b) => go(b.catalogs.length === 1 ? { catalogId: b.catalogs[0].id, steps: [] } : { brandId: b.id, steps: [] })} />
   if (!catalog && !found && brand)
     return (
-      <main className="start">
+      <main className={['nintendo', 'playstation'].includes(brand.id) ? 'start duo' : 'start'}>
         <Stage>
-          <Laptop look={{ top: 'notch', size: '17', hex: '#c8d6e2' }} />
-          <Phone side="back" look={{ camera: 'triple-bar', size: 'l', hex: '#f77e2d' }} />
+          {(BRAND_ART[brand.id] ?? BRAND_ART.apple)()}
         </Stage>
         <section className="panel">
           <nav><button onClick={back}>← Zurück</button></nav>

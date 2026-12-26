@@ -1,0 +1,25 @@
+{
+  "brand": "google",
+  "series": "pixelbook",
+  "label": "Tablet & Laptop",
+  "updated": "2026-12-26",
+  "license": "MIT",
+  "source": "https://github.com/JoKeks2023/iDentifier",
+  "questions": [
+    {"id":"form","text":"Was für ein Gerät ist es?","options":[{"value":"tablet","label":"Tablet","hint":"Die Tastatur fehlt oder ist nur angesteckt"},{"value":"laptop","label":"Laptop","hint":"Klappt normal auf und zu"},{"value":"flip","label":"Laptop zum Umklappen","hint":"Das Display geht ganz nach hinten"}]},
+    {"id":"lightbar","text":"Ist außen auf dem Deckel oder der Rückseite ein farbiger Leuchtstreifen?","help":"Ein schmaler Strich, der blau, rot, gelb und grün leuchtet, wenn das Gerät an ist.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"usbc","text":"Gibt es einen USB-C-Anschluss?","help":"Klein und oval, der Stecker passt in beide Richtungen.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"ribs","text":"Ist die Unterseite gewellt?","help":"Lauter feine Rillen, wie bei einem Waschbrett.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"dots","text":"Sind hinten unten kleine Metallpunkte?","help":"Unten in der Mitte, für den Lautsprecher zum Anstecken.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"length","text":"Wie lang ist die lange Seite?","help":"Miss das Gerät ohne Hülle. Zum Vergleich: Ein A4-Blatt ist 29,7 cm hoch.","options":[{"value":"s","label":"Unter 25 cm"},{"value":"m","label":"Etwa 26 cm"},{"value":"l","label":"29 cm oder mehr"}]}
+  ],
+  "devices": [
+    {"id":"chromebook-pixel-2013","name":"Chromebook Pixel (2013)","year":2013,"modelNumbers":[],"colors":[{"name":"Silber","hex":"#a9abaf","families":["silver","gray"]}],"traits":{"form":"laptop","lightbar":"yes","usbc":"no","ribs":"no","length":"l"},"tip":"Beide Chromebook Pixel sehen fast gleich aus. Nur das von 2015 hat USB-C, und zwar auf beiden Seiten."},
+    {"id":"chromebook-pixel-2015","name":"Chromebook Pixel (2015)","year":2015,"modelNumbers":[],"colors":[{"name":"Silber","hex":"#a9abaf","families":["silver","gray"]}],"traits":{"form":"laptop","lightbar":"yes","usbc":"yes","ribs":"no","length":"l"},"tip":"Beide Chromebook Pixel sehen fast gleich aus. Nur das von 2015 hat USB-C, und zwar auf beiden Seiten."},
+    {"id":"pixel-c","name":"Pixel C","year":2015,"modelNumbers":[],"colors":[{"name":"Silber","hex":"#a9abaf","families":["silver","gray"]}],"traits":{"form":"tablet","lightbar":"yes","usbc":"yes","dots":"no","length":"s"}},
+    {"id":"pixelbook","name":"Pixelbook","year":2017,"modelNumbers":["C0A"],"colors":[{"name":"Silber","hex":"#c9cbce","families":["silver","white"]}],"traits":{"form":"flip","lightbar":"no","usbc":"yes","ribs":"no","length":"l"}},
+    {"id":"pixel-slate","name":"Pixel Slate","year":2018,"modelNumbers":["C1A"],"colors":[{"name":"Midnight Blue","hex":"#2c3a4d","families":["blue","black"]}],"traits":{"form":"tablet","lightbar":"no","usbc":"yes","dots":"no","length":"l"}},
+    {"id":"pixelbook-go","name":"Pixelbook Go","year":2019,"modelNumbers":["G021A"],"colors":[{"name":"Just Black","hex":"#2d2e31","families":["black"]},{"name":"Not Pink","hex":"#eccdc2","families":["pink"]}],"traits":{"form":"laptop","lightbar":"no","usbc":"yes","ribs":"yes","length":"l"}},
+    {"id":"pixel-tablet","name":"Pixel Tablet","year":2023,"modelNumbers":["GTU8P"],"colors":[{"name":"Porcelain","hex":"#e9e3d8","families":["white","gold"]},{"name":"Hazel","hex":"#7b8078","families":["gray","green"]},{"name":"Rose","hex":"#eac3bd","families":["pink"]}],"traits":{"form":"tablet","lightbar":"no","usbc":"yes","dots":"yes","length":"m"}}
+  ]
+}

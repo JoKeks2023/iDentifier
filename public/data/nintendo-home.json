@@ -1,0 +1,28 @@
+{
+  "brand": "nintendo",
+  "series": "nintendo-home",
+  "label": "Konsole",
+  "updated": "2026-12-26",
+  "license": "MIT",
+  "source": "https://github.com/JoKeks2023/iDentifier",
+  "questions": [
+    {"id":"media","text":"Womit startet man ein Spiel?","options":[{"value":"cart","label":"Mit einem Modul","hint":"Eine dicke Kassette aus Kunststoff"},{"value":"disc","label":"Mit einer Disc"},{"value":"none","label":"Spiele sind schon drauf","hint":"Es gibt keinen Einschub"}]},
+    {"id":"box","text":"Welcher Konsole sieht sie am ähnlichsten?","help":"Die Farbe ist hier noch egal.","options":[{"value":"nes","label":"Eckige Kiste","hint":"Zweifarbig grau, vorne eine Klappe"},{"value":"snes","label":"Flach und abgerundet","hint":"Module stecken oben"},{"value":"n64","label":"Geschwungen","hint":"Vier Controller-Buchsen vorne"},{"value":"cube","label":"Würfel mit Griff"},{"value":"wii","label":"Schmal wie ein Buch","hint":"Schlitz für die Disc vorne"},{"value":"wiimini","label":"Rot-schwarz mit Klappdeckel"},{"value":"wiiu","label":"Lang und rundlich","hint":"Dazu gehört ein Controller mit Bildschirm"}]},
+    {"id":"mini","text":"Passt die ganze Konsole auf eine Hand?","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"gcports","text":"Sind unter einer Klappe vier runde Buchsen für alte Controller?","help":"Wenn die Konsole steht, oben. Wenn sie liegt, an der Seite.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"digital","text":"Wie viele Bildanschlüsse sind auf der Rückseite?","help":"Neben „ANALOG AV OUT“ steht bei älteren Geräten auch „DIGITAL AV OUT“.","options":[{"value":"yes","label":"Zwei","hint":"Analog und digital"},{"value":"no","label":"Einer","hint":"Nur analog"}]}
+  ],
+  "devices": [
+    {"id":"nes","name":"Nintendo Entertainment System","year":1987,"modelNumbers":["NES-001","NESE-001"],"colors":[{"name":"Grau","hex":"#c4c3bf","families":["gray","white"]}],"traits":{"media":"cart","box":"nes","mini":"no"}},
+    {"id":"snes","name":"Super Nintendo","year":1992,"modelNumbers":["SNSP-001","SNSP-001A"],"colors":[{"name":"Grau","hex":"#c4c3bf","families":["gray","white"]}],"traits":{"media":"cart","box":"snes","mini":"no"}},
+    {"id":"n64","name":"Nintendo 64","year":1997,"modelNumbers":["NUS-001"],"colors":[{"name":"Anthrazit","hex":"#4a4b4f","families":["gray","black"]},{"name":"Smoke Gray","hex":"#6d7076","families":["gray","black"]},{"name":"Jungle Green","hex":"#2f8f62","families":["green"]},{"name":"Ice Blue","hex":"#5fb4d6","families":["blue"]},{"name":"Grape Purple","hex":"#6a4b9b","families":["purple"]},{"name":"Fire Orange","hex":"#ec7a35","families":["orange"]},{"name":"Watermelon Red","hex":"#d3404f","families":["red","pink"]},{"name":"Gold","hex":"#c9a24e","families":["gold"]}],"traits":{"media":"cart","box":"n64","mini":"no"}},
+    {"id":"gamecube","name":"GameCube (DOL-001)","year":2002,"modelNumbers":["DOL-001"],"colors":[{"name":"Indigo","hex":"#5a5596","families":["purple","blue"]},{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Platin","hex":"#c2c5ca","families":["silver","gray"]}],"traits":{"media":"disc","box":"cube","mini":"no","digital":"yes"},"tip":"Unten auf dem Aufkleber steht DOL-001 oder DOL-101."},
+    {"id":"gamecube-2","name":"GameCube (DOL-101)","year":2004,"modelNumbers":["DOL-101"],"colors":[{"name":"Indigo","hex":"#5a5596","families":["purple","blue"]},{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Platin","hex":"#c2c5ca","families":["silver","gray"]}],"traits":{"media":"disc","box":"cube","mini":"no","digital":"no"},"tip":"Unten auf dem Aufkleber steht DOL-001 oder DOL-101."},
+    {"id":"wii","name":"Wii","year":2006,"modelNumbers":["RVL-001"],"colors":[{"name":"Weiß","hex":"#f3f3f1","families":["white"]},{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Rot","hex":"#c8283a","families":["red"]}],"traits":{"media":"disc","box":"wii","mini":"no","gcports":"yes"},"tip":"Bei der Wii Family Edition steht das Logo quer, weil sie liegen soll. GameCube-Spiele laufen darauf nicht."},
+    {"id":"wii-family","name":"Wii Family Edition","year":2011,"modelNumbers":["RVL-101"],"colors":[{"name":"Weiß","hex":"#f3f3f1","families":["white"]},{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Hellblau","hex":"#7fc6e0","families":["blue"]}],"traits":{"media":"disc","box":"wii","mini":"no","gcports":"no"},"tip":"Bei der Wii Family Edition steht das Logo quer, weil sie liegen soll. GameCube-Spiele laufen darauf nicht."},
+    {"id":"wii-mini","name":"Wii mini","year":2012,"modelNumbers":["RVL-201"],"colors":[{"name":"Rot und Schwarz","hex":"#c8283a","families":["red","black"]}],"traits":{"media":"disc","box":"wiimini","mini":"no","gcports":"no"}},
+    {"id":"wii-u","name":"Wii U","year":2012,"modelNumbers":["WUP-001","WUP-101"],"colors":[{"name":"Schwarz","hex":"#2a2b2e","families":["black"]},{"name":"Weiß","hex":"#f3f3f1","families":["white"]}],"traits":{"media":"disc","box":"wiiu","mini":"no","gcports":"no"}},
+    {"id":"nes-mini","name":"NES Classic Mini","year":2016,"modelNumbers":["CLV-001"],"colors":[{"name":"Grau","hex":"#c4c3bf","families":["gray","white"]}],"traits":{"media":"none","box":"nes","mini":"yes"}},
+    {"id":"snes-mini","name":"SNES Classic Mini","year":2017,"modelNumbers":["CLV-301"],"colors":[{"name":"Grau","hex":"#c4c3bf","families":["gray","white"]}],"traits":{"media":"none","box":"snes","mini":"yes"}}
+  ]
+}

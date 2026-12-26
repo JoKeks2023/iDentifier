@@ -33,7 +33,10 @@ function looksSame(a: Device, b: Device, color: DeviceColor): boolean {
 
 const NUMBER: Record<string, RegExp> = {
   apple: /^[AM]\d{4}$/, // vor 2003 begannen die Nummern mit M
-  google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$/,
+  google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$|^C\dA$/,
+  nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
+  playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$/,
+  xbox: /^\d{4}$|^RC73[XY]A$/,
 }
 
 it('verwendet Modellnummern nur innerhalb einer Produktreihe', () => {
@@ -140,6 +143,28 @@ describe('Suche per Nummer', () => {
     for (const input of ['G8V0U', 'G8VOU']) expect(find(input)).toEqual(['pixel-6-pro'])
     for (const input of ['GZPFO', 'GZPF0']) expect(find(input)).toEqual(['pixel-8'])
     for (const input of ['G-2PW4100', 'g2pw4100']) expect(find(input)).toEqual(['pixel-1'])
+  })
+  it('findet auch Pixel Watch, Buds und Laptops', () => {
+    expect(find('g1kaw')).toEqual(['pixel-watch-4-45'])
+    expect(find('GNN2Z')).toEqual(['pixel-buds-2a'])
+    expect(find('C0A')).toEqual(['pixelbook'])
+  })
+  it('erkennt Konsolen an der Nummer auf dem Aufkleber', () => {
+    expect(find('HAC-001')).toEqual(['switch'])
+    expect(find('hac-001(-01)')).toEqual(['switch-2019'])
+    expect(find('NTR-001 (EUR)')).toEqual(['ds'])
+    expect(find('CUH-1216A')).toEqual(['ps4-1200'])
+    expect(find('SCPH-70004')).toEqual(['ps2-slim'])
+    expect(find('SCPH-77004')).toEqual(['ps2-slim'])
+    expect(find('SCPH-102')).toEqual(['psone'])
+    expect(find('SCPH-5552')).toEqual(['ps1'])
+    expect(find('CECHC04')).toEqual(['ps3-4usb'])
+    expect(find('CECH-4204A')).toEqual(['ps3-super-slim'])
+    expect(find('CFI-1216A')).toEqual(['ps5'])
+    expect(find('CFI-2016 B01Y')).toEqual(['ps5-slim-digital'])
+    expect(find('CFI-1016')).toEqual(['ps5', 'ps5-digital'])
+    expect(find('PSP-3004')).toEqual(['psp-3000'])
+    expect(find('1681')).toEqual(['xbox-one-s', 'xbox-one-s-digital'])
   })
   it('liefert nichts bei unbekannten Eingaben', () => {
     for (const input of ['', 'A9999', 'iPhone', 'MacBook', 'Mac99,9', 'GXXXX']) expect(find(input)).toEqual([])

@@ -6,12 +6,18 @@ import { extrasCatalog } from './extras'
 import { homepodCatalog } from './homepod'
 import { ipadCatalog } from './ipad'
 import { iphoneCatalog } from './iphone'
+import { nintendoHandheldCatalog, nintendoHomeCatalog } from './nintendo'
 import { ipodCatalog } from './ipod'
 import { macbookCatalog } from './macbook'
 import { pixelCatalog } from './pixel'
+import { pixelbookCatalog } from './pixelbook'
+import { pixelBudsCatalog } from './pixelbuds'
+import { pixelWatchCatalog } from './pixelwatch'
+import { playstationHandheldCatalog, playstationHomeCatalog } from './playstation'
 import { retroCatalog } from './retro'
 import type { Brand, Catalog, Device } from './types'
 import { watchCatalog } from './watch'
+import { xboxCatalog } from './xbox'
 
 export const brands: Brand[] = [
   {
@@ -25,7 +31,10 @@ export const brands: Brand[] = [
       ipodCatalog, retroCatalog, appleTvCatalog, homepodCatalog, displayCatalog, extrasCatalog,
     ],
   },
-  { id: 'google', label: 'Google Pixel', hint: 'Handys mit einem „G“ auf der Rückseite', plural: 'Google-Pixel-Handys', numberExample: 'GUR25', catalogs: [pixelCatalog] },
+  { id: 'google', label: 'Google Pixel', hint: 'Handy, Watch, Buds, Tablet und Laptop', plural: 'Google-Geräte', numberExample: 'GUR25', catalogs: [pixelCatalog, pixelWatchCatalog, pixelBudsCatalog, pixelbookCatalog] },
+  { id: 'nintendo', label: 'Nintendo', hint: 'Game Boy bis Switch 2', plural: 'Nintendo-Konsolen', numberExample: 'HAC-001', catalogs: [nintendoHandheldCatalog, nintendoHomeCatalog] },
+  { id: 'playstation', label: 'PlayStation', hint: 'PS1 bis PS5, PSP, Vita', plural: 'PlayStation-Konsolen', numberExample: 'CUH-2016A', catalogs: [playstationHomeCatalog, playstationHandheldCatalog] },
+  { id: 'xbox', label: 'Xbox', hint: 'Von 2001 bis heute', plural: 'Xbox-Konsolen', numberExample: '1681', catalogs: [xboxCatalog] },
 ]
 export const catalogs: Catalog[] = brands.flatMap((b) => b.catalogs)
 export const catalogOf = (device: Device): Catalog => catalogs.find((c) => c.devices.includes(device))!

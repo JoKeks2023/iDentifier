@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
 import { catalogOf } from '../data/catalogs'
 import { traitOf, type Device } from '../data/types'
+import { Console, ConsoleOptionArt } from './Consoles'
 import { Desktop, DesktopOptionArt } from './Desktop'
 import { Display, DisplayOptionArt } from './Display'
 import { Extra, ExtraOptionArt } from './Extras'
 import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
+import { Pixelbook, PixelbookOptionArt, PixelBuds, PixelBudsOptionArt, PixelWatch, PixelWatchOptionArt } from './Google'
 import { Ipod, IpodOptionArt } from './Ipod'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
 import { lookOf, OptionArt, Phone } from './Phone'
@@ -40,6 +42,11 @@ function simple(Drawing: (props: { trait: Trait; hex?: string }) => ReactNode, O
   const device = (d: Device, hex = d.colors[0].hex) => <Drawing trait={(id) => [d.traits[id]].flat()[0]} hex={hex} />
   return { answers: (trait, hex) => <Drawing trait={trait} hex={hex} />, device, thumb: device, Option }
 }
+
+const PixelWatchPair = (p: { trait: Trait; hex?: string }) => <><PixelWatch side="front" {...p} /><PixelWatch side="back" {...p} /></>
+const PixelBudsPair = (p: { trait: Trait; hex?: string }) => <><PixelBuds side="buds" {...p} /><PixelBuds side="case" {...p} /></>
+
+const Handheld = (p: { trait: Trait; hex?: string }) => <Console {...p} handheld />
 
 const ART: Record<string, Art> = {
   iphone: {
@@ -77,6 +84,14 @@ const ART: Record<string, Art> = {
     thumb: (d, hex = d.colors[0].hex) => <Pixel side="back" trait={pixelTrait(d, hex)} hex={hex} />,
     Option: PixelOptionArt,
   },
+  pixelwatch: { ...simple(PixelWatchPair, PixelWatchOptionArt), thumb: (d, hex = d.colors[0].hex) => <PixelWatch side="back" trait={pixelTrait(d, hex)} hex={hex} /> },
+  pixelbuds: { ...simple(PixelBudsPair, PixelBudsOptionArt), thumb: (d, hex = d.colors[0].hex) => <PixelBuds side="buds" trait={pixelTrait(d, hex)} hex={hex} /> },
+  pixelbook: { ...simple(Pixelbook, PixelbookOptionArt), thumb: undefined },
+  'nintendo-home': simple(Console, ConsoleOptionArt),
+  'nintendo-handheld': simple(Handheld, ConsoleOptionArt),
+  'playstation-home': simple(Console, ConsoleOptionArt),
+  'playstation-handheld': simple(Handheld, ConsoleOptionArt),
+  xbox: simple(Console, ConsoleOptionArt),
   desktop: simple(Desktop, DesktopOptionArt),
   ipod: simple(Ipod, IpodOptionArt),
   appletv: simple(AppleTv, AppleTvOptionArt),
