@@ -46,6 +46,8 @@ function Camera({ kind }: { kind?: string }) {
       return <><Island x={7} y={7} w={46} h={46} r={13} /><Lens x={20} y={19} /><Lens x={20} y={41} /><Flash x={42} y={30} /></>
     case 'dual-diagonal':
       return <><Island x={7} y={7} w={46} h={46} r={13} /><Lens x={20} y={20} /><Lens x={40} y={40} /><Flash x={41} y={19} /></>
+    case 'dual-bar':
+      return <><Island x={5} y={7} w={90} h={27} r={13.5} /><Lens x={20} y={20.5} r={10} /><Lens x={44} y={20.5} r={10} /><Flash x={80} y={20.5} /></>
     case 'triple-square':
       return <><Island x={6} y={6} w={52} h={52} r={14} /><Lens x={20} y={20} /><Lens x={20} y={44} /><Lens x={43} y={32} /><Flash x={44} y={15} /></>
     case 'triple-bar':

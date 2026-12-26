@@ -33,6 +33,6 @@ Einen weiteren `Catalog` (siehe `src/data/types.ts`) mit eigenen Fragen und Ger�
 
 ## Datenstand
 
-Farbfelder sind Näherungen. Maßgeblich für Modellnummern, Jahre und Farben ist Apples Seite [Das iPhone-Modell bestimmen](https://support.apple.com/de-de/108044).
+Modellnummern, Jahre und Farbnamen sind mit Apples Seite [iPhone-Modell bestimmen](https://support.apple.com/de-de/108044) abgeglichen (26.12.2026). Die Farbfelder sind Näherungen.
 
 Unabhängiges Projekt, nicht mit Apple Inc. verbunden.

@@ -24,6 +24,7 @@ export const iphoneQuestions: TraitQuestion[] = [
       { value: 'dual-pill', label: 'Zwei untereinander, schmale Insel' },
       { value: 'dual-square', label: 'Zwei untereinander im Quadrat' },
       { value: 'dual-diagonal', label: 'Zwei diagonal im Quadrat' },
+      { value: 'dual-bar', label: 'Zwei im breiten Balken' },
       { value: 'triple-square', label: 'Drei im Quadrat' },
       { value: 'triple-bar', label: 'Drei im breiten Balken' },
     ],
