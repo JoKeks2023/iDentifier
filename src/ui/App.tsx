@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
-import { allDevices, deviceOf, keyOf } from '../data/find'
+import { deviceOf, keyOf } from '../data/find'
 import { traitOf, type Brand, type Catalog, type Device, type DeviceColor } from '../data/types'
 import { colorDistance, FAMILY_INFO } from '../engine/color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
 import { artFor, artOf } from './art'
 import { Console } from './Consoles'
+import { Browse, SiteFooter, SiteHeader } from './Frame'
 import { Laptop } from './Laptop'
 import { ComparePage, DevicePage, DeviceRow, PageLink, pageMeta, SearchBox, SearchPage, UNKNOWN_NUMBER, type Navigate } from './Pages'
 import { Phone } from './Phone'
@@ -32,7 +33,6 @@ function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
   const background = hex ? `color-mix(in oklab, ${hex} 55%, ${isDark(hex) ? '#ffffff' : '#7d8494'})` : START_COLOR
   return (
     <div className="stage" style={{ background }}>
-      <p className="brand">iDentifier</p>
       <div className="drawing">{children}</div>
     </div>
   )
@@ -83,7 +83,7 @@ function NumberForm({ help, example, onFound }: { help: string; example: string;
 
 function QuestionView({ catalog, question, onAnswer }: { catalog: Catalog; question: Question; onAnswer: (value: string, label: string) => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => heading.current?.focus(), [question.id])
+  useEffect(() => heading.current?.focus({ preventScroll: true }), [question.id])
   const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : PICTURES.includes(question.id) || PICTURES.includes(`${catalog.id}:${question.id}`) ? 'pictures' : 'list'
   const Art = artFor(catalog.id).Option
   return (
@@ -146,7 +146,7 @@ const colorIndex = ({ device, color }: Match) => (color ? device.colors.indexOf(
 
 function ResultView({ matches, byNumber, help, example, onFound, open }: { matches: Match[]; byNumber: boolean; help: string; example: string; onFound: (d: Device[]) => void; open: Navigate }) {
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => heading.current?.focus(), [matches])
+  useEffect(() => heading.current?.focus({ preventScroll: true }), [matches])
   if (matches.length > MAX_MATCHES)
     return (
       <>
@@ -207,7 +207,6 @@ const pageView = (page?: Page): View => ({ steps: [], page })
 const currentView = () => saved()?.view ?? pageView(parseLocation(window.location))
 
 const listFormat = new Intl.ListFormat('de')
-const countOf = (brand: Brand) => brand.catalogs.reduce((n, c) => n + c.devices.length, 0)
 
 const heroPixel: Record<string, string> = { camera: 'pill', lenses: '3', bar: 'part', size: 'l' }
 const PixelHero = () => <Pixel side="back" trait={(id) => heroPixel[id]} hex="#5468b8" />
@@ -241,14 +240,6 @@ function BrandStart({ onPick, open }: { onPick: (b: Brand) => void; open: Naviga
           onPick={(d) => open({ kind: 'device', key: keyOf(d) })}
           onSubmit={(query) => open({ kind: 'search', query })}
         />
-        <div className="actions">
-          <PageLink className="button" page={{ kind: 'search', query: '' }} go={open}>Alle {allDevices.length} Geräte</PageLink>
-          <PageLink className="button" page={{ kind: 'compare', keys: [] }} go={open}>Geräte vergleichen</PageLink>
-        </div>
-        <footer>
-          Kennt {listFormat.format(brands.map((b) => `${countOf(b)} ${b.plural}`))}. Unabhängiges Projekt, nicht mit den Herstellern verbunden.{' '}
-          <a href="https://github.com/JoKeks2023/iDentifier">Code und Daten</a> sind frei nutzbar.
-        </footer>
       </section>
     </main>
   )
@@ -266,19 +257,19 @@ function useView(initial?: View) {
     if (replace) window.history.replaceState({ view: next, depth }, '', urlOf(next.page))
     else window.history.pushState({ view: next, depth: depth + 1 }, '', urlOf(next.page))
     setView(next)
+    if (!replace) window.scrollTo(0, 0)
   }
   const back = () => (saved()?.depth ? window.history.back() : go(START, true))
   return { view, go, back }
 }
 
-function DeviceView({ device, color: given = 0, nav, open, onQuiz }: { device: Device; color?: number; nav: ReactNode; open: Navigate; onQuiz: () => void }) {
+function DeviceView({ device, color: given = 0, open, onQuiz }: { device: Device; color?: number; open: Navigate; onQuiz: () => void }) {
   const [color, setColor] = useState(given)
   const { hex } = device.colors[color] ?? device.colors[0]
   return (
     <main>
       <Stage hex={hex}>{artOf(device).device(device, hex)}</Stage>
       <section className="panel">
-        {nav}
         <DevicePage device={device} color={color} onColor={setColor} go={open} onQuiz={onQuiz} />
       </section>
     </main>
@@ -286,22 +277,13 @@ function DeviceView({ device, color: given = 0, nav, open, onQuiz }: { device: D
 }
 
 /** Geräteseite, Vergleich und Suche */
-function PageView({ page, open, back, onQuiz }: { page: Page; open: Navigate; back: () => void; onQuiz: (d: Device) => void }) {
-  const nav = (
-    <nav>
-      <button onClick={back}>← Zurück</button>
-      {page.kind !== 'search' && <PageLink page={{ kind: 'search', query: '' }} go={open}>Alle Geräte</PageLink>}
-      {page.kind === 'search' && <PageLink page={{ kind: 'compare', keys: [] }} go={open}>Vergleichen</PageLink>}
-      <PageLink go={open}>Startseite</PageLink>
-    </nav>
-  )
+function PageView({ page, open, onQuiz }: { page: Page; open: Navigate; onQuiz: (d: Device) => void }) {
   const device = page.kind === 'device' ? deviceOf(page.key) : undefined
-  if (device && page.kind === 'device') return <DeviceView key={page.key} device={device} color={page.color} nav={nav} open={open} onQuiz={() => onQuiz(device)} />
+  if (device && page.kind === 'device') return <DeviceView key={page.key} device={device} color={page.color} open={open} onQuiz={() => onQuiz(device)} />
   return (
     <main className="wide">
       <section className="panel">
-        {nav}
-        {page.kind === 'compare' ? <ComparePage keys={page.keys} go={open} /> : <SearchPage query={page.kind === 'search' ? page.query : ''} go={open} />}
+        {page.kind === 'compare' ? <ComparePage keys={page.keys} go={open} /> : <SearchPage query={page.kind === 'search' ? page.query : ''} series={page.kind === 'search' ? page.series : undefined} go={open} />}
       </section>
     </main>
   )
@@ -309,8 +291,29 @@ function PageView({ page, open, back, onQuiz }: { page: Page; open: Navigate; ba
 
 export function App({ initialPage }: { initialPage?: Page }) {
   const { view, go, back } = useView(initialPage && pageView(initialPage))
-  const open: Navigate = (page, replace) => go(pageView(page), replace)
+  const home = !view.page && !view.brandId && !view.catalogId && !view.found
+  const open: Navigate = (page, replace) => (home && !page ? window.scrollTo(0, 0) : go(pageView(page), replace))
   useEffect(() => { document.title = pageMeta(view.page).title }, [view.page])
+  return (
+    <>
+      <SiteHeader page={view.page} home={home} go={open} />
+      {view.page ? (
+        <PageView page={view.page} open={open} onQuiz={(d) => go({ brandId: brandOf(catalogOf(d)).id, catalogId: catalogOf(d).id, steps: [] })} />
+      ) : home ? (
+        <>
+          <BrandStart open={open} onPick={(b) => go(b.catalogs.length === 1 ? { catalogId: b.catalogs[0].id, steps: [] } : { brandId: b.id, steps: [] })} />
+          <Browse go={open} />
+        </>
+      ) : (
+        <Quiz view={view} go={go} back={back} open={open} />
+      )}
+      <SiteFooter go={open} />
+    </>
+  )
+}
+
+/** Das Fragespiel: Reihe wählen, Fragen beantworten, Ergebnis */
+function Quiz({ view, go, back, open }: { view: View; go: (next: View) => void; back: () => void; open: Navigate }) {
   const { steps } = view
   const catalog = catalogs.find((c) => c.id === view.catalogId) ?? null
   const found = useMemo(() => {
@@ -325,11 +328,7 @@ export function App({ initialPage }: { initialPage?: Page }) {
   const candidates = useMemo(() => (catalog ? getResult(catalog, steps) : []), [catalog, steps])
   const matches = useMemo<Match[] | null>(() => (found ? found.map((device) => ({ device })) : question ? null : candidates), [found, question, candidates])
 
-  if (view.page) return <PageView page={view.page} open={open} back={back} onQuiz={(d) => go({ brandId: brandOf(catalogOf(d)).id, catalogId: catalogOf(d).id, steps: [] })} />
-
   const brand = brands.find((b) => b.id === view.brandId)
-  if (!catalog && !found && !brand)
-    return <BrandStart open={open} onPick={(b) => go(b.catalogs.length === 1 ? { catalogId: b.catalogs[0].id, steps: [] } : { brandId: b.id, steps: [] })} />
   if (!catalog && !found && brand)
     return (
       <main className={['nintendo', 'playstation'].includes(brand.id) ? 'start duo' : 'start'}>
@@ -337,7 +336,7 @@ export function App({ initialPage }: { initialPage?: Page }) {
           {(BRAND_ART[brand.id] ?? BRAND_ART.apple)()}
         </Stage>
         <section className="panel">
-          <nav><button onClick={back}>← Zurück</button></nav>
+          <div className="bar"><button onClick={back}>← Zurück</button></div>
           <h1>Was hast du vor dir?</h1>
           <div className="choose">
             {brand.catalogs.map((c) => <button key={c.id} className="primary" onClick={() => go({ brandId: brand.id, catalogId: c.id, steps: [] })}>{c.label}{c.hint && <small>{c.hint}</small>}</button>)}
@@ -361,11 +360,11 @@ export function App({ initialPage }: { initialPage?: Page }) {
         {shown ? artOf(shown.device).device(shown.device, hex) : catalog && <AnswerDrawing catalog={catalog} steps={steps} candidates={candidates} hex={hex} />}
       </Stage>
       <section className="panel">
-        <nav>
+        <div className="bar">
           <button onClick={back}>← Zurück</button>
           {!matches && <span>{candidates.length > 1 ? `Noch ${candidates.length} Modelle möglich` : 'Fast geschafft'}</span>}
           <button onClick={reset}>Von vorn</button>
-        </nav>
+        </div>
         {matches ? (
           <ResultView matches={matches} byNumber={!!found} help={shownCatalog.numberHelp} example={brandOf(shownCatalog).numberExample} onFound={setFound} open={open} />
         ) : (

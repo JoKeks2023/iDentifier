@@ -1,7 +1,8 @@
+import { FAMILY_INFO } from '../engine/color'
 import { findByNumber } from '../engine/engine'
 import { brandOf, catalogOf, catalogs } from './catalogs'
 import { questionLabel } from './facts'
-import { traitOf, type Device } from './types'
+import { traitOf, type Device, type DeviceColor } from './types'
 
 export const allDevices = catalogs.flatMap((c) => c.devices)
 export const keyOf = (device: Device) => `${catalogOf(device).id}/${device.id}`
@@ -9,7 +10,7 @@ const byKey = new Map(allDevices.map((d) => [keyOf(d), d]))
 export const deviceOf = (key: string) => byKey.get(key)
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[″"“”]/g, ' zoll ').replace(/(\d),(\d)/g, '$1.$2')
-const words = (s: string) => fold(s).match(/[a-z]+|\d+(?:\.\d+)?/g) ?? []
+const words = (s: string): string[] => fold(s).match(/[a-z]+|\d+(?:\.\d+)?/g) ?? []
 
 /** Gängige Kürzel, die in keinem Namen stehen */
 const ALIASES: [RegExp, string][] = [
@@ -24,6 +25,9 @@ const ALIASES: [RegExp, string][] = [
 ]
 const unabbreviate = (s: string) => ALIASES.reduce((x, [from, to]) => x.replace(from, to), s.toLowerCase())
 
+/** Farbname des Herstellers und dazu, wie man die Farbe sonst nennt: „(PRODUCT)RED“ soll man auch als „rot“ finden. */
+const colorWords = (c: DeviceColor) => words([c.name, c.families[0] && FAMILY_INFO[c.families[0]].label].join(' '))
+
 interface Entry {
   device: Device
   name: string[]
@@ -34,9 +38,18 @@ const index: Entry[] = allDevices.map((device) => {
   return {
     device,
     name: words(unabbreviate(device.name)),
-    rest: words([brandOf(c).label, c.label, c.plural, device.year, ...device.colors.map((x) => x.name), ...device.modelNumbers].join(' ')),
+    rest: words([brandOf(c).label, c.label, c.plural, device.year, ...device.modelNumbers].join(' ')).concat(device.colors.flatMap(colorWords)),
   }
 })
+
+/** Welche Farbe des Geräts gesucht wurde, z. B. bei „iphone rot“ */
+export function searchedColor(device: Device, input: string): number | undefined {
+  const name = words(device.name)
+  const query = words(input).filter((q) => q.length > 2 && !/^\d/.test(q) && !name.includes(q))
+  const scores = device.colors.map((c) => { const known = colorWords(c); return query.filter((q) => known.includes(q)).length })
+  const best = Math.max(...scores)
+  return best > 0 ? scores.indexOf(best) : undefined
+}
 
 /** Sucht nach Namen, Marke, Jahr, Farbe und Modellnummer. Alle Wörter müssen vorkommen, das letzte darf angefangen sein. */
 export function searchDevices(input: string): Device[] {

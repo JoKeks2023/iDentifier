@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseLocation, pathOf, urlOf, setStaticRoot, type Page } from '../ui/route'
 import { catalogs } from './catalogs'
 import { questionLabel } from './facts'
-import { allDevices, deviceOf, keyOf, searchDevices, similarDevices } from './find'
+import { allDevices, deviceOf, keyOf, searchDevices, searchedColor, similarDevices } from './find'
 import { SPEC_GROUPS, specKeys, specsOf } from './specs'
 
 describe('Suche', () => {
@@ -29,6 +29,13 @@ describe('Suche', () => {
     expect(searchDevices('iphone cosmic orange').every((d) => d.colors.some((c) => c.name === 'Cosmic Orange'))).toBe(true)
     expect(searchDevices('iphone cosmic orange').length).toBeGreaterThan(0)
     expect(searchDevices('ipad 2018').length).toBeGreaterThan(0)
+  })
+  it('findet Farben auch unter ihrem Alltagsnamen', () => {
+    const ipod = deviceOf('ipod/touch-7')!
+    expect(searchDevices('ipod rot')).toContain(ipod)
+    expect(ipod.colors[searchedColor(ipod, 'ipod rot')!].name).toBe('(PRODUCT)RED')
+    expect(searchedColor(ipod, 'ipod touch')).toBeUndefined()
+    expect(searchedColor(deviceOf('iphone/iphone-17-pro')!, 'cosmic orange')).toBeDefined()
   })
   it('liefert nichts bei Unsinn', () => expect(searchDevices('qqxyz')).toEqual([]))
   it('schlägt nie das Gerät selbst als ähnlich vor', () => {
@@ -67,6 +74,8 @@ describe('Adressen', () => {
     { kind: 'compare', keys: [] },
     { kind: 'search', query: 'switch rot & blau' },
     { kind: 'search', query: '' },
+    { kind: 'search', query: '', series: 'apple' },
+    { kind: 'search', query: 'rot', series: 'iphone' },
   ]
   it.each(pages)('$kind kommt aus der Adresse zurück', (page) => {
     const url = new URL(pathOf(page), 'https://example.org/iDentifier/')

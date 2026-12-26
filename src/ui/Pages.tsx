@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type ReactNode } from 'react'
 import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
-import { allDevices, deviceOf, keyOf, looksOf, searchDevices, similarDevices } from '../data/find'
+import { allDevices, deviceOf, keyOf, looksOf, searchDevices, searchedColor, similarDevices } from '../data/find'
 import { questionLabel } from '../data/facts'
 import { SPEC_GROUPS, specsOf, unbroken, type SpecId } from '../data/specs'
 import type { Device } from '../data/types'
@@ -10,16 +10,16 @@ import { MAX_COMPARE, urlOf, type Page } from './route'
 export type Navigate = (page?: Page, replace?: boolean) => void
 
 /** Verweis auf eine Unterseite: normaler Link zum Teilen und Öffnen im neuen Tab, beim Antippen ohne Neuladen */
-export function PageLink({ page, go, className, children }: { page?: Page; go: Navigate; className?: string; children: ReactNode }) {
+export function PageLink({ page, go, className, current, children }: { page?: Page; go: Navigate; className?: string; current?: 'page' | 'true' | false; children: ReactNode }) {
   const onClick = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
     e.preventDefault()
     go(page)
   }
-  return <a href={urlOf(page) ?? '#'} className={className} onClick={onClick}>{children}</a>
+  return <a href={urlOf(page) ?? '#'} className={className} aria-current={current || undefined} onClick={onClick}>{children}</a>
 }
 
-const Thumb = ({ device, hex }: { device: Device; hex?: string }) => <>{(artOf(device).thumb ?? artOf(device).device)(device, hex)}</>
+export const Thumb = ({ device, hex }: { device: Device; hex?: string }) => <>{(artOf(device).thumb ?? artOf(device).device)(device, hex)}</>
 
 export function DeviceRow({ device, go, note, color }: { device: Device; go: Navigate; note?: ReactNode; color?: number }) {
   return (
@@ -95,7 +95,7 @@ export function SearchBox({ onPick, onSubmit, label, placeholder, exclude = [] }
 
 const useHeading = (key: string) => {
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => { window.scrollTo(0, 0); heading.current?.focus({ preventScroll: true }) }, [key])
+  useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [key])
   return heading
 }
 
@@ -111,8 +111,13 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
   const groups = SPEC_GROUPS.map((g) => ({ label: g.label, rows: Object.entries(g.fields).filter(([id]) => specs[id as SpecId]) })).filter((g) => g.rows.length)
   return (
     <>
-      <p className="lead">{brandOf(catalog).label}, {device.year}</p>
+      <nav className="crumbs" aria-label="Du bist hier">
+        <PageLink page={{ kind: 'search', query: '' }} go={go}>Geräte</PageLink>
+        <PageLink page={{ kind: 'search', query: '', series: brandOf(catalog).id }} go={go}>{brandOf(catalog).label}</PageLink>
+        {brandOf(catalog).catalogs.length > 1 && <PageLink page={{ kind: 'search', query: '', series: catalog.id }} go={go}>{catalog.label}</PageLink>}
+      </nav>
       <h1 ref={heading} tabIndex={-1} className="result" data-long={device.name.length > 18}>{device.name}</h1>
+      <p className="lead">Erschienen {device.year}</p>
       {device.colors.length > 1 ? (
         <fieldset className="tints">
           <legend>Farbe: <b>{device.colors[color]?.name}</b></legend>
@@ -201,11 +206,64 @@ function compareRows(devices: Device[]): { label: string; rows: Row[] }[] {
   return groups
 }
 
-const EXAMPLES = [
+export const EXAMPLES = [
   ['iphone/iphone-17', 'pixel/pixel-10'],
   ['playstation-home/ps5', 'xbox/xbox-series-x', 'nintendo-handheld/switch-2'],
   ['iphone/iphone-1', 'iphone/iphone-18-pro'],
 ].map((keys) => keys.map(deviceOf).filter((d) => d !== undefined))
+
+/**
+ * Vergleichstabelle. Auf schmalen Bildschirmen steht die Beschriftung über den Werten, damit die Geräte die ganze Breite bekommen.
+ * Sobald der Tabellenkopf aus dem Bild ist, hält eine schmale Leiste die Namen fest. Sie scrollt seitlich mit.
+ */
+function CompareTable({ devices, onlyDifferent, go, onRemove }: { devices: Device[]; onlyDifferent: boolean; go: Navigate; onRemove: (d: Device) => void }) {
+  const head = useRef<HTMLTableSectionElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const [pinned, setPinned] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([e]) => setPinned(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-100px 0px 0px' })
+    observer.observe(head.current!)
+    return () => observer.disconnect()
+  }, [])
+  const columns = { '--n': devices.length } as CSSProperties
+  return (
+    <div className="compare" style={columns}>
+      <div className="pinned" data-on={pinned} aria-hidden="true">
+        <div ref={bar}><div>{devices.map((d) => <b key={keyOf(d)}><Thumb device={d} />{d.name}</b>)}</div></div>
+      </div>
+      <div className="table" tabIndex={0} role="region" aria-label="Vergleichstabelle" onScroll={(e) => { bar.current!.scrollLeft = e.currentTarget.scrollLeft }}>
+        <table role="table">
+          <thead ref={head} role="rowgroup">
+            <tr role="row">
+              <td role="cell" />
+              {devices.map((d) => (
+                <th key={keyOf(d)} scope="col" role="columnheader">
+                  <Thumb device={d} />
+                  <PageLink page={{ kind: 'device', key: keyOf(d) }} go={go}>{d.name}</PageLink>
+                  <button aria-label={`${d.name} entfernen`} onClick={() => onRemove(d)}>Entfernen</button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {compareRows(devices).map((g) => {
+            const rows = onlyDifferent ? g.rows.filter((r) => !r.same) : g.rows
+            return rows.length > 0 && (
+              <tbody key={g.label} role="rowgroup">
+                <tr className="group" role="row"><th colSpan={devices.length + 1} scope="colgroup" role="columnheader"><span>{g.label}</span></th></tr>
+                {rows.map((r) => (
+                  <tr key={r.label} role="row" className={devices.length === 1 || !r.same ? 'differs' : undefined}>
+                    <th scope="row" role="rowheader"><span>{r.label}</span></th>
+                    {r.cells.map((c, i) => <td key={keyOf(devices[i])} role="cell">{c}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            )
+          })}
+        </table>
+      </div>
+    </div>
+  )
+}
 
 export function ComparePage({ keys, go }: { keys: string[]; go: Navigate }) {
   const heading = useHeading('compare')
@@ -235,36 +293,7 @@ export function ComparePage({ keys, go }: { keys: string[]; go: Navigate }) {
           {devices.length > 1 && (
             <label className="check"><input type="checkbox" checked={onlyDifferent} onChange={(e) => setOnlyDifferent(e.target.checked)} /> Nur Unterschiede zeigen</label>
           )}
-          <div className="table" tabIndex={0} role="region" aria-label="Vergleichstabelle">
-            <table style={{ minWidth: `${7 + devices.length * 9}em` }}>
-              <thead>
-                <tr>
-                  <td />
-                  {devices.map((d) => (
-                    <th key={keyOf(d)} scope="col">
-                      <Thumb device={d} />
-                      <PageLink page={{ kind: 'device', key: keyOf(d) }} go={go}>{d.name}</PageLink>
-                      <button aria-label={`${d.name} entfernen`} onClick={() => set(devices.filter((x) => x !== d))}>Entfernen</button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              {compareRows(devices).map((g) => {
-                const rows = onlyDifferent && devices.length > 1 ? g.rows.filter((r) => !r.same) : g.rows
-                return rows.length > 0 && (
-                  <tbody key={g.label}>
-                    <tr className="group"><th colSpan={devices.length + 1} scope="colgroup">{g.label}</th></tr>
-                    {rows.map((r) => (
-                      <tr key={r.label} className={devices.length === 1 || !r.same ? 'differs' : undefined}>
-                        <th scope="row">{r.label}</th>
-                        {r.cells.map((c, i) => <td key={keyOf(devices[i])}>{c}</td>)}
-                      </tr>
-                    ))}
-                  </tbody>
-                )
-              })}
-            </table>
-          </div>
+          <CompareTable devices={devices} onlyDifferent={onlyDifferent && devices.length > 1} go={go} onRemove={(d) => set(devices.filter((x) => x !== d))} />
           <footer>Ein Strich heißt: nicht erfasst oder nicht vorhanden. Die Quelle steht auf der Seite des Geräts.</footer>
         </>
       )}
@@ -272,32 +301,49 @@ export function ComparePage({ keys, go }: { keys: string[]; go: Navigate }) {
   )
 }
 
-/** Alle Geräte zum Stöbern, mit Suche und Auswahl der Reihe */
-export function SearchPage({ query, go }: { query: string; go: Navigate }) {
+/** Alle Geräte zum Stöbern, mit Suche und Auswahl von Marke und Reihe */
+export function SearchPage({ query, series = '', go }: { query: string; series?: string; go: Navigate }) {
   const heading = useHeading('search')
   const [input, setInput] = useState(query)
-  const [series, setSeries] = useState('')
   useEffect(() => setInput(query), [query])
-  const hits = (input.trim() ? searchDevices(input) : [...allDevices].sort((a, b) => b.year - a.year)).filter((d) => !series || catalogOf(d).id === series)
+  const catalog = catalogs.find((c) => c.id === series)
+  const brand = catalog ? brandOf(catalog) : brands.find((b) => b.id === series)
+  const shown = catalog ? [catalog] : brand?.catalogs
+  const hits = (input.trim() ? searchDevices(input) : [...allDevices].sort((a, b) => b.year - a.year)).filter((d) => !shown || shown.includes(catalogOf(d)))
   const [limit, setLimit] = useState(40)
   useEffect(() => setLimit(40), [input, series])
+  const show = (next?: string) => go({ kind: 'search', query: input.trim(), series: next }, true)
+  // Vor dem Verlassen steht die Suche in der Adresse, damit „Zurück“ wieder zur selben Liste führt.
+  const leave: Navigate = (page) => { show(series); go(page) }
+  // Auf dem Handy laufen die Auswahlreihen aus dem Bild. Die gewählte Marke und Reihe soll trotzdem zu sehen sein.
+  const tabs = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    for (const b of tabs.current!.querySelectorAll<HTMLElement>('[aria-pressed="true"]')) b.parentElement!.scrollLeft = b.offsetLeft - (b.parentElement!.clientWidth - b.offsetWidth) / 2
+  }, [series])
+  const chip = (label: string, id: string | undefined, active: boolean) => <button key={label} type="button" aria-pressed={active} onClick={() => show(id)}>{label}</button>
   return (
     <>
-      <h1 ref={heading} tabIndex={-1}>Alle Geräte</h1>
-      <form className="lookup filter" role="search" onSubmit={(e) => { e.preventDefault(); go({ kind: 'search', query: input.trim() }, true) }}>
+      <h1 ref={heading} tabIndex={-1}>{catalog && brand ? (brand.catalogs.length > 1 ? `${brand.label}: ${catalog.label}` : brand.label) : brand ? `Alles von ${brand.label}` : 'Alle Geräte'}</h1>
+      <form className="lookup filter" role="search" onSubmit={(e) => { e.preventDefault(); show(series) }}>
         <label htmlFor="all-search">Name, Farbe, Jahr oder Modellnummer</label>
         <input id="all-search" type="search" autoComplete="off" value={input} placeholder="z. B. iPhone blau 2023" onChange={(e) => setInput(e.target.value)} />
-        <select aria-label="Reihe" value={series} onChange={(e) => setSeries(e.target.value)}>
-          <option value="">Alle Reihen</option>
-          {brands.map((b) => (
-            <optgroup key={b.id} label={b.label}>{b.catalogs.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>
-          ))}
-        </select>
-        <p role="status">{hits.length === 1 ? '1 Gerät' : `${hits.length} Geräte`}</p>
       </form>
-      <ul className="matches">{hits.slice(0, limit).map((d) => <li key={keyOf(d)}><DeviceRow device={d} go={go} /></li>)}</ul>
+      <div ref={tabs}>
+        <div className="tabs" role="group" aria-label="Marke">
+          {chip('Alle Marken', undefined, !brand)}
+          {brands.map((b) => chip(b.label, b.id, b === brand))}
+        </div>
+        {brand && brand.catalogs.length > 1 && (
+          <div className="tabs small" role="group" aria-label="Reihe">
+            {chip('Alle', brand.id, !catalog)}
+            {brand.catalogs.map((c) => chip(c.label, c.id, c === catalog))}
+          </div>
+        )}
+      </div>
+      <p className="count" role="status">{hits.length === 1 ? '1 Gerät' : `${hits.length} Geräte`}</p>
+      <ul className="matches">{hits.slice(0, limit).map((d) => <li key={keyOf(d)}><DeviceRow device={d} go={leave} color={searchedColor(d, input)} /></li>)}</ul>
       {hits.length > limit && <button className="unknown" onClick={() => setLimit(limit + 80)}>Mehr anzeigen</button>}
-      {hits.length === 0 && <p className="help">Dazu finde ich nichts. Weniger Wörter helfen oft. {/\d/.test(input) && UNKNOWN_NUMBER}</p>}
+      {hits.length === 0 && <p className="help">Dazu finde ich {brand ? `bei ${brand.label} ` : ''}nichts. Weniger Wörter helfen oft. {/\d/.test(input) && UNKNOWN_NUMBER}</p>}
     </>
   )
 }

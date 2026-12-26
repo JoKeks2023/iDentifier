@@ -2,7 +2,12 @@
 export type Page =
   | { kind: 'device'; key: string; color?: number }
   | { kind: 'compare'; keys: string[] }
-  | { kind: 'search'; query: string }
+  | {
+      kind: 'search'
+      query: string
+      /** Nur eine Marke oder Reihe */
+      series?: string
+    }
 
 export const MAX_COMPARE = 4
 
@@ -10,7 +15,10 @@ export const MAX_COMPARE = 4
 export function pathOf(page?: Page): string {
   if (page?.kind === 'device') return `geraet/${page.key}/`
   if (page?.kind === 'compare') return `vergleich/${page.keys.length ? `?g=${page.keys.join(',')}` : ''}`
-  if (page?.kind === 'search') return `geraete/${page.query ? `?q=${encodeURIComponent(page.query)}` : ''}`
+  if (page?.kind === 'search') {
+    const params = [page.query && `q=${encodeURIComponent(page.query)}`, page.series && `reihe=${page.series}`].filter(Boolean)
+    return `geraete/${params.length ? `?${params.join('&')}` : ''}`
+  }
   return ''
 }
 
@@ -22,7 +30,7 @@ export function parseLocation({ pathname, search }: { pathname: string; search: 
   const params = new URLSearchParams(search)
   if (m[2]) return { kind: 'device', key: m[2] }
   if (m[3]) return { kind: 'compare', keys: (params.get('g') ?? '').split(',').filter(Boolean).slice(0, MAX_COMPARE) }
-  return { kind: 'search', query: params.get('q') ?? '' }
+  return { kind: 'search', query: params.get('q') ?? '', series: params.get('reihe') ?? undefined }
 }
 
 let staticRoot: string | undefined
