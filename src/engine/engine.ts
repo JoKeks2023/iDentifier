@@ -1,0 +1,218 @@
+import type { Catalog, ColorFamily, Device, DeviceColor, TraitQuestion } from '../data/types'
+import { colorDistance, FAMILY_INFO } from './color'
+
+/**
+ * Die Logik rechnet mit Wahrscheinlichkeiten statt mit einem festen Fragebaum.
+ * Jede Hypothese ist ein Gerät in einer bestimmten Farbe. Eine unpassende Antwort
+ * macht eine Hypothese unwahrscheinlicher, schließt sie aber nie ganz aus.
+ */
+
+export const COLOR = 'color'
+export const SHADE = 'shade'
+export const UNKNOWN = 'unknown'
+
+export interface Option {
+  value: string
+  label: string
+  hint?: string
+  /** Farbfeld bei Farbfragen */
+  swatch?: string
+}
+export interface Question {
+  id: string
+  text: string
+  help?: string
+  options: Option[]
+}
+export interface Answer {
+  questionId: string
+  value: string
+  /** Angezeigte Farbtöne; nur bei der Farbton-Frage nötig */
+  shades?: string[]
+}
+export interface Candidate {
+  device: Device
+  probability: number
+  /** Wahrscheinlichste Farbe, sobald nach der Farbe gefragt wurde */
+  color?: DeviceColor
+}
+interface Hypothesis {
+  device: Device
+  color: DeviceColor
+  p: number
+}
+
+/** Wahrscheinlichkeit, dass jemand sich bei einer Frage vertut */
+const ERROR = 0.04
+/** Anteil der Antworten, die auf die naheliegendste Grundfarbe entfallen */
+const MAIN_FAMILY = 0.7
+const SHADE_SIGMA = 9
+const SHADE_MERGE = 6
+const MIN_GAIN = 0.06
+const CONFIDENT = 0.93
+/** Geräte unter dieser Wahrscheinlichkeit bestimmen keine Fragen mehr mit */
+const RELEVANT = 0.003
+const FAMILIES = Object.keys(FAMILY_INFO) as ColorFamily[]
+
+function traitLikelihood(q: TraitQuestion, device: Device, value: string): number {
+  const n = q.options.length
+  const trait = device.traits[q.id]
+  if (trait === undefined) return 1 / n
+  const values = Array.isArray(trait) ? trait : [trait]
+  if (values.includes(value)) return (1 - ERROR) / values.length
+  return ERROR / (n - values.length)
+}
+
+function familyLikelihood(color: DeviceColor, family: string): number {
+  const i = color.families.indexOf(family as ColorFamily)
+  const n = color.families.length
+  if (i < 0) return ERROR / (FAMILIES.length - n)
+  if (n === 1) return 1 - ERROR
+  return (1 - ERROR) * (i === 0 ? MAIN_FAMILY : (1 - MAIN_FAMILY) / (n - 1))
+}
+
+function shadeLikelihood(color: DeviceColor, shade: string, shades: string[]): number {
+  const weight = (hex: string) => Math.exp(-(colorDistance(color.hex, hex) ** 2) / (2 * SHADE_SIGMA ** 2)) + 0.01
+  return weight(shade) / shades.reduce((sum, hex) => sum + weight(hex), 0)
+}
+
+function likelihood(catalog: Catalog, h: Hypothesis, a: Answer): number {
+  if (a.value === UNKNOWN) return 1
+  if (a.questionId === COLOR) return familyLikelihood(h.color, a.value)
+  if (a.questionId === SHADE) return shadeLikelihood(h.color, a.value, a.shades ?? [a.value])
+  const q = catalog.questions.find((x) => x.id === a.questionId)
+  return q ? traitLikelihood(q, h.device, a.value) : 1
+}
+
+function posterior(catalog: Catalog, answers: Answer[]): Hypothesis[] {
+  const hs = catalog.devices.flatMap((device) =>
+    device.colors.map((color) => ({ device, color, p: 1 / device.colors.length })),
+  )
+  for (const a of answers) for (const h of hs) h.p *= likelihood(catalog, h, a)
+  const total = hs.reduce((s, h) => s + h.p, 0)
+  for (const h of hs) h.p /= total
+  return hs
+}
+
+function byDevice(hs: Hypothesis[]): Map<Device, number> {
+  const map = new Map<Device, number>()
+  for (const h of hs) map.set(h.device, (map.get(h.device) ?? 0) + h.p)
+  return map
+}
+
+function entropy(ps: Iterable<number>): number {
+  let sum = 0
+  for (const p of ps) if (p > 0) sum -= p * Math.log2(p)
+  return sum
+}
+
+/** Um wie viele Bit senkt die Frage im Schnitt die Unsicherheit über das Gerät? */
+function gain(catalog: Catalog, hs: Hypothesis[], q: Question): number {
+  let expected = 0
+  let covered = 0
+  const shades = q.options.map((o) => o.value)
+  for (const { value } of q.options) {
+    const answer: Answer = { questionId: q.id, value, shades }
+    const next = hs.map((h) => ({ ...h, p: h.p * likelihood(catalog, h, answer) }))
+    const p = next.reduce((s, h) => s + h.p, 0)
+    if (p <= 0) continue
+    covered += p
+    expected += p * entropy([...byDevice(next).values()].map((x) => x / p))
+  }
+  // Ausgeblendete Optionen: Der Rest bringt keine neue Information.
+  const before = entropy(byDevice(hs).values())
+  return before - expected - Math.max(0, 1 - covered) * before
+}
+
+function shadeOptions(hs: Hypothesis[], family: string): Option[] {
+  const colors = hs
+    .filter((h) => h.p > RELEVANT && h.color.families.includes(family as ColorFamily))
+    .sort((a, b) => b.p - a.p)
+  const groups: { hex: string; names: Set<string> }[] = []
+  for (const { color } of colors) {
+    const group = groups.find((g) => colorDistance(g.hex, color.hex) < SHADE_MERGE)
+    if (group) group.names.add(color.name)
+    else groups.push({ hex: color.hex, names: new Set([color.name]) })
+  }
+  return groups
+    .slice(0, 8)
+    .map((g) => ({ value: g.hex, swatch: g.hex, label: [...g.names].slice(0, 3).join(' / ') }))
+}
+
+function openQuestions(catalog: Catalog, hs: Hypothesis[], answers: Answer[]): { q: Question; ease: number }[] {
+  const asked = new Set(answers.map((a) => a.questionId))
+  const relevant = [...byDevice(hs)].filter(([, p]) => p > RELEVANT).map(([d]) => d)
+  const open: { q: Question; ease: number }[] = []
+
+  for (const tq of catalog.questions) {
+    if (asked.has(tq.id)) continue
+    const known = relevant.filter((d) => d.traits[tq.id] !== undefined)
+    // Nur fragen, wenn das Merkmal für fast alle möglichen Geräte gesichert ist.
+    if (known.length < relevant.length * 0.6) continue
+    const possible = new Set(known.flatMap((d) => d.traits[tq.id]))
+    const options = tq.options.filter((o) => possible.has(o.value))
+    if (options.length > 1) open.push({ q: { id: tq.id, text: tq.text, help: tq.help, options }, ease: tq.ease })
+  }
+
+  if (!asked.has(COLOR)) {
+    const possible = new Set(hs.filter((h) => h.p > RELEVANT / 4).flatMap((h) => h.color.families))
+    const options = FAMILIES.filter((f) => possible.has(f)).map((f) => ({
+      value: f,
+      label: FAMILY_INFO[f].label,
+      swatch: FAMILY_INFO[f].hex,
+    }))
+    if (options.length > 1)
+      open.push({ q: { id: COLOR, text: 'Welche Farbe hat das Gerät?', help: catalog.colorHelp, options }, ease: 0.95 })
+  }
+
+  const family = answers.find((a) => a.questionId === COLOR && a.value !== UNKNOWN)?.value
+  if (family && !asked.has(SHADE)) {
+    const options = shadeOptions(hs, family)
+    if (options.length > 1)
+      open.push({
+        q: {
+          id: SHADE,
+          text: 'Welcher Farbton passt am besten?',
+          help: 'Die Farbfelder sind Näherungen, je nach Licht und Bildschirm wirken sie etwas anders.',
+          options,
+        },
+        ease: 0.75,
+      })
+  }
+  return open
+}
+
+export function getCandidates(catalog: Catalog, answers: Answer[]): Candidate[] {
+  const hs = posterior(catalog, answers)
+  const colorKnown = answers.some((a) => a.questionId === COLOR && a.value !== UNKNOWN)
+  return [...byDevice(hs)]
+    .map(([device, probability]) => {
+      const best = hs.filter((h) => h.device === device).reduce((a, b) => (b.p > a.p ? b : a))
+      return { device, probability, color: colorKnown ? best.color : undefined }
+    })
+    .sort((a, b) => b.probability - a.probability)
+}
+
+/** Die sinnvollste nächste Frage, oder null, wenn das Ergebnis feststeht. */
+export function nextQuestion(catalog: Catalog, answers: Answer[]): Question | null {
+  const hs = posterior(catalog, answers)
+  if (Math.max(...byDevice(hs).values()) >= CONFIDENT) return null
+  let best: { q: Question; score: number } | null = null
+  for (const { q, ease } of openQuestions(catalog, hs, answers)) {
+    const g = gain(catalog, hs, q)
+    if (g >= MIN_GAIN && (!best || g * ease > best.score)) best = { q, score: g * ease }
+  }
+  return best?.q ?? null
+}
+
+/** Alle Geräte, die ernsthaft in Frage kommen (am Ende meist genau eins). */
+export function getResult(catalog: Catalog, answers: Answer[]): Candidate[] {
+  const all = getCandidates(catalog, answers)
+  return all.filter((c) => c.probability >= all[0].probability * 0.2)
+}
+
+/** Findet ein Gerät über die Modellnummer, z. B. „a2882“ oder „A 2882“. */
+export function findByModelNumber(catalog: Catalog, input: string): Device | undefined {
+  const digits = input.toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^A?(\d{4})$/)?.[1]
+  return digits ? catalog.devices.find((d) => d.modelNumbers.includes(`A${digits}`)) : undefined
+}
