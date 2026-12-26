@@ -1,0 +1,74 @@
+import type { ReactNode } from 'react'
+import { catalogOf } from '../data/catalogs'
+import type { Device } from '../data/types'
+import { Desktop, DesktopOptionArt } from './Desktop'
+import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
+import { Ipod, IpodOptionArt } from './Ipod'
+import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
+import { lookOf, OptionArt, Phone } from './Phone'
+import { Pods, podsLook, podsLookOf, PodsOptionArt, type PodsLook } from './Pods'
+import { Tablet, tabletLook, tabletLookOf, TabletOptionArt, type TabletLook } from './Tablet'
+import { Watch, watchLook, watchLookOf, WatchOptionArt, type WatchLook } from './Watch'
+
+type Trait = (id: string) => string | undefined
+
+/** Alles, was zu einer Produktreihe gezeichnet wird */
+interface Art {
+  /** Nach den bisherigen Antworten */
+  answers: (trait: Trait, hex?: string) => ReactNode
+  /** Ein bestimmtes Gerät */
+  device: (device: Device, hex?: string) => ReactNode
+  /** Kleines Bild in der Ergebnisliste; fehlt es, sähen alle Einträge gleich aus */
+  thumb?: (device: Device, hex?: string) => ReactNode
+  Option: typeof OptionArt
+}
+
+const TabletPair = ({ look }: { look: TabletLook }) => <><Tablet side="front" look={look} /><Tablet side="back" look={look} /></>
+const WatchPair = ({ look }: { look: WatchLook }) => <><Watch side="front" look={look} /><Watch side="back" look={look} /></>
+const PodsPair = ({ look }: { look: PodsLook }) => <><Pods side="buds" look={look} />{look.type !== 'over' && <Pods side="case" look={look} />}</>
+const PhonePair = ({ look }: { look: ReturnType<typeof lookOf> }) => <><Phone side="front" look={look} /><Phone side="back" look={look} /></>
+
+/** Für Reihen, deren Zeichnung nur Merkmale und Farbe braucht */
+function simple(Drawing: (props: { trait: Trait; hex?: string }) => ReactNode, Option: typeof OptionArt): Art {
+  const device = (d: Device, hex = d.colors[0].hex) => <Drawing trait={(id) => [d.traits[id]].flat()[0]} hex={hex} />
+  return { answers: (trait, hex) => <Drawing trait={trait} hex={hex} />, device, thumb: device, Option }
+}
+
+const ART: Record<string, Art> = {
+  iphone: {
+    answers: (trait, hex) => <PhonePair look={{ front: trait('front'), camera: trait('camera'), size: trait('size'), hex }} />,
+    device: (d, hex) => <PhonePair look={lookOf(d, hex)} />,
+    thumb: (d, hex) => <Phone side="back" look={lookOf(d, hex)} />,
+    Option: OptionArt,
+  },
+  ipad: {
+    answers: (trait, hex) => <TabletPair look={tabletLook(trait, hex)} />,
+    device: (d, hex) => <TabletPair look={tabletLookOf(d, hex)} />,
+    thumb: (d, hex) => <Tablet side="back" look={tabletLookOf(d, hex)} />,
+    Option: TabletOptionArt,
+  },
+  macbook: {
+    answers: (trait, hex) => <Laptop look={laptopLook(trait, hex)} />,
+    device: (d, hex) => <Laptop look={laptopLookOf(d, hex)} />,
+    Option: LaptopOptionArt,
+  },
+  watch: {
+    answers: (trait, hex) => <WatchPair look={watchLook(trait, hex)} />,
+    device: (d, hex) => <WatchPair look={watchLookOf(d, hex)} />,
+    thumb: (d, hex) => <Watch side="front" look={watchLookOf(d, hex)} />,
+    Option: WatchOptionArt,
+  },
+  airpods: {
+    answers: (trait, hex) => <PodsPair look={podsLook(trait, hex)} />,
+    device: (d, hex) => <PodsPair look={podsLookOf(d, hex)} />,
+    thumb: (d, hex) => <Pods side="buds" look={podsLookOf(d, hex)} />,
+    Option: PodsOptionArt,
+  },
+  desktop: simple(Desktop, DesktopOptionArt),
+  ipod: simple(Ipod, IpodOptionArt),
+  appletv: simple(AppleTv, AppleTvOptionArt),
+  homepod: simple(HomePod, HomePodOptionArt),
+}
+
+export const artOf = (device: Device) => ART[catalogOf(device).id]
+export const artFor = (catalogId: string) => ART[catalogId]

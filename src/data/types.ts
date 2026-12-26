@@ -55,10 +55,12 @@ export interface TraitQuestion {
   options: { value: string; label: string; hint?: string }[]
 }
 
-/** Eine Produktreihe (iPhone, später MacBook …). Neue Reihen brauchen nur Daten. */
+/** Eine Produktreihe (iPhone, MacBook …) */
 export interface Catalog {
   id: string
   label: string
+  /** Kurzer Zusatz auf der Startseite, wenn der Name allein nicht reicht */
+  hint?: string
   /** Mehrzahl, falls nicht einfach ein „s“ angehängt wird */
   plural?: string
   /** „ein“, falls nicht anders angegeben */

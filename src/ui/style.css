@@ -12,6 +12,7 @@ main { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
 .drawing svg { width: min(38vw, 170px); flex: none; transform-origin: top center; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .22)); }
 .drawing svg[viewBox='0 0 260 212'] { width: min(58vw, 44dvh, 420px); }
 .drawing svg[viewBox='-2 -2 154 210'] { width: min(34vw, 19dvh, 200px); }
+.drawing svg[viewBox='0 0 200 160'] { width: min(52vw, 25dvh, 330px); }
 .drawing svg[viewBox='0 0 130 150'] { width: min(34vw, 19dvh, 220px); }
 .drawing svg[viewBox='6 0 108 170'] { width: min(27vw, 14.5dvh, 200px); }
 .start .drawing { gap: 0; padding-top: 52px; }
@@ -34,6 +35,8 @@ button { cursor: pointer; border: 0; border-radius: 14px; background: var(--fill
 button:hover { background: color-mix(in oklab, var(--fill), var(--ink) 9%); }
 :focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
 .primary { width: 100%; min-height: 56px; background: var(--ink); color: var(--bg); font-weight: 680; font-size: 19px; }
+.primary small { display: block; font-size: 13px; font-weight: 450; line-height: 1.3; }
+.primary { padding: 9px 8px; }
 .primary:hover { background: color-mix(in oklab, var(--ink), var(--bg) 18%); }
 
 nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: -8px -8px 14px; font-size: 15px; color: var(--soft); }
@@ -52,6 +55,9 @@ nav button { background: none; padding: 6px 8px; min-height: 44px; }
 .pictures[data-question='crown'] svg { width: 60px; }
 .pictures[data-question='frontCamera'] svg { width: 62px; }
 .pictures[data-question='top'] svg { width: 118px; }
+.pictures[data-catalog='desktop'] svg, .pictures[data-catalog='appletv'] svg, .pictures[data-catalog='homepod'] svg { width: 112px; }
+.list[data-question='ports'] svg { width: 92px; }
+.list[data-question='capacity'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .swatches { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
 .swatches button { padding: 8px 12px 8px 8px; gap: 11px; }
 .swatches i { width: 42px; height: 42px; border-radius: 11px; flex: none; box-shadow: inset 0 0 0 1.5px rgb(128 128 128 / .45); }
@@ -79,6 +85,7 @@ dd { margin: 0; }
 .matches { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .matches li { display: flex; gap: 16px; align-items: center; padding: 12px 16px; border-radius: 14px; background: var(--fill); }
 .matches svg { width: 46px; flex: none; }
+.matches svg[viewBox='0 0 200 160'] { width: 66px; }
 .matches div { display: grid; }
 .matches b { font-size: 18px; line-height: 1.3; }
 .matches span { font-size: 15px; color: var(--soft); }
@@ -90,6 +97,7 @@ footer { margin-top: 30px; font-size: 14px; color: var(--soft); }
   .drawing, .start .drawing { align-items: center; padding: 0; }
   .drawing svg { transform-origin: center; width: min(17vw, 230px); }
   .drawing svg[viewBox='0 0 260 212'] { width: min(36vw, 480px); }
+  .drawing svg[viewBox='0 0 200 160'] { width: min(32vw, 430px); }
   .drawing svg[viewBox='0 0 130 150'] { width: min(19vw, 270px); }
   .drawing svg[viewBox='6 0 108 170'] { width: min(17vw, 240px); }
   .drawing svg[viewBox='-2 -2 154 210'] { width: min(19vw, 270px); }

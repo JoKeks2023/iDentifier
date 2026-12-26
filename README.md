@@ -25,10 +25,14 @@
 | iPhone | 55 | 2007 bis 2026 |
 | iPad, iPad mini, iPad Air, iPad Pro | 46 | 2010 bis 2026 |
 | MacBook, MacBook Air, MacBook Pro, MacBook Neo | 95 | 2008 bis 2026 |
+| iMac, Mac mini, Mac Studio, Mac Pro | 62 | 2009 bis 2026 |
 | Apple Watch, SE, Ultra | 20 | 2015 bis 2026 |
 | AirPods, AirPods Pro, AirPods Max | 14 | 2016 bis 2026 |
+| iPod, iPod mini, nano, shuffle, touch | 37 | 2001 bis 2019 |
+| Apple TV | 9 | 2007 bis 2026 |
+| HomePod, HomePod mini | 4 | 2018 bis 2026 |
 
-- **Kurz:** im Schnitt drei bis sechs Fragen, „Weiß ich nicht“ geht immer.
+- **Kurz:** im Schnitt zwei bis sechs Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
 - **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
 - **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen.
@@ -55,4 +59,4 @@ Gebaut mit React, TypeScript und Vite. Wie du ein Gerät oder eine ganze Produkt
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad, MacBook, Apple Watch und AirPods sind Marken von Apple Inc.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV und HomePod sind Marken von Apple Inc.</sub>

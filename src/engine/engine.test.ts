@@ -43,7 +43,7 @@ describe.each(catalogs.map((c) => [c.label, c] as const))('%s', (label, catalog)
     const ids = catalog.devices.map((d) => d.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const d of catalog.devices) {
-      for (const n of d.modelNumbers) expect(n).toMatch(/^A\d{4}$/)
+      for (const n of d.modelNumbers) expect(n).toMatch(/^(A\d{4}|M8541)$/) // der erste iPod hatte noch keine A-Nummer
       for (const [id, trait] of Object.entries(d.traits)) {
         const q = catalog.questions.find((x) => x.id === id)
         expect(q, `${d.name}: ${id}`).toBeDefined()

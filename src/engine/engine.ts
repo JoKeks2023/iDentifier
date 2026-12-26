@@ -55,6 +55,8 @@ const MIN_GAIN = 0.06
 const CONFIDENT = 0.93
 /** Geräte unter dieser Wahrscheinlichkeit bestimmen keine Fragen mehr mit */
 const RELEVANT = 0.003
+/** Für diesen Anteil der Wahrscheinlichkeit muss ein Merkmal bekannt sein, damit danach gefragt wird */
+const MIN_KNOWN = 0.6
 /** So viele baugleiche Geräte nennt ein Ergebnis höchstens; sonst fehlen Antworten */
 export const MAX_MATCHES = 10
 const FAMILIES = Object.keys(FAMILY_INFO) as ColorFamily[]
@@ -149,14 +151,15 @@ function shadeOptions(hs: Hypothesis[], family: string): Option[] {
 
 function openQuestions(catalog: Catalog, hs: Hypothesis[], answers: Answer[]): { q: Question; ease: number }[] {
   const asked = new Set(answers.map((a) => a.questionId))
-  const relevant = [...byDevice(hs)].filter(([, p]) => p > RELEVANT).map(([d]) => d)
+  const devices = byDevice(hs)
+  const relevant = [...devices.keys()].filter((d) => devices.get(d)! > RELEVANT)
   const open: { q: Question; ease: number }[] = []
 
   for (const tq of catalog.questions) {
     if (asked.has(tq.id)) continue
     const known = relevant.filter((d) => d.traits[tq.id] !== undefined)
-    // Nur fragen, wenn das Merkmal für fast alle möglichen Geräte gesichert ist.
-    if (known.length < relevant.length * 0.6) continue
+    // Nur fragen, wenn das Merkmal bei den wahrscheinlichen Geräten gesichert ist.
+    if (known.reduce((sum, d) => sum + devices.get(d)!, 0) < MIN_KNOWN) continue
     const possible = new Set(known.flatMap((d) => d.traits[tq.id]))
     const options = tq.options.filter((o) => possible.has(o.value))
     if (options.length > 1) open.push({ q: { id: tq.id, text: tq.text, help: tq.help, topic: tq.topic, options }, ease: tq.ease })
@@ -230,5 +233,5 @@ export function findByNumber(catalogs: Catalog[], input: string): Device[] {
   if (model) return devices.filter((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])].includes(`A${model[1]}`))
   if (text.includes(',')) return devices.filter((d) => d.identifiers?.some((i) => i.toUpperCase() === text))
   const part = text.match(/^([A-Z0-9]{5})(?:[A-Z]{1,2}\/[A-Z])?$/)
-  return part ? devices.filter((d) => d.partNumbers?.includes(part[1])) : []
+  return part ? devices.filter((d) => d.partNumbers?.includes(part[1]) || d.modelNumbers.includes(part[1])) : []
 }
