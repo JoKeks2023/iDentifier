@@ -22,6 +22,7 @@ export interface Question {
   id: string
   text: string
   help?: string
+  topic?: string
   options: Option[]
 }
 export interface Answer {
@@ -52,6 +53,8 @@ const MIN_GAIN = 0.06
 const CONFIDENT = 0.93
 /** Geräte unter dieser Wahrscheinlichkeit bestimmen keine Fragen mehr mit */
 const RELEVANT = 0.003
+/** So viele baugleiche Geräte nennt ein Ergebnis höchstens; sonst fehlen Antworten */
+export const MAX_MATCHES = 10
 const FAMILIES = Object.keys(FAMILY_INFO) as ColorFamily[]
 
 function traitLikelihood(q: TraitQuestion, device: Device, value: string): number {
@@ -151,7 +154,7 @@ function openQuestions(catalog: Catalog, hs: Hypothesis[], answers: Answer[]): {
     if (known.length < relevant.length * 0.6) continue
     const possible = new Set(known.flatMap((d) => d.traits[tq.id]))
     const options = tq.options.filter((o) => possible.has(o.value))
-    if (options.length > 1) open.push({ q: { id: tq.id, text: tq.text, help: tq.help, options }, ease: tq.ease })
+    if (options.length > 1) open.push({ q: { id: tq.id, text: tq.text, help: tq.help, topic: tq.topic, options }, ease: tq.ease })
   }
 
   if (!asked.has(COLOR)) {
@@ -211,8 +214,16 @@ export function getResult(catalog: Catalog, answers: Answer[]): Candidate[] {
   return all.filter((c) => c.probability >= all[0].probability * 0.2)
 }
 
-/** Findet ein Gerät über die Modellnummer, z. B. „a2882“ oder „A 2882“. */
-export function findByModelNumber(catalog: Catalog, input: string): Device | undefined {
-  const digits = input.toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^A?(\d{4})$/)?.[1]
-  return digits ? catalog.devices.find((d) => d.modelNumbers.includes(`A${digits}`)) : undefined
+/**
+ * Findet Geräte über eine Nummer: Modellnummer (A2882), Modell-Identifizierung
+ * (Mac16,12) oder Teilenummer (MC654D/A). Manche Nummern gelten für mehrere Geräte.
+ */
+export function findByNumber(catalogs: Catalog[], input: string): Device[] {
+  const text = input.toUpperCase().replace(/\s/g, '')
+  const devices = catalogs.flatMap((c) => c.devices)
+  const model = text.match(/^A?(\d{4})$/)
+  if (model) return devices.filter((d) => d.modelNumbers.includes(`A${model[1]}`))
+  if (text.includes(',')) return devices.filter((d) => d.identifiers?.some((i) => i.toUpperCase() === text))
+  const part = text.match(/^([A-Z0-9]{5})(?:[A-Z]{1,2}\/[A-Z])?$/)
+  return part ? devices.filter((d) => d.partNumbers?.includes(part[1])) : []
 }

@@ -1,19 +1,24 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { iphoneCatalog } from '../data/iphone'
-import type { Device, DeviceColor } from '../data/types'
+import { catalogs } from '../data/catalogs'
+import type { Catalog, Device, DeviceColor } from '../data/types'
 import { colorDistance, FAMILY_INFO } from '../engine/color'
-import { COLOR, findByModelNumber, getResult, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
-import { lookOf, OptionArt, Phone, type PhoneLook } from './Phone'
+import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
+import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
+import { lookOf, OptionArt, Phone } from './Phone'
 
-const catalog = iphoneCatalog
 const START_COLOR = '#ffd84d'
 
 interface Step extends Answer {
   label: string
 }
+interface Match {
+  device: Device
+  color?: DeviceColor
+}
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 const isDark = (hex: string) => colorDistance(hex, '#000000') < colorDistance(hex, '#ffffff')
+const isPhone = (device: Device) => catalogs[0].devices.includes(device)
 
 /** Bühne in einer Farbe, vor der sich das Gerät in seiner eigenen Farbe noch abhebt. */
 function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
@@ -21,18 +26,38 @@ function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
   return (
     <div className="stage" style={{ background }}>
       <p className="brand">iDentifier</p>
-      <div className="phones">{children}</div>
+      <div className="drawing">{children}</div>
     </div>
   )
 }
 
-function ModelNumberForm({ onFound }: { onFound: (d: Device) => void }) {
+function DeviceDrawing({ device, hex }: { device: Device; hex?: string }) {
+  if (!isPhone(device)) return <Laptop look={laptopLookOf(device, hex)} />
+  const look = lookOf(device, hex)
+  return <><Phone side="front" look={look} /><Phone side="back" look={look} /></>
+}
+
+/** Das Gerät, wie es nach den bisherigen Antworten aussieht. */
+function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; steps: Step[]; candidates: Match[]; hex?: string }) {
+  const trait = (id: string) => {
+    const answer = valueOf(steps, id)
+    if (answer) return answer
+    // Haben alle möglichen Geräte dasselbe Merkmal, steht es auch ohne eigene Antwort fest.
+    const values = new Set(candidates.flatMap(({ device }) => device.traits[id]))
+    return values.size === 1 ? [...values][0] : undefined
+  }
+  if (catalog.id === 'macbook') return <Laptop look={laptopLook(trait, hex)} />
+  const look = { front: trait('front'), camera: trait('camera'), size: trait('size'), hex }
+  return <><Phone side="front" look={look} /><Phone side="back" look={look} /></>
+}
+
+function NumberForm({ help, onFound }: { help: string; onFound: (d: Device[]) => void }) {
   const [input, setInput] = useState('')
   const [failed, setFailed] = useState(false)
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const device = findByModelNumber(catalog, input)
-    if (device) onFound(device)
+    const devices = findByNumber(catalogs, input)
+    if (devices.length) onFound(devices)
     else setFailed(true)
   }
   return (
@@ -51,18 +76,17 @@ function ModelNumberForm({ onFound }: { onFound: (d: Device) => void }) {
         <button type="submit" className="secondary">Suchen</button>
       </div>
       <p id="model-help" role={failed ? 'alert' : undefined} className={failed ? 'error' : undefined}>
-        {failed
-          ? 'Diese Nummer kenne ich nicht. Gesucht ist ein „A“ mit vier Ziffern, nicht die Bestellnummer mit Schrägstrich.'
-          : 'Bis iPhone 7 steht sie auf der Rückseite, danach in Einstellungen → Allgemein → Info. Dort auf die Nummer tippen, bis sie mit „A“ beginnt. Ist das Gerät aus, steht sie oft im SIM-Schacht.'}
+        {failed ? 'Diese Nummer kenne ich nicht. Gesucht ist ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A).' : help}
       </p>
     </form>
   )
 }
 
-function QuestionView({ question, onAnswer }: { question: Question; onAnswer: (value: string, label: string) => void }) {
+function QuestionView({ catalog, question, onAnswer }: { catalog: Catalog; question: Question; onAnswer: (value: string, label: string) => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus(), [question.id])
-  const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : question.id === 'front' || question.id === 'camera' ? 'pictures' : 'list'
+  const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : ['front', 'camera', 'top'].includes(question.id) ? 'pictures' : 'list'
+  const Art = catalog.id === 'macbook' ? LaptopOptionArt : OptionArt
   return (
     <>
       <h1 ref={heading} tabIndex={-1}>{question.text}</h1>
@@ -70,7 +94,7 @@ function QuestionView({ question, onAnswer }: { question: Question; onAnswer: (v
       <div className={`options ${layout}`} data-question={question.id}>
         {question.options.map((o) => (
           <button key={o.value} onClick={() => onAnswer(o.value, o.label)}>
-            {o.swatch ? <i style={{ background: o.swatch }} /> : <OptionArt question={question.id} value={o.value} />}
+            {o.swatch ? <i style={{ background: o.swatch }} /> : <Art question={question.id} value={o.value} />}
             <span><b>{o.label}</b>{o.hint && <small>{o.hint}</small>}</span>
           </button>
         ))}
@@ -80,133 +104,137 @@ function QuestionView({ question, onAnswer }: { question: Question; onAnswer: (v
   )
 }
 
-function DeviceFacts({ device, color }: { device: Device; color?: DeviceColor }) {
+function DeviceFacts({ device, color }: Match) {
   return (
     <dl>
       <div><dt>Erschienen</dt><dd>{device.year}</dd></div>
-      {color && <div><dt>Farbe</dt><dd>vermutlich {color.name}</dd></div>}
+      {color && device.colors.length > 1 && <div><dt>Farbe</dt><dd>vermutlich {color.name}</dd></div>}
       <div>
-        <dt>Farben</dt>
+        <dt>{device.colors.length > 1 ? 'Farben' : 'Farbe'}</dt>
         <dd className="colors">
           {device.colors.map((c) => <span key={c.name}><i style={{ background: c.hex }} />{c.name}</span>)}
         </dd>
       </div>
-      <div><dt>Modellnummern</dt><dd>{device.modelNumbers.join(', ') || 'noch nicht erfasst'}</dd></div>
+      <div><dt>{device.modelNumbers.length > 1 ? 'Modellnummern' : 'Modellnummer'}</dt><dd>{device.modelNumbers.join(', ') || 'noch nicht erfasst'}</dd></div>
+      {device.identifiers && <div><dt>Kennung</dt><dd>{device.identifiers.join('; ')}</dd></div>}
     </dl>
   )
 }
 
-function ResultView({ results, sure, onPick }: { results: { device: Device; color?: DeviceColor }[]; sure?: boolean; onPick: (d: Device) => void }) {
+function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; byNumber: boolean; help: string; onFound: (d: Device[]) => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => heading.current?.focus(), [results])
-  if (results.length > 5)
+  useEffect(() => heading.current?.focus(), [matches])
+  if (matches.length > MAX_MATCHES)
     return (
       <>
         <h1 ref={heading} tabIndex={-1}>Das reicht noch nicht</h1>
-        <p className="help">Mit diesen Antworten kommen noch {results.length} Modelle in Frage. Geh ein paar Fragen zurück oder such über die Modellnummer.</p>
-        <ModelNumberForm onFound={onPick} />
+        <p className="help">Mit diesen Antworten kommen noch {matches.length} Modelle in Frage. Geh ein paar Fragen zurück oder such über die Modellnummer.</p>
+        <NumberForm help={help} onFound={onFound} />
       </>
     )
-  if (results.length === 1) {
-    const [{ device, color }] = results
+  if (matches.length === 1) {
+    const [{ device, color }] = matches
     return (
       <>
-        <p className="lead">{sure ? 'Laut Modellnummer ist es ein' : 'Das ist sehr wahrscheinlich ein'}</p>
-        <h1 ref={heading} tabIndex={-1} className="result">{device.name}</h1>
+        <p className="lead">{byNumber ? 'Laut Nummer ist es ein' : 'Das ist sehr wahrscheinlich ein'}</p>
+        <h1 ref={heading} tabIndex={-1} className="result" data-long={device.name.length > 18}>{device.name}</h1>
         <DeviceFacts device={device} color={color} />
-        {device.tip && !sure && <p className="tip"><b>Zur Sicherheit:</b> {device.tip}</p>}
+        {device.tip && !byNumber && isPhone(device) && <p className="tip"><b>Zur Sicherheit:</b> {device.tip}</p>}
       </>
     )
   }
-  const tips = [...new Set(results.map((r) => r.device.tip).filter(Boolean))]
+  const tips = [...new Set(matches.map((m) => m.device.tip).filter(Boolean))]
+  const sorted = [...matches].sort((a, b) => a.device.year - b.device.year)
   return (
     <>
-      <h1 ref={heading} tabIndex={-1}>Es ist eins von diesen {results.length}</h1>
-      <p className="help">Von außen sehen sie fast gleich aus.</p>
+      <h1 ref={heading} tabIndex={-1}>Es ist eins von diesen {matches.length}</h1>
+      <p className="help">{byNumber ? 'Diese Nummer gilt für mehrere Modelle.' : 'Von außen sehen sie fast gleich aus.'}</p>
       <ul className="matches">
-        {results.map(({ device, color }) => (
+        {sorted.map(({ device, color }) => (
           <li key={device.id}>
-            <Phone look={lookOf(device, color?.hex)} side="back" />
-            <div><b>{device.name}</b><span>{device.year}{color && ` · ${color.name}`}</span><span>{device.modelNumbers.join(', ')}</span></div>
+            {isPhone(device) && <Phone look={lookOf(device, color?.hex)} side="back" />}
+            <div>
+              <b>{device.name}</b>
+              <span>{device.year}{color && ` · ${color.name}`}{device.modelNumbers.length > 0 && ` · ${device.modelNumbers.join(', ')}`}</span>
+            </div>
           </li>
         ))}
       </ul>
       {tips.map((t) => <p className="tip" key={t}><b>Unterschied:</b> {t}</p>)}
-      <ModelNumberForm onFound={onPick} />
+      <NumberForm help={help} onFound={onFound} />
     </>
   )
 }
 
 export function App() {
-  const [started, setStarted] = useState(false)
+  const [catalog, setCatalog] = useState<Catalog | null>(null)
   const [steps, setSteps] = useState<Step[]>([])
-  const [picked, setPicked] = useState<Device | null>(null)
+  const [found, setFound] = useState<Device[] | null>(null)
 
-  const question = useMemo(() => nextQuestion(catalog, steps), [steps])
-  const results = useMemo(() => getResult(catalog, steps), [steps])
-  const reset = () => { setStarted(false); setSteps([]); setPicked(null) }
+  const question = useMemo(() => catalog && nextQuestion(catalog, steps), [catalog, steps])
+  const candidates = useMemo(() => (catalog ? getResult(catalog, steps) : []), [catalog, steps])
+  const matches = useMemo<Match[] | null>(() => (found ? found.map((device) => ({ device })) : question ? null : candidates), [found, question, candidates])
+  const reset = () => { setCatalog(null); setSteps([]); setFound(null) }
   const back = () => {
-    if (picked) setPicked(null)
+    if (found) setFound(null)
     else if (steps.length) setSteps(steps.slice(0, -1))
-    else setStarted(false)
+    else setCatalog(null)
   }
 
-  if (!started && !picked)
+  if (!catalog && !found)
     return (
       <main className="start">
         <Stage>
-          <Phone className="p1" side="back" look={{ camera: 'dual-horizontal', size: 'l', hex: '#a50b1f' }} />
-          <Phone className="p2" side="front" look={{ front: 'island', size: 'l', hex: '#f77e2d' }} />
-          <Phone className="p3" side="back" look={{ camera: 'triple-square', size: 'l', hex: '#a7c1d9' }} />
+          <Laptop look={{ top: 'notch', size: '17', hex: '#c8d6e2' }} />
+          <Phone side="back" look={{ camera: 'triple-bar', size: 'l', hex: '#f77e2d' }} />
         </Stage>
         <section className="panel">
-          <h1>Welches iPhone ist das?</h1>
-          <p className="help">Beantworte ein paar Fragen zu Aussehen und Farbe. Das iPhone muss dafür nicht eingeschaltet sein.</p>
-          <button className="primary" onClick={() => setStarted(true)}>Los geht’s</button>
-          <ModelNumberForm onFound={setPicked} />
-          <footer>Kennt {catalog.devices.length} Modelle von 2007 bis 2026. Unabhängiges Projekt, nicht mit Apple verbunden.</footer>
+          <h1>Welches Apple-Gerät ist das?</h1>
+          <p className="help">Beantworte ein paar Fragen zu Aussehen und Farbe. Das Gerät muss dafür nicht eingeschaltet sein. Was hast du vor dir?</p>
+          <div className="choose">
+            {catalogs.map((c) => <button key={c.id} className="primary" onClick={() => setCatalog(c)}>{c.label}</button>)}
+          </div>
+          <NumberForm help="Sie steht auf dem Gerät oder in den Einstellungen und führt am schnellsten zum Ergebnis." onFound={setFound} />
+          <footer>
+            Kennt {catalogs.map((c) => `${c.devices.length} ${c.label}s`).join(' und ')}. Unabhängiges Projekt, nicht mit Apple verbunden.
+          </footer>
         </section>
       </main>
     )
 
-  const final: { device: Device; color?: DeviceColor }[] | null = picked ? [{ device: picked }] : question ? null : results
-  const single = final?.length === 1 ? final[0] : null
   const family = valueOf(steps, COLOR) as keyof typeof FAMILY_INFO | undefined
-  const look: PhoneLook = single
-    ? lookOf(single.device, single.color?.hex)
-    : {
-        front: valueOf(steps, 'front'),
-        camera: valueOf(steps, 'camera'),
-        size: valueOf(steps, 'size'),
-        hex: valueOf(steps, SHADE) ?? (family && FAMILY_INFO[family].hex),
-      }
+  const answeredHex = valueOf(steps, SHADE) ?? (family && FAMILY_INFO[family].hex)
+  // Bei mehreren baugleichen Geräten steht das erste stellvertretend für alle.
+  const shown = matches && matches.length <= MAX_MATCHES ? matches[0] : null
+  const hex = shown ? (shown.color ?? shown.device.colors[0]).hex : answeredHex
+  const numberHelp = (catalog ?? catalogs[isPhone(found![0]) ? 0 : 1]).numberHelp
 
   return (
     <main>
-      <Stage hex={look.hex}>
-        <Phone side="front" look={look} />
-        <Phone side="back" look={look} />
+      <Stage hex={hex}>
+        {shown ? <DeviceDrawing device={shown.device} hex={hex} /> : catalog && <AnswerDrawing catalog={catalog} steps={steps} candidates={candidates} hex={hex} />}
       </Stage>
       <section className="panel">
         <nav>
           <button onClick={back}>← Zurück</button>
-          {question && !picked && <span>{results.length > 1 ? `Noch ${results.length} Modelle möglich` : 'Fast geschafft'}</span>}
+          {!matches && <span>{candidates.length > 1 ? `Noch ${candidates.length} Modelle möglich` : 'Fast geschafft'}</span>}
           <button onClick={reset}>Von vorn</button>
         </nav>
-        {final ? (
-          <ResultView results={final} sure={!!picked} onPick={setPicked} />
+        {matches ? (
+          <ResultView matches={matches} byNumber={!!found} help={numberHelp} onFound={setFound} />
         ) : (
-          question && (
+          catalog && question && (
             <QuestionView
               key={question.id}
+              catalog={catalog}
               question={question}
               onAnswer={(value, label) =>
-                setSteps([...steps, { questionId: question.id, value, label, shades: question.id === SHADE ? question.options.map((o) => o.value) : undefined }])
+                setSteps([...steps, { questionId: question.id, value, label: question.topic ? `${question.topic}: ${label}` : label, shades: question.id === SHADE ? question.options.map((o) => o.value) : undefined }])
               }
             />
           )
         )}
-        {steps.length > 0 && !picked && (
+        {steps.length > 0 && !found && (
           <div className="history">
             <span>Deine Antworten, zum Ändern antippen:</span>
             {steps.map((s, i) => <button key={s.questionId} onClick={() => setSteps(steps.slice(0, i))}>{s.label}</button>)}

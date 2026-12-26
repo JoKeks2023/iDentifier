@@ -104,6 +104,8 @@ export const iphoneCatalog: Catalog = {
   id: 'iphone',
   label: 'iPhone',
   colorHelp: 'Schau auf die Rückseite, ohne Hülle und bei Tageslicht.',
+  numberHelp:
+    'Bis iPhone 7 steht sie auf der Rückseite, danach in Einstellungen → Allgemein → Info. Dort auf die Nummer tippen, bis sie mit „A“ beginnt. Ist das Gerät aus, steht sie oft im SIM-Schacht.',
   devices: iphones,
   questions: iphoneQuestions,
 }

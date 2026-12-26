@@ -18,6 +18,10 @@ export interface Device {
   year: number
   /** Modellnummern, wie sie auf dem Gerät oder in den Einstellungen stehen */
   modelNumbers: string[]
+  /** Modell-Identifizierung aus den Systeminformationen, z. B. „Mac16,12“ */
+  identifiers?: string[]
+  /** Die ersten fünf Zeichen der Teilenummer, z. B. „MC654“ */
+  partNumbers?: string[]
   colors: DeviceColor[]
   /**
    * Merkmal-ID -> zutreffender Wert. Mehrere Werte, wenn es Varianten gibt.
@@ -32,6 +36,8 @@ export interface TraitQuestion {
   /** Entspricht der Merkmal-ID in Device.traits */
   id: string
   text: string
+  /** Stichwort für die Antwortliste, wenn die Antwort allein nicht verständlich ist („Touch Bar: Ja“) */
+  topic?: string
   help?: string
   /** 0–1: wie leicht und zuverlässig sich die Frage beantworten lässt */
   ease: number
@@ -43,6 +49,8 @@ export interface Catalog {
   id: string
   label: string
   colorHelp: string
+  /** Wo man die Nummer findet, mit der sich das Gerät sicher bestimmen lässt */
+  numberHelp: string
   devices: Device[]
   questions: TraitQuestion[]
 }

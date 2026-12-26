@@ -8,18 +8,20 @@ main { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
 .stage { position: relative; height: 27dvh; min-height: 205px; overflow: hidden; color: #17181b; transition: background .35s; }
 .start .stage { height: 40dvh; }
 .brand { position: absolute; z-index: 1; margin: 0; top: 14px; left: 18px; font-weight: 750; font-size: 18px; }
-.phones { height: 100%; display: flex; justify-content: center; align-items: flex-start; gap: 22px; padding-top: 48px; }
-.phones svg { width: min(38vw, 170px); flex: none; transform-origin: top center; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .22)); }
-.start .phones { gap: 0; padding-top: 52px; }
-.start .phones svg { width: min(38vw, 190px); }
-.p1 { rotate: -9deg; translate: 14% 9%; }
-.p2 { z-index: 1; }
-.p3 { rotate: 9deg; translate: -14% 9%; }
+.drawing { height: 100%; display: flex; justify-content: center; align-items: flex-start; gap: 22px; padding-top: 48px; }
+.drawing svg { width: min(38vw, 170px); flex: none; transform-origin: top center; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .22)); }
+.drawing svg[viewBox='0 0 260 212'] { width: min(58vw, 44dvh, 420px); }
+.start .drawing { gap: 0; padding-top: 52px; }
+.start .drawing svg:first-child { width: min(74vw, 46dvh, 460px); translate: 8% 0; }
+.start .drawing svg:last-child { width: min(25vw, 15dvh, 150px); translate: -42% 26%; }
 
+
+.choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .panel { width: 100%; max-width: 620px; margin: 0 auto; padding: 22px 18px max(28px, env(safe-area-inset-bottom)); }
 h1 { font-size: clamp(27px, 6.4vw, 38px); line-height: 1.1; letter-spacing: -.015em; font-weight: 720; margin: 0 0 8px; text-wrap: balance; }
 h1:focus { outline: none; }
 h1.result { font-size: clamp(36px, 9vw, 52px); }
+h1.result[data-long='true'] { font-size: clamp(28px, 7vw, 40px); }
 .lead { margin: 0 0 2px; color: var(--soft); }
 .help { margin: 0 0 18px; color: var(--soft); }
 
@@ -43,6 +45,7 @@ nav button { background: none; padding: 6px 8px; min-height: 44px; }
 .pictures button { flex-direction: column; justify-content: flex-start; text-align: center; gap: 10px; padding: 14px 10px; }
 .pictures svg { width: 92px; }
 .pictures[data-question='front'] svg { width: 62px; }
+.pictures[data-question='top'] svg { width: 118px; }
 .swatches { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
 .swatches button { padding: 8px 12px 8px 8px; gap: 11px; }
 .swatches i { width: 42px; height: 42px; border-radius: 11px; flex: none; box-shadow: inset 0 0 0 1.5px rgb(128 128 128 / .45); }
@@ -71,16 +74,18 @@ dd { margin: 0; }
 .matches li { display: flex; gap: 16px; align-items: center; padding: 12px 16px; border-radius: 14px; background: var(--fill); }
 .matches svg { width: 46px; flex: none; }
 .matches div { display: grid; }
-.matches b { font-size: 20px; }
+.matches b { font-size: 18px; line-height: 1.3; }
 .matches span { font-size: 15px; color: var(--soft); }
 footer { margin-top: 30px; font-size: 14px; color: var(--soft); }
 
 @media (min-width: 860px) {
   main { grid-template: 1fr / minmax(0, 5fr) minmax(0, 6fr); }
   .stage, .start .stage { height: 100dvh; position: sticky; top: 0; }
-  .phones, .start .phones { align-items: center; padding: 0; }
-  .phones svg { transform-origin: center; width: min(17vw, 230px); }
-  .start .phones svg { width: min(16vw, 230px); }
+  .drawing, .start .drawing { align-items: center; padding: 0; }
+  .drawing svg { transform-origin: center; width: min(17vw, 230px); }
+  .drawing svg[viewBox='0 0 260 212'] { width: min(36vw, 480px); }
+  .start .drawing svg:first-child { width: min(33vw, 460px); }
+  .start .drawing svg:last-child { width: min(11vw, 150px); }
   .panel { align-self: center; padding: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -75,6 +75,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'homeIcon',
     text: 'Was ist auf dem Home-Button?',
+    topic: 'Home-Button',
     ease: 0.95,
     options: [
       { value: 'square', label: 'Ein kleines Quadrat' },
@@ -84,6 +85,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'jack',
     text: 'Gibt es einen runden Kopfhöreranschluss?',
+    topic: 'Kopfhöreranschluss',
     ease: 0.95,
     options: [
       { value: 'yes', label: 'Ja' },
@@ -93,6 +95,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'backMark',
     text: 'Was steht hinten beim Schriftzug „iPhone“?',
+    topic: 'Schriftzug',
     help: 'Der Schriftzug steht im unteren Teil der Rückseite.',
     ease: 0.8,
     options: [
@@ -104,6 +107,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'backText',
     text: 'Wie sieht der Schriftzug „iPhone“ hinten aus?',
+    topic: 'Schriftzug',
     ease: 0.7,
     options: [
       { value: 'gray', label: 'Mattgrau' },
@@ -113,6 +117,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'antenna',
     text: 'Wo sind die schmalen schwarzen Striche im Metallrahmen?',
+    topic: 'Striche im Rahmen',
     ease: 0.7,
     options: [
       { value: 'top', label: 'Einer oben, neben dem Kopfhöreranschluss' },
@@ -122,6 +127,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'logo',
     text: 'Wo sitzt das Apple-Logo auf der Rückseite?',
+    topic: 'Apple-Logo',
     ease: 0.85,
     options: [
       { value: 'upper', label: 'Im oberen Drittel' },
@@ -131,6 +137,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'earpiece',
     text: 'Wo ist der Hörer-Schlitz in der Notch?',
+    topic: 'Hörer',
     help: 'Gemeint ist der Lautsprecher, den du dir beim Telefonieren ans Ohr hältst.',
     ease: 0.75,
     options: [
@@ -141,6 +148,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'action',
     text: 'Was ist links oben am Rahmen, über den Lautstärketasten?',
+    topic: 'Links oben',
     ease: 0.9,
     options: [
       { value: 'switch', label: 'Ein Schalter zum Umlegen', hint: 'Klingeln oder stumm' },
@@ -150,6 +158,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'cameraControl',
     text: 'Gibt es rechts unten am Rahmen eine flache Kamerataste?',
+    topic: 'Kamerataste',
     help: 'Sie sitzt rechts unterhalb der Seitentaste und liegt bündig im Rahmen.',
     ease: 0.9,
     options: [
@@ -160,6 +169,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'grille',
     text: 'Wie viele Löcher sind unten links und rechts vom Ladeanschluss?',
+    topic: 'Löcher unten',
     ease: 0.8,
     options: [
       { value: 'even', label: 'Auf beiden Seiten gleich viele' },
@@ -169,6 +179,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'magsafe',
     text: 'Haftet MagSafe-Zubehör an der Rückseite?',
+    topic: 'MagSafe',
     help: 'Zum Beispiel ein MagSafe-Ladegerät, ohne Hülle getestet.',
     ease: 0.6,
     options: [
@@ -179,6 +190,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'sim',
     text: 'Wo ist der SIM-Karten-Einschub?',
+    topic: 'SIM-Einschub',
     help: 'Erkennbar am winzigen Loch im Rahmen. Blick auf das Display.',
     ease: 0.75,
     options: [
