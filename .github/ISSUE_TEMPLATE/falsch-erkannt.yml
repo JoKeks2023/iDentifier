@@ -1,0 +1,26 @@
+name: Gerät falsch erkannt
+description: iDentifier hat ein falsches Modell genannt oder eine Frage war unklar
+title: "Falsch erkannt: "
+body:
+  - type: input
+    id: geraet
+    attributes:
+      label: Welches Gerät ist es wirklich?
+      placeholder: z. B. iPhone 14 in Blau, A2882
+    validations:
+      required: true
+  - type: input
+    id: ergebnis
+    attributes:
+      label: Was hat iDentifier gesagt?
+    validations:
+      required: true
+  - type: textarea
+    id: antworten
+    attributes:
+      label: Welche Antworten hast du gegeben?
+      description: Sie stehen unter dem Ergebnis bei „Deine Antworten“. Ein Screenshot reicht auch, bitte ohne Seriennummer.
+  - type: textarea
+    id: unklar
+    attributes:
+      label: War eine Frage unklar?

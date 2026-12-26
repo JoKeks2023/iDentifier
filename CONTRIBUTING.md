@@ -1,0 +1,25 @@
+# Mitmachen
+
+## Aufbau
+
+- `src/data/`: Geräte, Farben und Fragen
+- `src/engine/`: wählt die nächste Frage und berechnet das Ergebnis
+- `src/ui/`: Oberfläche und Zeichnungen
+
+## Ein Gerät ergänzen
+
+1. Eintrag in der Datei der Produktreihe in `src/data/` hinzufügen, zum Beispiel in `iphone.ts`.
+2. Ist ein Merkmal nicht gesichert, lass es weg. Es zählt dann weder dafür noch dagegen.
+3. `npm test` ausführen. Die Tests prüfen, ob das Gerät in jeder Farbe gefunden wird und ob es vermeidbare Verwechslungen gibt.
+
+Kennungen und Teilenummern der Macs stehen in `macbook-codes.ts`. Hängt ein Merkmal von der Farbe ab, etwa ein weißer Displayrand, gehört es zur Farbe (`traits` in `DeviceColor`).
+
+## Eine Produktreihe ergänzen
+
+1. Einen `Catalog` mit Fragen und Geräten anlegen, siehe `src/data/types.ts`.
+2. In `src/data/catalogs.ts` eintragen. Fragelogik und Tests laufen damit ohne Änderung.
+3. Eine Zeichnung in `src/ui/` ergänzen und in `App.tsx` einbinden.
+
+## Veröffentlichen
+
+Jeder Push auf `main` wird getestet, gebaut und auf GitHub Pages veröffentlicht (`.github/workflows/pages.yml`). Schlägt ein Test fehl, bleibt die bisherige Version online.

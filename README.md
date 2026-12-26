@@ -1,47 +1,56 @@
-# iDentifier
+<p align="center">
+  <a href="https://jokeks2023.github.io/iDentifier/"><img src="public/og.png" alt="iDentifier – Welches Apple-Gerät ist das?" width="820"></a>
+</p>
 
-Findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät man vor sich hat: „Hat es eine Dynamic Island?“, „Wie sind die Kameras angeordnet?“, „Welche Farbe hat es?“. Wer eine Nummer kennt, kann sie direkt eingeben: Modellnummer (A2882), bei Macs auch Modell-Identifizierung (Mac16,12) oder Teilenummer (MC654D/A).
+<p align="center">
+  <a href="https://github.com/JoKeks2023/iDentifier/actions/workflows/pages.yml"><img src="https://github.com/JoKeks2023/iDentifier/actions/workflows/pages.yml/badge.svg?branch=main" alt="Status der Veröffentlichung"></a>
+</p>
 
-Derzeit: alle iPhones von 2007 bis 2026, alle iPads von 2010 bis 2026 und die MacBooks, MacBook Air, MacBook Pro und MacBook Neo ab 2008.
+<h3 align="center"><a href="https://jokeks2023.github.io/iDentifier/">→ Jetzt ausprobieren</a></h3>
 
-Viele MacBook- und einige iPad-Jahrgänge sind von außen baugleich. Dann nennt die App alle, die in Frage kommen, und verweist auf die Modellnummer.
+„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
 
-## Starten
+<p align="center">
+  <img src="docs/start.png" alt="Startseite mit Auswahl der Produktreihe" width="30%">
+  &nbsp;
+  <img src="docs/frage.png" alt="Frage nach der Anordnung der Kameras mit Zeichnungen" width="30%">
+  &nbsp;
+  <img src="docs/ergebnis.png" alt="Ergebnis: iPhone 17 Pro in Cosmic Orange" width="30%">
+</p>
+
+## Was es kennt
+
+| Reihe | Modelle | Zeitraum |
+|---|---:|---|
+| iPhone | 55 | 2007 bis 2026 |
+| iPad, iPad mini, iPad Air, iPad Pro | 46 | 2010 bis 2026 |
+| MacBook, MacBook Air, MacBook Pro, MacBook Neo | 95 | 2008 bis 2026 |
+
+- **Kurz:** im Schnitt etwa fünf Fragen, „Weiß ich nicht“ geht immer.
+- **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
+- **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
+- **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen.
+- **Nummernsuche:** Modellnummer (`A2882`), bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`).
+
+## Wie es funktioniert
+
+Es gibt keinen festen Fragebaum. Nach jeder Antwort berechnet die App neu, wie wahrscheinlich jedes Gerät in jeder Farbe ist, und stellt dann die Frage, die am meisten Klarheit bringt. Alles läuft im Browser, es gibt keinen Server und deine Antworten verlassen das Gerät nicht.
+
+## Falsch erkannt?
+
+Dann [melde es bitte](https://github.com/JoKeks2023/iDentifier/issues/new?template=falsch-erkannt.yml). Tests mit echten Geräten helfen am meisten.
+
+## Selbst starten
 
 ```sh
 npm install
 npm run dev      # Entwicklung
-npm test         # Tests der Daten und der Fragelogik
+npm test         # prüft Daten und Fragelogik
 npm run build    # fertige Seite in dist/
 ```
 
-Die App läuft komplett im Browser und braucht keinen Server. `dist/` lässt sich auf jedem statischen Webspace ablegen.
+Gebaut mit React, TypeScript und Vite. Wie du ein Gerät oder eine ganze Produktreihe ergänzt, steht in [CONTRIBUTING.md](CONTRIBUTING.md), woher die Daten stammen in [docs/daten.md](docs/daten.md).
 
-## Veröffentlichen
+---
 
-Jeder Push auf `main` wird getestet, gebaut und auf GitHub Pages veröffentlicht (`.github/workflows/pages.yml`). Einmalig nötig: in den Repo-Einstellungen unter *Pages* als *Source* „GitHub Actions“ wählen.
-
-## Aufbau
-
-- `src/data/` – Geräte, Farben und Fragen
-- `src/engine/` – wählt die nächste Frage und berechnet das Ergebnis
-- `src/ui/` – Oberfläche
-
-Es gibt keinen festen Fragebaum. Die App berechnet nach jeder Antwort neu, welches Gerät in welcher Farbe wie wahrscheinlich ist, und stellt die Frage, die am meisten Klarheit bringt. Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
-
-### Neues Gerät ergänzen
-
-Eintrag in `src/data/iphone.ts`, `src/data/ipad.ts` oder `src/data/macbook.ts` hinzufügen (Kennungen und Teilenummern der Macs stehen in `macbook-codes.ts`). Ist ein Merkmal nicht gesichert, einfach weglassen: Es zählt dann weder dafür noch dagegen. Die Tests prüfen, ob das Gerät in jeder Farbe gefunden wird.
-
-### Neue Produktreihe ergänzen
-
-Einen weiteren `Catalog` (siehe `src/data/types.ts`) mit eigenen Fragen und Geräten anlegen und in `src/data/catalogs.ts` eintragen. Die Fragelogik funktioniert unverändert, nur die Zeichnung in `src/ui/` ist gerätespezifisch.
-
-## Datenstand (26.12.2026)
-
-- **iPhone:** Modellnummern, Jahre und Farbnamen sind mit Apples Seite [iPhone-Modell bestimmen](https://support.apple.com/de-de/108044) abgeglichen.
-- **iPad:** Modelle, Jahre und alle 145 Modellnummern sind mit Apples Seite [iPad-Modell bestimmen](https://support.apple.com/de-de/108043) abgeglichen. Äußere Merkmale und Farbnamen stammen überwiegend aus anderen Quellen.
-- **MacBook:** Modelle, Farben, Modell-Identifizierungen und Teilenummern stammen von Apples Seiten für [MacBook Pro](https://support.apple.com/en-us/108052), [MacBook Air](https://support.apple.com/en-us/102869) und [MacBook](https://support.apple.com/en-us/103257). Die englischen Seiten sind aktueller als die deutschen. A-Nummern nennt Apple dort nicht, sie kommen aus anderen Quellen. Für die PROLED-Modelle fehlen sie noch.
-- Die Farbfelder sind Näherungen.
-
-Unabhängiges Projekt, nicht mit Apple Inc. verbunden.
+<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad und MacBook sind Marken von Apple Inc.</sub>
