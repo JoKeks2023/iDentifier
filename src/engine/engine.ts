@@ -47,6 +47,8 @@ interface Hypothesis {
 const ERROR = 0.04
 /** Anteil der Antworten, die auf die naheliegendste Grundfarbe entfallen */
 const MAIN_FAMILY = 0.7
+/** So oft trifft man eine seltene Ausführung im Vergleich zu einer normalen an */
+const RARE = 0.3
 const SHADE_SIGMA = 9
 const SHADE_MERGE = 6
 const MIN_GAIN = 0.06
@@ -59,11 +61,12 @@ const FAMILIES = Object.keys(FAMILY_INFO) as ColorFamily[]
 
 function traitLikelihood(q: TraitQuestion, h: Hypothesis, value: string): number {
   const n = q.options.length
+  const error = q.error ?? ERROR
   const trait = traitOf(h.device, q.id, h.color)
   if (trait === undefined) return 1 / n
   const values = Array.isArray(trait) ? trait : [trait]
-  if (values.includes(value)) return (1 - ERROR) / values.length
-  return ERROR / (n - values.length)
+  if (values.includes(value)) return (1 - error) / values.length
+  return error / (n - values.length)
 }
 
 function familyLikelihood(color: DeviceColor, family: string): number {
@@ -88,9 +91,11 @@ function likelihood(catalog: Catalog, h: Hypothesis, a: Answer): number {
 }
 
 function posterior(catalog: Catalog, answers: Answer[]): Hypothesis[] {
-  const hs = catalog.devices.flatMap((device) =>
-    device.colors.map((color) => ({ device, color, p: 1 / device.colors.length })),
-  )
+  const weight = (color: DeviceColor) => (color.rare ? RARE : 1)
+  const hs = catalog.devices.flatMap((device) => {
+    const sum = device.colors.reduce((s, color) => s + weight(color), 0)
+    return device.colors.map((color) => ({ device, color, p: weight(color) / sum }))
+  })
   for (const a of answers) for (const h of hs) h.p *= likelihood(catalog, h, a)
   const total = hs.reduce((s, h) => s + h.p, 0)
   for (const h of hs) h.p /= total

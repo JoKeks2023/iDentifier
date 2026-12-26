@@ -12,13 +12,13 @@ main { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
 .drawing svg { width: min(38vw, 170px); flex: none; transform-origin: top center; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .22)); }
 .drawing svg[viewBox='0 0 260 212'] { width: min(58vw, 44dvh, 420px); }
 .drawing svg[viewBox='-2 -2 154 210'] { width: min(34vw, 19dvh, 200px); }
+.drawing svg[viewBox='6 0 108 170'] { width: min(27vw, 14.5dvh, 200px); }
 .start .drawing { gap: 0; padding-top: 52px; }
 .start .drawing svg:first-child { width: min(74vw, 46dvh, 460px); translate: 8% 0; }
 .start .drawing svg:last-child { width: min(25vw, 15dvh, 150px); translate: -42% 26%; }
 
 
-.choose { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.choose .primary { padding: 9px 6px; }
+.choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .panel { width: 100%; max-width: 620px; margin: 0 auto; padding: 22px 18px max(28px, env(safe-area-inset-bottom)); }
 h1 { font-size: clamp(27px, 6.4vw, 38px); line-height: 1.1; letter-spacing: -.015em; font-weight: 720; margin: 0 0 8px; text-wrap: balance; }
 h1:focus { outline: none; }
@@ -47,6 +47,7 @@ nav button { background: none; padding: 6px 8px; min-height: 44px; }
 .pictures button { flex-direction: column; justify-content: flex-start; text-align: center; gap: 10px; padding: 14px 10px; }
 .pictures svg { width: 92px; }
 .pictures[data-question='front'] svg { width: 62px; }
+.pictures[data-question='crown'] svg { width: 60px; }
 .pictures[data-question='frontCamera'] svg { width: 62px; }
 .pictures[data-question='top'] svg { width: 118px; }
 .swatches { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
@@ -87,6 +88,7 @@ footer { margin-top: 30px; font-size: 14px; color: var(--soft); }
   .drawing, .start .drawing { align-items: center; padding: 0; }
   .drawing svg { transform-origin: center; width: min(17vw, 230px); }
   .drawing svg[viewBox='0 0 260 212'] { width: min(36vw, 480px); }
+  .drawing svg[viewBox='6 0 108 170'] { width: min(17vw, 240px); }
   .drawing svg[viewBox='-2 -2 154 210'] { width: min(19vw, 270px); }
   .start .drawing svg:first-child { width: min(33vw, 460px); }
   .start .drawing svg:last-child { width: min(11vw, 150px); }

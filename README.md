@@ -25,8 +25,9 @@
 | iPhone | 55 | 2007 bis 2026 |
 | iPad, iPad mini, iPad Air, iPad Pro | 46 | 2010 bis 2026 |
 | MacBook, MacBook Air, MacBook Pro, MacBook Neo | 95 | 2008 bis 2026 |
+| Apple Watch, SE, Ultra | 20 | 2015 bis 2026 |
 
-- **Kurz:** im Schnitt etwa fünf Fragen, „Weiß ich nicht“ geht immer.
+- **Kurz:** im Schnitt drei bis sechs Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
 - **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
 - **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen.
@@ -53,4 +54,4 @@ Gebaut mit React, TypeScript und Vite. Wie du ein Gerät oder eine ganze Produkt
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad und MacBook sind Marken von Apple Inc.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad, MacBook und Apple Watch sind Marken von Apple Inc.</sub>

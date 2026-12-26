@@ -12,6 +12,8 @@ export interface DeviceColor {
   families: ColorFamily[]
   /** Merkmale, die nur bei dieser Farbe gelten, z. B. ein weißer Displayrand */
   traits?: Record<string, string>
+  /** Teure Ausführung, die man deutlich seltener antrifft, z. B. Edelstahl oder Keramik */
+  rare?: boolean
 }
 
 /** Der Wert eines Merkmals für ein Gerät in einer bestimmten Farbe */
@@ -46,6 +48,8 @@ export interface TraitQuestion {
   help?: string
   /** 0–1: wie leicht und zuverlässig sich die Frage beantworten lässt */
   ease: number
+  /** Wie oft man sich dabei vertut; ohne Angabe gilt der Standardwert der Fragelogik */
+  error?: number
   options: { value: string; label: string; hint?: string }[]
 }
 
@@ -53,6 +57,10 @@ export interface TraitQuestion {
 export interface Catalog {
   id: string
   label: string
+  /** Mehrzahl, falls nicht einfach ein „s“ angehängt wird */
+  plural?: string
+  /** „ein“, falls nicht anders angegeben */
+  article?: string
   colorHelp: string
   /** Wo man die Nummer findet, mit der sich das Gerät sicher bestimmen lässt */
   numberHelp: string
