@@ -5,6 +5,7 @@ import { colorDistance, FAMILY_INFO } from '../engine/color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
 import { lookOf, OptionArt, Phone } from './Phone'
+import { Pods, podsLook, podsLookOf, PodsOptionArt, type PodsLook } from './Pods'
 import { Tablet, tabletLook, tabletLookOf, TabletOptionArt, type TabletLook } from './Tablet'
 import { Watch, watchLook, watchLookOf, WatchOptionArt, type WatchLook } from './Watch'
 
@@ -20,7 +21,7 @@ interface Match {
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 const isDark = (hex: string) => colorDistance(hex, '#000000') < colorDistance(hex, '#ffffff')
-const OPTION_ART: Record<string, typeof OptionArt> = { iphone: OptionArt, ipad: TabletOptionArt, macbook: LaptopOptionArt, watch: WatchOptionArt }
+const OPTION_ART: Record<string, typeof OptionArt> = { iphone: OptionArt, ipad: TabletOptionArt, macbook: LaptopOptionArt, watch: WatchOptionArt, airpods: PodsOptionArt }
 
 /** Bühne in einer Farbe, vor der sich das Gerät in seiner eigenen Farbe noch abhebt. */
 function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
@@ -35,11 +36,13 @@ function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
 
 const TabletPair = ({ look }: { look: TabletLook }) => <><Tablet side="front" look={look} /><Tablet side="back" look={look} /></>
 const WatchPair = ({ look }: { look: WatchLook }) => <><Watch side="front" look={look} /><Watch side="back" look={look} /></>
+const PodsPair = ({ look }: { look: PodsLook }) => <><Pods side="buds" look={look} />{look.type !== 'over' && <Pods side="case" look={look} />}</>
 
 function DeviceDrawing({ device, hex }: { device: Device; hex?: string }) {
   const { id } = catalogOf(device)
   if (id === 'macbook') return <Laptop look={laptopLookOf(device, hex)} />
   if (id === 'ipad') return <TabletPair look={tabletLookOf(device, hex)} />
+  if (id === 'airpods') return <PodsPair look={podsLookOf(device, hex)} />
   if (id === 'watch') return <WatchPair look={watchLookOf(device, hex)} />
   const look = lookOf(device, hex)
   return <><Phone side="front" look={look} /><Phone side="back" look={look} /></>
@@ -56,6 +59,7 @@ function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; 
   }
   if (catalog.id === 'macbook') return <Laptop look={laptopLook(trait, hex)} />
   if (catalog.id === 'ipad') return <TabletPair look={tabletLook(trait, hex)} />
+  if (catalog.id === 'airpods') return <PodsPair look={podsLook(trait, hex)} />
   if (catalog.id === 'watch') return <WatchPair look={watchLook(trait, hex)} />
   const look = { front: trait('front'), camera: trait('camera'), size: trait('size'), hex }
   return <><Phone side="front" look={look} /><Phone side="back" look={look} /></>
@@ -95,7 +99,7 @@ function NumberForm({ help, onFound }: { help: string; onFound: (d: Device[]) =>
 function QuestionView({ catalog, question, onAnswer }: { catalog: Catalog; question: Question; onAnswer: (value: string, label: string) => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus(), [question.id])
-  const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : ['front', 'camera', 'top', 'frontCamera', 'crown'].includes(question.id) ? 'pictures' : 'list'
+  const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem'].includes(question.id) ? 'pictures' : 'list'
   const Art = OPTION_ART[catalog.id]
   return (
     <>
@@ -126,9 +130,16 @@ function DeviceFacts({ device, color }: Match) {
         </dd>
       </div>
       <div><dt>{device.modelNumbers.length > 1 ? 'Modellnummern' : 'Modellnummer'}</dt><dd>{device.modelNumbers.join(', ') || 'noch nicht erfasst'}</dd></div>
+      {device.caseNumbers && <div><dt>Ladecase</dt><dd>{device.caseNumbers.join(', ')}</dd></div>}
       {device.identifiers && <div><dt>Kennung</dt><dd>{device.identifiers.join('; ')}</dd></div>}
     </dl>
   )
+}
+
+function leadText(device: Device, byNumber: boolean) {
+  const { isPlural, article = 'ein' } = catalogOf(device)
+  if (isPlural) return byNumber ? 'Laut Nummer sind es' : 'Das sind sehr wahrscheinlich'
+  return `${byNumber ? 'Laut Nummer ist es' : 'Das ist sehr wahrscheinlich'} ${article}`
 }
 
 function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; byNumber: boolean; help: string; onFound: (d: Device[]) => void }) {
@@ -146,7 +157,7 @@ function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; by
     const [{ device, color }] = matches
     return (
       <>
-        <p className="lead">{byNumber ? 'Laut Nummer ist es' : 'Das ist sehr wahrscheinlich'} {catalogOf(device).article ?? 'ein'}</p>
+        <p className="lead">{leadText(device, byNumber)}</p>
         <h1 ref={heading} tabIndex={-1} className="result" data-long={device.name.length > 18}>{device.name}</h1>
         <DeviceFacts device={device} color={color} />
         {device.tip && !byNumber && catalogOf(device).id !== 'macbook' && <p className="tip"><b>Zur Sicherheit:</b> {device.tip}</p>}
@@ -165,6 +176,7 @@ function ResultView({ matches, byNumber, help, onFound }: { matches: Match[]; by
             {catalogOf(device).id === 'iphone' && <Phone look={lookOf(device, color?.hex)} side="back" />}
             {catalogOf(device).id === 'ipad' && <Tablet look={tabletLookOf(device, color?.hex)} side="back" />}
             {catalogOf(device).id === 'watch' && <Watch look={watchLookOf(device, color?.hex)} side="front" />}
+            {catalogOf(device).id === 'airpods' && <Pods look={podsLookOf(device, color?.hex)} side="buds" />}
             <div>
               <b>{device.name}</b>
               <span>{device.year}{color && ` · ${color.name}`}{device.modelNumbers.length > 0 && ` · ${device.modelNumbers.join(', ')}`}</span>

@@ -29,6 +29,8 @@ export interface Device {
   identifiers?: string[]
   /** Die ersten fünf Zeichen der Teilenummer, z. B. „MC654“ */
   partNumbers?: string[]
+  /** Modellnummern des Ladecase; ein Case kann zu mehreren Geräten passen */
+  caseNumbers?: string[]
   colors: DeviceColor[]
   /**
    * Merkmal-ID -> zutreffender Wert. Mehrere Werte, wenn es Varianten gibt.
@@ -61,6 +63,8 @@ export interface Catalog {
   plural?: string
   /** „ein“, falls nicht anders angegeben */
   article?: string
+  /** „Das sind …“ statt „Das ist ein …“ */
+  isPlural?: boolean
   colorHelp: string
   /** Wo man die Nummer findet, mit der sich das Gerät sicher bestimmen lässt */
   numberHelp: string

@@ -220,14 +220,14 @@ export function getResult(catalog: Catalog, answers: Answer[]): Candidate[] {
 }
 
 /**
- * Findet Geräte über eine Nummer: Modellnummer (A2882), Modell-Identifizierung
+ * Findet Geräte über eine Nummer: Modellnummer (A2882, auch die des Ladecase), Modell-Identifizierung
  * (Mac16,12) oder Teilenummer (MC654D/A). Manche Nummern gelten für mehrere Geräte.
  */
 export function findByNumber(catalogs: Catalog[], input: string): Device[] {
   const text = input.toUpperCase().replace(/\s/g, '')
   const devices = catalogs.flatMap((c) => c.devices)
   const model = text.match(/^A?(\d{4})$/)
-  if (model) return devices.filter((d) => d.modelNumbers.includes(`A${model[1]}`))
+  if (model) return devices.filter((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])].includes(`A${model[1]}`))
   if (text.includes(',')) return devices.filter((d) => d.identifiers?.some((i) => i.toUpperCase() === text))
   const part = text.match(/^([A-Z0-9]{5})(?:[A-Z]{1,2}\/[A-Z])?$/)
   return part ? devices.filter((d) => d.partNumbers?.includes(part[1])) : []

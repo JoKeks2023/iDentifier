@@ -32,7 +32,7 @@ function looksSame(a: Device, b: Device, color: DeviceColor): boolean {
 }
 
 it('verwendet Modellnummern nur innerhalb einer Produktreihe', () => {
-  const numbers = catalogs.flatMap((c) => [...new Set(c.devices.flatMap((d) => d.modelNumbers))])
+  const numbers = catalogs.flatMap((c) => [...new Set(c.devices.flatMap((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])]))])
   expect(new Set(numbers).size).toBe(numbers.length)
 })
 
@@ -120,6 +120,10 @@ describe('Suche per Nummer', () => {
     expect(find('mac16,12')).toEqual(['air-13-m4'])
     expect(find('MC654D/A')).toEqual(['air-13-m4'])
     expect(find('MC654LL/A')).toEqual(['air-13-m4'])
+  })
+  it('erkennt AirPods auch an der Nummer des Ladecase', () => {
+    expect(find('A3122')).toEqual(['airpods-pro-3'])
+    expect(find('A1602')).toEqual(['airpods-1', 'airpods-2'])
   })
   it('liefert nichts bei unbekannten Eingaben', () => {
     for (const input of ['', 'A9999', 'iPhone', 'MacBook', 'Mac99,9']) expect(find(input)).toEqual([])

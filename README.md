@@ -26,12 +26,13 @@
 | iPad, iPad mini, iPad Air, iPad Pro | 46 | 2010 bis 2026 |
 | MacBook, MacBook Air, MacBook Pro, MacBook Neo | 95 | 2008 bis 2026 |
 | Apple Watch, SE, Ultra | 20 | 2015 bis 2026 |
+| AirPods, AirPods Pro, AirPods Max | 14 | 2016 bis 2026 |
 
 - **Kurz:** im Schnitt drei bis sechs Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
 - **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
 - **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen.
-- **Nummernsuche:** Modellnummer (`A2882`), bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`).
+- **Nummernsuche:** Modellnummer (`A2882`), bei AirPods auch die vom Ladecase, bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`).
 
 ## Wie es funktioniert
 
@@ -54,4 +55,4 @@ Gebaut mit React, TypeScript und Vite. Wie du ein Gerät oder eine ganze Produkt
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad, MacBook und Apple Watch sind Marken von Apple Inc.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple Inc. verbunden. iPhone, iPad, MacBook, Apple Watch und AirPods sind Marken von Apple Inc.</sub>
