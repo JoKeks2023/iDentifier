@@ -17,6 +17,10 @@ npm run build    # fertige Seite in dist/
 
 Die App läuft komplett im Browser und braucht keinen Server. `dist/` lässt sich auf jedem statischen Webspace ablegen.
 
+## Veröffentlichen
+
+Jeder Push auf `main` wird getestet, gebaut und auf GitHub Pages veröffentlicht (`.github/workflows/pages.yml`). Einmalig nötig: in den Repo-Einstellungen unter *Pages* als *Source* „GitHub Actions“ wählen.
+
 ## Aufbau
 
 - `src/data/` – Geräte, Farben und Fragen
