@@ -7,7 +7,19 @@
 - `src/ui/`: Oberfläche und Zeichnungen
 - `scripts/prerender.mjs`: schreibt beim Build für jedes Gerät eine eigene Seite
 
-## Ein Gerät ergänzen
+## Ein Gerät vorschlagen, ohne Code
+
+Das geht über das [Formular](https://jokeks2023.github.io/iDentifier/einreichen/). Es legt einen vorausgefüllten Vorschlag auf GitHub an.
+
+So geht es danach weiter (`.github/workflows/community.yml`):
+
+1. Der Vorschlag wird automatisch geprüft, das Ergebnis steht als Kommentar darunter.
+2. Der Besitzer des Repositorys vergleicht die Angaben mit der Quelle und setzt das Label `aufnehmen`. Es zählt der Text in genau diesem Moment.
+3. Das Gerät kommt in `src/data/community.json`. Laufen alle Tests durch, geht es online und der Vorschlag wird geschlossen. Sonst bleibt alles, wie es war, und der Grund steht im Kommentar.
+
+Bitte einen Vorschlag nach dem anderen freigeben. Zum Entfernen die Zeile in `src/data/community.json` löschen und `npm run data` ausführen.
+
+## Ein Gerät im Code ergänzen
 
 1. Eintrag in der Datei der Produktreihe in `src/data/` hinzufügen, zum Beispiel in `iphone.ts`.
 2. Ist ein Merkmal nicht gesichert, lass es weg. Es zählt dann weder dafür noch dagegen.

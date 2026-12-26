@@ -2,18 +2,17 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
 import { deviceOf, keyOf } from '../data/find'
 import { traitOf, type Brand, type Catalog, type Device, type DeviceColor } from '../data/types'
-import { colorDistance, FAMILY_INFO } from '../engine/color'
+import { FAMILY_INFO } from '../engine/color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
 import { artFor, artOf } from './art'
 import { Console } from './Consoles'
-import { Browse, SiteFooter, SiteHeader } from './Frame'
+import { Browse, SiteFooter, SiteHeader, Stage } from './Frame'
 import { Laptop } from './Laptop'
 import { ComparePage, DevicePage, DeviceRow, PageLink, pageMeta, SearchBox, SearchPage, UNKNOWN_NUMBER, type Navigate } from './Pages'
 import { Phone } from './Phone'
 import { Pixel } from './Pixel'
+import { SubmitPage } from './SubmitPage'
 import { MAX_COMPARE, parseLocation, urlOf, type Page } from './route'
-
-const START_COLOR = '#ffd84d'
 
 interface Step extends Answer {
   label: string
@@ -24,19 +23,8 @@ interface Match {
 }
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
-const isDark = (hex: string) => colorDistance(hex, '#000000') < colorDistance(hex, '#ffffff')
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
 const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body']
-
-/** Bühne in einer Farbe, vor der sich das Gerät in seiner eigenen Farbe noch abhebt. */
-function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
-  const background = hex ? `color-mix(in oklab, ${hex} 55%, ${isDark(hex) ? '#ffffff' : '#7d8494'})` : START_COLOR
-  return (
-    <div className="stage" style={{ background }}>
-      <div className="drawing">{children}</div>
-    </div>
-  )
-}
 
 /** Das Gerät, wie es nach den bisherigen Antworten aussieht. */
 function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; steps: Step[]; candidates: Match[]; hex?: string }) {
@@ -280,6 +268,7 @@ function DeviceView({ device, color: given = 0, open, onQuiz }: { device: Device
 function PageView({ page, open, onQuiz }: { page: Page; open: Navigate; onQuiz: (d: Device) => void }) {
   const device = page.kind === 'device' ? deviceOf(page.key) : undefined
   if (device && page.kind === 'device') return <DeviceView key={page.key} device={device} color={page.color} open={open} onQuiz={() => onQuiz(device)} />
+  if (page.kind === 'submit') return <SubmitPage series={page.series} go={open} />
   return (
     <main className="wide">
       <section className="panel">

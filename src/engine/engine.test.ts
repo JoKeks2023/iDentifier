@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { brandOf, catalogs } from '../data/catalogs'
+import { communityOf } from '../data/community'
 import { traitOf, type Catalog, type Device, type DeviceColor } from '../data/types'
 import { colorDistance } from './color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from './engine'
@@ -51,7 +52,8 @@ describe.each(catalogs.map((c) => [c.label, c] as const))('%s', (label, catalog)
     const ids = catalog.devices.map((d) => d.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const d of catalog.devices) {
-      for (const n of d.modelNumbers) expect(n).toMatch(NUMBER[brandOf(catalog).id])
+      // Neue Geräte können neue Nummernformen haben. Vorschläge prüft submission.ts.
+      if (!communityOf(d)) for (const n of d.modelNumbers) expect(n).toMatch(NUMBER[brandOf(catalog).id])
       for (const [id, trait] of Object.entries(d.traits)) {
         const q = catalog.questions.find((x) => x.id === id)
         expect(q, `${d.name}: ${id}`).toBeDefined()

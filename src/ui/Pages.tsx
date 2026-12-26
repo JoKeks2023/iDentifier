@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type ReactNode } from 'react'
 import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
+import { communityOf } from '../data/community'
 import { allDevices, deviceOf, keyOf, looksOf, searchDevices, searchedColor, similarDevices } from '../data/find'
 import { questionLabel } from '../data/facts'
 import { SPEC_GROUPS, specsOf, unbroken, type SpecId } from '../data/specs'
@@ -93,7 +94,7 @@ export function SearchBox({ onPick, onSubmit, label, placeholder, exclude = [] }
   )
 }
 
-const useHeading = (key: string) => {
+export const useHeading = (key: string) => {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [key])
   return heading
@@ -106,6 +107,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
   const heading = useHeading(keyOf(device))
   const catalog = catalogOf(device)
   const specs = specsOf(device)
+  const fromCommunity = communityOf(device)
   const looks = looksOf(device)
   const similar = similarDevices(device)
   const groups = SPEC_GROUPS.map((g) => ({ label: g.label, rows: Object.entries(g.fields).filter(([id]) => specs[id as SpecId]) })).filter((g) => g.rows.length)
@@ -171,6 +173,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
 
       <footer>
         {specs.source ? <>Technische Daten: <a href={specs.source}>{sourceName(specs.source)}</a>. </> : 'Technische Daten sind für dieses Gerät noch nicht erfasst. '}
+        {fromCommunity && <>Vorgeschlagen <a href={`https://github.com/JoKeks2023/iDentifier/issues/${fromCommunity.issue}`}>aus der Community</a>. </>}
         Farbtöne sind Näherungen. <a href="https://github.com/JoKeks2023/iDentifier/issues/new?template=falsch-erkannt.yml">Fehler melden</a>
       </footer>
     </>
@@ -344,6 +347,7 @@ export function SearchPage({ query, series = '', go }: { query: string; series?:
       <ul className="matches">{hits.slice(0, limit).map((d) => <li key={keyOf(d)}><DeviceRow device={d} go={leave} color={searchedColor(d, input)} /></li>)}</ul>
       {hits.length > limit && <button className="unknown" onClick={() => setLimit(limit + 80)}>Mehr anzeigen</button>}
       {hits.length === 0 && <p className="help">Dazu finde ich {brand ? `bei ${brand.label} ` : ''}nichts. Weniger Wörter helfen oft. {/\d/.test(input) && UNKNOWN_NUMBER}</p>}
+      {hits.length <= limit && <p className="help suggest">Nicht dabei? <PageLink page={{ kind: 'submit', series: catalog?.id }} go={leave}>Gerät vorschlagen</PageLink></p>}
     </>
   )
 }
@@ -363,6 +367,7 @@ export function pageMeta(page?: Page): { title: string; description: string } {
     const names = page.keys.map((k) => deviceOf(k)?.name).filter(Boolean)
     return { title: `${names.length > 1 ? names.join(' oder ') : 'Geräte vergleichen'} – iDentifier`, description: 'Handys, Tablets, Computer, Uhren, Kopfhörer und Konsolen nebeneinander: technische Daten, Farben, Maße und Aussehen.' }
   }
+  if (page?.kind === 'submit') return { title: 'Gerät vorschlagen – iDentifier', description: 'Fehlt ein Gerät? Schlag es mit Farben, Merkmalen und Modellnummern vor.' }
   if (page?.kind === 'search') return { title: 'Alle Geräte – iDentifier', description: `${allDevices.length} Geräte aus ${catalogs.length} Reihen von Apple, Google, Nintendo, PlayStation und Xbox mit Farben, Modellnummern und technischen Daten.` }
   return { title: 'iDentifier – Welches Gerät ist das?', description: '' }
 }

@@ -1,0 +1,28 @@
+name: Neues Gerät
+description: Ein Gerät vorschlagen, das iDentifier noch nicht kennt
+title: "Neues Gerät: "
+labels: [neues-geraet]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Am einfachsten geht es über das [Formular auf der Seite](https://jokeks2023.github.io/iDentifier/einreichen/). Es füllt alles hier für dich aus, du musst nur noch absenden.
+        Vorschläge sind öffentlich. Schreib bitte keine Seriennummer dazu.
+  - type: input
+    id: geraet
+    attributes:
+      label: Gerät
+    validations:
+      required: true
+  - type: textarea
+    id: daten
+    attributes:
+      label: Daten
+      description: Kommen aus dem Formular. Bitte nichts daran ändern.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: anmerkung
+    attributes:
+      label: Noch etwas?

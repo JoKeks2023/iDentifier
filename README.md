@@ -54,6 +54,7 @@
 - **Gerätesuche:** nach Name, Farbe, Jahr oder Nummer, zum Beispiel „switch rot“ oder „A2882“.
 - **Eine Seite je Gerät:** technische Daten, Farben, Modellnummern, Erkennungsmerkmale und ähnliche Geräte.
 - **Vergleich:** bis zu vier Geräte nebeneinander, auf Wunsch nur die Unterschiede.
+- **Mitmachen:** Fehlende Geräte schlägst du über ein [Formular](https://jokeks2023.github.io/iDentifier/einreichen/) vor. Nach der Freigabe erscheinen sie im Quiz, in der Suche und in den offenen Daten.
 - **Nummernsuche:** Modellnummer (`A2882`), bei AirPods auch die vom Ladecase, bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`), bei Konsolen die Nummer vom Aufkleber (`CUH-1216A`).
 
 ## Wie es funktioniert

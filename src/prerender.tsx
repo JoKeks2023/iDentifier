@@ -10,6 +10,7 @@ export function renderPages() {
     ...allDevices.map((d): Page => ({ kind: 'device', key: keyOf(d) })),
     { kind: 'compare', keys: [] },
     { kind: 'search', query: '' },
+    { kind: 'submit' },
   ]
   return pages.map((page) => {
     const path = pathOf(page)

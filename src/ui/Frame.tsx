@@ -1,12 +1,17 @@
-import type { MouseEvent } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { brands } from '../data/catalogs'
 import { allDevices, keyOf } from '../data/find'
 import type { Device } from '../data/types'
+import { colorDistance } from '../engine/color'
 import { EXAMPLES, PageLink, SearchBox, Thumb, type Navigate } from './Pages'
 import type { Page } from './route'
 
+const START_COLOR = '#ffd84d'
+const isDark = (hex: string) => colorDistance(hex, '#000000') < colorDistance(hex, '#ffffff')
+
 const REPO = 'https://github.com/JoKeks2023/iDentifier'
 const SEARCH: Page = { kind: 'search', query: '' }
+const SUBMIT: Page = { kind: 'submit' }
 const COMPARE: Page = { kind: 'compare', keys: [] }
 
 const Logo = () => (
@@ -16,6 +21,16 @@ const Logo = () => (
     <rect x="13.5" y="7.5" width="5" height="1.8" rx=".9" fill="#ffd84d" />
   </svg>
 )
+
+/** Bühne in einer Farbe, vor der sich das Gerät in seiner eigenen Farbe noch abhebt. */
+export function Stage({ hex, children }: { hex?: string; children: ReactNode }) {
+  const background = hex ? `color-mix(in oklab, ${hex} 55%, ${isDark(hex) ? '#ffffff' : '#7d8494'})` : START_COLOR
+  return (
+    <div className="stage" style={{ background }}>
+      <div className="drawing">{children}</div>
+    </div>
+  )
+}
 
 /** Kopfzeile auf jeder Seite */
 export function SiteHeader({ page, home, go }: { page?: Page; home: boolean; go: Navigate }) {
@@ -53,6 +68,7 @@ export function SiteFooter({ go }: { go: Navigate }) {
           <li><PageLink go={go} page={COMPARE}>Geräte vergleichen</PageLink></li>
         </ul>
         <ul aria-label="Projekt">
+          <li><PageLink go={go} page={SUBMIT}>Gerät vorschlagen</PageLink></li>
           <li><a href={`${REPO}/tree/main/public/data`}>Offene Daten</a></li>
           <li><a href={REPO}>Code auf GitHub</a></li>
           <li><a href={`${REPO}/issues/new/choose`}>Fehler melden</a></li>
@@ -107,6 +123,11 @@ export function Browse({ go }: { go: Navigate }) {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="missing">
+        <h2>Fehlt ein Gerät?</h2>
+        <p>Schlag es vor. Du beantwortest die Fragen für das Gerät einmal, danach finden es alle.</p>
+        <PageLink go={go} page={SUBMIT} className="button primary">Gerät vorschlagen</PageLink>
       </section>
     </div>
   )

@@ -1,3 +1,4 @@
+import { community } from './community'
 import { airpodsCatalog } from './airpods'
 import { appleTvCatalog } from './appletv'
 import { desktopCatalog } from './desktop'
@@ -19,7 +20,7 @@ import type { Brand, Catalog, Device } from './types'
 import { watchCatalog } from './watch'
 import { xboxCatalog } from './xbox'
 
-export const brands: Brand[] = [
+const builtIn: Brand[] = [
   {
     id: 'apple',
     label: 'Apple',
@@ -36,6 +37,12 @@ export const brands: Brand[] = [
   { id: 'playstation', label: 'PlayStation', hint: 'PS1 bis PS5, PSP, Vita', plural: 'PlayStation-Konsolen', numberExample: 'CUH-2016A', catalogs: [playstationHomeCatalog, playstationHandheldCatalog] },
   { id: 'xbox', label: 'Xbox', hint: 'Von 2001 bis heute', plural: 'Xbox-Konsolen', numberExample: '1681', catalogs: [xboxCatalog] },
 ]
+/** Dazu kommen die freigegebenen Geräte aus der Community. */
+const withCommunity = (c: Catalog): Catalog => {
+  const added = community.filter((e) => e.series === c.id).map((e) => e.device)
+  return added.length ? { ...c, devices: [...c.devices, ...added] } : c
+}
+export const brands = builtIn.map((b): Brand => ({ ...b, catalogs: b.catalogs.map(withCommunity) }))
 export const catalogs: Catalog[] = brands.flatMap((b) => b.catalogs)
 export const catalogOf = (device: Device): Catalog => catalogs.find((c) => c.devices.includes(device))!
 export const brandOf = (catalog: Catalog): Brand => brands.find((b) => b.catalogs.includes(catalog))!

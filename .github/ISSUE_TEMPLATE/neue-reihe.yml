@@ -1,0 +1,16 @@
+name: Neue Marke oder Reihe
+description: Etwas, das in keine vorhandene Reihe passt
+title: "Neue Reihe: "
+body:
+  - type: input
+    id: reihe
+    attributes:
+      label: Welche Marke oder Reihe fehlt?
+      placeholder: z. B. Samsung Galaxy S
+    validations:
+      required: true
+  - type: textarea
+    id: unterschiede
+    attributes:
+      label: Woran unterscheidet man die Modelle?
+      description: Zum Beispiel Kameras, Anschlüsse, Farben oder Aufdrucke. Links zu Quellen helfen sehr.

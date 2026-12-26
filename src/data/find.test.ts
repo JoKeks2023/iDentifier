@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseLocation, pathOf, urlOf, setStaticRoot, type Page } from '../ui/route'
+import { communityOf } from './community'
 import { catalogs } from './catalogs'
 import { questionLabel } from './facts'
 import { allDevices, deviceOf, keyOf, searchDevices, searchedColor, similarDevices } from './find'
@@ -51,7 +52,8 @@ describe('Technische Daten', () => {
       const s = specsOf(d)
       if (!Object.keys(s).length) continue
       expect(Object.keys(s).filter((f) => !fields.has(f)), d.name).toEqual([])
-      expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|en\.wikipedia\.org)\//)
+      if (communityOf(d)) expect(s.source, d.name).toMatch(/^https:\/\//)
+      else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|en\.wikipedia\.org)\//)
       for (const v of Object.values(s)) expect(v.trim(), d.name).not.toBe('')
     }
   })
@@ -76,6 +78,8 @@ describe('Adressen', () => {
     { kind: 'search', query: '' },
     { kind: 'search', query: '', series: 'apple' },
     { kind: 'search', query: 'rot', series: 'iphone' },
+    { kind: 'submit' },
+    { kind: 'submit', series: 'xbox' },
   ]
   it.each(pages)('$kind kommt aus der Adresse zurück', (page) => {
     const url = new URL(pathOf(page), 'https://example.org/iDentifier/')
