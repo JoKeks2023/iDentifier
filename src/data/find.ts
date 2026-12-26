@@ -1,0 +1,84 @@
+import { findByNumber } from '../engine/engine'
+import { brandOf, catalogOf, catalogs } from './catalogs'
+import { questionLabel } from './facts'
+import { traitOf, type Device } from './types'
+
+export const allDevices = catalogs.flatMap((c) => c.devices)
+export const keyOf = (device: Device) => `${catalogOf(device).id}/${device.id}`
+const byKey = new Map(allDevices.map((d) => [keyOf(d), d]))
+export const deviceOf = (key: string) => byKey.get(key)
+
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[″"“”]/g, ' zoll ').replace(/(\d),(\d)/g, '$1.$2')
+const words = (s: string) => fold(s).match(/[a-z]+|\d+(?:\.\d+)?/g) ?? []
+
+/** Gängige Kürzel, die in keinem Namen stehen */
+const ALIASES: [RegExp, string][] = [
+  [/\bps ?(?=[1-5]\b)/g, 'playstation '],
+  [/\bn64\b/g, 'nintendo 64'],
+  [/\bmbp\b/g, 'macbook pro'],
+  [/\bmba\b/g, 'macbook air'],
+  [/\bgba\b/g, 'game boy advance'],
+  [/\bgbc\b/g, 'game boy color'],
+  [/\bavp\b/g, 'vision pro'],
+  [/\bsnes\b/g, 'super nintendo'],
+]
+const unabbreviate = (s: string) => ALIASES.reduce((x, [from, to]) => x.replace(from, to), s.toLowerCase())
+
+interface Entry {
+  device: Device
+  name: string[]
+  rest: string[]
+}
+const index: Entry[] = allDevices.map((device) => {
+  const c = catalogOf(device)
+  return {
+    device,
+    name: words(unabbreviate(device.name)),
+    rest: words([brandOf(c).label, c.label, c.plural, device.year, ...device.colors.map((x) => x.name), ...device.modelNumbers].join(' ')),
+  }
+})
+
+/** Sucht nach Namen, Marke, Jahr, Farbe und Modellnummer. Alle Wörter müssen vorkommen, das letzte darf angefangen sein. */
+export function searchDevices(input: string): Device[] {
+  const query = words(unabbreviate(input))
+  if (!query.length) return []
+  const byNumber = input.replace(/[^a-z0-9]/gi, '').length >= 4 && /\d/.test(input) ? findByNumber(catalogs, input) : []
+  const hits: { device: Device; score: number }[] = []
+  for (const { device, name, rest } of index) {
+    let score = 0
+    const found = query.every((q) => {
+      const isNumber = /^\d/.test(q)
+      const exact = name.indexOf(q)
+      if (exact >= 0) return ((score += 6 - Math.min(exact, 3)), true)
+      if (!isNumber && name.some((w) => w.startsWith(q))) return ((score += 3), true)
+      if (rest.includes(q)) return ((score += 1), true)
+      return (!isNumber || q.length > 2) && rest.some((w) => w.startsWith(q)) ? ((score += 0.5), true) : false
+    })
+    // Je weniger Wörter übrig bleiben, desto genauer passt der Name: „iPhone 14“ vor „iPhone 14 Pro Max“
+    if (found) hits.push({ device, score: score - name.length * 0.4 })
+  }
+  hits.sort((a, b) => b.score - a.score || b.device.year - a.device.year)
+  return [...new Set([...byNumber, ...hits.map((h) => h.device)])]
+}
+
+/** Geräte derselben Reihe, die sich äußerlich am wenigsten unterscheiden */
+export function similarDevices(device: Device, count = 4): Device[] {
+  const catalog = catalogOf(device)
+  const first = (d: Device, id: string) => [traitOf(d, id)].flat()[0]
+  const distance = (d: Device) =>
+    catalog.questions.reduce((n, q) => {
+      const [a, b] = [first(device, q.id), first(d, q.id)]
+      return n + (a === b ? 0 : a && b ? 1 : 0.4)
+    }, 0) + Math.abs(d.year - device.year) * 0.08
+  // Beim Zubehör zuerst Gleiches zu Gleichem: Maus zu Maus, nicht Maus zu Brille
+  const sameThing = (d: Device) => !device.traits.thing || first(d, 'thing') === first(device, 'thing')
+  return catalog.devices.filter((d) => d !== device && sameThing(d)).map((d) => ({ d, x: distance(d) })).sort((a, b) => a.x - b.x).slice(0, count).map(({ d }) => d)
+}
+
+/** Äußere Merkmale als „Stichwort: Antwort“, nur was für das Gerät hinterlegt ist */
+export function looksOf(device: Device): { id: string; label: string; value: string }[] {
+  return catalogOf(device).questions.flatMap((q) => {
+    const labels = [traitOf(device, q.id) ?? []].flat().map((v) => q.options.find((o) => o.value === v)?.label).filter(Boolean)
+    return labels.length ? [{ id: q.id, label: questionLabel(q), value: labels.join(' / ') }] : []
+  })
+}

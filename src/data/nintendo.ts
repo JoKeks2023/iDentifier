@@ -11,6 +11,7 @@ const all: TraitQuestion[] = [
   {
     id: 'held',
     text: 'Wie ist es gebaut?',
+    label: 'Bauform',
     ease: 1,
     error: 0.02,
     options: [
@@ -23,6 +24,7 @@ const all: TraitQuestion[] = [
   {
     id: 'media',
     text: 'Womit startet man ein Spiel?',
+    label: 'Spiele',
     ease: 1,
     error: 0.06,
     options: [
@@ -34,6 +36,7 @@ const all: TraitQuestion[] = [
   {
     id: 'box',
     text: 'Welcher Konsole sieht sie am ähnlichsten?',
+    label: 'Bauform',
     help: 'Die Farbe ist hier noch egal.',
     ease: 0.8,
     error: 0.08,
@@ -105,6 +108,7 @@ const all: TraitQuestion[] = [
   {
     id: 'batt',
     text: 'Welche Batterien gehören hinein?',
+    label: 'Batterien',
     help: 'Öffne die Klappe auf der Rückseite.',
     ease: 0.93,
     options: [

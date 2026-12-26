@@ -7,6 +7,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'frame',
     text: 'Wie sieht das Display aus?',
+    label: 'Rahmen',
     ease: 1,
     error: 0.03,
     options: [
@@ -21,6 +22,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'size',
     text: 'Wie groß ist die Bildfläche?',
+    label: 'Bildfläche',
     help: 'Miss schräg von Ecke zu Ecke, ohne den Rand.',
     ease: 0.85,
     options: [

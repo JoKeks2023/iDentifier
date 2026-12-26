@@ -19,6 +19,7 @@ export const pixelbookCatalog: Catalog = {
     {
       id: 'form',
       text: 'Was für ein Gerät ist es?',
+      label: 'Art',
       ease: 1,
       error: 0.02,
       options: [

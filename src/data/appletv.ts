@@ -4,6 +4,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'box',
     text: 'Wie groß ist die Box?',
+    label: 'Größe',
     help: 'Miss Breite und Höhe.',
     ease: 0.95,
     error: 0.05,

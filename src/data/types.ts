@@ -49,6 +49,8 @@ export interface TraitQuestion {
   text: string
   /** Stichwort für die Antwortliste, wenn die Antwort allein nicht verständlich ist („Touch Bar: Ja“) */
   topic?: string
+  /** Stichwort auf der Geräteseite und im Vergleich; ohne Angabe gilt topic */
+  label?: string
   help?: string
   /** 0–1: wie leicht und zuverlässig sich die Frage beantworten lässt */
   ease: number

@@ -9,6 +9,7 @@ export const airpodsQuestions: TraitQuestion[] = [
   {
     id: 'type',
     text: 'Wie sehen sie aus?',
+    label: 'Bauform',
     ease: 1,
     // Die drei Bauformen verwechselt man kaum
     error: 0.02,
@@ -21,6 +22,7 @@ export const airpodsQuestions: TraitQuestion[] = [
   {
     id: 'stem',
     text: 'Wie lang ist der Stiel?',
+    label: 'Stiel',
     ease: 0.95,
     options: [
       { value: 'long', label: 'Lang', hint: 'Deutlich länger als der Kopf, Case ist hochkant' },
@@ -30,6 +32,7 @@ export const airpodsQuestions: TraitQuestion[] = [
   {
     id: 'connector',
     text: 'Welcher Ladeanschluss ist unten?',
+    label: 'Ladeanschluss',
     help: 'Bei Ohrhörern am Ladecase, bei Kopfhörern an der rechten Ohrmuschel.',
     ease: 0.95,
     options: [

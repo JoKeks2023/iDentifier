@@ -11,6 +11,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'thing',
     text: 'Was ist es?',
+    label: 'Art',
     ease: 1,
     error: 0.01,
     options: [

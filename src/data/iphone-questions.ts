@@ -4,6 +4,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'front',
     text: 'Wie sieht die Vorderseite aus?',
+    label: 'Vorderseite',
     help: 'Das erkennst du auch, wenn das iPhone ausgeschaltet ist.',
     ease: 1,
     options: [
@@ -16,6 +17,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'camera',
     text: 'Wie sehen die Kameras hinten aus?',
+    label: 'Kameras',
     ease: 1,
     options: [
       { value: 'single', label: 'Eine Kamera' },
@@ -32,6 +34,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'size',
     text: 'Wie hoch ist das iPhone?',
+    label: 'Höhe',
     help: 'Miss die lange Seite ohne Hülle. Zum Vergleich: Eine Bankkarte ist 8,6 cm lang.',
     ease: 0.65,
     options: [
@@ -44,6 +47,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'connector',
     text: 'Welcher Ladeanschluss ist unten?',
+    label: 'Ladeanschluss',
     ease: 0.95,
     options: [
       { value: '30pin', label: '30-polig', hint: 'Sehr breit, etwa 2 cm' },
@@ -54,6 +58,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'edges',
     text: 'Wie fühlt sich der Rahmen an den Seiten an?',
+    label: 'Rahmen',
     ease: 0.9,
     options: [
       { value: 'flat', label: 'Flach', hint: 'Gerade Kanten, bleibt fast auf der Seite stehen' },
@@ -63,6 +68,7 @@ export const iphoneQuestions: TraitQuestion[] = [
   {
     id: 'back',
     text: 'Woraus ist die Rückseite?',
+    label: 'Rückseite',
     ease: 0.75,
     options: [
       { value: 'metal', label: 'Metall', hint: 'Kühl und matt, eventuell mit Streifen' },

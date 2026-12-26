@@ -9,6 +9,7 @@ export const desktopQuestions: TraitQuestion[] = [
   {
     id: 'form',
     text: 'Wie sieht er aus?',
+    label: 'Bauform',
     ease: 1,
     error: 0.03,
     // Die Bauformen verwechselt man kaum
@@ -25,6 +26,7 @@ export const desktopQuestions: TraitQuestion[] = [
   {
     id: 'edge',
     text: 'Wie sieht er von der Seite aus?',
+    label: 'Seitenansicht',
     ease: 1,
     error: 0.1,
     options: [
@@ -37,6 +39,7 @@ export const desktopQuestions: TraitQuestion[] = [
   {
     id: 'size',
     text: 'Wie groß ist das Display?',
+    label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.8,
     error: 0.08,
@@ -51,6 +54,7 @@ export const desktopQuestions: TraitQuestion[] = [
   {
     id: 'width',
     text: 'Wie breit ist das Kästchen?',
+    label: 'Breite',
     ease: 0.9,
     options: [
       { value: '13', label: 'Knapp 13 cm' },
@@ -130,6 +134,7 @@ export const desktopQuestions: TraitQuestion[] = [
   {
     id: 'weight',
     text: 'Wie schwer ist er?',
+    label: 'Gewicht',
     help: 'Eine Küchenwaage reicht.',
     ease: 0.75,
     options: [

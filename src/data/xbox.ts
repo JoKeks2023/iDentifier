@@ -19,6 +19,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'box',
     text: 'Welcher Konsole sieht sie am ähnlichsten?',
+    label: 'Bauform',
     help: 'Die Farbe ist hier noch egal.',
     ease: 0.7,
     error: 0.05,

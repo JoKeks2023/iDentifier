@@ -11,11 +11,13 @@
 „Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät, Google Pixel oder welche Spielkonsole du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
 
 <p align="center">
-  <img src="docs/start.png" alt="Startseite mit Auswahl der Marke" width="30%">
+  <img src="docs/start.png" alt="Startseite mit Auswahl der Marke" width="23%">
   &nbsp;
-  <img src="docs/frage.png" alt="Frage nach der Anordnung der Kameras mit Zeichnungen" width="30%">
+  <img src="docs/frage.png" alt="Frage nach der Anordnung der Kameras mit Zeichnungen" width="23%">
   &nbsp;
-  <img src="docs/ergebnis.png" alt="Ergebnis: iPhone 17 Pro in Cosmic Orange" width="30%">
+  <img src="docs/ergebnis.png" alt="Ergebnis: iPhone 17 Pro in Cosmic Orange" width="23%">
+  &nbsp;
+  <img src="docs/geraet.png" alt="Geräteseite mit Farben und technischen Daten" width="23%">
 </p>
 
 ## Was es kennt
@@ -49,6 +51,9 @@
 - **Achtet auf Kleinigkeiten:** Bei fast baugleichen Modellen fragt es nach Details wie dem Aufdruck auf dem Ladecase.
 - **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
 - **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen, und du tippst die Nummer an, die auf deinem steht.
+- **Gerätesuche:** nach Name, Farbe, Jahr oder Nummer, zum Beispiel „switch rot“ oder „A2882“.
+- **Eine Seite je Gerät:** technische Daten, Farben, Modellnummern, Erkennungsmerkmale und ähnliche Geräte.
+- **Vergleich:** bis zu vier Geräte nebeneinander, auf Wunsch nur die Unterschiede.
 - **Nummernsuche:** Modellnummer (`A2882`), bei AirPods auch die vom Ladecase, bei Macs auch Kennung (`Mac16,12`) oder Teilenummer (`MC654D/A`), bei Konsolen die Nummer vom Aufkleber (`CUH-1216A`).
 
 ## Wie es funktioniert
@@ -57,7 +62,7 @@ Es gibt keinen festen Fragebaum. Nach jeder Antwort berechnet die App neu, wie w
 
 ## Offene Daten
 
-Alle Geräte mit Modellnummern, Jahren, Farben und äußeren Merkmalen gibt es auch als **[JSON und CSV](public/data/)**, zum Herunterladen oder direkt per Adresse:
+Alle Geräte mit Modellnummern, Jahren, Farben, äußeren Merkmalen und technischen Daten gibt es auch als **[JSON und CSV](public/data/)**, zum Herunterladen oder direkt per Adresse:
 
 ```
 https://jokeks2023.github.io/iDentifier/data/all.json

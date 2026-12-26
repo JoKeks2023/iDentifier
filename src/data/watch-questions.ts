@@ -4,6 +4,7 @@ export const watchQuestions: TraitQuestion[] = [
   {
     id: 'front',
     text: 'Wie sieht die Uhr von vorne aus?',
+    label: 'Vorderseite',
     ease: 1,
     // Ultra, alte und neue Gehäuse verwechselt man kaum
     error: 0.02,
@@ -89,6 +90,7 @@ export const watchQuestions: TraitQuestion[] = [
   {
     id: 'series',
     text: 'Welche Serie steht auf der Rückseite?',
+    label: 'Serie',
     help: 'Die winzige Schrift rund um den Sensor. Mit der Handykamera heranzoomen hilft.',
     // Absichtlich niedrig: erst fragen, was man auf einen Blick sieht.
     ease: 0.13,

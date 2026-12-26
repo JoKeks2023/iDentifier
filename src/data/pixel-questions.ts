@@ -4,6 +4,7 @@ export const pixelQuestions: TraitQuestion[] = [
   {
     id: 'front',
     text: 'Wie sieht die Vorderseite aus?',
+    label: 'Vorderseite',
     help: 'Achte auf die Frontkamera. Das geht auch, wenn das Handy aus ist.',
     ease: 1,
     options: [
@@ -17,6 +18,7 @@ export const pixelQuestions: TraitQuestion[] = [
   {
     id: 'camera',
     text: 'Wie sehen die Kameras hinten aus?',
+    label: 'Kameras',
     ease: 1,
     options: [
       { value: 'single', label: 'Eine Linse oben links' },
@@ -44,6 +46,7 @@ export const pixelQuestions: TraitQuestion[] = [
   {
     id: 'size',
     text: 'Wie hoch ist das Handy?',
+    label: 'Höhe',
     help: 'Miss die lange Seite ohne Hülle, bei einem Klapphandy zugeklappt. Zum Vergleich: Eine Bankkarte ist 8,6 cm lang.',
     ease: 0.65,
     options: [
@@ -78,6 +81,7 @@ export const pixelQuestions: TraitQuestion[] = [
     id: 'grille',
     text: 'Ist vorne unter dem Display ein Lautsprecherschlitz?',
     topic: 'Schlitz unter dem Display',
+    label: 'Schlitz am Display',
     ease: 0.9,
     options: [
       { value: 'yes', label: 'Ja' },

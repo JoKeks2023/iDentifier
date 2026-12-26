@@ -10,6 +10,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'body',
     text: 'Wie groß ist er?',
+    label: 'Größe',
     ease: 1,
     error: 0.01,
     options: [

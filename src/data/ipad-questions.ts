@@ -14,6 +14,7 @@ export const ipadQuestions: TraitQuestion[] = [
   {
     id: 'size',
     text: 'Wie lang ist die lange Seite?',
+    label: 'Länge',
     help: 'Miss das ganze Gerät ohne Hülle. Zum Vergleich: Ein A4-Blatt ist 21 cm breit und 29,7 cm hoch.',
     ease: 0.9,
     options: [
@@ -25,6 +26,7 @@ export const ipadQuestions: TraitQuestion[] = [
   {
     id: 'camera',
     text: 'Wie sieht die Kamera hinten aus?',
+    label: 'Kamera hinten',
     ease: 0.95,
     options: [
       { value: 'none', label: 'Keine Kamera' },
@@ -37,6 +39,7 @@ export const ipadQuestions: TraitQuestion[] = [
   {
     id: 'connector',
     text: 'Welcher Ladeanschluss ist unten?',
+    label: 'Ladeanschluss',
     ease: 0.95,
     options: [
       { value: '30pin', label: '30-polig', hint: 'Sehr breit, etwa 2 cm' },
@@ -114,6 +117,7 @@ export const ipadQuestions: TraitQuestion[] = [
   {
     id: 'screen',
     text: 'Wie groß ist das Display genau?',
+    label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke, ohne den Rand.',
     ease: 0.6,
     options: [

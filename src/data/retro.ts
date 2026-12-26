@@ -11,6 +11,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'look',
     text: 'Was für ein Mac ist es?',
+    label: 'Bauform',
     ease: 1,
     error: 0.02,
     options: [
@@ -36,6 +37,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'size',
     text: 'Wie groß ist das Display?',
+    label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.85,
     options: [

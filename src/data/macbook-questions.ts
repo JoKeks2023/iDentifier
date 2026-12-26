@@ -20,6 +20,7 @@ export const macbookQuestions: TraitQuestion[] = [
   {
     id: 'size',
     text: 'Wie groß ist das Display?',
+    label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.85,
     options: [
@@ -35,6 +36,7 @@ export const macbookQuestions: TraitQuestion[] = [
   {
     id: 'name',
     text: 'Welcher Name steht auf dem Gerät?',
+    label: 'Aufschrift',
     help: 'Er steht unter dem Display oder auf der Unterseite. Bei manchen Modellen fehlt er.',
     ease: 0.85,
     options: [
@@ -46,6 +48,7 @@ export const macbookQuestions: TraitQuestion[] = [
   {
     id: 'power',
     text: 'Wie wird es aufgeladen?',
+    label: 'Laden',
     ease: 0.85,
     options: [
       { value: 'usbc', label: 'Nur über USB-C', hint: 'Kleiner ovaler Anschluss, kein Magnet' },

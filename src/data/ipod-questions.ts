@@ -9,6 +9,7 @@ export const ipodQuestions: TraitQuestion[] = [
   {
     id: 'kind',
     text: 'Wie sieht er aus?',
+    label: 'Bauform',
     ease: 1,
     error: 0.03,
     // Die Bauformen verwechselt man kaum
@@ -22,6 +23,7 @@ export const ipodQuestions: TraitQuestion[] = [
   {
     id: 'body',
     text: 'Wie groß ist er?',
+    label: 'Größe',
     ease: 0.9,
     error: 0.08,
     options: [
@@ -34,6 +36,7 @@ export const ipodQuestions: TraitQuestion[] = [
   {
     id: 'controls',
     text: 'Wo sind Menu, Play und die Pfeile?',
+    label: 'Tasten',
     ease: 0.95,
     error: 0.04,
     options: [
@@ -45,6 +48,7 @@ export const ipodQuestions: TraitQuestion[] = [
   {
     id: 'clip',
     text: 'Welcher shuffle ist es?',
+    label: 'Bauart',
     ease: 1,
     error: 0.03,
     options: [
@@ -57,6 +61,7 @@ export const ipodQuestions: TraitQuestion[] = [
   {
     id: 'shape',
     text: 'Welche Form hat das Display?',
+    label: 'Displayform',
     ease: 1,
     options: [
       { value: 'square', label: 'Quadratisch', hint: 'Keine Taste vorne, Clip hinten' },
@@ -66,6 +71,7 @@ export const ipodQuestions: TraitQuestion[] = [
   {
     id: 'screen',
     text: 'Wie groß ist das Display?',
+    label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.85,
     options: [
@@ -99,6 +105,7 @@ export const ipodQuestions: TraitQuestion[] = [
   {
     id: 'shell',
     text: 'Woraus ist die Vorderseite?',
+    label: 'Vorderseite',
     ease: 0.85,
     options: [
       { value: 'plastic', label: 'Glänzender Kunststoff' },
@@ -163,6 +170,7 @@ export const ipodQuestions: TraitQuestion[] = [
   {
     id: 'thick',
     text: 'Wie dick ist er?',
+    label: 'Dicke',
     ease: 0.8,
     options: [
       { value: 'thin', label: 'Gut 10 mm' },

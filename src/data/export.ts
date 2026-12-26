@@ -1,4 +1,5 @@
 import { brandOf, catalogs } from './catalogs'
+import { specsOf } from './specs'
 import type { Catalog, Device } from './types'
 
 /** Bei jeder Änderung an den Daten anpassen */
@@ -16,6 +17,7 @@ const exportDevice = (d: Device) => ({
   colors: d.colors.map(({ name, hex, families, rare, traits }) => ({ name, hex, families, rare: rare || undefined, traits })),
   traits: d.traits,
   tip: d.tip,
+  specs: specsOf(d),
 })
 
 const exportQuestion = ({ id, text, help, options }: Catalog['questions'][number]) => ({ id, text, help, options })

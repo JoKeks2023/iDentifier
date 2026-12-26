@@ -5,13 +5,15 @@
 - `src/data/`: Geräte, Farben und Fragen
 - `src/engine/`: wählt die nächste Frage und berechnet das Ergebnis
 - `src/ui/`: Oberfläche und Zeichnungen
+- `scripts/prerender.mjs`: schreibt beim Build für jedes Gerät eine eigene Seite
 
 ## Ein Gerät ergänzen
 
 1. Eintrag in der Datei der Produktreihe in `src/data/` hinzufügen, zum Beispiel in `iphone.ts`.
 2. Ist ein Merkmal nicht gesichert, lass es weg. Es zählt dann weder dafür noch dagegen.
-3. Datum in `src/data/export.ts` anpassen und `npm run data` ausführen. Das erneuert die offenen Daten in `public/data/`.
-4. `npm test` ausführen. Die Tests prüfen, ob das Gerät in jeder Farbe gefunden wird und ob es vermeidbare Verwechslungen gibt.
+3. Technische Daten kommen in `src/data/specs/`, mit dem Schlüssel `reihe/kennung` und der Quelle unter `source`. Erlaubte Felder stehen in `src/data/specs.ts`.
+4. Datum in `src/data/export.ts` anpassen und `npm run data` ausführen. Das erneuert die offenen Daten in `public/data/`.
+5. `npm test` ausführen. Die Tests prüfen, ob das Gerät in jeder Farbe gefunden wird und ob es vermeidbare Verwechslungen gibt.
 
 Kennungen und Teilenummern der Macs stehen in `macbook-codes.ts` und `desktop-codes.ts`. Hängt ein Merkmal von der Farbe ab, etwa ein weißer Displayrand, gehört es zur Farbe (`traits` in `DeviceColor`). Teure, seltene Ausführungen bekommen `rare: true`.
 
