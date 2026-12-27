@@ -9,6 +9,7 @@ import { Extra, ExtraOptionArt } from './Extras'
 import { GalaxyBuds, GalaxyBudsOptionArt, GalaxyTab, GalaxyTabOptionArt, GalaxyWatch, GalaxyWatchOptionArt } from './GalaxyWear'
 import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
 import { Galaxy, GalaxyOptionArt } from './Galaxy'
+import { SonyAudio, SonyAudioOptionArt } from './SonyAudio'
 import { Xiaomi, XiaomiOptionArt } from './Xiaomi'
 import { Pixelbook, PixelbookOptionArt, PixelBuds, PixelBudsOptionArt, PixelWatch, PixelWatchOptionArt } from './Google'
 import { Ipod, IpodOptionArt } from './Ipod'
@@ -56,6 +57,7 @@ const PixelBudsPair = (p: { trait: Trait; hex?: string }) => <><PixelBuds side="
 const GalaxyWatchPair = (p: { trait: Trait; hex?: string }) => <><GalaxyWatch side="front" {...p} /><GalaxyWatch side="back" {...p} /></>
 const GalaxyTabPair = (p: { trait: Trait; hex?: string }) => <><GalaxyTab side="front" {...p} /><GalaxyTab side="back" {...p} /></>
 const GalaxyBudsPair = (p: { trait: Trait; hex?: string }) => <><GalaxyBuds side="buds" {...p} /><GalaxyBuds side="case" {...p} /></>
+const SonyAudioPair = (p: { trait: Trait; hex?: string }) => <><SonyAudio side="main" {...p} /><SonyAudio side="detail" {...p} /></>
 const KindlePair = (p: { trait: Trait; hex?: string }) => <><Kindle side="front" {...p} /><Kindle side="back" {...p} /></>
 const FireTabletPair = (p: { trait: Trait; hex?: string }) => <><FireTablet side="front" {...p} /><FireTablet side="back" {...p} /></>
 
@@ -111,6 +113,12 @@ const ART: Record<string, Art> = {
     device: (d, hex = d.colors[0].hex) => <XiaomiPair trait={pixelTrait(d, hex)} hex={hex} />,
     thumb: (d, hex = d.colors[0].hex) => <Xiaomi side="back" trait={pixelTrait(d, hex)} hex={hex} />,
     Option: XiaomiOptionArt,
+  },
+  sonyaudio: {
+    answers: (trait, hex) => <SonyAudioPair trait={trait} hex={hex} />,
+    device: (d, hex = d.colors[0].hex) => <SonyAudioPair trait={pixelTrait(d, hex)} hex={hex} />,
+    thumb: (d, hex = d.colors[0].hex) => <SonyAudio side="main" trait={pixelTrait(d, hex)} hex={hex} />,
+    Option: SonyAudioOptionArt,
   },
   galaxywatch: {
     ...simple(GalaxyWatchPair, GalaxyWatchOptionArt),
