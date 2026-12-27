@@ -153,7 +153,7 @@ export function SubmitPage({ series, go }: { series?: string; go: Navigate }) {
             <Field label={t('Name')}>{(id) => <input id={id} value={draft.name} maxLength={60} autoComplete="off" placeholder={catalog ? t('z. B. {example}', { example: t(catalog.devices[0].name) }) : ''} onChange={(e) => set({ name: e.target.value })} />}</Field>
             <Field label={t('Erschienen im Jahr')}>{(id) => <input id={id} className="short" inputMode="numeric" maxLength={4} autoComplete="off" value={draft.year} onChange={(e) => set({ year: e.target.value.replace(/\D/g, '') })} />}</Field>
             <Field label={t('Modellnummern, falls bekannt')} help={`${t('Mehrere mit Komma trennen. Bitte keine Seriennummer.')}${catalog ? ` ${t(catalog.numberHelp)}` : ''}`}>
-              {(id, help) => <input id={id} aria-describedby={help} autoComplete="off" autoCapitalize="characters" placeholder={catalog && t('z. B. {example}', { example: brandOf(catalog).numberExample })} value={draft.numbers} onChange={(e) => set({ numbers: e.target.value })} />}
+              {(id, help) => <input id={id} aria-describedby={help} autoComplete="off" autoCapitalize="characters" placeholder={catalog && brandOf(catalog).numberExample && t('z. B. {example}', { example: brandOf(catalog).numberExample })} value={draft.numbers} onChange={(e) => set({ numbers: e.target.value })} />}
             </Field>
             {twins.length > 0 && (
               <div className="twins"><p>{t('Diese Nummer kennt iDentifier schon:')}</p><ul className="matches">{twins.slice(0, 4).map((d) => <li key={keyOf(d)}><DeviceRow device={d} go={go} /></li>)}</ul></div>

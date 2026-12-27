@@ -1,0 +1,411 @@
+{
+ "jblspeaker/flip-1": {
+  "battery": "bis zu 5 Std.",
+  "charging": "Eigenes Netzteil",
+  "ports": "Audioeingang",
+  "wireless": "Bluetooth",
+  "source": "https://support.jbl.com/product-registration/JBL+FLIP.html"
+ },
+ "jblspeaker/flip-2": {
+  "audio": "2 × 6 W",
+  "battery": "bis zu 5 Std., 7,4 Wh",
+  "ports": "Micro-USB",
+  "wireless": "Bluetooth, NFC",
+  "size": "65 × 160 × 65 mm",
+  "weight": "490 g",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw1ea9bb74/pdfs/FlipII_SS_EN.pdf"
+ },
+ "jblspeaker/flip-3": {
+  "audio": "2 × 8 W",
+  "battery": "bis zu 10 Std., 3000 mAh",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth 4.1",
+  "size": "64 × 169 × 64 mm",
+  "weight": "450 g",
+  "material": "Stoff",
+  "water": "Spritzwasser",
+  "source": "https://support.jbl.com/us/en/speakers/JBL+FLIP+III.html"
+ },
+ "jblspeaker/flip-4": {
+  "battery": "bis zu 12 Std., 3000 mAh",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth 4.2",
+  "size": "68 × 175 × 70 mm",
+  "weight": "515 g",
+  "material": "Stoff",
+  "water": "IPX7",
+  "ended": "2018",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw4d601408/pdfs/JBL%20Flip%204%20Spec%20Sheet%20English.pdf"
+ },
+ "jblspeaker/flip-5": {
+  "audio": "20 W",
+  "battery": "bis zu 12 Std., 17,28 Wh",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 4.2",
+  "size": "69 × 181 × 74 mm",
+  "weight": "540 g",
+  "material": "Stoff",
+  "water": "IPX7",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwfc5fc7a7/pdfs/JBL_Flip_5%20Spec_sheet_English.pdf"
+ },
+ "jblspeaker/flip-6": {
+  "audio": "30 W",
+  "battery": "bis zu 12 Std., 17,28 Wh",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.1",
+  "size": "68 × 178 × 72 mm",
+  "weight": "550 g",
+  "material": "Stoff",
+  "water": "IP67",
+  "source": "https://global.jbl.com/bluetooth-speakers/FLIP-6-.html"
+ },
+ "jblspeaker/flip-7": {
+  "battery": "bis zu 16 Std., 17,28 Wh",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.4",
+  "size": "69,5 × 182,5 × 71,5 mm",
+  "weight": "560 g",
+  "water": "IP68",
+  "released": "2025",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwbbd1a683/pdfs/JBL_FLIP_7_Specsheet_EN.pdf"
+ },
+ "jblspeaker/flip-essential": {
+  "audio": "2 × 8 W",
+  "battery": "bis zu 10 Std., 3000 mAh",
+  "ports": "Micro-USB, Audioeingang",
+  "size": "64 × 169 × 64 mm",
+  "weight": "470 g",
+  "water": "IPX7",
+  "ended": "2022",
+  "source": "https://support.jbl.com/gb/en/FLIP+ESSENTIAL-.html"
+ },
+ "jblspeaker/flip-essential-2": {
+  "audio": "20 W",
+  "battery": "bis zu 10 Std.",
+  "ports": "USB-C",
+  "size": "68 × 175 × 70 mm",
+  "water": "IPX7",
+  "source": "https://support.jbl.com/ca/en/speakers/speakers-bluetooth-wireless/FLIP-ESSENTIAL-2-.html"
+ },
+ "jblspeaker/charge-1": {
+  "audio": "2 × 5 W",
+  "battery": "bis zu 12 Std., 6000 mAh",
+  "ports": "USB-A, Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "74 × 175 × 74 mm",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw967cb794/pdfs/CHARGE_SS_EN.pdf"
+ },
+ "jblspeaker/charge-2": {
+  "battery": "bis zu 12 Std., 6000 mAh",
+  "ports": "Micro-USB, USB-A, Audioeingang",
+  "size": "79 × 184 × 75 mm",
+  "weight": "540 g",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwa3543d43/pdfs/Charge2_SS_EN.pdf"
+ },
+ "jblspeaker/charge-2-plus": {
+  "audio": "15 W",
+  "ports": "Micro-USB, USB-A, Audioeingang",
+  "size": "79 × 185,2 × 79 mm",
+  "weight": "600 g",
+  "water": "Spritzwasser",
+  "source": "https://support.jbl.com/product-registration/JBL+CHARGE+II+PLUS.html"
+ },
+ "jblspeaker/charge-3": {
+  "battery": "bis zu 20 Std., 22,2 Wh",
+  "ports": "Micro-USB, USB-A, Audioeingang",
+  "wireless": "Bluetooth 4.1",
+  "size": "87 × 213 × 88,5 mm",
+  "weight": "800 g",
+  "material": "Stoff",
+  "water": "IPX7",
+  "source": "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe94ad739/pdfs/Specification%20sheet%20-%20JBL%20Charge%203%20(English)%2009%20Mar.pdf"
+ },
+ "jblspeaker/charge-4": {
+  "audio": "30 W",
+  "battery": "bis zu 20 Std., 27 Wh",
+  "ports": "USB-C, USB-A, Audioeingang",
+  "wireless": "Bluetooth 4.2",
+  "size": "95 × 220 × 93 mm",
+  "weight": "965 g",
+  "material": "Stoff",
+  "water": "IPX7",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwff420036/pdfs/JBL_Charge4_Spec_Sheet_English.pdf"
+ },
+ "jblspeaker/charge-5": {
+  "audio": "40 W",
+  "battery": "bis zu 20 Std., 27 Wh",
+  "ports": "USB-C, USB-A",
+  "wireless": "Bluetooth 5.1",
+  "size": "96,5 × 223 × 94 mm",
+  "weight": "960 g",
+  "material": "Stoff",
+  "water": "IP67",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwa43d48d4/pdfs/JBL_Charge5_SpecSheet_English.pdf"
+ },
+ "jblspeaker/charge-6": {
+  "battery": "bis zu 28 Std., 34 Wh",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.4",
+  "size": "98,5 × 228,8 × 94 mm",
+  "weight": "960 g",
+  "water": "IP68",
+  "released": "2025",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwdd519eb1/pdfs/JBL_Charge_6_Specsheet_EN.pdf"
+ },
+ "jblspeaker/charge-essential-2": {
+  "audio": "40 W",
+  "ports": "USB-C",
+  "size": "96 × 220 × 93,4 mm",
+  "weight": "930 g",
+  "source": "https://support.jbl.com/product-registration/CHARGE-ESSENTIAL-2-.html"
+ },
+ "jblspeaker/xtreme-1": {
+  "battery": "bis zu 15 Std., 10.000 mAh",
+  "charging": "Eigenes Netzteil",
+  "ports": "2 × USB-A",
+  "wireless": "Bluetooth 4.1",
+  "size": "126 × 283 × 122 mm",
+  "weight": "2,11 kg",
+  "material": "Stoff",
+  "water": "Spritzwasser",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw721c060b/pdfs/Specification%20sheet%20-%20JBL%20Xtreme%20(English).pdf"
+ },
+ "jblspeaker/xtreme-2": {
+  "battery": "36 Wh",
+  "charging": "Eigenes Netzteil",
+  "ports": "USB-A, Audioeingang",
+  "size": "136 × 288 × 132 mm",
+  "weight": "2,39 kg",
+  "water": "IPX7",
+  "source": "https://ch.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe6697b11/pdfs/JBL_Xtreme2_Spec_Sheet_English.pdf"
+ },
+ "jblspeaker/xtreme-3": {
+  "battery": "bis zu 15 Std.",
+  "ports": "USB-C, USB-A, Audioeingang",
+  "size": "136 × 298 × 134 mm",
+  "weight": "1,97 kg",
+  "water": "IP67",
+  "source": "https://global.jbl.com/bluetooth-speakers/XTREME-3-.html"
+ },
+ "jblspeaker/xtreme-4": {
+  "battery": "bis zu 24 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.3",
+  "size": "149 × 297 × 141 mm",
+  "weight": "2,1 kg",
+  "water": "IP67",
+  "source": "https://support.jbl.com/ca/en/speakers/speakers-bluetooth-wireless/XTREME-4.html"
+ },
+ "jblspeaker/xtreme-5": {
+  "ports": "USB-C",
+  "wireless": "Bluetooth 6",
+  "size": "165 × 346 × 155 mm",
+  "weight": "2,9 kg",
+  "material": "Stoff",
+  "water": "IP68",
+  "released": "2026",
+  "source": "https://news.jbl.com/en-CEU/263835-jbl-introduces-jbl-xtreme-5-and-jbl-go-5-with-upgraded-sound-new-lighting-features-and-improved-durability/"
+ },
+ "jblspeaker/clip-1": {
+  "ports": "Micro-USB",
+  "size": "107 × 89 × 43 mm",
+  "weight": "150 g",
+  "source": "https://support.jbl.com/product-registration/JBL+CLIP.html"
+ },
+ "jblspeaker/clip-plus": {
+  "battery": "bis zu 5 Std.",
+  "size": "107 × 88 × 42 mm",
+  "weight": "150 g",
+  "water": "Spritzwasser",
+  "released": "Juli 2015",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw6a1fd19a/pdfs/Specification%20sheet%20-%20JBL%20Clip%20Plus%20(English).pdf"
+ },
+ "jblspeaker/clip-2": {
+  "battery": "bis zu 8 Std., 730 mAh",
+  "ports": "Micro-USB",
+  "size": "141 × 94 × 42 mm",
+  "weight": "184 g",
+  "material": "Stoff",
+  "water": "IPX7",
+  "source": "https://mm.jbl.com/bluetooth-portables/JBLCLIP2BLK.html"
+ },
+ "jblspeaker/clip-3": {
+  "battery": "bis zu 10 Std., 1000 mAh",
+  "ports": "Micro-USB, Audioeingang",
+  "size": "137 × 97 × 46 mm",
+  "weight": "220 g",
+  "water": "IPX7",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw54138f56/pdfs/JBL_Clip3_Spec_Sheet_English.pdf"
+ },
+ "jblspeaker/clip-4": {
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.1",
+  "size": "135 × 86 × 46 mm",
+  "weight": "239 g",
+  "water": "IP67",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwb2c34ff7/pdfs/JBL_Clip4_SpecSheet_Global_English.pdf"
+ },
+ "jblspeaker/clip-5": {
+  "size": "135 × 86 × 46 mm",
+  "weight": "285 g",
+  "water": "IP67",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwbb89076c/pdfs/JBL%20Clip%205_%20Specsheet_EN.pdf"
+ },
+ "jblspeaker/go-1": {
+  "audio": "3 W",
+  "battery": "bis zu 5 Std.",
+  "ports": "Micro-USB, Audioeingang",
+  "size": "68,3 × 82,7 × 30,8 mm",
+  "weight": "130 g",
+  "source": "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe897362d/pdfs/JBL_GO_SpecSheet_Swedish.pdf"
+ },
+ "jblspeaker/go-2": {
+  "battery": "730 mAh",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth 4.1",
+  "size": "71,2 × 86 × 31,6 mm",
+  "weight": "184 g",
+  "water": "IPX7",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwbd7e74c9/pdfs/JBL_GO2_Spec_Sheet_English.pdf"
+ },
+ "jblspeaker/go-3": {
+  "battery": "bis zu 5 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.1",
+  "size": "75 × 87,5 × 41,3 mm",
+  "weight": "209 g",
+  "material": "Stoff",
+  "water": "IP67",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw3fb3c859/pdfs/JBL_Go3_SpecSheet_English.pdf"
+ },
+ "jblspeaker/go-4": {
+  "battery": "bis zu 9 Std.",
+  "ports": "USB-C",
+  "size": "75,7 × 94,3 × 42,2 mm",
+  "weight": "190 g",
+  "water": "IP67",
+  "source": "https://support.jbl.com/ca/en/speakers/speakers-portable/GO-4.html"
+ },
+ "jblspeaker/go-5": {
+  "battery": "3,85 Wh, 1000 mAh",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 6",
+  "size": "77,4 × 101 × 43 mm",
+  "weight": "230 g",
+  "water": "IP68",
+  "released": "2026",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw1df7543d/pdfs/JBL_GO_5_Specsheet_EN.pdf"
+ },
+ "jblspeaker/go-essential": {
+  "audio": "3,1 W",
+  "battery": "bis zu 5 Std.",
+  "ports": "Micro-USB",
+  "wireless": "Bluetooth 4.2",
+  "size": "71,2 × 86 × 31,6 mm",
+  "weight": "180 g",
+  "water": "IPX7",
+  "released": "22. April 2022 (Japan)",
+  "source": "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe769dcea/pdfs/JBL_Go_Essential_SpecSheet_English.pdf"
+ },
+ "jblspeaker/go-essential-2": {
+  "audio": "3,1 W",
+  "battery": "bis zu 5 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 4.2",
+  "size": "71,2 × 86 × 31,6 mm",
+  "water": "IP67",
+  "released": "25. September 2025 (Japan)",
+  "source": "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw08f39da6/pdfs/HUD1024_057_JBL_Go_Essential_2_Specsheet_EN.pdf"
+ },
+ "jblspeaker/pulse-1": {
+  "battery": "bis zu 10 Std., 4000 mAh",
+  "ports": "Audioeingang",
+  "wireless": "Bluetooth, NFC",
+  "size": "182 × 82 × 82 mm",
+  "source": "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwff499e02/pdfs/Specification%20Sheet%20Pulse%20(English).pdf"
+ },
+ "jblspeaker/pulse-2": {
+  "size": "194,4 × 84,2 × 84,2 mm",
+  "weight": "775 g",
+  "water": "Spritzwasser",
+  "price": "199,95 US-$ (USA)",
+  "released": "September 2015",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwfc4ea174/pdfs/Specification%20sheet%20-%20JBL%20Pulse%202%20(English).pdf"
+ },
+ "jblspeaker/pulse-3": {
+  "ports": "Micro-USB, Audioeingang",
+  "size": "223 × 92 × 92 mm",
+  "weight": "960 g",
+  "water": "IPX7",
+  "source": "https://www.jbl.com/bluetooth-speakers/JBL+Pulse+3.html"
+ },
+ "jblspeaker/pulse-4": {
+  "ports": "USB-C",
+  "size": "207 × 96 × 96 mm",
+  "weight": "1,26 kg",
+  "water": "IPX7",
+  "source": "https://support.jbl.com/us/en/speakers/JBL+PULSE+4.html"
+ },
+ "jblspeaker/pulse-5": {
+  "ports": "USB-C",
+  "size": "214 × 107 × 131 mm",
+  "weight": "1,47 kg",
+  "water": "IP67",
+  "source": "https://global.jbl.com/PULSE-5-.html"
+ },
+ "jblspeaker/pulse-6": {
+  "ports": "USB-C",
+  "wireless": "Bluetooth 6",
+  "size": "264 × 132 × 106 mm",
+  "weight": "1,49 kg",
+  "water": "IP68",
+  "price": "329,95 US-$ (USA)",
+  "released": "6. September 2026 (USA)",
+  "source": "https://kh.jbl.com/bluetooth-portables/PULSE-6.html"
+ },
+ "jblspeaker/boombox-1": {
+  "battery": "bis zu 24 Std., 20.000 mAh",
+  "charging": "Eigenes Netzteil",
+  "ports": "2 × USB-A, Audioeingang",
+  "size": "254,5 × 495 × 195,5 mm",
+  "weight": "5,25 kg",
+  "water": "IPX7",
+  "source": "https://kh.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw8d38ada3/pdfs/JBL_BOOMBOX_SpecSheet_English.pdf"
+ },
+ "jblspeaker/boombox-2": {
+  "charging": "Eigenes Netzteil",
+  "ports": "USB-A, Audioeingang",
+  "size": "257 × 485 × 201 mm",
+  "weight": "5,9 kg",
+  "water": "IPX7",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwf5f58007/pdfs/JBL_BoomBox2_SpecSheet_English.pdf"
+ },
+ "jblspeaker/boombox-3": {
+  "ports": "Audioeingang",
+  "wireless": "Bluetooth 5.3",
+  "size": "257 × 482 × 200 mm",
+  "weight": "6,7 kg",
+  "water": "IP67",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe1ea6c62/pdfs/HUD00002_%20JBL%20Boombox%203_Spec%20Sheet_EN.pdf"
+ },
+ "jblspeaker/boombox-4": {
+  "battery": "99 Wh",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.4",
+  "size": "262,9 × 506,4 × 212,9 mm",
+  "weight": "5,89 kg",
+  "water": "IP68",
+  "released": "September 2025",
+  "source": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwea6ef4ac/pdfs/JBL_Boombox_4_Specsheet_EN.pdf"
+ },
+ "jblspeaker/grip": {
+  "audio": "16 W",
+  "battery": "bis zu 14 Std.",
+  "ports": "USB-C",
+  "size": "152,5 × 64 × 65,2 mm",
+  "weight": "385 g",
+  "water": "IP68",
+  "released": "28. September 2025",
+  "source": "https://global.jbl.com/GRIP-1.html"
+ }
+}

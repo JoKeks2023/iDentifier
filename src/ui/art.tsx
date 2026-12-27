@@ -13,6 +13,7 @@ import { Xiaomi, XiaomiOptionArt } from './Xiaomi'
 import { Pixelbook, PixelbookOptionArt, PixelBuds, PixelBudsOptionArt, PixelWatch, PixelWatchOptionArt } from './Google'
 import { Ipod, IpodOptionArt } from './Ipod'
 import { FireTablet, FireTabletOptionArt, Kindle, KindleOptionArt } from './Kindle'
+import { Jbl, JblOptionArt } from './Jbl'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
 import { lookOf, OptionArt, Phone, phoneLook } from './Phone'
 import { Pixel, PixelOptionArt } from './Pixel'
@@ -129,6 +130,11 @@ const ART: Record<string, Art> = {
     ...simple(Echo, EchoOptionArt),
     device: (d, hex = d.colors[0].hex) => <Echo trait={pixelTrait(d, hex)} hex={hex} />,
     thumb: (d, hex = d.colors[0].hex) => <Echo trait={pixelTrait(d, hex)} hex={hex} />,
+  },
+  jblspeaker: {
+    ...simple(Jbl, JblOptionArt),
+    device: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
+    thumb: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
   },
   firetv: simple(FireTv, FireTvOptionArt),
   kindle: {
