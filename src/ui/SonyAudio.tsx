@@ -278,13 +278,13 @@ const Band = ({ children }: { children?: ReactNode }) => (
 export function SonyAudioOptionArt({ question, value }: { question: string; value: string }) {
   const cup = (rest: Record<string, string> = {}, box = '14 74 102 70') => <svg viewBox={box} aria-hidden="true"><Cup trait={one(question, value, { kind: 'over', ...rest })} hex={PLAIN} /></svg>
   const bud = (rest: Record<string, string> = {}, box = '0 6 76 78') => <svg viewBox={box} aria-hidden="true"><Bud trait={one(question, value, { kind: 'buds', ...rest })} hex={PLAIN} /></svg>
-  const box = (rest: Record<string, string> = {}, back = false) => <svg viewBox="0 32 130 92" aria-hidden="true"><Case trait={one(question, value, { case: 'small', lid: 'plain', ...rest })} hex={PLAIN} back={back} /></svg>
+  const box = (rest: Record<string, string> = {}, back = false) => <svg viewBox="0 27 130 98" aria-hidden="true"><Case trait={one(question, value, { case: 'small', lid: 'plain', ...rest })} hex={PLAIN} back={back} /></svg>
   switch (question) {
     case 'kind':
       if (value === 'over' || value === 'on') return <svg viewBox="4 8 122 122" aria-hidden="true"><Headphones trait={one('kind', value)} hex={PLAIN} /></svg>
       return bud({ press: 'no' }, value === 'buds' ? undefined : value === 'ring' ? '4 14 70 88' : '6 18 62 92')
     case 'label':
-      return cup()
+      return cup({}, '22 102 86 41')
     case 'keys':
       return cup()
     case 'power':
