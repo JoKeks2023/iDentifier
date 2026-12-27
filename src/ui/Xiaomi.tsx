@@ -89,7 +89,7 @@ function Back({ trait, hex }: { trait: Trait; hex: string }) {
       {trait('back') === 'metal' && <path d={`M1 9h98M1 ${h - 9}h98`} stroke="#fff" strokeOpacity=".55" strokeWidth="1.6" />}
       <Finish kind={trait('finish')} h={h} />
       <Cameras trait={trait} />
-      {trait('sensor') === 'back' && <circle cx="50" cy={center ? 86 : 62} r="9.5" fill="#000" fillOpacity=".22" stroke="#fff" strokeOpacity=".55" strokeWidth="1.4" />}
+      {trait('sensor') === 'back' && <circle cx="50" cy={center ? 86 : camera === 'across' ? 72 : 62} r="9.5" fill="#000" fillOpacity=".22" stroke="#fff" strokeOpacity=".55" strokeWidth="1.4" />}
       {brand && <text x="50" y={h - 20} textAnchor="middle" fontSize="11" fontWeight="600" fill="#fff" stroke="#000" strokeOpacity=".45" strokeWidth="1.6" paintOrder="stroke">{brand}</text>}
     </g>
   )
@@ -176,7 +176,7 @@ export const XiaomiOptionArt: typeof OptionArt = ({ question, value }) => {
     case 'infrared':
       return <Strip>{value === 'yes' && <circle cx="62" cy="22" r="5" fill="#0c0c0e" stroke="#8b8e95" strokeWidth="1.5" />}<circle cx="34" cy="22" r="1.8" fill="#0c0c0e" /></Strip>
     case 'finish':
-      return <svg viewBox="-2 104 104 78" aria-hidden="true"><g><rect y="106" width={W} height="74" rx="10" fill={value === 'clear' ? '#5a5f67' : '#8fa3c4'} />{value === 'leather' ? <rect x="5" y="111" width="90" height="64" rx="7" fill="none" stroke="#000" strokeOpacity=".5" strokeWidth="1.6" strokeDasharray="5 3" /> : <Finish kind={value} h={value === 'clear' ? 206 : 194} />}</g></svg>
+      return <svg viewBox="-2 104 104 78" aria-hidden="true"><g><rect y="106" width={W} height="74" rx="10" fill={value === 'clear' ? '#5a5f67' : '#8fa3c4'} />{value === 'leather' ? <rect x="5" y="111" width="90" height="64" rx="7" fill="none" stroke="#000" strokeOpacity=".5" strokeWidth="1.6" strokeDasharray="5 3" /> : <g transform={value === 'clear' ? 'translate(0 60) scale(1 .64)' : undefined}><Finish kind={value} h={194} /></g>}</g></svg>
     case 'lenses': case 'edge': case 'frame': case 'port':
       return <GalaxyOptionArt question={question} value={value} />
     default:
