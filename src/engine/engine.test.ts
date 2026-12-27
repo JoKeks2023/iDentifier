@@ -14,10 +14,18 @@ function truth(q: Question, device: Device, color: DeviceColor): string {
   return value !== undefined && q.options.some((o) => o.value === value) ? value : UNKNOWN
 }
 
+/** Viele Spiele beginnen gleich. Dieselbe Frage muss dann nicht jedes Mal neu gesucht werden. */
+const found = new Map<string, Question | null>()
+function ask(catalog: Catalog, answers: Answer[]) {
+  const key = catalog.id + JSON.stringify(answers)
+  if (!found.has(key)) found.set(key, nextQuestion(catalog, answers))
+  return found.get(key)!
+}
+
 function play(catalog: Catalog, device: Device, color: DeviceColor, answer = (q: Question, _step: number) => truth(q, device, color)) {
   const answers: Answer[] = []
   for (let step = 0; step < 30; step++) {
-    const q = nextQuestion(catalog, answers)
+    const q = ask(catalog, answers)
     if (!q) break
     answers.push({ questionId: q.id, value: answer(q, step), shades: q.options.map((o) => o.value) })
   }

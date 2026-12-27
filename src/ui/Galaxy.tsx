@@ -158,7 +158,8 @@ function Body({ w = W, h, rx, hex, trait }: { w?: number; h: number; rx: number;
     <g>
       {trait('frame') === 'island' && <rect x="-2.5" y="42" width="6" height="58" rx="2.5" fill={hex} stroke="#000" strokeOpacity=".4" />}
       <rect width={w} height={h} rx={rx} fill={hex} />
-      <Texture kind={trait('pattern') ?? trait('texture')} w={w} h={h} rx={rx} />
+      <Texture kind={trait('texture')} w={w} h={h} rx={rx} />
+      <g opacity=".4"><Texture kind={trait('pattern')} w={w} h={h} rx={rx} /></g>
       <path d={`M${w - rx} 0a${rx} ${rx} 0 0 1 ${rx} ${rx}v${h - 2 * rx}a${rx} ${rx} 0 0 1-${rx} ${rx}h-7V0z`} fill="#000" fillOpacity=".08" />
       {round && <path d={`M4 ${rx}v${h - 2 * rx}M${w - 4} ${rx}v${h - 2 * rx}`} stroke="#fff" strokeOpacity=".3" strokeWidth="2.5" strokeLinecap="round" />}
       <rect x=".75" y=".75" width={w - 1.5} height={h - 1.5} rx={Math.max(rx - 0.75, 1)} fill="none" stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />

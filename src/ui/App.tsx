@@ -226,14 +226,14 @@ const heroPixel: Record<string, string> = { camera: 'pill', lenses: '3', bar: 'p
 const PixelHero = () => <Pixel side="back" trait={(id) => heroPixel[id]} hex="#5468b8" />
 
 const heroUltra: Record<string, string> = { front: 'hole', camera: 'loose', lenses: '4', corners: 'square', pen: 'yes', rings: 'thin' }
-const heroFlip: Record<string, string> = { front: 'flip', cover: 'full' }
+const heroFold: Record<string, string> = { front: 'fold', cover: 'big' }
 
 const hero = (traits: Record<string, string>, hex: string) => <Console trait={(id) => traits[id]} hex={hex} />
 /** Zwei typische Geräte je Marke für deren Auswahlseite: erst das große, dann das kleine */
 const BRAND_ART: Record<string, () => ReactNode> = {
   apple: () => <><Laptop look={{ top: 'notch', size: '17', hex: '#c8d6e2' }} /><Phone side="back" look={{ camera: 'triple-bar', size: 'l', hex: '#f77e2d' }} /></>,
   google: () => <><Laptop look={{ top: 'plain', size: '17', hex: '#eccdc2' }} /><PixelHero /></>,
-  samsung: () => <><Galaxy side="back" trait={(id) => heroFlip[id]} hex="#3f4e78" /><Galaxy side="back" trait={(id) => heroUltra[id]} hex="#b9c6dc" /></>,
+  samsung: () => <><Galaxy side="front" trait={(id) => heroFold[id]} hex="#3f4e78" /><Galaxy side="back" trait={(id) => heroUltra[id]} hex="#b9c6dc" /></>,
   nintendo: () => <>{hero({ held: 'wide', joycon: 'yes', stand: 'narrow' }, '#1fb6d9')}{hero({ box: 'cube' }, '#5a5596')}</>,
   playstation: () => <>{hero({ box: 'ps5' }, '#f1f1f0')}{hero({ held: 'psp', mic: 'yes' }, '#2a2b2e')}</>,
 }
