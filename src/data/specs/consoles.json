@@ -140,6 +140,17 @@
   "sold": "118,69 Mio. (mit Game Boy und Pocket)",
   "source": "https://en.wikipedia.org/wiki/Game_Boy_Color"
  },
+ "nintendo-handheld/game-boy-light": {
+  "chip": "Sharp SM83",
+  "ram": "8 KB, dazu 8 KB Bildspeicher",
+  "media": "Game-Boy-Module",
+  "resolution": "160 × 144",
+  "panel": "LCD mit grünblauem Licht, vier Graustufen",
+  "battery": "2 × AA, bis 12 Std. mit Licht, 20 ohne",
+  "size": "135 × 80 × 27 mm",
+  "released": "14. April 1998 (Japan)",
+  "source": "https://en.wikipedia.org/wiki/Game_Boy"
+ },
  "nintendo-handheld/game-boy-pocket": {
   "chip": "Sharp SM83",
   "ram": "8 KB, dazu 8 KB Bildspeicher",
@@ -349,6 +360,19 @@
   "sold": "31,68 Mio.",
   "source": "https://en.wikipedia.org/wiki/Nintendo_Switch"
  },
+ "nintendo-handheld/virtual-boy": {
+  "chip": "NEC V810, 20 MHz",
+  "ram": "64 KB, dazu 256 KB Bildspeicher",
+  "media": "Virtual-Boy-Module",
+  "resolution": "je Auge 384 × 224",
+  "panel": "rote LEDs, vier Stufen, 3D",
+  "battery": "6 × AA im Controller",
+  "price": "179,99 US-$",
+  "released": "21. Juli 1995 (Japan)",
+  "ended": "August 1996 (USA)",
+  "sold": "0,77 Mio.",
+  "source": "https://en.wikipedia.org/wiki/Virtual_Boy"
+ },
  "nintendo-home/gamecube": {
   "chip": "IBM Gekko",
   "gpu": "ATI Flipper, 162 MHz",
@@ -399,6 +423,18 @@
   "sold": "61,91 Mio. (mit Famicom)",
   "source": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System"
  },
+ "nintendo-home/nes-101": {
+  "chip": "Ricoh 2A03, 1,79 MHz (NTSC)",
+  "gpu": "Ricoh PPU",
+  "ram": "2 KB, dazu 2 KB Bildspeicher",
+  "media": "NES-Module",
+  "resolution": "256 × 240",
+  "output": "nur Antennenkabel (RF)",
+  "price": "49,95 US-$",
+  "released": "Oktober 1993 (USA)",
+  "ended": "August 1995",
+  "source": "https://en.wikipedia.org/wiki/New-Style_NES"
+ },
  "nintendo-home/nes-mini": {
   "gpu": "Mali-400 MP",
   "ram": "256 MB",
@@ -421,6 +457,17 @@
   "sold": "49,10 Mio.",
   "source": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System"
  },
+ "nintendo-home/snes-101": {
+  "chip": "Ricoh 5A22, bis 3,58 MHz",
+  "gpu": "S-PPU1 und S-PPU2",
+  "ram": "128 KB, dazu je 64 KB für Bild und Ton",
+  "media": "SNES-Module",
+  "resolution": "256 × 224 bis 512 × 448",
+  "price": "99 US-$",
+  "released": "Oktober 1997 (USA)",
+  "ended": "1999",
+  "source": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System"
+ },
  "nintendo-home/snes-mini": {
   "chip": "ARM Cortex-A7, 4 Kerne",
   "gpu": "Mali-400 MP",
@@ -433,6 +480,17 @@
   "ended": "Dezember 2018",
   "sold": "5,28 Mio.",
   "source": "https://en.wikipedia.org/wiki/Super_NES_Classic_Edition"
+ },
+ "nintendo-home/snes-us": {
+  "chip": "Ricoh 5A22, bis 3,58 MHz",
+  "gpu": "S-PPU1 und S-PPU2",
+  "ram": "128 KB, dazu je 64 KB für Bild und Ton",
+  "media": "SNES-Module",
+  "resolution": "256 × 224 bis 512 × 448",
+  "price": "199 US-$",
+  "released": "23. August 1991 (USA)",
+  "ended": "1997",
+  "source": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System"
  },
  "nintendo-home/wii": {
   "chip": "IBM Broadway, 729 MHz",

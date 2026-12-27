@@ -3,7 +3,7 @@ import { specsOf } from './specs'
 import type { Catalog, Device } from './types'
 
 /** Bei jeder Änderung an den Daten anpassen */
-const UPDATED = '2026-12-26'
+const UPDATED = '2026-12-27'
 const SOURCE = 'https://github.com/JoKeks2023/iDentifier'
 
 const exportDevice = (d: Device) => ({

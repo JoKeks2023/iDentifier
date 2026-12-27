@@ -40,8 +40,8 @@
 | Pixel Watch | 8 | 2022 bis 2026 |
 | Pixel Buds | 6 | 2017 bis 2025 |
 | Pixel Tablet, Pixelbook, Chromebook Pixel | 7 | 2013 bis 2023 |
-| **Nintendo** für den Fernseher: NES bis Wii U | 11 | 1987 bis 2017 |
-| Nintendo zum Mitnehmen: Game Boy, DS, 3DS, Switch | 22 | 1990 bis 2025 |
+| **Nintendo** für den Fernseher: NES bis Wii U | 14 | 1987 bis 2017 |
+| Nintendo zum Mitnehmen: Game Boy, Virtual Boy, DS, 3DS, Switch | 24 | 1990 bis 2025 |
 | **PlayStation** 1 bis 5 | 20 | 1995 bis 2024 |
 | PSP, PS Vita, PlayStation Portal | 8 | 2005 bis 2023 |
 | **Xbox**, alle Generationen und ROG Xbox Ally | 13 | 2001 bis 2025 |

@@ -499,6 +499,8 @@ pixelbook,pixelbook-go,Pixelbook Go,2019,G021A,,,,Just Black | Not Pink,google
 pixelbook,pixel-tablet,Pixel Tablet,2023,GTU8P,,,,Porcelain | Hazel | Rose,google
 nintendo-handheld,game-boy,Game Boy,1990,DMG-01,,,,Grau | Rot | Gelb | Grün | Schwarz | Transparent | Blau | Weiß,nintendo
 nintendo-handheld,game-boy-pocket,Game Boy Pocket,1996,MGB-001,,,,Silber | Schwarz | Rot | Gelb | Grün | Blau | Rosa | Transparent,nintendo
+nintendo-handheld,game-boy-light,Game Boy Light,1998,MGB-101,,,,Gold | Silber,nintendo
+nintendo-handheld,virtual-boy,Virtual Boy,1995,VUE-001,,,,Rot und Schwarz,nintendo
 nintendo-handheld,game-boy-color,Game Boy Color,1998,CGB-001,,,,Atomic Purple | Grape | Berry | Teal | Kiwi | Dandelion | Transparent,nintendo
 nintendo-handheld,gba,Game Boy Advance,2001,AGB-001,,,,Indigo | Arctic | Glacier | Fuchsia | Schwarz | Platin,nintendo
 nintendo-handheld,gba-sp,Game Boy Advance SP (AGS-001),2003,AGS-001,,,,Platin | Cobalt | Onyx | Flammenrot | Rosa,nintendo
@@ -521,6 +523,9 @@ nintendo-handheld,switch-oled,Nintendo Switch OLED,2021,HEG-001,,,,Weiß | Neon-
 nintendo-handheld,switch-2,Nintendo Switch 2,2025,BEE-001,,,,Schwarz,nintendo
 nintendo-home,nes,Nintendo Entertainment System,1987,NES-001 | NESE-001,,,,Grau,nintendo
 nintendo-home,snes,Super Nintendo,1992,SNSP-001 | SNSP-001A,,,,Grau,nintendo
+nintendo-home,nes-101,Nintendo Entertainment System (Modell von 1993),1993,NES-101,,,,Grau,nintendo
+nintendo-home,snes-us,Super Nintendo (USA),1991,SNS-001,,,,Grau und Lila,nintendo
+nintendo-home,snes-101,Super Nintendo (kleines Modell von 1997),1997,SNS-101,,,,Grau und Lila,nintendo
 nintendo-home,n64,Nintendo 64,1997,NUS-001,,,,Anthrazit | Smoke Gray | Jungle Green | Ice Blue | Grape Purple | Fire Orange | Watermelon Red | Gold,nintendo
 nintendo-home,gamecube,GameCube (DOL-001),2002,DOL-001,,,,Indigo | Schwarz | Platin,nintendo
 nintendo-home,gamecube-2,GameCube (DOL-101),2004,DOL-101,,,,Indigo | Schwarz | Platin,nintendo

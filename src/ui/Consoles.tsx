@@ -203,6 +203,33 @@ const BOXES: Record<string, (p: Props) => ReactNode> = {
       <Box x={112} y={99} w={18} h={14} fill={DARK} /><Box x={136} y={99} w={18} h={14} fill={DARK} />
     </g>
   ),
+  nestop: ({ hex }) => (
+    <g>
+      <path d="M30 84l14-32h112l14 32z" fill={hex} {...LINE} />
+      <path d="M58 76q2-38 16-38h52q14 0 16 38z" fill={hex} {...LINE} /><rect x="72" y="44" width="56" height="8" rx="3" fill={DARK} />
+      <Lines x={68} y={60} w={64} n={3} gap={5} />
+      <Box x={28} y={84} w={144} h={30} r={6} fill={hex} />
+      <Box x={36} y={92} w={24} h={9} r={3} fill="#d23a3a" /><Box x={66} y={92} w={24} h={9} r={3} fill="#d23a3a" />
+      <Box x={106} y={91} w={24} h={15} fill={DARK} /><Box x={137} y={91} w={24} h={15} fill={DARK} />
+    </g>
+  ),
+  snesus: ({ hex }) => (
+    <g>
+      <path d="M26 80l12-42h124l12 42z" fill={hex} {...LINE} /><path d="M58 72l6-34h72l6 34z" fill="#8a8a92" {...LINE} />
+      <rect x="68" y="45" width="64" height="9" rx="2" fill={DARK} />
+      <Box x={40} y={58} w={14} h={14} r={2} fill="#7d6bb3" /><Box x={146} y={58} w={14} h={14} r={2} fill="#7d6bb3" /><Box x={86} y={60} w={28} h={8} r={2} fill="#55565c" />
+      <Box x={22} y={80} w={156} h={16} r={2} fill={hex} /><Box x={30} y={96} w={140} h={26} r={2} fill="#9b9ba2" />
+      <Box x={48} y={101} w={42} h={15} r={6} fill="#4b4c52" /><Box x={110} y={101} w={42} h={15} r={6} fill="#4b4c52" />
+    </g>
+  ),
+  snesjr: ({ hex }) => (
+    <g>
+      <path d="M38 80q2-34 20-34h84q18 0 20 34z" fill={hex} {...LINE} /><path d="M70 74q2-24 10-24h40q8 0 10 24z" fill="#9b9ba2" {...LINE} />
+      <rect x="78" y="55" width="44" height="8" rx="3" fill={DARK} />
+      <Box x={48} y={56} w={15} h={7} r={3} fill="#7d6bb3" /><Box x={46} y={67} w={15} h={7} r={3} fill="#7d6bb3" />
+      <Box x={34} y={80} w={132} h={34} r={12} fill={hex} /><Box x={54} y={89} w={38} h={15} r={6} fill="#4b4c52" /><Box x={108} y={89} w={38} h={15} r={6} fill="#4b4c52" />
+    </g>
+  ),
   snes: ({ hex }) => (
     <g>
       <path d="M34 60q6-24 26-24h80q20 0 26 24z" fill={hex} {...LINE} />
@@ -385,7 +412,19 @@ const BOXES: Record<string, (p: Props) => ReactNode> = {
   ally: (p) => <Ally {...p} />,
 }
 
-const HELD: Record<string, (p: Props) => ReactNode> = { tall: GameBoy, wide: Wide, clam: Clam, slab: Slab, psp: Psp, go: PspGo, vita: Vita, portal: Portal }
+/** Virtual Boy: rotes Gehäuse, schwarzer Augenschutz, zweibeiniger Ständer */
+const Goggles = ({ hex }: Props) => (
+  <g>
+    <path d="M100 96L62 148M100 96l38 52" stroke={DARK} strokeWidth="7" strokeLinecap="round" />
+    <path d="M42 150h40M118 150h40" stroke={DARK} strokeWidth="6" strokeLinecap="round" />
+    <path d="M34 34q4-14 20-14h92q16 0 20 14l6 40q2 24-22 24H50q-24 0-22-24z" fill={hex === '#c9ced8' ? '#c8283a' : hex} {...LINE} />
+    <path d="M44 42q2-10 14-10h84q12 0 14 10l4 26q2 18-16 18-16 0-24-10-20-10-40 0-8 10-24 10-18 0-16-18z" fill={DARK} {...LINE} />
+    <ellipse cx="72" cy="56" rx="17" ry="13" fill="#3a0a10" /><ellipse cx="128" cy="56" rx="17" ry="13" fill="#3a0a10" />
+    {[72, 128].map((x) => <path key={x} d={`M${x - 10} 60l6-8 5 5 5-7 6 10z`} fill="#ff3b47" />)}
+  </g>
+)
+
+const HELD: Record<string, (p: Props) => ReactNode> = { tall: GameBoy, wide: Wide, clam: Clam, slab: Slab, goggles: Goggles, psp: Psp, go: PspGo, vita: Vita, portal: Portal }
 
 export function Console({ trait, hex = '#ffffff', handheld }: { trait: Trait; hex?: string; handheld?: boolean }) {
   const draw = HELD[trait('held') ?? ''] ?? BOXES[trait('box') ?? '']

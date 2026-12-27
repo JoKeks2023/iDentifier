@@ -1,0 +1,31 @@
+import { expect, it } from 'vitest'
+import appleSpecs from './specs/apple.json'
+import consoleSpecs from './specs/consoles.json'
+import googleSpecs from './specs/google.json'
+import { catalogs } from './catalogs'
+import { community } from './community'
+
+const specs: Record<string, Record<string, string>> = { ...appleSpecs, ...googleSpecs, ...consoleSpecs }
+const suggested = new Set(community.map((e) => `${e.series}/${e.device.id}`))
+const keys = catalogs.flatMap((c) => c.devices.map((d) => `${c.id}/${d.id}`))
+
+it('kennt technische Daten zu jedem eigenen Gerät', () => {
+  expect(keys.filter((k) => !suggested.has(k) && !specs[k])).toEqual([])
+  expect(Object.keys(specs).filter((k) => !keys.includes(k))).toEqual([])
+})
+
+// Diese Lesefehler standen schon einmal in den Daten.
+it('enthält keine typischen Lesefehler', () => {
+  const wrong = Object.entries(specs).filter(([k, v]) => {
+    const [series] = k.split('/')
+    const ports = v.ports ?? ''
+    return (
+      (/^(U\d|W\d)$/.test(v.chip ?? '') && !/^(extras\/airtag|airpods\/airpods-1$)/.test(k)) || // Funkchip statt Hauptchip
+      (['iphone', 'ipad'].includes(series) && /MagSafe|USB-A/.test(ports)) ||
+      (series === 'macbook' && !ports.includes('Kopfhörer')) ||
+      (series === 'macbook' && v.charging === 'MagSafe' && !ports.includes('MagSafe')) ||
+      /, ?$|, PR$/.test(v.panel ?? '')
+    )
+  })
+  expect(wrong.map(([k]) => k)).toEqual([])
+})

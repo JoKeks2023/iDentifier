@@ -302,7 +302,8 @@
   "weight": "148 g",
   "water": "IP68",
   "ended": "März 2020",
-  "source": "https://en.wikipedia.org/wiki/Pixel_3"
+  "source": "https://en.wikipedia.org/wiki/Pixel_3",
+  "charging": "bis 18 W, kabellos bis 10 W"
  },
  "pixel/pixel-3-xl": {
   "chip": "Snapdragon 845",
@@ -322,7 +323,8 @@
   "weight": "184 g",
   "water": "IP68",
   "ended": "März 2020",
-  "source": "https://en.wikipedia.org/wiki/Pixel_3"
+  "source": "https://en.wikipedia.org/wiki/Pixel_3",
+  "charging": "bis 18 W, kabellos bis 10 W"
  },
  "pixel/pixel-3a": {
   "chip": "Snapdragon 670",
@@ -472,7 +474,8 @@
   "water": "IP68",
   "released": "15. Oktober 2020",
   "ended": "August 2021",
-  "source": "https://en.wikipedia.org/wiki/Pixel_5"
+  "source": "https://en.wikipedia.org/wiki/Pixel_5",
+  "charging": "bis 18 W, kabellos bis 12 W"
  },
  "pixel/pixel-5a": {
   "chip": "Snapdragon 765G",
@@ -509,7 +512,7 @@
   "front": "8 MP",
   "video": "4K mit bis zu 60 Bildern/s",
   "battery": "4.614 mAh",
-  "charging": "kabellos bis 23 W",
+  "charging": "kabellos bis 21 W",
   "ports": "USB-C",
   "wireless": "5G, WLAN 6E, Bluetooth 5.2, NFC",
   "size": "158,6 × 74,8 × 8,9 mm",

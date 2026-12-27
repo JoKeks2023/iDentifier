@@ -19,6 +19,7 @@ const all: TraitQuestion[] = [
       { value: 'wide', label: 'Quer', hint: 'Tasten links und rechts vom Bildschirm' },
       { value: 'clam', label: 'Zum Aufklappen' },
       { value: 'slab', label: 'Zwei Bildschirme, nicht klappbar', hint: 'Flach wie ein Keil' },
+      { value: 'goggles', label: 'Wie eine Brille auf einem Ständer', hint: 'Man schaut von vorne hinein' },
     ],
   },
   {
@@ -42,7 +43,10 @@ const all: TraitQuestion[] = [
     error: 0.08,
     options: [
       { value: 'nes', label: 'Eckige Kiste', hint: 'Zweifarbig grau, vorne eine Klappe' },
+      { value: 'nestop', label: 'Klein mit rundem Buckel', hint: 'Module stecken oben, zwei rote Schalter' },
       { value: 'snes', label: 'Flach und abgerundet', hint: 'Module stecken oben' },
+      { value: 'snesus', label: 'Kantig mit lila Schiebern', hint: 'Module stecken oben, zwei Stufen' },
+      { value: 'snesjr', label: 'Klein und rundlich mit lila Tasten', hint: 'Beide Tasten sitzen links' },
       { value: 'n64', label: 'Geschwungen', hint: 'Vier Controller-Buchsen vorne' },
       { value: 'cube', label: 'Würfel mit Griff' },
       { value: 'wii', label: 'Schmal wie ein Buch', hint: 'Schlitz für die Disc vorne' },
@@ -210,6 +214,8 @@ const TIP_SP = 'Auf dem Aufkleber der Rückseite steht AGS-001 oder AGS-101. Der
 const TIP_WII = 'Bei der Wii Family Edition steht das Logo quer, weil sie liegen soll. GameCube-Spiele laufen darauf nicht.'
 const TIP_CUBE = 'Unten auf dem Aufkleber steht DOL-001 oder DOL-101.'
 
+const TIP_USA = 'Dieses Modell gab es offiziell nur in Nord- und Südamerika. In Europa sah das Super Nintendo runder aus und hatte bunte Tasten am Controller.'
+
 export const nintendoHomeCatalog: Catalog = {
   id: 'nintendo-home',
   label: 'Konsole',
@@ -221,6 +227,9 @@ export const nintendoHomeCatalog: Catalog = {
   devices: [
     { id: 'nes', name: 'Nintendo Entertainment System', year: 1987, modelNumbers: ['NES-001', 'NESE-001'], colors: [gray], traits: { media: 'cart', box: 'nes', mini: 'no' } },
     { id: 'snes', name: 'Super Nintendo', year: 1992, modelNumbers: ['SNSP-001', 'SNSP-001A'], colors: [gray], traits: { media: 'cart', box: 'snes', mini: 'no' } },
+    { id: 'nes-101', name: 'Nintendo Entertainment System (Modell von 1993)', year: 1993, modelNumbers: ['NES-101'], colors: [gray], traits: { media: 'cart', box: 'nestop', mini: 'no' }, tip: 'Dieses Modell kam nie nach Europa. Unten auf dem Aufkleber steht NES-101.' },
+    { id: 'snes-us', name: 'Super Nintendo (USA)', year: 1991, modelNumbers: ['SNS-001'], colors: [c('Grau und Lila', '#c9c8ce', 'gray', 'white', 'purple')], traits: { media: 'cart', box: 'snesus', mini: 'no' }, tip: TIP_USA },
+    { id: 'snes-101', name: 'Super Nintendo (kleines Modell von 1997)', year: 1997, modelNumbers: ['SNS-101'], colors: [c('Grau und Lila', '#c9c8ce', 'gray', 'white', 'purple')], traits: { media: 'cart', box: 'snesjr', mini: 'no' }, tip: TIP_USA },
     { id: 'n64', name: 'Nintendo 64', year: 1997, modelNumbers: ['NUS-001'], colors: [c('Anthrazit', '#4a4b4f', 'gray', 'black'), c('Smoke Gray', '#6d7076', 'gray', 'black'), c('Jungle Green', '#2f8f62', 'green'), c('Ice Blue', '#5fb4d6', 'blue'), c('Grape Purple', '#6a4b9b', 'purple'), c('Fire Orange', '#ec7a35', 'orange'), c('Watermelon Red', '#d3404f', 'red', 'pink'), c('Gold', '#c9a24e', 'gold')], traits: { media: 'cart', box: 'n64', mini: 'no' } },
     { id: 'gamecube', name: 'GameCube (DOL-001)', year: 2002, modelNumbers: ['DOL-001'], colors: [c('Indigo', '#5a5596', 'purple', 'blue'), black, c('Platin', '#c2c5ca', 'silver', 'gray')], traits: { media: 'disc', box: 'cube', mini: 'no', digital: 'yes' }, tip: TIP_CUBE },
     { id: 'gamecube-2', name: 'GameCube (DOL-101)', year: 2004, modelNumbers: ['DOL-101'], colors: [c('Indigo', '#5a5596', 'purple', 'blue'), black, c('Platin', '#c2c5ca', 'silver', 'gray')], traits: { media: 'disc', box: 'cube', mini: 'no', digital: 'no' }, tip: TIP_CUBE },
@@ -244,6 +253,8 @@ export const nintendoHandheldCatalog: Catalog = {
   devices: [
     { id: 'game-boy', name: 'Game Boy', year: 1990, modelNumbers: ['DMG-01'], colors: [c('Grau', '#cac8c0', 'gray', 'white', 'gold'), c('Rot', '#c5303c', 'red'), c('Gelb', '#f0c738', 'yellow'), c('Grün', '#3f8f5c', 'green'), black, c('Transparent', '#dfe3e6', 'white', 'silver'), c('Blau', '#3b62ab', 'blue'), white], traits: { ...tall, lcd: 'no', batt: '4aa' } },
     { id: 'game-boy-pocket', name: 'Game Boy Pocket', year: 1996, modelNumbers: ['MGB-001'], colors: [silver, black, c('Rot', '#c5303c', 'red'), c('Gelb', '#f0c738', 'yellow'), c('Grün', '#3f8f5c', 'green'), c('Blau', '#3b62ab', 'blue'), pink, c('Transparent', '#dfe3e6', 'white', 'silver')], traits: { ...tall, lcd: 'no', batt: '2aaa' } },
+    { id: 'game-boy-light', name: 'Game Boy Light', year: 1998, modelNumbers: ['MGB-101'], colors: [c('Gold', '#cdb27a', 'gold', 'yellow'), silver], traits: { ...tall, lcd: 'no' }, tip: 'Den Game Boy Light gab es nur in Japan. Er sieht aus wie ein Game Boy Pocket, sein Display leuchtet aber blaugrün.' },
+    { id: 'virtual-boy', name: 'Virtual Boy', year: 1995, modelNumbers: ['VUE-001'], colors: [c('Rot und Schwarz', '#c8283a', 'red', 'black')], traits: { held: 'goggles' }, tip: 'Den Virtual Boy gab es nur in Japan und Nordamerika.' },
     { id: 'game-boy-color', name: 'Game Boy Color', year: 1998, modelNumbers: ['CGB-001'], colors: [c('Atomic Purple', '#9a86c4', 'purple'), c('Grape', '#5d4a9c', 'purple', 'blue'), c('Berry', '#d43a5e', 'red', 'pink'), c('Teal', '#19a0b4', 'blue', 'green'), c('Kiwi', '#8fc43f', 'green'), c('Dandelion', '#f3c623', 'yellow'), c('Transparent', '#dfe3e6', 'white', 'silver')], traits: { ...tall, lcd: 'yes' } },
     { id: 'gba', name: 'Game Boy Advance', year: 2001, modelNumbers: ['AGB-001'], colors: [c('Indigo', '#5a5596', 'purple', 'blue'), c('Arctic', '#eceef0', 'white'), c('Glacier', '#8fc4dc', 'blue'), c('Fuchsia', '#e58ab4', 'pink'), black, c('Platin', '#c2c5ca', 'silver', 'gray')], traits: { ...wide, batt: '2aa' } },
     { id: 'gba-sp', name: 'Game Boy Advance SP (AGS-001)', year: 2003, modelNumbers: ['AGS-001'], colors: [c('Platin', '#c2c5ca', 'silver', 'gray'), c('Cobalt', '#3f529c', 'blue'), c('Onyx', '#2a2b2e', 'black'), c('Flammenrot', '#c8283a', 'red'), pink], traits: { ...sp, lamp: 'off' }, tip: TIP_SP },

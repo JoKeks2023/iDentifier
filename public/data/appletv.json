@@ -2,7 +2,7 @@
   "brand": "apple",
   "series": "appletv",
   "label": "Apple TV",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "license": "MIT",
   "source": "https://github.com/JoKeks2023/iDentifier",
   "questions": [
@@ -22,6 +22,6 @@
     {"id":"tv-4k-2","name":"Apple TV 4K (2. Generation)","year":2021,"modelNumbers":["A2169"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"tall","logo":"tv","ports":"eth","remote":"pad","charge":"lightning"},"tip":"Die Modellnummer steht auf der Unterseite der Box.","specs":{"chip":"A12 Bionic","storage":"32, 64 GB","ports":"HDMI, Ethernet","wireless":"WLAN 6, Bluetooth 5","size":"35 × 98 × 98 mm","weight":"425 g","source":"https://support.apple.com/de-de/111922"}},
     {"id":"tv-4k-3-wifi","name":"Apple TV 4K (3. Generation, Wi-Fi)","year":2022,"modelNumbers":["A2737"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"small","logo":"apple","ports":"hdmi","remote":"pad","charge":"usbc","light":"right"},"specs":{"chip":"A15 Bionic","storage":"64 GB","ports":"HDMI","wireless":"WLAN 6, Bluetooth 5","size":"31 × 93 × 93 mm","weight":"208 g","source":"https://support.apple.com/de-de/111839"}},
     {"id":"tv-4k-3","name":"Apple TV 4K (3. Generation, Wi-Fi + Ethernet)","year":2022,"modelNumbers":["A2843"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"small","logo":"apple","ports":"eth","remote":"pad","charge":"usbc","light":"right"},"tip":"Die Modellnummer steht auf der Unterseite der Box.","specs":{"chip":"A15 Bionic","storage":"128 GB","ports":"HDMI, Ethernet","wireless":"WLAN 6, Bluetooth 5","size":"31 × 93 × 93 mm","weight":"214 g","source":"https://support.apple.com/de-de/111839"}},
-    {"id":"tv-4k-4","name":"Apple TV 4K (4. Generation)","year":2026,"modelNumbers":["A3593"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"small","ports":"eth","remote":"pad","charge":"usbc","light":"center"},"tip":"Die Modellnummer steht auf der Unterseite der Box.","specs":{}}
+    {"id":"tv-4k-4","name":"Apple TV 4K (4. Generation)","year":2026,"modelNumbers":["A3593"],"colors":[{"name":"Schwarz","hex":"#26262a","families":["black"]}],"traits":{"box":"small","ports":"eth","remote":"pad","charge":"usbc","light":"center"},"tip":"Die Modellnummer steht auf der Unterseite der Box.","specs":{"chip":"A19","storage":"128 GB","ports":"HDMI, Ethernet","wireless":"WLAN 7, Bluetooth 6","size":"31 × 93 × 93 mm","weight":"217 g","price":"299 US-$","released":"13. November 2026","source":"https://support.apple.com/en-us/149359"}}
   ]
 }
