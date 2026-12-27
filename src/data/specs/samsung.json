@@ -221,6 +221,22 @@
   "released": "Juli 2014",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S5_Mini"
  },
+ "galaxy/s5-active": {
+  "chip": "Snapdragon 801",
+  "ram": "2 GB",
+  "storage": "16 GB, microSD",
+  "system": "Android 4.4",
+  "display": "5,1 Zoll",
+  "resolution": "1920 × 1080, 432 ppi",
+  "panel": "AMOLED",
+  "camera": "16 MP",
+  "battery": "2.800 mAh",
+  "size": "145,3 × 73,4 × 8,9 mm",
+  "weight": "171 g",
+  "water": "IP67",
+  "released": "Juni 2014",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S5"
+ },
  "galaxy/s6": {
   "chip": "Exynos 7420",
   "ram": "3 GB",
@@ -284,6 +300,23 @@
   "released": "21. August 2015",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S6"
  },
+ "galaxy/s6-active": {
+  "chip": "Exynos 7420",
+  "ram": "3 GB",
+  "storage": "32, 64 GB",
+  "system": "Android 5.0",
+  "display": "5,1 Zoll",
+  "resolution": "2560 × 1440, 577 ppi",
+  "panel": "AMOLED",
+  "camera": "16 MP",
+  "battery": "3.500 mAh",
+  "ports": "Micro-USB, Kopfhörer",
+  "size": "146,8 × 73,4 × 8,6 mm",
+  "weight": "170 g",
+  "water": "IP68",
+  "released": "12. Juni 2015",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S6"
+ },
  "galaxy/s7": {
   "chip": "Exynos 8890 oder Snapdragon 820",
   "ram": "4 GB",
@@ -330,6 +363,23 @@
   "ended": "April 2017",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S7"
  },
+ "galaxy/s7-active": {
+  "ram": "4 GB",
+  "storage": "32 GB, microSD",
+  "system": "Android 6",
+  "display": "5,1 Zoll",
+  "resolution": "2560 × 1440, 577 ppi",
+  "panel": "AMOLED",
+  "camera": "12 MP",
+  "battery": "4.000 mAh",
+  "ports": "Micro-USB, Kopfhörer",
+  "unlock": "Fingerabdruck",
+  "size": "148,8 × 74,9 × 9,9 mm",
+  "weight": "185 g",
+  "water": "IP68",
+  "released": "10. Juni 2016",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S7"
+ },
  "galaxy/s8": {
   "chip": "Exynos 8895 oder Snapdragon 835",
   "ram": "4, 6 GB",
@@ -372,6 +422,22 @@
   "weight": "173 g",
   "water": "IP68",
   "released": "21. April 2017",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S8"
+ },
+ "galaxy/s8-active": {
+  "chip": "Snapdragon 835",
+  "ram": "4 GB",
+  "storage": "64 GB, microSD",
+  "system": "Android 7",
+  "display": "5,8 Zoll",
+  "panel": "AMOLED",
+  "camera": "12 MP",
+  "battery": "4.000 mAh",
+  "ports": "USB-C, Kopfhörer",
+  "unlock": "Fingerabdruck",
+  "weight": "208 g",
+  "water": "IP68",
+  "released": "11. August 2017",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S8"
  },
  "galaxy/s9": {

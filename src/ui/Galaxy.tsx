@@ -71,7 +71,7 @@ function Cameras({ trait, w }: { trait: Trait; w: number }): ReactNode {
       )
     }
     case 'single':
-      return <><Lens x={20} y={22} r={9} rings={rings} /><Dot x={36} y={22} /></>
+      return <><Lens x={20} y={22} r={9} rings={rings} />{flash !== 'none' && <Dot x={36} y={22} />}</>
     case 'strip': {
       // Beim Ultra steht die vierte Linse neben dem Streifen
       const inside = Math.min(n, 3)
@@ -358,6 +358,25 @@ export const GalaxyOptionArt: typeof OptionArt = ({ question, value }) => {
         <svg viewBox="0 0 120 60" aria-hidden="true">
           <path d={value === 'twice' ? 'M12 44 38 14 80 44 108 16' : 'M20 14 60 46 100 14'} fill="none" stroke="#4a4c52" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
           <path d={value === 'twice' ? 'M12 44 38 14 80 44 108 16' : 'M20 14 60 46 100 14'} fill="none" stroke="#8fb4ee" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+        </svg>
+      )
+    case 'gap': {
+      // Von unten gesehen, links das Gelenk
+      const open = value === 'yes'
+      const half = <rect x="16" width="92" height="12" rx="4" fill={GRAY} stroke="#000" strokeOpacity=".4" strokeWidth="1.5" />
+      return (
+        <svg viewBox="0 0 120 50" aria-hidden="true">
+          <g transform={open ? 'translate(0 7) rotate(4 108 12)' : 'translate(0 12)'}>{half}</g>
+          <g transform={open ? 'translate(0 31) rotate(-4 108 0)' : 'translate(0 26)'}>{half}</g>
+          <rect x="8" y={open ? 3 : 11} width="11" height={open ? 44 : 28} rx="5.5" fill="#6d7078" />
+        </svg>
+      )
+    }
+    case 'print':
+      return (
+        <svg viewBox="-4 116 108 92" aria-hidden="true">
+          <Body h={206} rx={15} hex={GRAY} trait={() => undefined} />
+          {value === 'yes' && <><text x="50" y="160" textAnchor="middle" fontSize="13" fontWeight="600" fill="#33363d">Galaxy</text><text x="50" y="175" textAnchor="middle" fontSize="13" fontWeight="600" fill="#33363d">Note FE</text></>}
         </svg>
       )
     case 'home':

@@ -172,6 +172,17 @@ export const galaxyQuestions: TraitQuestion[] = [
     ],
   },
   {
+    id: 'gap',
+    text: 'Bleibt zugeklappt ein Spalt?',
+    topic: 'Spalt',
+    help: 'Klapp das Handy zu und schau von unten zwischen die beiden Hälften, dort wo es sich knickt.',
+    ease: 0.85,
+    options: [
+      { value: 'yes', label: 'Ja', hint: 'Man kann am Gelenk hindurchschauen' },
+      { value: 'no', label: 'Nein', hint: 'Die Hälften liegen flach aufeinander' },
+    ],
+  },
+  {
     id: 'flash',
     text: 'Wo sitzt hinten der Blitz?',
     topic: 'Blitz',
@@ -313,6 +324,17 @@ export const galaxyQuestions: TraitQuestion[] = [
     options: [
       { value: 'metal', label: 'Aus Metall', hint: 'Es geht ohne Fuge in den Rahmen über' },
       { value: 'back', label: 'Wie die Rückseite', hint: 'Zum Rahmen hin sieht man eine Fuge' },
+    ],
+  },
+  {
+    id: 'print',
+    text: 'Steht hinten „Note FE“ oder „Fan Edition“?',
+    topic: 'Aufdruck „Note FE“',
+    help: 'Der Schriftzug steht unter der Kamera, meist weiter unten.',
+    ease: 0.95,
+    options: [
+      { value: 'yes', label: 'Ja' },
+      { value: 'no', label: 'Nein' },
     ],
   },
   {
