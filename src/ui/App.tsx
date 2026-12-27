@@ -12,6 +12,7 @@ import { Console } from './Consoles'
 import { Doubt } from './Doubt'
 import { Echo } from './Echo'
 import { Browse, LanguageHint, SiteFooter, SiteHeader, Stage } from './Frame'
+import { Kindle } from './Kindle'
 import { Laptop } from './Laptop'
 import { ComparePage, DevicePage, DeviceRow, PageLink, pageMeta, SearchBox, SearchPage, unknownNumber, type Navigate } from './Pages'
 import { Phone } from './Phone'
@@ -28,7 +29,7 @@ interface Match {
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
-const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body', 'galaxywatch:bezel', 'galaxywatch:buttons', 'galaxywatch:keys', 'galaxywatch:border', 'galaxywatch:marks', 'galaxywatch:back', 'galaxytab:notch', 'galaxytab:pen', 'galaxybuds:stalk', 'galaxybuds:tips', 'galaxybuds:light', 'galaxybuds:case', 'galaxybuds:lid', 'galaxybuds:mics', 'galaxy:cover', 'galaxy:hinges', 'galaxy:keys', 'galaxy:home', 'galaxy:selfie', 'galaxy:corners', 'galaxy:rings', 'galaxy:bezel', 'galaxy:texture', 'galaxy:sim', 'galaxy:port', 'galaxy:pen', 'galaxy:jack', 'galaxy:back', 'galaxy:finish', 'galaxy:pattern', 'galaxy:module', 'galaxy:ringcolor', 'echo:stand', 'echo:inch', 'echo:face', 'echo:cover', 'echo:light', 'echo:keys', 'echo:volume', 'echo:clock', 'echo:size', 'echo:width', 'echo:cutout', 'echo:glass', 'echo:rim', 'echo:jack', 'firetv:port', 'firetv:length', 'firetv:breadth', 'firetv:sides', 'firetv:slot', 'firetv:volume', 'firetv:apps', 'firetv:numbers', 'firetv:alexa']
+const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body', 'galaxywatch:bezel', 'galaxywatch:buttons', 'galaxywatch:keys', 'galaxywatch:border', 'galaxywatch:marks', 'galaxywatch:back', 'galaxytab:notch', 'galaxytab:pen', 'galaxybuds:stalk', 'galaxybuds:tips', 'galaxybuds:light', 'galaxybuds:case', 'galaxybuds:lid', 'galaxybuds:mics', 'galaxy:cover', 'galaxy:hinges', 'galaxy:keys', 'galaxy:home', 'galaxy:selfie', 'galaxy:corners', 'galaxy:rings', 'galaxy:bezel', 'galaxy:texture', 'galaxy:sim', 'galaxy:port', 'galaxy:pen', 'galaxy:jack', 'galaxy:back', 'galaxy:finish', 'galaxy:pattern', 'galaxy:module', 'galaxy:ringcolor', 'echo:stand', 'echo:inch', 'echo:face', 'echo:cover', 'echo:light', 'echo:keys', 'echo:volume', 'echo:clock', 'echo:size', 'echo:width', 'echo:cutout', 'echo:glass', 'echo:rim', 'echo:jack', 'firetv:port', 'firetv:length', 'firetv:breadth', 'firetv:sides', 'firetv:slot', 'firetv:volume', 'firetv:apps', 'firetv:numbers', 'firetv:alexa', 'kindle:power', 'kindle:rim', 'kindle:back', 'kindle:word', 'kindle:board', 'kindle:grip', 'kindle:surface', 'kindle:edges', 'firetablet:keys', 'firetablet:speakers']
 
 /** Das Gerät, wie es nach den bisherigen Antworten aussieht. */
 function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; steps: Step[]; candidates: Match[]; hex?: string }) {
@@ -240,12 +241,13 @@ const heroUltra: Record<string, string> = { front: 'hole', camera: 'loose', lens
 const heroFold: Record<string, string> = { front: 'fold', cover: 'big' }
 
 const hero = (traits: Record<string, string>, hex: string) => <Console trait={(id) => traits[id]} hex={hex} />
+const heroKindle: Record<string, string> = { type: 'touch', size: 'm', front: 'flush', rim: 'black', warm: 'yes' }
 /** Zwei typische Geräte je Marke für deren Auswahlseite: erst das große, dann das kleine */
 const BRAND_ART: Record<string, () => ReactNode> = {
   apple: () => <><Laptop look={{ top: 'notch', size: '17', hex: '#c8d6e2' }} /><Phone side="back" look={{ camera: 'triple-bar', size: 'l', hex: '#f77e2d' }} /></>,
   google: () => <><Laptop look={{ top: 'plain', size: '17', hex: '#eccdc2' }} /><PixelHero /></>,
   samsung: () => <><Galaxy side="front" trait={(id) => heroFold[id]} hex="#3f4e78" /><Galaxy side="back" trait={(id) => heroUltra[id]} hex="#b9c6dc" /></>,
-  amazon: () => <><Echo trait={(id) => ({ form: 'ball', size: 'l', light: 'bottom', keys: 'top' })[id]} hex="#4a5f78" /><Echo trait={(id) => ({ stand: 'wedge', inch: 'm', keys: 'top', camera: 'center' })[id]} hex="#dcd8d0" /></>,
+  amazon: () => <><Kindle side="front" trait={(id) => heroKindle[id]} hex="#2a2b2d" /><Echo trait={(id) => ({ form: 'ball', size: 'l', light: 'bottom', keys: 'top' })[id]} hex="#4a5f78" /></>,
   nintendo: () => <>{hero({ held: 'wide', joycon: 'yes', stand: 'narrow' }, '#1fb6d9')}{hero({ box: 'cube' }, '#5a5596')}</>,
   playstation: () => <>{hero({ box: 'ps5' }, '#f1f1f0')}{hero({ held: 'psp', mic: 'yes' }, '#2a2b2e')}</>,
 }
@@ -367,7 +369,7 @@ function Quiz({ view, go, back, open }: { view: View; go: (next: View) => void; 
   const brand = brands.find((b) => b.id === view.brandId)
   if (!catalog && !found && brand)
     return (
-      <main className={['nintendo', 'playstation', 'amazon'].includes(brand.id) ? 'start duo' : 'start'}>
+      <main className={['amazon', 'nintendo', 'playstation'].includes(brand.id) ? 'start duo' : 'start'}>
         <Stage>
           {(BRAND_ART[brand.id] ?? BRAND_ART.apple)()}
         </Stage>

@@ -11,6 +11,7 @@ import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
 import { Galaxy, GalaxyOptionArt } from './Galaxy'
 import { Pixelbook, PixelbookOptionArt, PixelBuds, PixelBudsOptionArt, PixelWatch, PixelWatchOptionArt } from './Google'
 import { Ipod, IpodOptionArt } from './Ipod'
+import { FireTablet, FireTabletOptionArt, Kindle, KindleOptionArt } from './Kindle'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
 import { lookOf, OptionArt, Phone } from './Phone'
 import { Pixel, PixelOptionArt } from './Pixel'
@@ -53,6 +54,8 @@ const PixelBudsPair = (p: { trait: Trait; hex?: string }) => <><PixelBuds side="
 const GalaxyWatchPair = (p: { trait: Trait; hex?: string }) => <><GalaxyWatch side="front" {...p} /><GalaxyWatch side="back" {...p} /></>
 const GalaxyTabPair = (p: { trait: Trait; hex?: string }) => <><GalaxyTab side="front" {...p} /><GalaxyTab side="back" {...p} /></>
 const GalaxyBudsPair = (p: { trait: Trait; hex?: string }) => <><GalaxyBuds side="buds" {...p} /><GalaxyBuds side="case" {...p} /></>
+const KindlePair = (p: { trait: Trait; hex?: string }) => <><Kindle side="front" {...p} /><Kindle side="back" {...p} /></>
+const FireTabletPair = (p: { trait: Trait; hex?: string }) => <><FireTablet side="front" {...p} /><FireTablet side="back" {...p} /></>
 
 const Handheld = (p: { trait: Trait; hex?: string }) => <Console {...p} handheld />
 
@@ -120,6 +123,13 @@ const ART: Record<string, Art> = {
     thumb: (d, hex = d.colors[0].hex) => <Echo trait={pixelTrait(d, hex)} hex={hex} />,
   },
   firetv: simple(FireTv, FireTvOptionArt),
+  kindle: {
+    ...simple(KindlePair, KindleOptionArt),
+    device: (d, hex = d.colors[0].hex) => <KindlePair trait={pixelTrait(d, hex)} hex={hex} />,
+    // Mit Tasten sagt die Vorderseite mehr, sonst die Rückseite
+    thumb: (d, hex = d.colors[0].hex) => <Kindle side={d.traits.type === 'touch' ? 'back' : 'front'} trait={pixelTrait(d, hex)} hex={hex} />,
+  },
+  firetablet: { ...simple(FireTabletPair, FireTabletOptionArt), thumb: (d, hex = d.colors[0].hex) => <FireTablet side="back" trait={pixelTrait(d, hex)} hex={hex} /> },
   'nintendo-home': simple(Console, ConsoleOptionArt),
   'nintendo-handheld': simple(Handheld, ConsoleOptionArt),
   'playstation-home': simple(Console, ConsoleOptionArt),

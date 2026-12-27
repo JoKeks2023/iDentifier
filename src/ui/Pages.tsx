@@ -37,7 +37,7 @@ export function DeviceRow({ device, go, note, color }: { device: Device; go: Nav
 }
 
 /** Hilfe, wenn eine eingegebene Nummer zu keinem Gerät gehört */
-export const unknownNumber = () => t('Modellnummern sehen so aus: bei Apple ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A). Bei Google sind es fünf Zeichen, vorne ein „G“. Bei Samsung beginnen sie mit „SM-“. Bei Konsolen hilft der Aufkleber hinten oder unten, zum Beispiel HAC-001 oder CUH-2016A.')
+export const unknownNumber = () => t('Modellnummern sehen so aus: bei Apple ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A). Bei Google sind es fünf Zeichen, vorne ein „G“. Bei Samsung beginnen sie mit „SM-“. Bei Amazon steht sie klein hinten oder unten, zum Beispiel DP75SDI. Bei Konsolen hilft der Aufkleber hinten oder unten, zum Beispiel HAC-001 oder CUH-2016A.')
 
 /** Suchfeld mit Vorschlägen. Eine Auswahl öffnet das Gerät, Absenden die ganze Trefferliste. */
 export function SearchBox({ onPick, onSubmit, label, placeholder, exclude = [] }: { onPick: (d: Device) => void; onSubmit?: (query: string) => void; label: string; placeholder: string; exclude?: Device[] }) {
@@ -399,6 +399,6 @@ export function pageMeta(page?: Page): { title: string; description: string } {
     return { title: `${names.length > 1 ? names.join(` ${t('oder')} `) : t('Geräte vergleichen')} – iDentifier`, description: t('Handys, Tablets, Computer, Uhren, Kopfhörer und Konsolen nebeneinander: technische Daten, Farben, Maße und Aussehen.') }
   }
   if (page?.kind === 'submit') return { title: `${t('Gerät vorschlagen')} – iDentifier`, description: t('Fehlt ein Gerät? Schlag es mit Farben, Merkmalen und Modellnummern vor.') }
-  if (page?.kind === 'search') return { title: `${t('Alle Geräte')} – iDentifier`, description: t('{n} Geräte aus {series} Reihen von Apple, Google, Samsung, Nintendo, PlayStation und Xbox mit Farben, Modellnummern und technischen Daten.', { n: allDevices.length, series: catalogs.length }) }
-  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Samsung Galaxy, Nintendo, PlayStation, Xbox und mehr.') }
+  if (page?.kind === 'search') return { title: `${t('Alle Geräte')} – iDentifier`, description: t('{n} Geräte aus {series} Reihen von Apple, Samsung, Google, Amazon, Nintendo und mehr mit Farben, Modellnummern und technischen Daten.', { n: allDevices.length, series: catalogs.length }) }
+  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Samsung Galaxy, Kindle, Echo, Nintendo, PlayStation, Xbox und mehr.') }
 }

@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import amazonEchoSpecs from './specs/amazon-echo.json'
+import amazonKindleSpecs from './specs/amazon-kindle.json'
 import appleSpecs from './specs/apple.json'
 import consoleSpecs from './specs/consoles.json'
 import googleSpecs from './specs/google.json'
@@ -9,7 +10,7 @@ import samsungWearSpecs from './specs/samsung-wear.json'
 import { catalogs } from './catalogs'
 import { community } from './community'
 
-const specs: Record<string, Record<string, string>> = { ...appleSpecs, ...googleSpecs, ...samsungSpecs, ...samsungASpecs, ...consoleSpecs, ...samsungWearSpecs, ...amazonEchoSpecs }
+const specs: Record<string, Record<string, string>> = { ...appleSpecs, ...googleSpecs, ...samsungSpecs, ...samsungASpecs, ...consoleSpecs, ...samsungWearSpecs, ...amazonEchoSpecs, ...amazonKindleSpecs }
 const suggested = new Set(community.map((e) => `${e.series}/${e.device.id}`))
 const keys = catalogs.flatMap((c) => c.devices.map((d) => `${c.id}/${d.id}`))
 

@@ -780,6 +780,136 @@ galaxytab,tab-active3,Galaxy Tab Active3,2020,SM-T570 | SM-T575,,,,Black,samsung
 galaxytab,tab-active4-pro,Galaxy Tab Active4 Pro,2022,SM-T630 | SM-T636,,,,Black,samsung
 galaxytab,tab-active5,Galaxy Tab Active5,2024,SM-X300 | SM-X306,,,,Green,samsung
 galaxytab,tab-active5-pro,Galaxy Tab Active5 Pro,2025,SM-X350 | SM-X356,,,,Green,samsung
+kindle,kindle-1,Kindle (1. Generation),2007,D00111,,,,White,amazon
+kindle,kindle-2,Kindle 2,2009,D00511 | D00701,,,,White,amazon
+kindle,kindle-dx,Kindle DX,2009,D00611,,,,White,amazon
+kindle,kindle-dx-graphite,Kindle DX Graphite,2010,D00801,,,,Graphite,amazon
+kindle,kindle-keyboard,Kindle Keyboard (3. Generation),2010,D00901,,,,Graphite | White,amazon
+kindle,kindle-4,Kindle (4. Generation),2011,D01100,,,,Silver-Gray,amazon
+kindle,kindle-touch,Kindle Touch (4. Generation),2011,D01200,,,,Silver-Gray,amazon
+kindle,kindle-5,Kindle (5. Generation),2012,D01100,,,,Black,amazon
+kindle,paperwhite-1,Kindle Paperwhite 1 (5. Generation),2012,EY21,,,,Black,amazon
+kindle,paperwhite-2,Kindle Paperwhite 2 (6. Generation),2013,DP75SDI,,,,Black,amazon
+kindle,kindle-7,Kindle (7. Generation),2014,WP63GW,,,,Black,amazon
+kindle,voyage,Kindle Voyage (7. Generation),2014,NM460GZ,,,,Black,amazon
+kindle,paperwhite-3,Kindle Paperwhite 3 (7. Generation),2015,DP75SDI,,,,Black | White,amazon
+kindle,oasis-1,Kindle Oasis 1 (8. Generation),2016,SW56RW,,,,Black,amazon
+kindle,kindle-8,Kindle (8. Generation),2016,SY69JL,,,,Black | White,amazon
+kindle,oasis-2,Kindle Oasis 2 (9. Generation),2017,CW24WI,,,,Graphite | Champagne Gold,amazon
+kindle,paperwhite-4,Kindle Paperwhite 4 (10. Generation),2018,PQ94WIF,,,,Black | Twilight Blue | Plum | Sage,amazon
+kindle,kindle-10,Kindle (10. Generation),2019,J9G29R,,,,Black | White,amazon
+kindle,oasis-3,Kindle Oasis 3 (10. Generation),2019,S8IN4O,,,,Graphite | Champagne Gold,amazon
+kindle,paperwhite-5,Kindle Paperwhite 5 (11. Generation),2021,M2L3EK,,,,Black | Denim | Agave Green,amazon
+kindle,paperwhite-5-signature,Kindle Paperwhite 5 Signature Edition (11. Generation),2021,M2L4EK,,,,Black | Denim | Agave Green,amazon
+kindle,kindle-11,"Kindle (11. Generation, 2022)",2022,C2V2L3,,,,Black | Denim,amazon
+kindle,scribe-1,Kindle Scribe (2022),2022,C4A6T4,,,,Tungsten,amazon
+kindle,kindle-11-2024,"Kindle (11. Generation, 2024)",2024,RS23CV,,,,Black | Matcha,amazon
+kindle,paperwhite-6,Kindle Paperwhite 6 (12. Generation),2024,SA568B,,,,Black | Raspberry | Jade,amazon
+kindle,paperwhite-6-signature,Kindle Paperwhite 6 Signature Edition (12. Generation),2024,SA569P,,,,Metallic Black | Metallic Jade | Metallic Raspberry,amazon
+kindle,colorsoft-signature,Kindle Colorsoft Signature Edition (2024),2024,SA59CP,,,,Metallic Black,amazon
+kindle,scribe-2,Kindle Scribe (2024),2024,C4A6T4,,,,Tungsten | Metallic Jade,amazon
+kindle,colorsoft,Kindle Colorsoft (2025),2025,SA59CP,,,,Black,amazon
+kindle,scribe-3-dark,Kindle Scribe ohne Displaylicht (2025),2025,,,,,Graphite,amazon
+kindle,scribe-3,Kindle Scribe (2025),2025,,,,,Graphite,amazon
+kindle,scribe-colorsoft,Kindle Scribe Colorsoft (2025),2025,,,,,Graphite | Fig,amazon
+kindle,kindle-2026,Kindle (2026),2026,Z8PC57,,,,Graphite | Ube,amazon
+kindle,kindle-2026-aluminum,Kindle Aluminium (2026),2026,LP38MA,,,,Alpine Sky | Seaglass Green,amazon
+kindle,paperwhite-7,Kindle Paperwhite 7 (2026),2026,Z4P32D,,,,Graphite,amazon
+kindle,paperwhite-7-signature,Kindle Paperwhite 7 Signature Edition (2026),2026,Z4P36D,,,,Graphite | Seaglass Green,amazon
+kindle,colorsoft-2026,Kindle Colorsoft (2026),2026,T3R8L5,,,,Graphite,amazon
+kindle,colorsoft-2026-signature,Kindle Colorsoft Signature Edition (2026),2026,T3R8L7,,,,Graphite | Fig,amazon
+firetablet,kindle-fire-1,Kindle Fire (1. Generation),2011,D01400,,,,Black,amazon
+firetablet,kindle-fire-2,Kindle Fire (2. Generation),2012,KFOT,,,,Black,amazon
+firetablet,kindle-fire-hd-7-2012,Kindle Fire HD 7 (2012),2012,KFTT | X43Z60,,,,Black,amazon
+firetablet,kindle-fire-hd-8-9,Kindle Fire HD 8.9 (2012),2012,KFJWI | KFJWA | 3HT7G,,,,Black,amazon
+firetablet,kindle-fire-hd-7-2013,Kindle Fire HD 7 (2013),2013,KFSOWI | P48WVB4,,,,Black,amazon
+firetablet,kindle-fire-hdx-7,Kindle Fire HDX 7 (2013),2013,C9R6QM,,,,Black,amazon
+firetablet,kindle-fire-hdx-8-9,Kindle Fire HDX 8.9 (2013),2013,GU045RW,,,,Black,amazon
+firetablet,fire-hdx-8-9,Fire HDX 8.9 (2014),2014,,,,,Black,amazon
+firetablet,fire-hd-6,Fire HD 6 (2014),2014,KFARWI | PW98VM,,,,Black | White | Cobalt | Magenta | Citron,amazon
+firetablet,fire-hd-7,Fire HD 7 (2014),2014,KFASWI | SQ46CW,,,,Black | White | Cobalt | Magenta | Citron,amazon
+firetablet,fire-2015,Fire (2015),2015,KFFOWI | SV98LN,,,,Black | Magenta | Blue | Tangerine,amazon
+firetablet,fire-hd-8-2015,Fire HD 8 (2015),2015,KFMEWI | SG98EG,,,,Black | Magenta | Blue | Tangerine,amazon
+firetablet,fire-hd-10-2015,Fire HD 10 (2015),2015,KFTBWI | SR87CV,,,,Black | White | Silver Aluminum,amazon
+firetablet,fire-hd-8-2016,Fire HD 8 (2016),2016,KFGIWI | PR53DC,,,,Black | Magenta | Blue | Tangerine,amazon
+firetablet,fire-7-2017,Fire 7 (2017),2017,KFAUWI | SR043KL,,,,Black | Marine Blue | Punch Red | Canary Yellow,amazon
+firetablet,fire-hd-8-2017,Fire HD 8 (2017),2017,KFDOWI | SX034QT,,,,Black | Marine Blue | Punch Red | Canary Yellow,amazon
+firetablet,fire-hd-10-2017,Fire HD 10 (2017),2017,KFSUWI | SL056ZE,,,,Black | Marine Blue | Punch Red,amazon
+firetablet,fire-hd-8-2018,Fire HD 8 (2018),2018,KFKAWI | L5S83A,,,,Black | Marine Blue | Punch Red | Canary Yellow,amazon
+firetablet,fire-7-2019,Fire 7 (2019),2019,KFMUWI | M8S26G,,,,Black | Twilight Blue | Plum | Sage,amazon
+firetablet,fire-hd-10-2019,Fire HD 10 (2019),2019,KFMAWI,,,,Black | Plum | Twilight Blue | White,amazon
+firetablet,fire-hd-8-2020,Fire HD 8 (2020),2020,KFONWI | K72LL4,,,,Black | Twilight Blue | Plum | White,amazon
+firetablet,fire-hd-8-plus-2020,Fire HD 8 Plus (2020),2020,KFONWI | K72LL3,,,,Slate,amazon
+firetablet,fire-hd-10-2021,Fire HD 10 (2021),2021,KFTRWI | T76N2B,,,,Black | Denim | Olive | Lavender,amazon
+firetablet,fire-hd-10-plus-2021,Fire HD 10 Plus (2021),2021,KFTRPWI | T76N2P,,,,Slate,amazon
+firetablet,fire-7-2022,Fire 7 (2022),2022,KFQUWI | P8AT8Z,,,,Black | Denim | Rose,amazon
+firetablet,fire-hd-8-2022,Fire HD 8 (2022),2022,KFRAWI | R2SP8T,,,,Black | Denim | Rose,amazon
+firetablet,fire-hd-8-plus-2022,Fire HD 8 Plus (2022),2022,KFRAPWI | R2SP9T,,,,Gray,amazon
+firetablet,fire-max-11,Fire Max 11 (2023),2023,KFSNWI | SU8NST,,,,Gray,amazon
+firetablet,fire-hd-10-2023,Fire HD 10 (2023),2023,KFTUWI,,,,Black | Lilac | Ocean,amazon
+firetablet,fire-hd-8-2024,Fire HD 8 (2024),2024,KFRASWI | KFRAPWI,,,,Black | Emerald | Hibiscus,amazon
+echo,echo-1,Echo (1. Generation),2015,SK705DI,,,,Schwarz | Weiß,amazon
+echo,echo-2,Echo (2. Generation),2017,XC56PY,,,,Anthrazit | Hellgrau | Sandstein | Eiche | Walnuss | Rot,amazon
+echo,echo-3,Echo (3. Generation),2019,R9P2A5,,,,Anthrazit | Hellgrau | Sandstein | Blaugrau | Rot,amazon
+echo,echo-4,Echo (4. Generation),2020,L4S3RE,,,,Anthrazit | Weiß | Blaugrau | Rot,amazon
+echo,plus-1,Echo Plus (1. Generation),2017,ZE39KL,,,,Schwarz | Weiß | Silber,amazon
+echo,plus-2,Echo Plus (2. Generation),2018,L9D29R,,,,Anthrazit | Hellgrau | Sandstein,amazon
+echo,studio-1,Echo Studio (1. Generation),2019,O2T2V3,,,,Anthrazit | Weiß,amazon
+echo,studio-2,Echo Studio (2025),2025,P8Z7MN,,,,Graphit | Weiß,amazon
+echo,studio-camera,Echo Studio mit Kamera,2026,,,,,Graphit,amazon
+echo,dot-1,Echo Dot (1. Generation),2016,S04WQR,,,,Schwarz,amazon
+echo,dot-2,Echo Dot (2. Generation),2016,RS03QR,,,,Schwarz | Weiß,amazon
+echo,dot-3,Echo Dot (3. Generation),2018,C78MP8 | D9N29T,,,,Anthrazit | Hellgrau | Sandstein | Pflaume,amazon
+echo,dot-3-clock,Echo Dot mit Uhr (3. Generation),2019,,,,,Sandstein,amazon
+echo,dot-4,Echo Dot (4. Generation),2020,B7W64E,,,,Anthrazit | Weiß | Blaugrau,amazon
+echo,dot-4-clock,Echo Dot mit Uhr (4. Generation),2020,,,,,Weiß | Blaugrau,amazon
+echo,dot-4-kids,Echo Dot Kids (4. Generation),2020,,,,,Panda | Tiger,amazon
+echo,dot-5,Echo Dot (5. Generation),2022,C2N6L4,,,,Anthrazit | Weiß | Tiefseeblau,amazon
+echo,dot-5-clock,Echo Dot mit Uhr (5. Generation),2022,C4E8S3,,,,Weiß | Wolkenblau,amazon
+echo,dot-5-kids,Echo Dot Kids (5. Generation),2022,C2N6L4,,,,Eule | Drache,amazon
+echo,dot-6,Echo Dot (6. Generation),2026,,,,,Graphit | Weiß | Agavengrün | Korallenrosa,amazon
+echo,dot-max,Echo Dot Max,2025,MA49CA,,,,Graphit | Weiß | Amethyst,amazon
+echo,pop,Echo Pop,2023,C2H4R9,,,,Anthrazit | Weiß | Lavendel | Petrol,amazon
+echo,flex,Echo Flex,2019,C77A68,,,,Weiß,amazon
+echo,input,Echo Input,2018,,,,,Schwarz | Weiß,amazon
+echo,tap,Amazon Tap,2016,,,,,Schwarz | Weiß | Blau | Grün | Magenta | Mandarine,amazon
+echo,show-1,Echo Show (1. Generation),2017,MW46WB,,,,Schwarz | Weiß,amazon
+echo,show-2,Echo Show (2. Generation),2018,DW84JL,,,,Anthrazit | Sandstein,amazon
+echo,show-5-1,Echo Show 5 (1. Generation),2019,H23K37,,,,Anthrazit | Sandstein,amazon
+echo,show-5-2,Echo Show 5 (2. Generation),2021,C76N8S,,,,Anthrazit | Weiß | Tiefseeblau,amazon
+echo,show-5-3,Echo Show 5 (3. Generation),2023,H97N6S,,,,Anthrazit | Weiß | Wolkenblau,amazon
+echo,show-8-1,Echo Show 8 (1. Generation),2019,C7H6N3,,,,Anthrazit | Sandstein,amazon
+echo,show-8-2,Echo Show 8 (2. Generation),2021,A8H3N2,,,,Anthrazit | Weiß,amazon
+echo,show-8-3,Echo Show 8 (3. Generation),2023,R85SD6,,,,Anthrazit | Weiß,amazon
+echo,show-8-4,Echo Show 8 (4. Generation),2025,MD6NE4,,,,Graphit | Weiß,amazon
+echo,show-10,Echo Show 10 (3. Generation),2021,T4E4AT,,,,Anthrazit | Weiß,amazon
+echo,show-11,Echo Show 11,2025,E78T24,,,,Graphit | Weiß,amazon
+echo,show-15-1,Echo Show 15 (1. Generation),2021,H6Y2A5,,,,Schwarz,amazon
+echo,show-15-2,Echo Show 15 (2. Generation),2024,CP38RE,,,,Schwarz,amazon
+echo,show-16,Echo Show 16,2026,,,,,Aluminium,amazon
+echo,show-21,Echo Show 21,2024,SY7323,,,,Schwarz,amazon
+echo,hub,Echo Hub,2024,G6A87E,,,,Weiß,amazon
+echo,spot-1,Echo Spot (2017),2017,VN94DQ,,,,Schwarz | Weiß,amazon
+echo,spot-2,Echo Spot (2024),2024,BV84J9,,,,Schwarz | Weiß | Ozeanblau,amazon
+echo,time,Echo Time,2026,,,,,Graphit | Weiß | Korallenrosa,amazon
+firetv,box-1,Fire TV (1. Generation),2014,CL1130,,,,Schwarz,amazon
+firetv,box-2,Fire TV (2. Generation),2015,DV83YW,,,,Schwarz,amazon
+firetv,box-3,Fire TV (3. Generation),2017,LDC9WZ,,,,Schwarz,amazon
+firetv,cube-1,Fire TV Cube (1. Generation),2018,EX69VW,,,,Schwarz,amazon
+firetv,cube-2,Fire TV Cube (2. Generation),2019,A78V3N,,,,Schwarz,amazon
+firetv,cube-3,Fire TV Cube (3. Generation),2022,GA5Z9L,,,,Schwarz,amazon
+firetv,stick-1,Fire TV Stick (1. Generation),2014,W87CUN,,,,Schwarz,amazon
+firetv,stick-2,Fire TV Stick (2. Generation),2016,LY73PR,,,,Schwarz,amazon
+firetv,stick-3,Fire TV Stick (3. Generation),2020,S3L46N,,,,Schwarz,amazon
+firetv,stick-lite,Fire TV Stick Lite,2020,S3L46N,,,,Schwarz,amazon
+firetv,stick-hd-1,Fire TV Stick HD (2024),2024,S3L46N,,,,Schwarz,amazon
+firetv,stick-hd-2,Fire TV Stick HD (2026),2026,C79G24,,,,Schwarz,amazon
+firetv,stick-4k-1,Fire TV Stick 4K (1. Generation),2018,E9L29Y,,,,Schwarz,amazon
+firetv,stick-4k-2,"Fire TV Stick 4K (2. Generation, später 4K Plus)",2023,M3N6RA,,,,Schwarz,amazon
+firetv,stick-4k-3,Fire TV Stick 4K (3. Generation),2026,,,,,Schwarz,amazon
+firetv,stick-4k-select,Fire TV Stick 4K Select,2025,,,,,Schwarz,amazon
+firetv,stick-4k-max-1,Fire TV Stick 4K Max (1. Generation),2021,K2R2TE,,,,Schwarz,amazon
+firetv,stick-4k-max-2,Fire TV Stick 4K Max (2. Generation),2023,K3R6AT,,,,Schwarz,amazon
 nintendo-handheld,game-boy,Game Boy,1990,DMG-01,,,,Grau | Rot | Gelb | Grün | Schwarz | Transparent | Blau | Weiß,nintendo
 nintendo-handheld,game-boy-pocket,Game Boy Pocket,1996,MGB-001,,,,Silber | Schwarz | Rot | Gelb | Grün | Blau | Rosa | Transparent,nintendo
 nintendo-handheld,game-boy-light,Game Boy Light,1998,MGB-101,,,,Gold | Silber,nintendo
