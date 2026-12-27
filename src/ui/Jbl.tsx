@@ -34,7 +34,8 @@ function Sign({ kind, x, y, r = 5, ink }: { kind: string; x: number; y: number; 
     const [a2, b2, m2, e2, f2] = at([[-0.55, -0.95], [-1.35, -0.75], [-1.35, 0], [-1.35, 0.75], [-0.55, 0.95]])
     return <path d={`M${s}C${a} ${b} ${m}C${e} ${f} ${s}C${a2} ${b2} ${m2}C${e2} ${f2} ${s}`} {...pen} />
   }
-  if (kind === 'triangle') return <path d={`M${at([[0, -0.95], [1.05, 0.85], [-1.05, 0.85]]).join('L')}z`} {...pen} />
+  // Eine Linie läuft außen herum und endet innen
+  if (kind === 'triangle') return <path d={`M${at([[-1.3, 0.35], [-0.35, -1.05], [0.35, -1.05], [1.25, 0.6], [0.95, 1.05], [-0.5, 1.05], [-0.7, 0.75], [0, -0.35], [0.5, 0.4]]).join('L')}`} {...pen} strokeWidth={r * 0.27} />
   if (kind === 'hourglass' || kind === 'plus')
     return (
       <g>
@@ -187,13 +188,12 @@ function Boombox({ trait, hex = '#c3c9d3' }: Props) {
       <path d={bar} fill="none" stroke={metal ? '#9ba0a9' : isDark(hex) ? RUBBER : hex} strokeWidth="14" />
       <path d={bar} fill="none" stroke="#fff" strokeOpacity={metal ? 0.55 : 0.2} strokeWidth="3" transform="translate(0 -3)" />
       {metal && <path d={inner} stroke={ORANGE} strokeWidth="5.5" strokeLinecap="round" />}
-      {trait('grip') === 'plastic' && range(9).map((i) => <path key={i} d={`M${70 + i * 7} 29v7`} stroke="#000" strokeOpacity=".35" strokeWidth="2" />)}
       <Barrel x={18} w={156} cy={94} r={36} hex={hex} />
       <Skin x={14} w={160} cy={94} r={36} hard={false} ink={ink} />
       {[22, 170].map((at) => <Band key={at} x={at} cy={94} r={36} width={9} color={isDark(hex) ? '#17181b' : RUBBER} />)}
       <Cap x={174} cy={94} r={36} hex={RUBBER} glow={false} />
       <Keys x={98} y={66} step={16} ink={ink} sign={trait('connect')} />
-      <Badge x={95} y={99} size="large" ink={ink} />
+      <Badge x={95} y={99} size={trait('logo')} ink={ink} />
       <Ports trait={trait} />
     </g>
   )
@@ -266,7 +266,7 @@ function Clip({ trait, hex = '#c3c9d3' }: Props) {
       <ellipse cx="100" cy={cy} rx={rx + 2.5} ry={ry + 2.5} fill={edge} />
       <Lit><ellipse cx="100" cy={cy} rx={rx} ry={ry} fill={hex} {...LINE} /></Lit>
       {range(Math.floor((2 * ry - 6) / 4.4)).map((i) => { const dy = -ry + 5 + i * 4.4; const c = rx * Math.sqrt(1 - (dy / ry) ** 2) - 2; return <path key={i} d={`M${(100 - c).toFixed(1)} ${(cy + dy).toFixed(1)}h${(2 * c).toFixed(1)}`} stroke={ink} strokeOpacity=".18" strokeWidth="2" strokeDasharray="2.6 2.2" strokeDashoffset={i % 2 ? 2.4 : 0} /> })}
-      <Badge x={100} y={cy + 9} size="large" ink={ink} />
+      <Badge x={100} y={cy + (trait('logo') === 'small' ? 20 : 9)} size={trait('logo')} ink={ink} />
       <Keys x={100} y={cy - ry * 0.56} step={12} ink={ink} sign={trait('connect')} />
       <Ports trait={trait} />
     </g>
