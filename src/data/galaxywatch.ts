@@ -93,6 +93,7 @@ export const galaxyWatchCatalog: Catalog = {
       topic: 'Größe',
       help: 'Miss quer über das Display, ohne die Tasten. Auf der Rückseite steht die Größe oft in Millimetern.',
       ease: 0.85,
+      ordered: true,
       error: 0.08,
       options: [
         { value: 's', label: '40 bis 42 mm', hint: 'Die kleinere Größe' },
@@ -175,6 +176,7 @@ export const galaxyWatchCatalog: Catalog = {
       topic: 'Dicke',
       help: 'Miss ohne die Wölbung auf der Rückseite. Zum Vergleich: Fünf 2-Euro-Münzen übereinander sind 11 mm hoch.',
       ease: 0.55,
+      ordered: true,
       error: 0.1,
       options: [
         { value: 'thin', label: 'Unter 1 cm' },
@@ -188,6 +190,7 @@ export const galaxyWatchCatalog: Catalog = {
       topic: 'Displaygröße',
       help: 'Miss die leuchtende Fläche bei einem hellen Zifferblatt.',
       ease: 0.5,
+      ordered: true,
       error: 0.12,
       options: [
         { value: '28', label: '28 mm' },

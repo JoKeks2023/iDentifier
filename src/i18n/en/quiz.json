@@ -21,5 +21,8 @@
   "Karte ragt etwa 1,5 cm hinaus": "Card sticks out about 1.5 cm (0.6 in)",
   "Karte ragt 1 cm oder weniger hinaus": "Card sticks out 1 cm (0.4 in) or less",
   "Karte ragt deutlich mehr als 1 cm hinaus": "Card sticks out well over 1 cm (0.4 in)",
-  "Karte ragt höchstens 1 cm hinaus": "Card sticks out 1 cm (0.4 in) at most"
+  "Karte ragt höchstens 1 cm hinaus": "Card sticks out 1 cm (0.4 in) at most",
+  "Sind unten links und rechts vom Ladeanschluss gleich viele Löcher?": "Are there the same number of holes on either side of the charging port?",
+  "Ja, gleich viele": "Yes, the same number",
+  "Nein, links weniger": "No, fewer on the left"
 }

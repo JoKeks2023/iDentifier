@@ -63,10 +63,14 @@ const SHADE_MERGE = 6
 const SHADE_SHOWN = 0.003
 /** Eine Frage muss mindestens so viele Bit bringen */
 const MIN_GAIN = 0.06
+/** So viel muss eine Frage zwischen den letzten möglichen Geräten bringen, sonst gelten sie als baugleich */
+const CLOSE_GAIN = 0.04
 /** Ab dieser Wahrscheinlichkeit steht das Ergebnis fest */
 const CONFIDENT = 0.95
 /** Geräte, die um diesen Faktor unwahrscheinlicher sind als das wahrscheinlichste, bestimmen keine Fragen mehr mit */
 const RELEVANT = 0.0003
+/** Darunter spart sich die Rechnung die Vermutung */
+const NEGLIGIBLE = 1e-7
 /** Für diesen Anteil der Wahrscheinlichkeit muss ein Merkmal bekannt sein, damit danach gefragt wird */
 const MIN_KNOWN = 0.6
 /** Ab diesem Anteil des besten Geräts zählt ein weiteres mit zum Ergebnis */
@@ -105,9 +109,11 @@ function familyLikelihood(own: ColorFamily[], family: string): number {
   return (1 - COLOR_ERROR) * (i === 0 ? MAIN_FAMILY : (1 - MAIN_FAMILY) / (own.length - 1))
 }
 
-function shadeLikelihood(own: string, shade: string, shades: string[]): number {
-  const weight = (hex: string) => Math.exp(-(colorDistance(own, hex) ** 2) / (2 * SHADE_SIGMA ** 2)) + 0.01
-  return weight(shade) / shades.reduce((sum, hex) => sum + weight(hex), 0)
+/** Wie wahrscheinlich jemand mit der Farbe `own` jeden der angezeigten Farbtöne wählt */
+function shadeLikelihoods(own: string, shades: string[]): number[] {
+  const weights = shades.map((hex) => Math.exp(-(colorDistance(own, hex) ** 2) / (2 * SHADE_SIGMA ** 2)) + 0.01)
+  const sum = weights.reduce((x, y) => x + y, 0)
+  return weights.map((w) => w / sum)
 }
 
 /** Alle Vermutungen einer Reihe, dazu die Wahrscheinlichkeiten der Antworten. Beides ändert sich nie. */
@@ -137,8 +143,8 @@ function likelihoods(catalog: Catalog, { questionId, value, shades }: Answer): F
   if (value === UNKNOWN) return null
   const { start, answers } = modelOf(catalog)
   if (questionId === SHADE) {
-    const known = new Map<string, number>()
-    return Float64Array.from(start, ({ color: { hex } }) => known.get(hex) ?? known.set(hex, shadeLikelihood(hex, value, shades ?? [value])).get(hex)!)
+    const all = shades ?? [value]
+    return Float64Array.from(start, (h) => shadeLikelihoods(h.color.hex, all)[all.indexOf(value)])
   }
   const key = `${questionId}|${value}`
   let row = answers.get(key)
@@ -174,11 +180,14 @@ function byDevice(hs: Hypothesis[]): Map<Device, number> {
   return map
 }
 
-/** Um wie viele Bit senkt die Frage im Schnitt die Unsicherheit über das Gerät? */
-function gain(catalog: Catalog, hs: Hypothesis[], q: Question): number {
+/**
+ * Um wie viele Bit senkt die Frage im Schnitt die Unsicherheit über das Gerät?
+ * `among` sind die Nummern der Vermutungen, die dabei zählen.
+ */
+function gain(catalog: Catalog, hs: Hypothesis[], among: number[], q: Question): number {
   const { owner } = modelOf(catalog)
   const devices = new Float64Array(catalog.devices.length)
-  /** Unsicherheit mal Gesamtwahrscheinlichkeit */
+  /** Gesamtwahrscheinlichkeit, und Unsicherheit mal Gesamtwahrscheinlichkeit */
   const spread = () => {
     let total = 0
     let sum = 0
@@ -189,21 +198,22 @@ function gain(catalog: Catalog, hs: Hypothesis[], q: Question): number {
       }
     return [total, total > 0 ? sum + total * Math.log2(total) : 0]
   }
-  hs.forEach((h, i) => (devices[owner[i]] += h.p))
+  for (const i of among) devices[owner[i]] += hs[i].p
   const [mass, start] = spread()
   if (!mass) return 0
   const before = start / mass
   let expected = 0
   let covered = 0
-  const shades = q.options.map((o) => o.value)
-  for (const { value } of q.options) {
-    const row = likelihoods(catalog, { questionId: q.id, value, shades })!
+  const values = q.options.map((o) => o.value)
+  const tones = q.id === SHADE ? new Map(among.map((i) => [i, shadeLikelihoods(hs[i].color.hex, values)])) : null
+  values.forEach((value, n) => {
+    const row = tones ? null : likelihoods(catalog, { questionId: q.id, value })!
     devices.fill(0)
-    for (let i = 0; i < hs.length; i++) devices[owner[i]] += hs[i].p * row[i]
+    for (const i of among) devices[owner[i]] += hs[i].p * (row ? row[i] : tones!.get(i)![n])
     const [p, uncertain] = spread()
     covered += p / mass
     expected += uncertain / mass
-  }
+  })
   // Ausgeblendete Optionen: Der Rest bringt keine neue Information.
   return before - expected - Math.max(0, 1 - covered) * before
 }
@@ -297,20 +307,22 @@ export function nextQuestion(catalog: Catalog, answers: Answer[]): Question | nu
     sum += p
   }
   if (top.size === 1) return null
-  const close = hs.map((h) => (top.has(h.device) ? h : { ...h, p: 0 }))
+  const numbers = [...hs.keys()]
+  const all = numbers.filter((i) => hs[i].p > NEGLIGIBLE)
+  const close = numbers.filter((i) => top.has(hs[i].device))
   let best: { q: Question; score: number } | null = null
   let useful = false
   // Nach der Farbe kommt noch der Farbton. Beide zusammen verraten oft mehr als die Farbe allein.
-  const value = (from: Hypothesis[], q: Question) => {
-    const alone = gain(catalog, from, q)
+  const value = (among: number[], q: Question) => {
+    const alone = gain(catalog, hs, among, q)
     // Es sind aber auch zwei Fragen, deshalb zählt nur die Hälfte.
-    return q.id === COLOR ? Math.max(alone, gain(catalog, from, { ...q, id: SHADE, options: shadeOptions(catalog, from) }) / 2) : alone
+    return q.id === COLOR ? Math.max(alone, gain(catalog, hs, among, { ...q, id: SHADE, options: shadeOptions(catalog, among.map((i) => hs[i])) }) / 2) : alone
   }
   for (const { q, ease } of openQuestions(catalog, hs, answers)) {
-    const g = value(hs, q)
+    const g = value(all, q)
     if (g < MIN_GAIN) continue
     // Lassen sich diese Geräte nicht mehr unterscheiden, bringt Weiterfragen nichts.
-    useful ||= value(close, q) >= MIN_GAIN
+    useful ||= value(close, q) >= CLOSE_GAIN
     if (!best || g * ease > best.score) best = { q, score: g * ease }
   }
   return useful ? best!.q : null

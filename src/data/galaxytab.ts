@@ -53,6 +53,7 @@ export const galaxyTabCatalog: Catalog = {
       label: 'Länge',
       help: 'Miss das ganze Gerät ohne Hülle. Zum Vergleich: Ein A4-Blatt ist 21 cm breit und 29,7 cm hoch.',
       ease: 0.9,
+      ordered: true,
       options: [
         { value: 's', label: '20 bis 21 cm', hint: 'So lang, wie ein A4-Blatt breit ist' },
         { value: 'm', label: '24 bis 26 cm', hint: 'Normale Größe' },
@@ -164,6 +165,7 @@ export const galaxyTabCatalog: Catalog = {
       label: 'Breite',
       help: 'Miss ohne Hülle mit einem Lineal.',
       ease: 0.65,
+      ordered: true,
       error: 0.08,
       options: [
         { value: '15', label: '15 bis 15,5 cm' },
@@ -180,6 +182,7 @@ export const galaxyTabCatalog: Catalog = {
       topic: 'Dicke',
       help: 'Leg einen normalen Bleistift daneben, der ist etwa 7 mm dick.',
       ease: 0.6,
+      ordered: true,
       error: 0.1,
       options: [
         { value: 'thin', label: 'Viel dünner als der Bleistift', hint: '5 bis 5,7 mm' },

@@ -191,12 +191,12 @@ export const iphoneQuestions: TraitQuestion[] = [
   },
   {
     id: 'grille',
-    text: 'Wie viele Löcher sind unten links und rechts vom Ladeanschluss?',
+    text: 'Sind unten links und rechts vom Ladeanschluss gleich viele Löcher?',
     topic: 'Löcher unten',
     ease: 0.8,
     options: [
-      { value: 'even', label: 'Auf beiden Seiten gleich viele' },
-      { value: 'uneven', label: 'Links weniger als rechts' },
+      { value: 'even', label: 'Ja, gleich viele' },
+      { value: 'uneven', label: 'Nein, links weniger' },
     ],
   },
   {

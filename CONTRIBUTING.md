@@ -37,6 +37,13 @@ Kennungen und Teilenummern der Macs stehen in `macbook-codes.ts` und `desktop-co
 2. In `src/data/catalogs.ts` bei der passenden Marke eintragen. Eine neue Marke bekommt dort einen eigenen Eintrag. Fragelogik und Tests laufen damit ohne Änderung.
 3. Eine Zeichnung in `src/ui/` ergänzen und in `art.tsx` einbinden.
 
+Zwei Angaben helfen der Fragelogik bei einer Frage:
+
+- `ordered: true`: Die Antworten haben eine Reihenfolge, etwa bei Größen. Wer sich vertut, landet dann eher bei der Nachbarantwort.
+- `error`: So oft antworten Leute hier falsch. Ohne Angabe ergibt sich der Wert aus `ease`.
+
+Wie gut eine Reihe erkannt wird, wenn sich Leute auch mal vertun, zeigt `node scripts/simulate.mjs iphone`. Mit `--details` kommen die häufigsten Verwechslungen und Fragen mit wenig Nutzen dazu.
+
 ## Übersetzungen
 
 Die Seite gibt es auf Deutsch und unter `/en/` auf Englisch. Geschrieben wird immer auf Deutsch: Der deutsche Text im Code ist zugleich der Schlüssel im Wörterbuch.
