@@ -5,6 +5,7 @@ import { Console, ConsoleOptionArt } from './Consoles'
 import { Desktop, DesktopOptionArt } from './Desktop'
 import { Display, DisplayOptionArt } from './Display'
 import { Extra, ExtraOptionArt } from './Extras'
+import { GalaxyBuds, GalaxyBudsOptionArt, GalaxyTab, GalaxyTabOptionArt, GalaxyWatch, GalaxyWatchOptionArt } from './GalaxyWear'
 import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
 import { Galaxy, GalaxyOptionArt } from './Galaxy'
 import { Pixelbook, PixelbookOptionArt, PixelBuds, PixelBudsOptionArt, PixelWatch, PixelWatchOptionArt } from './Google'
@@ -48,6 +49,9 @@ function simple(Drawing: (props: { trait: Trait; hex?: string }) => ReactNode, O
 
 const PixelWatchPair = (p: { trait: Trait; hex?: string }) => <><PixelWatch side="front" {...p} /><PixelWatch side="back" {...p} /></>
 const PixelBudsPair = (p: { trait: Trait; hex?: string }) => <><PixelBuds side="buds" {...p} /><PixelBuds side="case" {...p} /></>
+const GalaxyWatchPair = (p: { trait: Trait; hex?: string }) => <><GalaxyWatch side="front" {...p} /><GalaxyWatch side="back" {...p} /></>
+const GalaxyTabPair = (p: { trait: Trait; hex?: string }) => <><GalaxyTab side="front" {...p} /><GalaxyTab side="back" {...p} /></>
+const GalaxyBudsPair = (p: { trait: Trait; hex?: string }) => <><GalaxyBuds side="buds" {...p} /><GalaxyBuds side="case" {...p} /></>
 
 const Handheld = (p: { trait: Trait; hex?: string }) => <Console {...p} handheld />
 
@@ -96,6 +100,14 @@ const ART: Record<string, Art> = {
   pixelwatch: { ...simple(PixelWatchPair, PixelWatchOptionArt), thumb: (d, hex = d.colors[0].hex) => <PixelWatch side="back" trait={pixelTrait(d, hex)} hex={hex} /> },
   pixelbuds: { ...simple(PixelBudsPair, PixelBudsOptionArt), thumb: (d, hex = d.colors[0].hex) => <PixelBuds side="buds" trait={pixelTrait(d, hex)} hex={hex} /> },
   pixelbook: { ...simple(Pixelbook, PixelbookOptionArt), thumb: undefined },
+  galaxywatch: { ...simple(GalaxyWatchPair, GalaxyWatchOptionArt), thumb: (d, hex = d.colors[0].hex) => <GalaxyWatch side="front" trait={pixelTrait(d, hex)} hex={hex} /> },
+  galaxytab: { ...simple(GalaxyTabPair, GalaxyTabOptionArt), thumb: (d, hex = d.colors[0].hex) => <GalaxyTab side="back" trait={pixelTrait(d, hex)} hex={hex} /> },
+  galaxybuds: {
+    answers: (trait, hex) => <GalaxyBudsPair trait={trait} hex={hex} />,
+    device: (d, hex = d.colors[0].hex) => <GalaxyBudsPair trait={pixelTrait(d, hex)} hex={hex} />,
+    thumb: (d, hex = d.colors[0].hex) => <GalaxyBuds side="buds" trait={pixelTrait(d, hex)} hex={hex} />,
+    Option: GalaxyBudsOptionArt,
+  },
   'nintendo-home': simple(Console, ConsoleOptionArt),
   'nintendo-handheld': simple(Handheld, ConsoleOptionArt),
   'playstation-home': simple(Console, ConsoleOptionArt),

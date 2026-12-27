@@ -93,7 +93,7 @@ export const galaxyQuestions: TraitQuestion[] = [
     options: [
       { value: 'home', label: 'In der Taste unter dem Display' },
       { value: 'beside', label: 'Hinten neben der Kamera' },
-      { value: 'below', label: 'Hinten unter der Kamera' },
+      { value: 'below', label: 'Hinten in der Mitte', hint: 'Unter der Kamera' },
       { value: 'side', label: 'In der Taste an der Seite', hint: 'Sie ist flach oder leicht vertieft' },
       { value: 'display', label: 'Im Display', hint: 'Von außen ist kein Sensor zu sehen' },
       { value: 'none', label: 'Gar nicht' },
@@ -274,8 +274,32 @@ export const galaxyQuestions: TraitQuestion[] = [
     topic: 'Oberfläche',
     ease: 0.9,
     options: [
-      { value: 'glossy', label: 'Ja', hint: 'Sie spiegelt und zeigt Fingerabdrücke' },
+      { value: 'glossy', label: 'Ja, sie spiegelt' },
       { value: 'matte', label: 'Nein, sie ist matt' },
+      { value: 'pattern', label: 'Sie hat ein Muster', hint: 'Feine Linien, die im Licht schimmern' },
+    ],
+  },
+  {
+    id: 'pattern',
+    text: 'Welches Muster hat die Rückseite?',
+    topic: 'Muster',
+    help: 'Halte sie schräg ins Licht.',
+    ease: 0.85,
+    options: [
+      { value: 'straight', label: 'Gerade Streifen' },
+      { value: 'waves', label: 'Wellen' },
+      { value: 'diagonal', label: 'Schräge Streifen' },
+    ],
+  },
+  {
+    id: 'material',
+    text: 'Woraus ist der Rahmen?',
+    topic: 'Material des Rahmens',
+    help: 'Metall fühlt sich kühl an. Kunststoff ist wärmer und klingt beim Antippen dumpf.',
+    ease: 0.75,
+    options: [
+      { value: 'metal', label: 'Metall' },
+      { value: 'plastic', label: 'Kunststoff' },
     ],
   },
   {

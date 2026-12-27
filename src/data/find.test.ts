@@ -23,6 +23,9 @@ describe('Suche', () => {
     ['galaxy s24+', 'Galaxy S24+'],
     ['s24 plus', 'Galaxy S24+'],
     ['galaxy s3', 'Galaxy S III'],
+    ['A55', 'Galaxy A55 5G'],
+    ['Galaxy A55', 'Galaxy A55 5G'],
+    ['A556B', 'Galaxy A55 5G'],
     ['z flip 5', 'Galaxy Z Flip 5'],
     ['SM-S928B/DS', 'Galaxy S24 Ultra'],
     ['macbook air 15 m4', 'MacBook Air (15″, M4, 2025)'],
@@ -59,7 +62,7 @@ describe('Technische Daten', () => {
       if (!Object.keys(s).length) continue
       expect(Object.keys(s).filter((f) => !fields.has(f)), d.name).toEqual([])
       if (communityOf(d)) expect(s.source, d.name).toMatch(/^https:\/\//)
-      else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|en\.wikipedia\.org)\//)
+      else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|news\.samsung\.com|en\.wikipedia\.org)\//)
       for (const v of Object.values(s)) expect(v.trim(), d.name).not.toBe('')
     }
   })

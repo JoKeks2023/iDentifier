@@ -1,3 +1,4 @@
+import { galaxyA } from './galaxy-a'
 import { galaxyQuestions } from './galaxy-questions'
 import type { Catalog, ColorFamily, Device, DeviceColor } from './types'
 
@@ -7,14 +8,15 @@ const rare = (x: DeviceColor): DeviceColor => ({ ...x, rare: true })
 type Traits = Device['traits']
 
 // Merkmale, die sich ganze Baureihen teilen
+// Samsung verkleidete die Kunststoffrahmen bis zum S5 oft mit einer Leiste, die wie Metall aussieht.
 const classic: Traits = { front: 'home', lenses: '1', pen: 'no', edge: 'flat', jack: 'yes', port: 'micro', home: 'one', keys: 'volume' }
 /** Mit abnehmbarer Rückseite */
 const first: Traits = { ...classic, sensor: 'none', sim: 'battery' }
 const open: Traits = { ...first, camera: 'center' }
-const glass: Traits = { ...classic, camera: 'center', sensor: 'home', flash: 'right', texture: 'smooth' }
-const infinity: Traits = { front: 'plain', pen: 'no', edge: 'curved', jack: 'yes', port: 'usbc', keys: 'bixby', texture: 'smooth', sim: 'top', frame: 'round' }
+const glass: Traits = { ...classic, material: 'metal', camera: 'center', sensor: 'home', flash: 'right', texture: 'smooth' }
+const infinity: Traits = { material: 'metal', front: 'plain', pen: 'no', edge: 'curved', jack: 'yes', port: 'usbc', keys: 'bixby', texture: 'smooth', sim: 'top', frame: 'round' }
 const s10: Traits = { ...infinity, front: 'hole-right', selfie: 'one', camera: 'row', sensor: 'display', flash: 'right' }
-const modern: Traits = { front: 'hole', selfie: 'one', pen: 'no', edge: 'flat', sensor: 'display', jack: 'no', port: 'usbc', keys: 'none', corners: 'round' }
+const modern: Traits = { material: 'metal', front: 'hole', selfie: 'one', pen: 'no', edge: 'flat', sensor: 'display', jack: 'no', port: 'usbc', keys: 'none', corners: 'round' }
 const s20: Traits = { ...modern, camera: 'rect', edge: ['curved', 'flat'], frame: 'round', sim: 'top' }
 const s21: Traits = { ...modern, camera: 'corner', frame: 'round' }
 const s22: Traits = { ...modern, camera: 'corner', lenses: '3' }
@@ -23,8 +25,8 @@ const strip: Traits = { ...modern, camera: 'strip', lenses: '3', frame: 'flat' }
 const ultra: Traits = { ...loose, lenses: ['4', '5'], pen: 'yes', corners: 'square' }
 const noteOld: Traits = { ...open, pen: 'yes' }
 const noteNew: Traits = { ...modern, pen: 'yes' }
-const fold: Traits = { front: 'fold', lenses: '3', pen: 'no', sensor: 'side', jack: 'no', port: 'usbc', keys: 'none', cover: 'big', folded: 'narrow', hinges: 'once', edge: 'flat' }
-const flip: Traits = { front: 'flip', lenses: '2', pen: 'no', sensor: 'side', jack: 'no', port: 'usbc', keys: 'none', size: 'xl', edge: 'flat' }
+const fold: Traits = { material: 'metal', front: 'fold', lenses: '3', pen: 'no', sensor: 'side', jack: 'no', port: 'usbc', keys: 'none', cover: 'big', folded: 'narrow', hinges: 'once', edge: 'flat' }
+const flip: Traits = { material: 'metal', front: 'flip', lenses: '2', pen: 'no', sensor: 'side', jack: 'no', port: 'usbc', keys: 'none', size: 'xl', edge: 'flat' }
 
 const phantomBlack = c('Phantom Black', '#232426', 'black')
 const phantomWhite = c('Phantom White', '#f0f0ee', 'white')
@@ -93,17 +95,17 @@ const TIP_FL7 = `Das Z Flip 8 ist etwas dünner als das Z Flip 7 (6,1 statt 6,5 
 const d = (id: string, name: string, year: number, modelNumbers: string[], colors: DeviceColor[], traits: Traits, tip?: string): Device => ({ id, name: `Galaxy ${name}`, year, modelNumbers, colors, traits, tip })
 
 export const galaxyS: Device[] = [
-  d('s', 'S', 2010, ['GT-I9000'], [c('Metallic Black', '#1d1e22', 'black'), c('Ceramic White', '#f1f1ef', 'white')], { ...first, flash: 'none', texture: 'smooth', size: 'xxs' }, `Das Galaxy S Plus sieht aus wie das S. ${NUMBER}`),
-  d('s-plus', 'S Plus', 2011, ['GT-I9001'], [c('Metallic Black', '#1d1e22', 'black')], { ...first, flash: 'none', texture: 'smooth', size: 'xxs' }, `Das Galaxy S Plus sieht aus wie das S. ${NUMBER}`),
-  d('s2', 'S II', 2011, ['GT-I9100', 'GT-I9210'], [c('Noble Black', '#222326', 'black'), c('Ceramic White', '#f1f1ef', 'white'), c('Vivid Pink', '#e2457f', 'pink')], { ...open, flash: 'right', texture: 'ribbed', size: 'xxs' }, TIP_S2),
-  d('s2-plus', 'S II Plus', 2013, ['GT-I9105'], [c('Chic White', '#f1f1ef', 'white'), c('Dark Blue', '#2c3a55', 'blue')], { ...open, flash: 'right', size: 'xxs' }, TIP_S2),
-  d('s3', 'S III', 2012, ['GT-I9300', 'GT-I9305'], [c('Pebble Blue', '#35435e', 'blue'), c('Marble White', '#f0f1f2', 'white'), c('Sapphire Black', '#1e2126', 'black'), c('Titanium Grey', '#74787e', 'gray'), c('Garnet Red', '#7c1f2b', 'red'), c('Amber Brown', '#5a4038', 'orange', 'gold'), c('La Fleur', '#f4f0f2', 'white', 'pink')], { ...open, flash: 'left', texture: 'smooth', size: 'xs' }, TIP_S3),
-  d('s3-neo', 'S III Neo', 2014, ['GT-I9301'], [c('Pebble Blue', '#35435e', 'blue'), c('Marble White', '#f0f1f2', 'white')], { ...open, flash: 'left', texture: 'smooth', size: 'xs' }, TIP_S3),
+  d('s', 'S', 2010, ['GT-I9000'], [c('Metallic Black', '#1d1e22', 'black'), c('Ceramic White', '#f1f1ef', 'white')], { ...first, flash: 'none', texture: 'smooth', size: 'xxs', material: ['plastic', 'metal'] }, `Das Galaxy S Plus sieht aus wie das S. ${NUMBER}`),
+  d('s-plus', 'S Plus', 2011, ['GT-I9001'], [c('Metallic Black', '#1d1e22', 'black')], { ...first, flash: 'none', texture: 'smooth', size: 'xxs', material: ['plastic', 'metal'] }, `Das Galaxy S Plus sieht aus wie das S. ${NUMBER}`),
+  d('s2', 'S II', 2011, ['GT-I9100', 'GT-I9210'], [c('Noble Black', '#222326', 'black'), c('Ceramic White', '#f1f1ef', 'white'), c('Vivid Pink', '#e2457f', 'pink')], { ...open, flash: 'right', texture: 'ribbed', size: 'xxs', material: ['plastic', 'metal'] }, TIP_S2),
+  d('s2-plus', 'S II Plus', 2013, ['GT-I9105'], [c('Chic White', '#f1f1ef', 'white'), c('Dark Blue', '#2c3a55', 'blue')], { ...open, flash: 'right', size: 'xxs', material: ['plastic', 'metal'] }, TIP_S2),
+  d('s3', 'S III', 2012, ['GT-I9300', 'GT-I9305'], [c('Pebble Blue', '#35435e', 'blue'), c('Marble White', '#f0f1f2', 'white'), c('Sapphire Black', '#1e2126', 'black'), c('Titanium Grey', '#74787e', 'gray'), c('Garnet Red', '#7c1f2b', 'red'), c('Amber Brown', '#5a4038', 'orange', 'gold'), c('La Fleur', '#f4f0f2', 'white', 'pink')], { ...open, flash: 'left', texture: 'smooth', size: 'xs', material: ['plastic', 'metal'] }, TIP_S3),
+  d('s3-neo', 'S III Neo', 2014, ['GT-I9301'], [c('Pebble Blue', '#35435e', 'blue'), c('Marble White', '#f0f1f2', 'white')], { ...open, flash: 'left', texture: 'smooth', size: 'xs', material: ['plastic', 'metal'] }, TIP_S3),
   d('s3-mini', 'S III mini', 2012, ['GT-I8190', 'GT-I8200'], [c('Pebble Blue', '#35435e', 'blue'), c('Marble White', '#f0f1f2', 'white'), c('Onyx Black', '#1e2126', 'black'), c('Titan Gray', '#74787e', 'gray'), c('Garnet Red', '#7c1f2b', 'red'), c('Amber Brown', '#5a4038', 'orange', 'gold')], { ...open, flash: 'below', texture: 'smooth', size: 'xxs' }, 'Das S III mini ist nur gut 12 cm hoch, das S III fast 14 cm.'),
-  d('s4', 'S4', 2013, ['GT-I9500', 'GT-I9505', 'GT-I9506', 'GT-I9515'], [c('Black Mist', '#2f343d', 'black', 'blue'), c('White Frost', '#f0f1f2', 'white'), c('Arctic Blue', '#4a7fb5', 'blue'), c('Red Aurora', '#a3232f', 'red'), c('Purple Mirage', '#7f6296', 'purple'), c('Pink Twilight', '#eebfca', 'pink'), c('Brown Autumn', '#5b4036', 'gold', 'orange')], { ...open, flash: 'below', texture: 'smooth', size: 'xs' }, TIP_S4),
+  d('s4', 'S4', 2013, ['GT-I9500', 'GT-I9505', 'GT-I9506', 'GT-I9515'], [c('Black Mist', '#2f343d', 'black', 'blue'), c('White Frost', '#f0f1f2', 'white'), c('Arctic Blue', '#4a7fb5', 'blue'), c('Red Aurora', '#a3232f', 'red'), c('Purple Mirage', '#7f6296', 'purple'), c('Pink Twilight', '#eebfca', 'pink'), c('Brown Autumn', '#5b4036', 'gold', 'orange')], { ...open, flash: 'below', texture: 'smooth', size: 'xs', material: ['plastic', 'metal'] }, TIP_S4),
   d('s4-mini', 'S4 mini', 2013, ['GT-I9190', 'GT-I9192', 'GT-I9195'], [c('Black Mist', '#2f343d', 'black', 'blue'), c('White Frost', '#f0f1f2', 'white'), c('Blue', '#4a7fb5', 'blue'), c('Pink', '#eebfca', 'pink'), c('Orange', '#e8743b', 'orange'), c('Purple', '#7f6296', 'purple')], { ...open, flash: 'below', texture: 'smooth', size: 'xxs' }, 'Das S4 mini ist gut 12 cm hoch, das S4 fast 14 cm.'),
   d('s4-active', 'S4 Active', 2013, ['GT-I9295'], [c('Urban Gray', '#4b4f55', 'gray', 'black'), c('Dive Blue', '#3f7ea6', 'blue')], { ...open, home: 'three', flash: 'below', size: 'xs' }, 'Das S4 Active hat drei echte Tasten unter dem Display und Klappen über den Anschlüssen.'),
-  d('s5', 'S5', 2014, ['SM-G900', 'SM-G901', 'SM-G906'], gen5, { ...open, sensor: 'home', port: 'micro3', flash: 'below', texture: 'dots', size: 's' }, TIP_S5),
+  d('s5', 'S5', 2014, ['SM-G900', 'SM-G901', 'SM-G906'], gen5, { ...open, sensor: 'home', port: 'micro3', flash: 'below', texture: 'dots', size: 's', material: ['plastic', 'metal'] }, TIP_S5),
   d('s5-neo', 'S5 Neo', 2015, ['SM-G903'], [c('Black', '#2f3134', 'black'), c('Gold', '#cdab7f', 'gold'), c('Silver', '#c9cbd0', 'silver')], { ...open, flash: 'below', texture: 'dots', size: 's' }, TIP_S5),
   d('s5-mini', 'S5 mini', 2014, ['SM-G800'], gen5, { ...open, sensor: 'home', flash: 'below', texture: 'dots', size: 'xs' }, 'Das S5 mini ist 13 cm hoch, das S5 gut 14 cm.'),
   d('s6', 'S6', 2015, ['SM-G920'], [...gen6, c('Blue Topaz', '#4f8fc0', 'blue')], { ...glass, sim: 'right', back: 'flat', size: 's' }, TIP_S6),
@@ -131,10 +133,10 @@ export const galaxyS: Device[] = [
   d('s22', 'S22', 2022, ['SM-S901'], gen22, { ...s22, back: 'flat', module: 'metal', size: 's' }, TIP_S21),
   d('s22-plus', 'S22+', 2022, ['SM-S906'], gen22, { ...s22, back: 'flat', module: 'metal', size: 'l' }, TIP_S21P),
   d('s22-ultra', 'S22 Ultra', 2022, ['SM-S908'], [phantomBlack, phantomWhite, c('Green', '#40544f', 'green'), c('Burgundy', '#654d57', 'red', 'purple'), c('Graphite', '#6d7073', 'gray', 'black'), c('Sky Blue', '#b8c9e1', 'blue'), c('Red', '#cc5853', 'red')], { ...ultra, edge: 'curved', rings: 'thin', size: 'xl' }, TIP_U22),
-  d('s23', 'S23', 2023, ['SM-S911'], gen23, { ...loose, frame: 'round', rings: 'thin', bezel: 'even', size: 's' }, TIP_S23),
-  d('s23-plus', 'S23+', 2023, ['SM-S916'], gen23, { ...loose, frame: 'round', rings: 'thin', bezel: 'even', size: 'l' }, TIP_S23),
-  d('s23-ultra', 'S23 Ultra', 2023, ['SM-S918'], [phantomBlack, cream, c('Green', '#595e57', 'green', 'gray'), c('Lavender', '#eadee8', 'purple', 'pink', 'white'), c('Graphite', '#6b6c70', 'gray', 'black'), c('Lime', '#e3eabe', 'green', 'yellow'), c('Sky Blue', '#afbfd8', 'blue'), c('Red', '#af4841', 'red')], { ...ultra, edge: 'curved', rings: 'thin', size: 'xl' }, TIP_U22),
-  d('s23-fe', 'S23 FE', 2023, ['SM-S711'], [c('Graphite', '#3e3e3e', 'black', 'gray'), cream, c('Purple', '#615c7a', 'purple'), c('Mint', '#d9e5d1', 'green'), c('Indigo', '#7f93ac', 'blue'), c('Tangerine', '#e0946a', 'orange')], { ...loose, frame: 'round', rings: 'thin', bezel: 'chin', size: 'l' }, TIP_FE),
+  d('s23', 'S23', 2023, ['SM-S911'], gen23, { ...loose, frame: 'round', rings: 'thin', bezel: 'even', size: 's', finish: 'matte' }, TIP_S23),
+  d('s23-plus', 'S23+', 2023, ['SM-S916'], gen23, { ...loose, frame: 'round', rings: 'thin', bezel: 'even', size: 'l', finish: 'matte' }, TIP_S23),
+  d('s23-ultra', 'S23 Ultra', 2023, ['SM-S918'], [phantomBlack, cream, c('Green', '#595e57', 'green', 'gray'), c('Lavender', '#eadee8', 'purple', 'pink', 'white'), c('Graphite', '#6b6c70', 'gray', 'black'), c('Lime', '#e3eabe', 'green', 'yellow'), c('Sky Blue', '#afbfd8', 'blue'), c('Red', '#af4841', 'red')], { ...ultra, edge: 'curved', rings: 'thin', size: 'xl', finish: 'matte' }, TIP_U22),
+  d('s23-fe', 'S23 FE', 2023, ['SM-S711'], [c('Graphite', '#3e3e3e', 'black', 'gray'), cream, c('Purple', '#615c7a', 'purple'), c('Mint', '#d9e5d1', 'green'), c('Indigo', '#7f93ac', 'blue'), c('Tangerine', '#e0946a', 'orange')], { ...loose, frame: 'round', rings: 'thin', bezel: 'chin', size: 'l', finish: 'glossy' }, TIP_FE),
   d('s24', 'S24', 2024, ['SM-S921'], gen24, { ...loose, frame: 'flat', rings: 'thin', bezel: 'even', finish: 'matte', size: 's' }, TIP_S23),
   d('s24-plus', 'S24+', 2024, ['SM-S926'], gen24, { ...loose, frame: 'flat', rings: 'thin', bezel: 'even', finish: 'matte', size: 'l' }, TIP_FE),
   d('s24-ultra', 'S24 Ultra', 2024, ['SM-S928'], [c('Titanium Black', '#3e3e3e', 'black', 'gray'), c('Titanium Gray', '#b5b0ab', 'gray', 'silver'), c('Titanium Violet', '#5c5770', 'purple'), c('Titanium Yellow', '#f0e3c0', 'yellow', 'gold'), c('Titanium Green', '#cbd8c4', 'green'), c('Titanium Blue', '#b9c6dc', 'blue'), c('Titanium Orange', '#dc9c6e', 'orange')], { ...ultra, rings: 'thin', size: ['xl', 'l'] }, TIP_U24),
@@ -152,11 +154,11 @@ export const galaxyS: Device[] = [
 
 export const galaxyNote: Device[] = [
   d('note', 'Note', 2011, ['GT-N7000', 'GT-N7005'], [c('Carbon Blue', '#2b3244', 'blue', 'black'), c('Ceramic White', '#f1f1ef', 'white'), c('Pink', '#eeb7c6', 'pink')], { ...noteOld, size: 's' }),
-  d('note2', 'Note II', 2012, ['GT-N7100', 'GT-N7105'], [c('Titanium Gray', '#5b5f66', 'gray'), c('Marble White', '#f0f1f2', 'white'), c('Amber Brown', '#5a4038', 'orange', 'gold'), c('Ruby Wine', '#6c1f2c', 'red')], { ...noteOld, texture: 'smooth', size: 'm' }),
-  d('note3', 'Note 3', 2013, ['SM-N900'], [c('Jet Black', '#26272a', 'black'), c('Classic White', '#f0f0ee', 'white'), c('Blush Pink', '#efbcc4', 'pink'), c('Merlot Red', '#7a2230', 'red'), c('Rose Gold Black', '#2b2a2b', 'black', 'gold'), c('Rose Gold White', '#f2ece6', 'white', 'gold')], { ...noteOld, port: 'micro3', flash: 'below', texture: 'leather', size: 'm' }, TIP_N3),
+  d('note2', 'Note II', 2012, ['GT-N7100', 'GT-N7105'], [c('Titanium Gray', '#5b5f66', 'gray'), c('Marble White', '#f0f1f2', 'white'), c('Amber Brown', '#5a4038', 'orange', 'gold'), c('Ruby Wine', '#6c1f2c', 'red')], { ...noteOld, texture: 'smooth', size: 'm', material: ['plastic', 'metal'] }),
+  d('note3', 'Note 3', 2013, ['SM-N900'], [c('Jet Black', '#26272a', 'black'), c('Classic White', '#f0f0ee', 'white'), c('Blush Pink', '#efbcc4', 'pink'), c('Merlot Red', '#7a2230', 'red'), c('Rose Gold Black', '#2b2a2b', 'black', 'gold'), c('Rose Gold White', '#f2ece6', 'white', 'gold')], { ...noteOld, port: 'micro3', flash: 'below', texture: 'leather', size: 'm', material: ['plastic', 'metal'] }, TIP_N3),
   d('note3-neo', 'Note 3 Neo', 2014, ['SM-N750'], [c('Black', '#26272a', 'black'), c('White', '#f0f0ee', 'white'), c('Green', '#b5dccb', 'green')], { ...noteOld, texture: 'leather', size: 's' }, TIP_N3),
-  d('note4', 'Note 4', 2014, ['SM-N910', 'SM-N916'], [c('Charcoal Black', '#2f3134', 'black'), c('Frost White', '#f0f0ee', 'white'), c('Bronze Gold', '#c7a57f', 'gold', 'orange'), c('Blossom Pink', '#e8b9bd', 'pink')], { ...noteOld, sensor: 'home', flash: 'below', texture: 'leather', size: 'm' }),
-  d('note-edge', 'Note Edge', 2014, ['SM-N915'], [c('Charcoal Black', '#2f3134', 'black'), c('Frost White', '#f0f0ee', 'white')], { ...noteOld, sensor: 'home', edge: 'curved', flash: 'below', texture: 'leather', size: 'm' }, 'Beim Note Edge ist das Display nur an der rechten Seite gebogen.'),
+  d('note4', 'Note 4', 2014, ['SM-N910', 'SM-N916'], [c('Charcoal Black', '#2f3134', 'black'), c('Frost White', '#f0f0ee', 'white'), c('Bronze Gold', '#c7a57f', 'gold', 'orange'), c('Blossom Pink', '#e8b9bd', 'pink')], { ...noteOld, sensor: 'home', flash: 'below', texture: 'leather', size: 'm', material: 'metal' }),
+  d('note-edge', 'Note Edge', 2014, ['SM-N915'], [c('Charcoal Black', '#2f3134', 'black'), c('Frost White', '#f0f0ee', 'white')], { ...noteOld, sensor: 'home', edge: 'curved', flash: 'below', texture: 'leather', size: 'm', material: 'metal' }, 'Beim Note Edge ist das Display nur an der rechten Seite gebogen.'),
   d('note5', 'Note 5', 2015, ['SM-N920'], [c('Black Sapphire', '#1d2536', 'black', 'blue'), whitePearl, goldPlatinum, c('Silver Titan', '#b5b9c0', 'silver', 'gray')], { ...glass, pen: 'yes', sim: 'top', back: 'curved', size: 'm' }),
   d('note7', 'Note 7', 2016, ['SM-N930'], [c('Black Onyx', '#1b1c1f', 'black'), blueCoral, goldPlatinum, c('Silver Titanium', '#b9bcc2', 'silver', 'gray')], { ...glass, pen: 'yes', edge: 'curved', port: 'usbc', sim: 'top', back: 'curved', size: 'm' }, TIP_N7),
   d('note-fe', 'Note FE', 2017, ['SM-N935'], [c('Black Onyx', '#1b1c1f', 'black'), blueCoral, goldPlatinum, c('Silver Titanium', '#b9bcc2', 'silver', 'gray')], { ...glass, pen: 'yes', edge: 'curved', port: 'usbc', sim: 'top', back: 'curved', size: 'm' }, TIP_N7),
@@ -187,7 +189,7 @@ export const galaxyZ: Device[] = [
   d('flip4', 'Z Flip 4', 2022, ['SM-F721'], [c('Bora Purple', '#b9aede', 'purple'), graphite, c('Pink Gold', '#ecd0c6', 'pink', 'gold'), c('Blue', '#bcd3ea', 'blue')], { ...flip, frame: 'flat', cover: 'strip' }, TIP_FL3),
   d('flip5', 'Z Flip 5', 2023, ['SM-F731'], [mint, graphite, cream, lavender, c('Gray', '#9a9ca0', 'gray'), c('Blue', '#5b7fb0', 'blue'), c('Green', '#4d6a55', 'green'), c('Yellow', '#f1e08a', 'yellow')], { ...flip, cover: 'folder', ringcolor: 'metal' }, TIP_FL5),
   d('flip6', 'Z Flip 6', 2024, ['SM-F741'], [c('Blue', '#a9c4e0', 'blue'), silverShadow, c('Yellow', '#f2e7b4', 'yellow'), c('Mint', '#cfe8dc', 'green'), c('Crafted Black', '#232427', 'black'), c('White', '#f3f3f1', 'white'), c('Peach', '#f4c3a8', 'orange', 'pink')], { ...flip, finish: 'matte', cover: 'folder', ringcolor: 'same', frame: 'flat' }, TIP_FL5),
-  d('flip7', 'Z Flip 7', 2025, ['SM-F766'], [c('Blue Shadow', '#3f4e78', 'blue'), jetblack, c('Coral Red', '#e0525a', 'red', 'orange'), c('Mint', '#cfe5dc', 'green')], { ...flip, cover: 'full', frame: 'flat' }, TIP_FL7),
+  d('flip7', 'Z Flip 7', 2025, ['SM-F766'], [c('Blue Shadow', '#3f4e78', 'blue'), jetblack, c('Coral Red', '#e0525a', 'red', 'orange'), c('Mint', '#cfe5dc', 'green')], { ...flip, cover: 'full', frame: 'flat', finish: 'matte' }, TIP_FL7),
   d('flip7-fe', 'Z Flip 7 FE', 2025, ['SM-F761'], [c('Black', '#2a2b2e', 'black'), c('White', '#f3f3f1', 'white')], { ...flip, cover: 'folder', ringcolor: ['none', 'metal'], frame: 'flat' }, TIP_FL5),
   d('flip8', 'Z Flip 8', 2026, ['SM-F776'], [graphite, cream, c('Pink', '#f0cdd2', 'pink'), c('Mint', '#d0e6da', 'green')], { ...flip, cover: 'full', frame: 'flat' }, TIP_FL7),
 ]
@@ -195,10 +197,10 @@ export const galaxyZ: Device[] = [
 export const galaxyCatalog: Catalog = {
   id: 'galaxy',
   label: 'Galaxy-Handy',
-  hint: 'S, Note, Z Fold und Z Flip',
+  hint: 'S, A, Note, Z Fold und Z Flip',
   plural: 'Galaxy-Handys',
   colorHelp: 'Gemeint ist die Farbe der Rückseite, ohne Hülle.',
   numberHelp: 'Sie steht in den Einstellungen unter „Telefoninfo“, oft auch klein unten auf der Rückseite. Lässt sich die Rückseite abnehmen, steht sie unter dem Akku.',
-  devices: [...galaxyS, ...galaxyNote, ...galaxyZ],
+  devices: [...galaxyS, ...galaxyA, ...galaxyNote, ...galaxyZ],
   questions: galaxyQuestions,
 }

@@ -128,15 +128,23 @@ function Cameras({ trait, w }: { trait: Trait; w: number }): ReactNode {
 }
 
 /** Die Oberfläche der Rückseite, falls man sie fühlen kann */
+const PATTERNS: Record<string, ReactNode> = {
+  dots: <><circle cx="1.5" cy="1.5" r=".9" fill="#000" fillOpacity=".3" /><circle cx="4.5" cy="4.5" r=".9" fill="#000" fillOpacity=".3" /></>,
+  ribbed: <path d="M0 6 6 0M-1 1 1-1M5 7 7 5M0 3 3 0M3 6 6 3" stroke="#8b8e95" strokeOpacity=".55" strokeWidth=".6" />,
+  straight: <path d="M1.5 0v6M4.5 0v6" stroke="#fff" strokeOpacity=".4" strokeWidth=".9" />,
+  waves: <path d="M0 3q1.5-2.5 3 0t3 0" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth=".9" />,
+  diagonal: <path d="M0 6 6 0M-1 1 1-1M5 7 7 5" stroke="#fff" strokeOpacity=".45" strokeWidth="1.1" />,
+}
 function Texture({ kind, w, h, rx }: { kind?: string; w: number; h: number; rx: number }) {
   const id = `galaxy-${kind}`
   if (kind === 'leather') return <><rect x="5" y="5" width={w - 10} height={h - 10} rx={rx - 4} fill="none" stroke="#000" strokeOpacity=".45" strokeWidth="1.2" strokeDasharray="4 2.5" /><rect x="5.8" y="5.8" width={w - 11.6} height={h - 11.6} rx={rx - 5} fill="none" stroke="#fff" strokeOpacity=".3" strokeWidth=".6" strokeDasharray="4 2.5" /></>
-  if (kind !== 'dots' && kind !== 'ribbed') return null
+  const lines = PATTERNS[kind ?? '']
+  if (!lines) return null
   return (
     <>
       <defs>
         <pattern id={id} width="6" height="6" patternUnits="userSpaceOnUse">
-          {kind === 'dots' ? <><circle cx="1.5" cy="1.5" r=".9" fill="#000" fillOpacity=".3" /><circle cx="4.5" cy="4.5" r=".9" fill="#000" fillOpacity=".3" /></> : <path d="M0 6 6 0M-1 1 1-1M5 7 7 5M0 3 3 0M3 6 6 3" stroke="#8b8e95" strokeOpacity=".55" strokeWidth=".6" />}
+          {lines}
         </pattern>
       </defs>
       <rect width={w} height={h} rx={rx} fill={`url(#${id})`} />
@@ -150,7 +158,7 @@ function Body({ w = W, h, rx, hex, trait }: { w?: number; h: number; rx: number;
     <g>
       {trait('frame') === 'island' && <rect x="-2.5" y="42" width="6" height="58" rx="2.5" fill={hex} stroke="#000" strokeOpacity=".4" />}
       <rect width={w} height={h} rx={rx} fill={hex} />
-      <Texture kind={trait('texture')} w={w} h={h} rx={rx} />
+      <Texture kind={trait('pattern') ?? trait('texture')} w={w} h={h} rx={rx} />
       <path d={`M${w - rx} 0a${rx} ${rx} 0 0 1 ${rx} ${rx}v${h - 2 * rx}a${rx} ${rx} 0 0 1-${rx} ${rx}h-7V0z`} fill="#000" fillOpacity=".08" />
       {round && <path d={`M4 ${rx}v${h - 2 * rx}M${w - 4} ${rx}v${h - 2 * rx}`} stroke="#fff" strokeOpacity=".3" strokeWidth="2.5" strokeLinecap="round" />}
       <rect x=".75" y=".75" width={w - 1.5} height={h - 1.5} rx={Math.max(rx - 0.75, 1)} fill="none" stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />
@@ -367,7 +375,9 @@ export const GalaxyOptionArt: typeof OptionArt = ({ question, value }) => {
         </svg>
       )
     case 'finish':
-      return <svg viewBox="-2 -2 64 48" aria-hidden="true"><rect width="60" height="44" rx="8" fill="#8fa3c4" />{value === 'glossy' && <path d="M10 36 38 8M20 40 52 8" stroke="#fff" strokeOpacity=".85" strokeWidth="5" strokeLinecap="round" />}</svg>
+      return <svg viewBox="-2 -2 64 48" aria-hidden="true"><rect width="60" height="44" rx="8" fill="#8fa3c4" />{value === 'glossy' && <path d="M10 36 38 8M20 40 52 8" stroke="#fff" strokeOpacity=".85" strokeWidth="5" strokeLinecap="round" />}{value === 'pattern' && <Texture kind="diagonal" w={60} h={44} rx={8} />}</svg>
+    case 'pattern':
+      return <svg viewBox="-1 -1 38 28" aria-hidden="true"><rect width="36" height="26" rx="5" fill="#6f8bbb" /><Texture kind={value} w={36} h={26} rx={5} /></svg>
     case 'module':
       return <svg viewBox="-4 -4 82 92" aria-hidden="true"><Back trait={(id) => ({ camera: 'corner', module: value })[id]} hex="#b9a7d3" /></svg>
     case 'ringcolor':

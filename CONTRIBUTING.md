@@ -5,6 +5,7 @@
 - `src/data/`: Geräte, Farben und Fragen
 - `src/engine/`: wählt die nächste Frage und berechnet das Ergebnis
 - `src/ui/`: Oberfläche und Zeichnungen
+- `src/i18n/`: englische Übersetzung
 - `worker/index.js`: nimmt Vorschläge ohne GitHub-Konto an, läuft getrennt von der Webseite
 - `scripts/prerender.mjs`: schreibt beim Build für jedes Gerät eine eigene Seite
 
@@ -26,7 +27,7 @@ Bitte einen Vorschlag nach dem anderen freigeben. Zum Entfernen die Zeile in `sr
 2. Ist ein Merkmal nicht gesichert, lass es weg. Es zählt dann weder dafür noch dagegen.
 3. Technische Daten kommen in `src/data/specs/`, mit dem Schlüssel `reihe/kennung` und der Quelle unter `source`. Erlaubte Felder stehen in `src/data/specs.ts`.
 4. Datum in `src/data/export.ts` anpassen und `npm run data` ausführen. Das erneuert die offenen Daten in `public/data/`.
-5. `npm test` ausführen. Die Tests prüfen, ob das Gerät in jeder Farbe gefunden wird und ob es vermeidbare Verwechslungen gibt.
+5. `npm test` ausführen. Die Tests prüfen, ob das Gerät in jeder Farbe gefunden wird, ob es vermeidbare Verwechslungen gibt und ob Texte auf Englisch fehlen (siehe [Übersetzungen](#übersetzungen)).
 
 Kennungen und Teilenummern der Macs stehen in `macbook-codes.ts` und `desktop-codes.ts`. Hängt ein Merkmal von der Farbe ab, etwa ein weißer Displayrand, gehört es zur Farbe (`traits` in `DeviceColor`). Teure, seltene Ausführungen bekommen `rare: true`.
 
@@ -35,6 +36,17 @@ Kennungen und Teilenummern der Macs stehen in `macbook-codes.ts` und `desktop-co
 1. Einen `Catalog` mit Fragen und Geräten anlegen, siehe `src/data/types.ts`.
 2. In `src/data/catalogs.ts` bei der passenden Marke eintragen. Eine neue Marke bekommt dort einen eigenen Eintrag. Fragelogik und Tests laufen damit ohne Änderung.
 3. Eine Zeichnung in `src/ui/` ergänzen und in `art.tsx` einbinden.
+
+## Übersetzungen
+
+Die Seite gibt es auf Deutsch und unter `/en/` auf Englisch. Geschrieben wird immer auf Deutsch: Der deutsche Text im Code ist zugleich der Schlüssel im Wörterbuch.
+
+1. Im Code steht `t('Farbe')`, bei Fragen `tq(frage.id, text)`. Beides erst beim Zeichnen aufrufen, nicht beim Laden der Datei: Vorher steht die Sprache nicht fest.
+2. Die Übersetzung kommt nach `src/i18n/en/`: Oberfläche in `ui.json`, Reihen in `catalogs.json`, Geräte und Farben in `names.json`, Fragen und Tipps in `questions-….json`. Zahlen und Namen im Satz stehen als `{name}` da und bleiben so.
+3. Braucht ein Wort je nach Stelle eine andere Übersetzung, kommt die Kennung davor: `"macbook|Rosa": "Blush"` gilt nur für Farben beim MacBook, `"size|Klein"` nur für die Frage `size`.
+4. Technische Daten bleiben deutsch. Zahlen, Daten und Preise überträgt `src/i18n/specs.ts` nach festen Regeln, die Wörter dazu stehen in `src/i18n/en/specs.json`.
+
+Fehlt etwas, nennt `npm test` jeden Text, der noch keine Übersetzung hat. Geräte aus der Community sind davon ausgenommen und erscheinen so, wie sie vorgeschlagen wurden. Farbnamen heißen auf Englisch so, wie der Hersteller sie dort nennt.
 
 ## Lizenz
 

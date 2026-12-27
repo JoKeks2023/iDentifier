@@ -1,7 +1,7 @@
 import { FAMILY_INFO } from '../engine/color'
 import { findByNumber } from '../engine/engine'
 import { brandOf, catalogOf, catalogs } from './catalogs'
-import { questionLabel } from './facts'
+import { colorName, questionLabel } from './facts'
 import { t, tq } from '../i18n'
 import { traitOf, type Device, type DeviceColor } from './types'
 
@@ -10,7 +10,7 @@ export const keyOf = (device: Device) => `${catalogOf(device).id}/${device.id}`
 const byKey = new Map(allDevices.map((d) => [keyOf(d), d]))
 export const deviceOf = (key: string) => byKey.get(key)
 
-const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[″"“”]/g, ' zoll ').replace(/(\d),(\d)/g, '$1.$2')
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[″"“”]|\binch(es)?\b/g, ' zoll ').replace(/(\d),(\d)/g, '$1.$2')
 const words = (s: string): string[] => fold(s).match(/[a-z]+|\d+(?:\.\d+)?/g) ?? []
 
 /** Gängige Kürzel, die in keinem Namen stehen */
@@ -30,7 +30,7 @@ const ALIASES: [RegExp, string][] = [
 const unabbreviate = (s: string) => ALIASES.reduce((x, [from, to]) => x.replace(from, to), s.toLowerCase())
 
 /** Farbname des Herstellers und dazu, wie man die Farbe sonst nennt: „(PRODUCT)RED“ soll man auch als „rot“ finden. */
-const colorWords = (c: DeviceColor) => words([c.name, t(c.name), ...(c.families[0] ? [FAMILY_INFO[c.families[0]].label, t(FAMILY_INFO[c.families[0]].label)] : [])].join(' '))
+const colorWords = (device: Device, c: DeviceColor) => words([c.name, colorName(device, c), ...(c.families[0] ? [FAMILY_INFO[c.families[0]].label, t(FAMILY_INFO[c.families[0]].label)] : [])].join(' '))
 
 interface Entry {
   device: Device
@@ -44,7 +44,7 @@ const index = () => (entries ??= allDevices.map((device) => {
   return {
     device,
     name: [...new Set(words(unabbreviate(`${device.name} ${t(device.name)}`)))],
-    rest: words([brandOf(c).label, c.label, t(c.label), c.plural, device.year, ...device.modelNumbers].join(' ')).concat(device.colors.flatMap(colorWords)),
+    rest: words([brandOf(c).label, c.label, t(c.label), c.plural, c.plural && t(c.plural), device.year, ...device.modelNumbers].join(' ')).concat(device.colors.flatMap((x) => colorWords(device, x))),
   }
 }))
 
@@ -52,7 +52,7 @@ const index = () => (entries ??= allDevices.map((device) => {
 export function searchedColor(device: Device, input: string): number | undefined {
   const name = words(`${device.name} ${t(device.name)}`)
   const query = words(input).filter((q) => q.length > 2 && !/^\d/.test(q) && !name.includes(q))
-  const scores = device.colors.map((c) => { const known = colorWords(c); return query.filter((q) => known.includes(q)).length })
+  const scores = device.colors.map((c) => { const known = colorWords(device, c); return query.filter((q) => known.includes(q)).length })
   const best = Math.max(...scores)
   return best > 0 ? scores.indexOf(best) : undefined
 }
