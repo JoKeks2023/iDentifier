@@ -11,8 +11,8 @@ export interface Photo {
   author: string
   license: string
   licenseUrl?: string
-  /** Was man sieht, wenn es nicht nur das Gerät selbst ist, z. B. „Links im Bild“ */
-  note?: string
+  /** Name des Geräts im Bild, wenn es ein baugleiches Modell ist */
+  shows?: string
 }
 
 let all: Record<string, Photo> = {}
