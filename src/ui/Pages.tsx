@@ -369,5 +369,5 @@ export function pageMeta(page?: Page): { title: string; description: string } {
   }
   if (page?.kind === 'submit') return { title: 'Gerät vorschlagen – iDentifier', description: 'Fehlt ein Gerät? Schlag es mit Farben, Merkmalen und Modellnummern vor.' }
   if (page?.kind === 'search') return { title: 'Alle Geräte – iDentifier', description: `${allDevices.length} Geräte aus ${catalogs.length} Reihen von Apple, Google, Nintendo, PlayStation und Xbox mit Farben, Modellnummern und technischen Daten.` }
-  return { title: 'iDentifier – Welches Gerät ist das?', description: '' }
+  return { title: 'iDentifier – Welches Gerät ist das?', description: 'Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Nintendo, PlayStation, Xbox und mehr.' }
 }

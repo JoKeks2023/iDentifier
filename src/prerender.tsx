@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { allDevices, keyOf } from './data/find'
+import { setLanguage, type Lang } from './i18n'
+import { english } from './i18n/en'
 import { App } from './ui/App'
 import { pageMeta } from './ui/Pages'
 import { pathOf, setStaticRoot, type Page } from './ui/route'
@@ -12,10 +14,16 @@ export function renderPages() {
     { kind: 'search', query: '' },
     { kind: 'submit' },
   ]
-  return pages.map((page) => {
-    const path = pathOf(page)
-    const root = '../'.repeat(path.split('/').length - 1)
-    setStaticRoot(root)
-    return { path, root, ...pageMeta(page), html: renderToStaticMarkup(<App initialPage={page} />) }
-  })
+  const render = (lang: Lang) => {
+    setLanguage(lang, lang === 'en' ? english : {})
+    const folder = lang === 'en' ? 'en/' : ''
+    return [undefined, ...pages].map((page) => {
+      const path = folder + pathOf(page)
+      const root = '../'.repeat(path.split('/').length - 1)
+      setStaticRoot(root)
+      const paths = { de: pathOf(page, 'de'), en: `en/${pathOf(page, 'en')}` }
+      return { lang, path, paths, root, ...pageMeta(page), html: renderToStaticMarkup(<App initialPage={page ?? 'start'} />) }
+    })
+  }
+  return [...render('de'), ...render('en')]
 }

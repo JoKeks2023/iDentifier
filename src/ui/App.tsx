@@ -278,8 +278,9 @@ function PageView({ page, open, onQuiz }: { page: Page; open: Navigate; onQuiz: 
   )
 }
 
-export function App({ initialPage }: { initialPage?: Page }) {
-  const { view, go, back } = useView(initialPage && pageView(initialPage))
+/** Beim Vorabrendern steht die Seite fest; „start“ ist die Startseite. Im Browser zählt die Adresse. */
+export function App({ initialPage }: { initialPage?: Page | 'start' }) {
+  const { view, go, back } = useView(initialPage && pageView(initialPage === 'start' ? undefined : initialPage))
   const home = !view.page && !view.brandId && !view.catalogId && !view.found
   const open: Navigate = (page, replace) => (home && !page ? window.scrollTo(0, 0) : go(pageView(page), replace))
   useEffect(() => { document.title = pageMeta(view.page).title }, [view.page])

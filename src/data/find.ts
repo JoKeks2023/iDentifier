@@ -2,6 +2,7 @@ import { FAMILY_INFO } from '../engine/color'
 import { findByNumber } from '../engine/engine'
 import { brandOf, catalogOf, catalogs } from './catalogs'
 import { questionLabel } from './facts'
+import { t, tq } from '../i18n'
 import { traitOf, type Device, type DeviceColor } from './types'
 
 export const allDevices = catalogs.flatMap((c) => c.devices)
@@ -26,25 +27,27 @@ const ALIASES: [RegExp, string][] = [
 const unabbreviate = (s: string) => ALIASES.reduce((x, [from, to]) => x.replace(from, to), s.toLowerCase())
 
 /** Farbname des Herstellers und dazu, wie man die Farbe sonst nennt: „(PRODUCT)RED“ soll man auch als „rot“ finden. */
-const colorWords = (c: DeviceColor) => words([c.name, c.families[0] && FAMILY_INFO[c.families[0]].label].join(' '))
+const colorWords = (c: DeviceColor) => words([c.name, t(c.name), ...(c.families[0] ? [FAMILY_INFO[c.families[0]].label, t(FAMILY_INFO[c.families[0]].label)] : [])].join(' '))
 
 interface Entry {
   device: Device
   name: string[]
   rest: string[]
 }
-const index: Entry[] = allDevices.map((device) => {
+let entries: Entry[] | undefined
+/** Erst bei der ersten Suche, denn vorher steht die Sprache noch nicht fest. Gefunden werden immer beide Sprachen. */
+const index = () => (entries ??= allDevices.map((device) => {
   const c = catalogOf(device)
   return {
     device,
-    name: words(unabbreviate(device.name)),
-    rest: words([brandOf(c).label, c.label, c.plural, device.year, ...device.modelNumbers].join(' ')).concat(device.colors.flatMap(colorWords)),
+    name: [...new Set(words(unabbreviate(`${device.name} ${t(device.name)}`)))],
+    rest: words([brandOf(c).label, c.label, t(c.label), c.plural, device.year, ...device.modelNumbers].join(' ')).concat(device.colors.flatMap(colorWords)),
   }
-})
+}))
 
 /** Welche Farbe des Geräts gesucht wurde, z. B. bei „iphone rot“ */
 export function searchedColor(device: Device, input: string): number | undefined {
-  const name = words(device.name)
+  const name = words(`${device.name} ${t(device.name)}`)
   const query = words(input).filter((q) => q.length > 2 && !/^\d/.test(q) && !name.includes(q))
   const scores = device.colors.map((c) => { const known = colorWords(c); return query.filter((q) => known.includes(q)).length })
   const best = Math.max(...scores)
@@ -57,7 +60,7 @@ export function searchDevices(input: string): Device[] {
   if (!query.length) return []
   const byNumber = input.replace(/[^a-z0-9]/gi, '').length >= 4 && /\d/.test(input) ? findByNumber(catalogs, input) : []
   const hits: { device: Device; score: number }[] = []
-  for (const { device, name, rest } of index) {
+  for (const { device, name, rest } of index()) {
     let score = 0
     const found = query.every((q) => {
       const isNumber = /^\d/.test(q)
@@ -91,7 +94,7 @@ export function similarDevices(device: Device, count = 4): Device[] {
 /** Äußere Merkmale als „Stichwort: Antwort“, nur was für das Gerät hinterlegt ist */
 export function looksOf(device: Device): { id: string; label: string; value: string }[] {
   return catalogOf(device).questions.flatMap((q) => {
-    const labels = [traitOf(device, q.id) ?? []].flat().map((v) => q.options.find((o) => o.value === v)?.label).filter(Boolean)
+    const labels = [traitOf(device, q.id) ?? []].flat().map((v) => q.options.find((o) => o.value === v)?.label).filter((x) => x !== undefined).map((x) => tq(q.id, x))
     return labels.length ? [{ id: q.id, label: questionLabel(q), value: labels.join(' / ') }] : []
   })
 }
