@@ -56,6 +56,8 @@ export interface TraitQuestion {
   ease: number
   /** Wie oft man sich dabei vertut; ohne Angabe gilt der Standardwert der Fragelogik */
   error?: number
+  /** Die Antworten stehen der Größe nach. Dann ist die Antwort daneben eher ein Versehen als eine weit entfernte. */
+  ordered?: boolean
   options: { value: string; label: string; hint?: string }[]
 }
 

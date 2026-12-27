@@ -66,6 +66,7 @@ export const pixelbookCatalog: Catalog = {
       topic: 'Länge',
       help: 'Miss das Gerät ohne Hülle. Zum Vergleich: Ein A4-Blatt ist 29,7 cm hoch.',
       ease: 0.8,
+      ordered: true,
       options: [
         { value: 's', label: 'Unter 25 cm' },
         { value: 'm', label: 'Etwa 26 cm' },

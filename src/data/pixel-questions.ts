@@ -37,6 +37,7 @@ export const pixelQuestions: TraitQuestion[] = [
     topic: 'Linsen',
     help: 'Blitz und winzige Punkte zählen nicht mit.',
     ease: 0.9,
+    ordered: true,
     options: [
       { value: '1', label: 'Eine' },
       { value: '2', label: 'Zwei' },
@@ -49,11 +50,24 @@ export const pixelQuestions: TraitQuestion[] = [
     label: 'Höhe',
     help: 'Miss die lange Seite ohne Hülle, bei einem Klapphandy zugeklappt. Zum Vergleich: Eine Bankkarte ist 8,6 cm lang.',
     ease: 0.65,
+    ordered: true,
     options: [
       { value: 's', label: 'Unter 15 cm' },
       { value: 'm', label: '15 bis 15,5 cm' },
       { value: 'l', label: '15,5 bis 16 cm' },
       { value: 'xl', label: 'Über 16 cm' },
+    ],
+  },
+  {
+    id: 'width',
+    text: 'Wie breit ist das Handy?',
+    label: 'Breite',
+    help: 'Ohne Lineal: Leg eine Bankkarte quer darauf, links bündig. Wie weit ragt sie rechts hinaus? Ein Klapphandy bleibt dabei zu.',
+    ease: 0.7,
+    ordered: true,
+    options: [
+      { value: 's', label: 'Unter 7,4 cm', hint: 'Karte ragt deutlich mehr als 1 cm hinaus' },
+      { value: 'l', label: 'Über 7,5 cm', hint: 'Karte ragt höchstens 1 cm hinaus' },
     ],
   },
   {

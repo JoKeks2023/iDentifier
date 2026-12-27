@@ -74,6 +74,7 @@ export const ipodQuestions: TraitQuestion[] = [
     label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.85,
+    ordered: true,
     options: [
       { value: '3', label: 'Knapp 9 cm', hint: '3,5 Zoll, Rückseite verspiegelt' },
       { value: '4', label: 'Gut 10 cm', hint: '4 Zoll, Rückseite aus mattem Aluminium' },
@@ -172,6 +173,7 @@ export const ipodQuestions: TraitQuestion[] = [
     text: 'Wie dick ist er?',
     label: 'Dicke',
     ease: 0.8,
+    ordered: true,
     options: [
       { value: 'thin', label: 'Gut 10 mm' },
       { value: 'thick', label: 'Gut 13 mm' },
@@ -183,6 +185,7 @@ export const ipodQuestions: TraitQuestion[] = [
     topic: 'Speicher',
     help: 'Sie ist klein in die Rückseite graviert. Sonst findest du sie unter „Einstellungen“ und „Info“.',
     ease: 0.4,
+    error: 0.04,
     options: ['1', '2', '4', '5', '6', '8', '10', '15', '16', '20', '30', '32', '40', '60', '64', '80', '120', '160'].map((x) => ({ value: x, label: `${x} GB` })),
   },
 ]

@@ -17,6 +17,7 @@ export const ipadQuestions: TraitQuestion[] = [
     label: 'Länge',
     help: 'Miss das ganze Gerät ohne Hülle. Zum Vergleich: Ein A4-Blatt ist 21 cm breit und 29,7 cm hoch.',
     ease: 0.9,
+    ordered: true,
     options: [
       { value: 's', label: 'Etwa 20 cm', hint: 'iPad mini' },
       { value: 'm', label: 'Etwa 24 bis 25 cm', hint: 'Normale Größe' },
@@ -120,6 +121,7 @@ export const ipadQuestions: TraitQuestion[] = [
     label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke, ohne den Rand.',
     ease: 0.6,
+    ordered: true,
     options: [
       { value: '9.7', label: '24,6 cm', hint: '9,7 Zoll' },
       { value: '10.2', label: '25,9 cm', hint: '10,2 Zoll' },
@@ -132,6 +134,7 @@ export const ipadQuestions: TraitQuestion[] = [
     topic: 'Dicke',
     help: 'Leg einen normalen Bleistift daneben, der ist etwa 7 mm dick.',
     ease: 0.6,
+    ordered: true,
     options: [
       { value: 'thin', label: 'Dünner als der Bleistift', hint: 'Etwa 6 mm' },
       { value: 'mid', label: 'Etwa gleich dick', hint: 'Etwa 7,5 mm' },

@@ -23,6 +23,7 @@ export const macbookQuestions: TraitQuestion[] = [
     label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.85,
+    ordered: true,
     options: [
       { value: '11', label: '11 Zoll', hint: 'etwa 29,5 cm' },
       { value: '12', label: '12 Zoll', hint: 'etwa 30,5 cm' },
@@ -63,6 +64,7 @@ export const macbookQuestions: TraitQuestion[] = [
     topic: 'USB-C',
     help: 'Kleine ovale Anschlüsse, beide Seiten zusammengezählt.',
     ease: 0.95,
+    ordered: true,
     options: [
       { value: '0', label: 'Keinen' },
       { value: '1', label: 'Einen' },

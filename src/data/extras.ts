@@ -111,6 +111,7 @@ const questions: TraitQuestion[] = [
     text: 'Wie viele Batterien passen hinein?',
     topic: 'Batterien',
     ease: 0.9,
+    ordered: true,
     options: [
       { value: '2', label: 'Zwei' },
       { value: '3', label: 'Drei' },

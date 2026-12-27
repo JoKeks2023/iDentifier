@@ -40,6 +40,7 @@ export const pixelWatchCatalog: Catalog = {
       topic: 'Größe',
       help: 'Miss das runde Gehäuse ohne Drehrad.',
       ease: 0.85,
+      ordered: true,
       error: 0.06,
       options: [
         { value: '41', label: '41 mm' },

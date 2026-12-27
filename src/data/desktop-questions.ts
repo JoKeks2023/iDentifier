@@ -42,6 +42,7 @@ export const desktopQuestions: TraitQuestion[] = [
     label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.8,
+    ordered: true,
     error: 0.08,
     options: [
       { value: '17', label: '17 Zoll', hint: 'etwa 43 cm' },
@@ -56,6 +57,7 @@ export const desktopQuestions: TraitQuestion[] = [
     text: 'Wie breit ist das Kästchen?',
     label: 'Breite',
     ease: 0.9,
+    ordered: true,
     options: [
       { value: '13', label: 'Knapp 13 cm' },
       { value: '16', label: 'Etwa 16 cm', hint: 'Oben weißer Kunststoff' },
@@ -68,6 +70,7 @@ export const desktopQuestions: TraitQuestion[] = [
     topic: 'USB-C hinten',
     help: 'Klein und oval. Anschlüsse vorne oder oben zählen nicht mit.',
     ease: 0.85,
+    ordered: true,
     error: 0.1,
     options: [
       { value: '0', label: 'Keiner' },
@@ -118,6 +121,7 @@ export const desktopQuestions: TraitQuestion[] = [
     text: 'Wie viele Laufwerksschächte sind vorne?',
     topic: 'Schächte',
     ease: 0.95,
+    ordered: true,
     options: [
       { value: '1', label: 'Einer' },
       { value: '2', label: 'Zwei übereinander' },

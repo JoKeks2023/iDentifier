@@ -40,6 +40,7 @@ const questions: TraitQuestion[] = [
     label: 'Displaygröße',
     help: 'Miss die Bildfläche schräg von Ecke zu Ecke.',
     ease: 0.85,
+    ordered: true,
     options: [
       { value: '12', label: '12 Zoll', hint: 'etwa 31 cm' },
       { value: '14', label: '14 Zoll', hint: 'etwa 36 cm' },

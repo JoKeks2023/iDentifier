@@ -25,6 +25,7 @@ const questions: TraitQuestion[] = [
     label: 'Bildfläche',
     help: 'Miss schräg von Ecke zu Ecke, ohne den Rand.',
     ease: 0.85,
+    ordered: true,
     options: [
       { value: '15', label: '15 Zoll', hint: 'etwa 38 cm' },
       { value: '17', label: '17 Zoll', hint: 'etwa 43 cm' },

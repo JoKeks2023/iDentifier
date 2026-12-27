@@ -37,11 +37,26 @@ export const iphoneQuestions: TraitQuestion[] = [
     label: 'Höhe',
     help: 'Miss die lange Seite ohne Hülle. Zum Vergleich: Eine Bankkarte ist 8,6 cm lang.',
     ease: 0.65,
+    ordered: true,
     options: [
       { value: 'xs', label: 'Unter 12 cm', hint: 'Sehr klein' },
       { value: 's', label: '12 bis 13,5 cm', hint: 'Klein' },
       { value: 'm', label: '13,5 bis 15,3 cm', hint: 'Normal' },
       { value: 'l', label: 'Über 15,3 cm', hint: 'Groß (Plus, Max, Air)' },
+    ],
+  },
+  {
+    id: 'width',
+    text: 'Wie breit ist das iPhone?',
+    label: 'Breite',
+    help: 'Ohne Lineal: Leg eine Bankkarte quer darauf, links bündig. Wie weit ragt sie rechts hinaus?',
+    ease: 0.7,
+    ordered: true,
+    options: [
+      { value: 'xs', label: 'Unter 6,5 cm', hint: 'Karte ragt mehr als 2 cm hinaus' },
+      { value: 's', label: '6,5 bis 7 cm', hint: 'Karte ragt knapp 2 cm hinaus' },
+      { value: 'm', label: '7 bis 7,3 cm', hint: 'Karte ragt etwa 1,5 cm hinaus' },
+      { value: 'l', label: 'Über 7,4 cm', hint: 'Karte ragt 1 cm oder weniger hinaus' },
     ],
   },
   {
@@ -125,6 +140,8 @@ export const iphoneQuestions: TraitQuestion[] = [
     text: 'Wo sind die schmalen schwarzen Striche im Metallrahmen?',
     topic: 'Striche im Rahmen',
     ease: 0.7,
+    // Ein Strich neben dem Kopfhöreranschluss ist kaum zu übersehen
+    error: 0.04,
     options: [
       { value: 'top', label: 'Einer oben, neben dem Kopfhöreranschluss' },
       { value: 'sides', label: 'Nur an den Seiten, je zwei links und rechts' },

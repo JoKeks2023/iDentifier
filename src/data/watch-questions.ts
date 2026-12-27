@@ -33,6 +33,8 @@ export const watchQuestions: TraitQuestion[] = [
     topic: 'Größe',
     help: 'Die winzige Schrift rund um den Sensor. Mit der Handykamera heranzoomen hilft.',
     ease: 0.6,
+    error: 0.04,
+    ordered: true,
     options: [
       { value: '38', label: '38 mm' },
       { value: '40', label: '40 mm' },
@@ -94,6 +96,8 @@ export const watchQuestions: TraitQuestion[] = [
     help: 'Die winzige Schrift rund um den Sensor. Mit der Handykamera heranzoomen hilft.',
     // Absichtlich niedrig: erst fragen, was man auf einen Blick sieht.
     ease: 0.13,
+    // Schwer zu finden, aber leicht zu lesen
+    error: 0.04,
     options: [
       { value: '1', label: 'Series 1' },
       { value: '2', label: 'Series 2' },
