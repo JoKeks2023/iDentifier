@@ -193,7 +193,7 @@ export const galaxyA: Device[] = [
   d('16', '16', 2024, ['165'], 164.4, [black, c('Gray', '#c3c7cc', 'gray', 'silver'), lightGreen], { ...rings, ...raised, ...noJack, lenses: '3', sensor: 'side', finish: 'matte' }, TIP_16),
   d('16-5g', '16 5G', 2024, ['166'], 164.4, [c('Blue Black', '#444e5a', 'black', 'blue', 'gray'), c('Light Gray', '#d7dade', 'silver', 'gray'), c('Gold', '#e9e4c5', 'gold', 'yellow'), lightGreen], { ...rings, ...raised, ...noJack, lenses: '3', sensor: 'side', finish: 'glossy' }, TIP_16),
   // 2025
-  d('06-5g', '06 5G', 2025, ['066'], 167.3, [black, c('Light Gray', '#d3d6da', 'gray', 'silver'), lightGreen], { ...rings, ...raised, lenses: '2', sensor: 'side' }, TIP_06),
+  d('06-5g', '06 5G', 2025, ['066'], 167.3, [black, c('Light Gray', '#d3d6da', 'gray', 'silver'), lightGreen], { lenses: '2', sensor: 'side' }, TIP_06),
   d('26', '26 5G', 2025, ['266'], 164, [black, white, c('Mint', '#d3e8da', 'green'), c('Peach Pink', '#f4cdc2', 'pink', 'orange')], { ...rings, ...raised, ...noJack, ...glossy, camera: 'strip', lenses: '3', sensor: 'side' }),
   d('36', '36 5G', 2025, ['366'], 162.9, [awesomeBlack, awesomeWhite, c('Awesome Lavender', '#c6cce7', 'purple', 'blue'), c('Awesome Lime', '#dfefdb', 'green', 'white')], { ...rings, ...hole, ...raised, ...noJack, ...glossy, camera: 'strip', lenses: '3', sensor: 'display' }, TIP_56),
   d('56', '56 5G', 2025, ['566'], 162.2, [c('Awesome Graphite', '#555557', 'gray', 'black'), c('Awesome Light Gray', '#cfd1d1', 'silver', 'gray'), c('Awesome Olive', '#9eada4', 'green', 'gray'), c('Awesome Pink', '#eddee5', 'pink')], { ...rings, ...hole, ...raised, ...noJack, ...glossy, camera: 'strip', lenses: '3', sensor: 'display', material: 'metal' }, TIP_56),
