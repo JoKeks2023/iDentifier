@@ -147,6 +147,7 @@
   "ports": "Micro-USB, Kopfhörer",
   "size": "124,6 × 61,3 × 8,9 mm",
   "weight": "107 g",
+  "released": "Juli 2013",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S4_Mini"
  },
  "galaxy/s4-active": {
@@ -217,6 +218,7 @@
   "size": "131,1 × 64,8 × 9,1 mm",
   "weight": "120 g",
   "water": "IP67",
+  "released": "Juli 2014",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S5_Mini"
  },
  "galaxy/s6": {
@@ -392,6 +394,7 @@
   "weight": "163 g",
   "water": "IP68",
   "released": "16. März 2018",
+  "ended": "Februar 2019",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S9"
  },
  "galaxy/s9-plus": {
@@ -414,6 +417,7 @@
   "weight": "189 g",
   "water": "IP68",
   "released": "16. März 2018",
+  "ended": "Februar 2019",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S9"
  },
  "galaxy/s10e": {
@@ -1250,9 +1254,9 @@
   "ports": "Micro-USB, Kopfhörer",
   "wireless": "3G oder 4G, WLAN 4, Bluetooth 4, NFC",
   "size": "151,1 × 80,5 × 9,4 mm",
-  "weight": "180 g",
-  "released": "September 2012",
-  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_series"
+  "weight": "182 g",
+  "released": "26. September 2012",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_II"
  },
  "galaxy/note3": {
   "chip": "Snapdragon 800 oder Exynos 5 Octa",
@@ -1271,7 +1275,8 @@
   "size": "151,2 × 79,2 × 8,3 mm",
   "weight": "168 g",
   "released": "25. September 2013",
-  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_series"
+  "ended": "August 2015",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_3"
  },
  "galaxy/note3-neo": {
   "chip": "Exynos 5 Hexa 5260",
@@ -1458,6 +1463,7 @@
   "size": "151,0 × 71,8 × 7,9 mm",
   "water": "IP68",
   "released": "23. August 2019",
+  "ended": "Dezember 2021",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_10"
  },
  "galaxy/note10-plus": {
@@ -1479,6 +1485,7 @@
   "size": "162,3 × 77,2 × 7,9 mm",
   "water": "IP68",
   "released": "23. August 2019",
+  "ended": "Dezember 2021",
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_10"
  },
  "galaxy/note10-lite": {
@@ -1520,8 +1527,10 @@
   "unlock": "Fingerabdruck, Gesicht",
   "size": "161,6 × 75,2 × 8,3 mm",
   "weight": "192 g",
+  "water": "IP68",
   "released": "21. August 2020",
-  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_series"
+  "ended": "Dezember 2021",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_20"
  },
  "galaxy/note20-ultra": {
   "chip": "Exynos 990 oder Snapdragon 865+",
@@ -1542,8 +1551,10 @@
   "unlock": "Fingerabdruck, Gesicht",
   "size": "164,8 × 77,2 × 8,1 mm",
   "weight": "208 g",
+  "water": "IP68",
   "released": "21. August 2020",
-  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_series"
+  "ended": "Dezember 2021",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_20"
  },
  "galaxy/fold": {
   "chip": "Snapdragon 855",

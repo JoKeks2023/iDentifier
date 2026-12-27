@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type { OptionArt } from './Phone'
 
 type Trait = (id: string) => string | undefined
@@ -26,8 +26,8 @@ function Lens({ x, y, r = 8, rings }: { x: number; y: number; r?: number; rings?
 const Dot = ({ x, y, fill = '#fff6dc', r = 2.8 }: { x: number; y: number; fill?: string; r?: number }) => <circle cx={x} cy={y} r={r} fill={fill} stroke="#000" strokeOpacity=".4" strokeWidth=".8" />
 const Unknown = ({ x, y }: { x: number; y: number }) => (
   <g>
-    <rect x={x - 23} y={y - 23} width="46" height="46" rx="13" fill="none" stroke="#000" strokeOpacity=".4" strokeWidth="1.5" strokeDasharray="5 4" />
-    <text x={x} y={y + 9} textAnchor="middle" fontSize="25" fontWeight="600" fill="#000" fillOpacity=".5">?</text>
+    <rect x={x - 23} y={y - 23} width="46" height="46" rx="13" fill="none" stroke="#8b8e95" strokeWidth="1.5" strokeDasharray="5 4" />
+    <text x={x} y={y + 9} textAnchor="middle" fontSize="25" fontWeight="600" fill="#8b8e95">?</text>
   </g>
 )
 const Print = ({ x, y, s = 1, color = '#fff' }: { x: number; y: number; s?: number; color?: string }) => (
@@ -73,11 +73,13 @@ function Cameras({ trait, w }: { trait: Trait; w: number }): ReactNode {
     case 'single':
       return <><Lens x={20} y={22} r={9} rings={rings} /><Dot x={36} y={22} /></>
     case 'strip': {
-      const h = 6 + n * 21
+      // Beim Ultra steht die vierte Linse neben dem Streifen
+      const inside = Math.min(n, 3)
+      const h = 6 + inside * 21
       return (
         <g>
           <rect x="7" y="9" width="27" height={h} rx="13" fill={trait('frame') === 'flat' ? '#fff' : BLACK} fillOpacity={trait('frame') === 'flat' ? 0.22 : 1} stroke="#000" strokeOpacity=".35" strokeWidth="1.2" />
-          {column(20.5, 22.5, n, 21, 8.5)}
+          {column(20.5, 22.5, inside, 21, 8.5)}{n > 3 && <Lens x={44} y={54} r={6.5} />}
           {flash === 'below' ? <Dot x={20.5} y={h + 15} /> : <Dot x={42} y={22} />}
         </g>
       )
@@ -127,7 +129,7 @@ function Cameras({ trait, w }: { trait: Trait; w: number }): ReactNode {
 
 /** Die Oberfläche der Rückseite, falls man sie fühlen kann */
 function Texture({ kind, w, h, rx }: { kind?: string; w: number; h: number; rx: number }) {
-  const id = useId()
+  const id = `galaxy-${kind}`
   if (kind === 'leather') return <><rect x="5" y="5" width={w - 10} height={h - 10} rx={rx - 4} fill="none" stroke="#000" strokeOpacity=".45" strokeWidth="1.2" strokeDasharray="4 2.5" /><rect x="5.8" y="5.8" width={w - 11.6} height={h - 11.6} rx={rx - 5} fill="none" stroke="#fff" strokeOpacity=".3" strokeWidth=".6" strokeDasharray="4 2.5" /></>
   if (kind !== 'dots' && kind !== 'ribbed') return null
   return (
@@ -157,15 +159,12 @@ function Body({ w = W, h, rx, hex, trait }: { w?: number; h: number; rx: number;
   )
 }
 
-const Picture = ({ x, y, w, h, r }: { x: number; y: number; w: number; h: number; r: number }) => {
-  const id = useId()
-  return (
-    <g>
-      <clipPath id={id}><rect x={x} y={y} width={w} height={h} rx={r} /></clipPath>
-      <g clipPath={`url(#${id})`}><rect x={x} y={y} width={w} height={h} fill="#cfe3ff" /><path d={`M${x} ${y + h * 0.62}q${w * 0.4}-${h * 0.17} ${w} ${h * 0.03}V${y + h}H${x}z`} fill="#8fb4ee" /></g>
-    </g>
-  )
-}
+const Picture = ({ x, y, w, h, r }: { x: number; y: number; w: number; h: number; r: number }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} rx={r} fill="#cfe3ff" />
+    <path d={`M${x} ${y + h * 0.62}q${w * 0.4}-${h * 0.17} ${w} ${h * 0.03}V${y + h - r}a${r} ${r} 0 0 1-${r} ${r}H${x + r}a${r} ${r} 0 0 1-${r}-${r}z`} fill="#8fb4ee" />
+  </g>
+)
 
 /** Ende des Stifts, das unten herausschaut */
 const Pen = ({ x, y }: { x: number; y: number }) => <><rect x={x - 3.5} y={y - 3} width="7" height="12" rx="2" fill="#3a3c42" {...LINE} /><path d={`M${x - 3.5} ${y + 5.5}h7`} stroke="#9a9da5" /></>
@@ -173,16 +172,16 @@ const Pen = ({ x, y }: { x: number; y: number }) => <><rect x={x - 3.5} y={y - 3
 const penLeft = (trait: Trait) => trait('keys') === 'none' && trait('jack') !== 'yes'
 
 /** Zugeklappt mit dem Display auf der Außenseite */
-function Cover({ kind, hex }: { kind?: string; hex: string }) {
+function Cover({ kind, hex, ring }: { kind?: string; hex: string; ring?: string }) {
   const h = 114
-  const lens = (x: number, y: number) => <Lens x={x} y={y} r={8} rings="thin" />
+  const lens = (x: number, y: number) => <>{ring === 'same' && <circle cx={x} cy={y} r="10.5" fill={hex} />}<Lens x={x} y={y} r={8} rings={ring === 'same' || ring === 'none' ? undefined : 'thin'} /></>
   return (
     <g>
       <rect width={W} height={h} rx="13" fill={hex} stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />
       <path d={kind === 'tiny' || kind === 'strip' ? `M8 ${h - 5}h84` : 'M8 5h84'} stroke="#000" strokeOpacity=".25" strokeWidth="2" />
       {kind === 'tiny' && <>{lens(18, 19)}{lens(38, 19)}<Dot x={52} y={19} /><rect x="60" y="12" width="32" height="14" rx="4" fill="#0c0c0e" /><text x="76" y="22.5" textAnchor="middle" fontSize="9" fill="#cfe3ff">12:45</text></>}
       {kind === 'strip' && <><path d="M0 48V13A13 13 0 0 1 13 0h74a13 13 0 0 1 13 13v35z" fill="#0c0c0e" />{lens(16, 15)}{lens(16, 35)}<Dot x={30} y={25} /><Picture x={40} y={7} w={53} h={34} r={5} /></>}
-      {(kind === 'folder' || kind === undefined) && <><rect x="4" y="8" width="92" height="101" rx="9" fill="#0c0c0e" /><Picture x={7} y={11} w={86} h={69} r={6} /><rect x="7" y="66" width="38" height="40" rx="6" fill="#8fb4ee" />{lens(60, 95)}{lens(82, 95)}<path d="M45 80q0 0 0 5" stroke="#8fb4ee" /></>}
+      {(kind === 'folder' || kind === undefined) && <><rect x="4" y="8" width="92" height="101" rx="9" fill="#0c0c0e" /><Picture x={7} y={11} w={86} h={69} r={6} /><rect x="7" y="66" width="38" height="40" rx="6" fill="#8fb4ee" />{lens(60, 95)}{lens(82, 95)}</>}
       {kind === 'full' && <><rect x="3" y="7" width="94" height="104" rx="10" fill="#0c0c0e" /><Picture x={4.5} y={8.5} w={91} h={101} r={9} />{lens(60, 95)}{lens(81, 95)}</>}
       {kind === undefined && <text x="50" y="58" textAnchor="middle" fontSize="30" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>}
     </g>
@@ -206,7 +205,7 @@ function FoldFront({ trait, hex, kind }: { trait: Trait; hex: string; kind: stri
 
 function Back({ trait, hex }: { trait: Trait; hex: string }) {
   const front = trait('front')
-  if (front === 'flip') return <g transform="translate(0 46)"><Cover kind={trait('cover')} hex={hex} /></g>
+  if (front === 'flip') return <g transform="translate(0 46)"><Cover kind={trait('cover')} hex={hex} ring={trait('ringcolor')} /></g>
   if (front === 'fold') {
     const [w, h] = FOLDED[trait('folded') ?? 'narrow']
     return <g transform={`translate(${(W - w) / 2} ${(206 - h) / 2})`}><Body w={w} h={h} rx={8} hex={hex} trait={trait} /><path d={`M${w - 4} 6v${h - 12}`} stroke="#000" strokeOpacity=".25" strokeWidth="2.5" /><Cameras trait={trait} w={w} /></g>
@@ -221,12 +220,12 @@ function Back({ trait, hex }: { trait: Trait; hex: string }) {
   )
 }
 
-const key = (x: number, y: number, h: number) => <rect key={`${x} ${y}`} x={x} y={y} width="4" height={h} rx="1.5" fill="#6d7078" {...LINE} />
+const key = (x: number, y: number, h: number) => <rect key={`${x} ${y}`} x={x} y={y} width="5" height={h} rx="1.8" fill="#5b5e66" {...LINE} />
 /** Tasten am Rahmen, von vorne gesehen */
 function Keys({ kind }: { kind?: string }) {
   if (!kind) return null
   const [left, right] = { volume: [[[40, 30]], [[52, 17]]], bixby: [[[34, 28], [72, 16]], [[60, 16]]], all: [[[34, 28], [72, 16]], []], none: [[], [[36, 28], [74, 16]]] }[kind] ?? [[], []]
-  return <>{left.map(([y, h]) => key(-2, y, h))}{right.map(([y, h]) => key(W - 2, y, h))}</>
+  return <>{left.map(([y, h]) => key(-3.2, y, h))}{right.map(([y, h]) => key(W - 1.8, y, h))}</>
 }
 
 function Front({ trait, hex }: { trait: Trait; hex: string }) {
@@ -285,12 +284,6 @@ const BACKS: Record<string, Record<string, string>> = {
   flash: { camera: 'center' },
   rings: { camera: 'loose', lenses: '2' },
 }
-const FRONTS: Record<string, Record<string, string>> = {
-  front: {},
-  keys: { front: 'hole' },
-  pen: { front: 'hole', keys: 'none' },
-}
-
 /** Schnitt quer durch das Handy, oben das Display */
 const Slice = ({ rx, curved }: { rx: number; curved?: boolean }) => (
   <svg viewBox="0 0 104 44" aria-hidden="true">
@@ -319,13 +312,17 @@ function Sim({ value }: { value: string }) {
 /** Kleine Zeichnung zu einer Antwortmöglichkeit, falls es eine gibt. */
 export const GalaxyOptionArt: typeof OptionArt = ({ question, value }) => {
   const only = (base: Record<string, string>): Trait => (id) => (id === question ? value : base[id])
-  if (FRONTS[question]) return <svg viewBox="-4 -2 108 210" aria-hidden="true"><Front trait={only(FRONTS[question])} hex="#e4e4e6" /></svg>
-  if (BACKS[question]) return <svg viewBox="-4 -2 108 92" aria-hidden="true"><Back trait={only(BACKS[question])} hex={GRAY} /></svg>
+  if (question === 'front') return <svg viewBox="-4 -2 108 210" aria-hidden="true"><Front trait={only({})} hex="#e4e4e6" /></svg>
+  if (BACKS[question]) return <svg viewBox={question === 'rings' ? '2 2 58 50' : '-4 -2 108 92'} aria-hidden="true"><Back trait={only(BACKS[question])} hex={GRAY} /></svg>
   switch (question) {
     case 'lenses': {
       const n = Number(value)
-      return <svg viewBox={`0 0 ${n * 22 + 4} 26`} aria-hidden="true">{Array.from({ length: n }, (_, i) => <Lens key={i} x={13 + i * 22} y={13} r={9} />)}</svg>
+      return <svg viewBox="0 0 114 26" aria-hidden="true">{Array.from({ length: n }, (_, i) => <Lens key={i} x={57 + (i - (n - 1) / 2) * 22} y={13} r={9} />)}</svg>
     }
+    case 'pen':
+      return <svg viewBox="-4 150 108 88" aria-hidden="true">{value === 'yes' && <><rect x="17" y="190" width="10" height="42" rx="4" fill="#3a3c42" {...LINE} /><path d="M17 224h10" stroke="#9a9da5" strokeWidth="1.5" /></>}<Front trait={() => 'hole'} hex="#e4e4e6" /></svg>
+    case 'keys':
+      return <svg viewBox="-12 10 124 100" aria-hidden="true"><Front trait={only({ front: 'hole' })} hex="#e4e4e6" /></svg>
     case 'edge':
       return <Slice rx={10} curved={value === 'curved'} />
     case 'frame':
