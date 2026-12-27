@@ -11,6 +11,8 @@ const black = [c('Schwarz', '#2b2b2e', 'black')]
 // Farbe der Rückseite; vorne und am Fuß sind die farbigen iMacs heller
 const four = [silver[0], c('Rosé', '#d8596a', 'pink', 'red'), c('Blau', '#33658f', 'blue'), c('Grün', '#2f7a68', 'green')]
 const seven = [...four, c('Violett', '#6a66a8', 'purple', 'blue'), c('Orange', '#e8703a', 'orange'), c('Gelb', '#f0b43c', 'yellow', 'orange')]
+/** Seit dem M4 nennt Apple das Rosé auf Deutsch „Pink“. */
+const sevenPink = seven.map((x) => (x.name === 'Rosé' ? { ...x, name: 'Pink' } : x))
 
 // Merkmale, die sich ganze Baureihen teilen
 const plastic: Traits = { form: 'imac', edge: 'plastic', usbc: '0', video: 'dvi', firewire: 'yes', retina: 'no', mouse: 'battery', camera: 'yes' }
@@ -76,10 +78,10 @@ export const desktops: Device[] = [
   d('imac-24-m1-4', 'iMac (24″, M1, vier Anschlüsse)', 2021, ['A2438'], seven, { ...flat, usbc: '4', mouse: 'lightning' }),
   d('imac-24-m3-2', 'iMac (24″, M3, zwei Anschlüsse)', 2023, ['A2874'], four, { ...flat, usbc: '2', mouse: 'lightning' }),
   d('imac-24-m3-4', 'iMac (24″, M3, vier Anschlüsse)', 2023, ['A2873'], seven, { ...flat, usbc: '4', mouse: 'lightning' }),
-  d('imac-24-m4-2', 'iMac (24″, M4, zwei Anschlüsse)', 2024, ['A3247'], seven, { ...flat, usbc: '2', mouse: 'usbc' }),
-  d('imac-24-m4-4', 'iMac (24″, M4, vier Anschlüsse)', 2024, ['A3137'], seven, { ...flat, usbc: '4', mouse: 'usbc' }),
-  d('imac-24-m6-2', 'iMac (24″, M6, zwei Anschlüsse)', 2026, ['A3589'], seven, { ...flat, usbc: '2', mouse: 'usbc' }),
-  d('imac-24-m6-4', 'iMac (24″, M6, vier Anschlüsse)', 2026, ['A3590'], seven, { ...flat, usbc: '4', mouse: 'usbc' }),
+  d('imac-24-m4-2', 'iMac (24″, M4, zwei Anschlüsse)', 2024, ['A3247'], sevenPink, { ...flat, usbc: '2', mouse: 'usbc' }),
+  d('imac-24-m4-4', 'iMac (24″, M4, vier Anschlüsse)', 2024, ['A3137'], sevenPink, { ...flat, usbc: '4', mouse: 'usbc' }),
+  d('imac-24-m6-2', 'iMac (24″, M6, zwei Anschlüsse)', 2026, ['A3589'], sevenPink, { ...flat, usbc: '2', mouse: 'usbc' }),
+  d('imac-24-m6-4', 'iMac (24″, M6, vier Anschlüsse)', 2026, ['A3590'], sevenPink, { ...flat, usbc: '4', mouse: 'usbc' }),
 
   // Mac mini
   d('mini-g4', 'Mac mini G4', 2005, ['A1103'], silver, { ...mini2009, video: 'dvi' }),

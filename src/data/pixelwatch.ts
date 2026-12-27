@@ -73,9 +73,9 @@ export const pixelWatchCatalog: Catalog = {
     },
     {
       id: 'pulse',
-      text: 'Gibt es in den Einstellungen die Pulsverlust-Erkennung?',
+      text: 'Gibt es in der Pixel-Watch-App die Pulsverlust-Erkennung?',
       topic: 'Pulsverlust-Erkennung',
-      help: 'Auf der Uhr unter Einstellungen > Sicherheit und Notfälle.',
+      help: 'Auf dem Handy in der Pixel-Watch-App unter „Notfälle & Sicherheit“. In manchen Ländern fehlt sie ganz.',
       ease: 0.5,
       error: 0.08,
       options: [

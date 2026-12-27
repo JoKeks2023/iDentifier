@@ -32,6 +32,12 @@ it('übersetzt alle Texte der Oberfläche', () => {
   const missing = Object.entries(sources).flatMap(([file, code]) => [...code.matchAll(/\bt\(\s*(['"`])((?:\\.|(?!\1).)*)\1/g)].map((m) => m[2].replace(/\\(.)/g, '$1')).filter((x) => !known(x)).map((x) => `${file}: ${x}`))
   expect(missing).toEqual([])
 })
+it('kennt zu jedem Farbnamen „reihe/gerät|Farbe“ Gerät und Farbe', () => {
+  const colors = new Set(catalogs.flatMap((c) => c.devices.flatMap((d) => d.colors.map((x) => `${c.id}/${d.id}|${x.name}`))))
+  const keys = Object.keys(english).filter((k) => /^[a-z0-9-]+\/[a-z0-9-]+\|/.test(k))
+  expect(keys.length).toBeGreaterThan(0)
+  expect(keys.filter((k) => !colors.has(k))).toEqual([])
+})
 it('behält alle Platzhalter', () => {
   const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join()
   expect(Object.entries(english).filter(([de, en]) => slots(de) !== slots(en))).toEqual([])
