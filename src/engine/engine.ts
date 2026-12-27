@@ -225,7 +225,7 @@ export function getResult(catalog: Catalog, answers: Answer[]): Candidate[] {
 /**
  * Findet Geräte über eine Nummer: Modellnummer (A2882, auch die des Ladecase), Modell-Identifizierung
  * (Mac16,12) oder Teilenummer (MC654D/A). Pixel-Nummern (G8V0U) werden auch
- * mit dem Buchstaben O statt der Null gefunden. Manche Nummern gelten für mehrere Geräte.
+ * mit dem Buchstaben O statt der Null gefunden, Samsung-Nummern auch mit Länderkürzel (SM-S928B/DS). Manche Nummern gelten für mehrere Geräte.
  */
 const plain = (n: string) => n.toUpperCase().replace(/\((EUR|USA|JPN|UKV|AUS|FRG)\)/, '').replace(/[^A-Z0-9]/g, '').replaceAll('O', '0')
 
@@ -237,6 +237,20 @@ function playstationFamily(text: string): [string, string] | null {
   if (!m) return null
   const keep = m[1] === 'SCPH' && m[2].length < 5 ? m[2].length - 1 : m[2].length - 2
   return [m[1] + m[2].slice(0, keep).padEnd(m[2].length, '0'), m[3]]
+}
+
+/**
+ * Bei Samsung folgen auf die Grundnummer Buchstaben für Land und Netz: SM-S928B/DS, S928U1 und S928 gehören zu SM-S928,
+ * GT-I9505 kommt ohne „GT“ genauso vor. „A52 5G“ ist dagegen ein Name und keine Nummer.
+ */
+function samsungBases(input: string): string[] {
+  if (/^\s*[a-z]\d\ds?\s+5g/i.test(input)) return []
+  const text = input.toUpperCase().replace(/\/.*$/, '').replace(/[^A-Z0-9]/g, '').replace(/^SAMSUNG/, '')
+  const base = (prefix: string, digits: number) => {
+    const m = text.match(new RegExp(`^(?:${prefix})?([A-Z])([\\dO]{${digits}})[A-Z0-9]{0,4}$`))
+    return m ? [`${prefix}-${m[1]}${m[2].replaceAll('O', '0')}`] : []
+  }
+  return [...base('GT', 4), ...base('SM', 3)]
 }
 
 /** Ohne Bindestriche und Klammern; O und 0 gelten als gleich */
@@ -255,6 +269,10 @@ export function findByNumber(catalogs: Catalog[], input: string): Device[] {
       const hits = devices.filter((d) => d.modelNumbers.some((n) => matches(plain(n))))
       if (hits.length) return hits
     }
+  }
+  for (const base of samsungBases(input)) {
+    const hits = devices.filter((d) => d.modelNumbers.includes(base))
+    if (hits.length) return hits
   }
   const part = text.match(/^([A-Z0-9]{5})(?:[A-Z]{1,2}\/[A-Z])?$/)
   return part ? devices.filter((d) => d.partNumbers?.includes(part[1]) || d.modelNumbers.includes(part[1])) : []
