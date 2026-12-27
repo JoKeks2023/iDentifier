@@ -19,6 +19,15 @@ describe('Suche', () => {
     ['n64', 'Nintendo 64'],
     ['gba', 'Game Boy Advance'],
     ['snes', 'Super Nintendo'],
+    ['s24 ultra', 'Galaxy S24 Ultra'],
+    ['galaxy s24+', 'Galaxy S24+'],
+    ['s24 plus', 'Galaxy S24+'],
+    ['galaxy s3', 'Galaxy S III'],
+    ['A55', 'Galaxy A55 5G'],
+    ['Galaxy A55', 'Galaxy A55 5G'],
+    ['A556B', 'Galaxy A55 5G'],
+    ['z flip 5', 'Galaxy Z Flip 5'],
+    ['SM-S928B/DS', 'Galaxy S24 Ultra'],
     ['macbook air 15 m4', 'MacBook Air (15″, M4, 2025)'],
   ])('%s findet zuerst %s', (query, name) => expect(searchDevices(query)[0]?.name).toBe(name))
 

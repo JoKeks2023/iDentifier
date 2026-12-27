@@ -17,15 +17,15 @@ const fan10 = [gray, silver, c('Blue', '#5d7892', 'blue', 'gray')]
 const liteColors = [c('Oxford Gray', '#5a5c61', 'gray', 'black'), c('Angora Blue', '#a9c1d6', 'blue'), c('Chiffon Pink', '#ecc8c4', 'pink')]
 
 // Merkmale, die sich ganze Baureihen teilen
-const top: Traits = { jack: 'no', usb: 'c', frontCamera: 'long', notch: 'none', speakers: '4', flash: 'yes', pen: 'back' }
-const field: Traits = { ...top, camera: 'field' }
+const top: Traits = { jack: 'no', usb: 'c', notch: 'none', speakers: '4', flash: 'yes', pen: 'back' }
+const field: Traits = { ...top, camera: 'field', frontCamera: 'long' }
 const rings: Traits = { ...top, camera: 'rings', finger: 'screen' }
-const ultra: Traits = { ...rings, notch: 'wide', size: 'xl', depth: 'thin' }
-const fe: Traits = { ...top, flash: 'no', speakers: '2', finger: 'button', depth: 'mid' }
+const ultra: Traits = { ...rings, notch: 'wide', frontCamera: 'long', size: 'xl', depth: 'thin' }
+const fe: Traits = { jack: 'no', usb: 'c', notch: 'none', pen: 'back', speakers: '2', finger: 'button', depth: 'mid' }
 const lite: Traits = { jack: 'yes', usb: 'c', frontCamera: 'short', notch: 'none', camera: 'single', flash: 'no', pen: 'side', finger: 'none', speakers: '2', size: 'm', width: '15', depth: 'thick' }
-const basic: Traits = { jack: 'yes', usb: 'c', notch: 'none', camera: 'single', flash: 'no', pen: 'none', finger: 'none', depth: 'thick' }
-const small: Traits = { ...basic, frontCamera: 'short', size: 's', speakers: '2' }
-const big: Traits = { ...basic, frontCamera: 'long', size: 'm', speakers: '4' }
+const basic: Traits = { jack: 'yes', usb: 'c', notch: 'none', camera: 'single', pen: 'none', depth: 'thick' }
+const small: Traits = { ...basic, size: 's' }
+const big: Traits = { ...basic, size: 'm', speakers: '4' }
 
 const TIP_LITE = 'Das Galaxy Tab S6 Lite gab es 2020, 2022 und 2024 fast unverändert. Mint ist immer das von 2024, Blau nie. Sonst hilft nur die Modellnummer.'
 const TIP_S7 = 'Tab S7 und S8 sehen fast gleich aus. Bronze und Navy gibt es nur beim S7, Pink Gold nur beim S8.'
@@ -193,40 +193,41 @@ export const galaxyTabCatalog: Catalog = {
   ],
   devices: [
     { id: 'tab-s5e', name: 'Galaxy Tab S5e', year: 2019, modelNumbers: ['SM-T720', 'SM-T725'], colors: [c('Black', '#3a3b3e', 'black', 'gray'), silver, gold], traits: { jack: 'no', usb: 'c', frontCamera: 'short', notch: 'none', camera: 'single', pen: 'none', finger: 'button', speakers: '4', size: 'm', width: '16', depth: 'thin' } },
-    { id: 'tab-s6', name: 'Galaxy Tab S6', year: 2019, modelNumbers: ['SM-T860', 'SM-T865', 'SM-T866'], colors: [c('Mountain Gray', '#6a6c70', 'gray'), c('Cloud Blue', '#a9bfd2', 'blue'), c('Rose Blush', '#dfb9ab', 'pink', 'gold')], traits: { ...field, flash: 'no', frontCamera: 'short', finger: 'screen', size: 'm', width: '16', depth: 'thin' }, tip: 'Hinten liegt der Stift in einer flachen Mulde. Die gibt es nur beim Tab S6.' },
+    // Mehrere Werte bei „camera“: Es sind zwei Kameras, ob in einem Feld, ist nicht belegt
+    { id: 'tab-s6', name: 'Galaxy Tab S6', year: 2019, modelNumbers: ['SM-T860', 'SM-T865', 'SM-T866'], colors: [c('Mountain Gray', '#6a6c70', 'gray'), c('Cloud Blue', '#a9bfd2', 'blue'), c('Rose Blush', '#dfb9ab', 'pink', 'gold')], traits: { ...field, camera: ['field', 'rings'], flash: 'no', frontCamera: 'short', finger: 'screen', size: 'm', width: '16', depth: 'thin' }, tip: 'Hinten liegt der Stift in einer flachen Mulde. Die gibt es nur beim Tab S6.' },
     { id: 'tab-s6-lite-2020', name: 'Galaxy Tab S6 Lite (2020)', year: 2020, modelNumbers: ['SM-P610', 'SM-P615'], colors: liteColors, traits: lite, tip: TIP_LITE },
     { id: 'tab-s6-lite-2022', name: 'Galaxy Tab S6 Lite (2022)', year: 2022, modelNumbers: ['SM-P613', 'SM-P619'], colors: liteColors, traits: lite, tip: TIP_LITE },
     { id: 'tab-s6-lite-2024', name: 'Galaxy Tab S6 Lite (2024)', year: 2024, modelNumbers: ['SM-P620', 'SM-P625'], colors: [liteColors[0], liteColors[2], c('Mint', '#c5dccd', 'green')], traits: lite, tip: TIP_LITE },
     { id: 'tab-s7', name: 'Galaxy Tab S7', year: 2020, modelNumbers: ['SM-T870', 'SM-T875', 'SM-T878'], colors: mystic, traits: { ...field, finger: 'button', size: 'm', width: '16.5', depth: 'mid' }, tip: TIP_S7 },
     { id: 'tab-s7-plus', name: 'Galaxy Tab S7+', year: 2020, modelNumbers: ['SM-T970', 'SM-T976'], colors: mystic, traits: { ...field, finger: 'screen', size: 'l', width: '18.5', depth: 'thin' }, tip: TIP_S7_PLUS },
-    { id: 'tab-s7-fe', name: 'Galaxy Tab S7 FE', year: 2021, modelNumbers: ['SM-T730', 'SM-T733', 'SM-T735', 'SM-T736'], colors: [mystic[0], mystic[1], c('Mystic Green', '#a9bfae', 'green'), c('Mystic Pink', '#e3c0bd', 'pink')], traits: { ...top, camera: 'single', flash: 'no', pen: 'side', finger: 'none', speakers: '2', size: 'l', width: '18.5', depth: 'mid' } },
+    { id: 'tab-s7-fe', name: 'Galaxy Tab S7 FE', year: 2021, modelNumbers: ['SM-T730', 'SM-T733', 'SM-T735', 'SM-T736'], colors: [mystic[0], mystic[1], c('Mystic Green', '#a9bfae', 'green'), c('Mystic Pink', '#e3c0bd', 'pink')], traits: { ...top, frontCamera: 'long', camera: 'single', flash: 'no', pen: 'side', finger: 'none', speakers: '2', size: 'l', width: '18.5', depth: 'mid' } },
     { id: 'tab-s8', name: 'Galaxy Tab S8', year: 2022, modelNumbers: ['SM-X700', 'SM-X706'], colors: [graphite, silver, pinkGold], traits: { ...field, finger: 'button', size: 'm', width: '16.5', depth: 'mid' }, tip: TIP_S7 },
     { id: 'tab-s8-plus', name: 'Galaxy Tab S8+', year: 2022, modelNumbers: ['SM-X800', 'SM-X806'], colors: [graphite, silver, pinkGold], traits: { ...field, finger: 'screen', size: 'l', width: '18.5', depth: 'thin' }, tip: TIP_S7_PLUS },
     { id: 'tab-s8-ultra', name: 'Galaxy Tab S8 Ultra', year: 2022, modelNumbers: ['SM-X900', 'SM-X906'], colors: [graphite], traits: { ...ultra, camera: 'field' }, tip: TIP_ULTRA },
     { id: 'tab-s9', name: 'Galaxy Tab S9', year: 2023, modelNumbers: ['SM-X710', 'SM-X716'], colors: [graphite, beige], traits: { ...top, camera: 'single', finger: 'screen', size: 'm', width: '16.5', depth: 'mid' } },
     { id: 'tab-s9-plus', name: 'Galaxy Tab S9+', year: 2023, modelNumbers: ['SM-X810', 'SM-X816'], colors: [graphite, beige], traits: { ...rings, size: 'l', width: '18.5', depth: 'thin' }, tip: TIP_PLUS },
     { id: 'tab-s9-ultra', name: 'Galaxy Tab S9 Ultra', year: 2023, modelNumbers: ['SM-X910', 'SM-X916'], colors: [graphite, beige], traits: ultra, tip: TIP_ULTRA },
-    { id: 'tab-s9-fe', name: 'Galaxy Tab S9 FE', year: 2023, modelNumbers: ['SM-X510', 'SM-X516'], colors: fan, traits: { ...fe, camera: 'single', size: 'm', width: '16.5' }, tip: TIP_FE },
-    { id: 'tab-s9-fe-plus', name: 'Galaxy Tab S9 FE+', year: 2023, modelNumbers: ['SM-X610', 'SM-X616'], colors: fan, traits: { ...fe, camera: 'rings', size: 'l', width: '18.5' } },
+    { id: 'tab-s9-fe', name: 'Galaxy Tab S9 FE', year: 2023, modelNumbers: ['SM-X510', 'SM-X516'], colors: fan, traits: { ...fe, flash: 'no', frontCamera: 'long', camera: 'single', size: 'm', width: '16.5' }, tip: TIP_FE },
+    { id: 'tab-s9-fe-plus', name: 'Galaxy Tab S9 FE+', year: 2023, modelNumbers: ['SM-X610', 'SM-X616'], colors: fan, traits: { ...fe, frontCamera: 'long', camera: ['rings', 'field'], size: 'l', width: '18.5' } },
     { id: 'tab-s10-plus', name: 'Galaxy Tab S10+', year: 2024, modelNumbers: ['SM-X820', 'SM-X826'], colors: [moonstone, platinum], traits: { ...rings, size: 'l', width: '18.5', depth: 'thin' }, tip: TIP_PLUS },
     { id: 'tab-s10-ultra', name: 'Galaxy Tab S10 Ultra', year: 2024, modelNumbers: ['SM-X920', 'SM-X926'], colors: [moonstone, platinum], traits: ultra, tip: TIP_ULTRA },
-    { id: 'tab-s10-fe', name: 'Galaxy Tab S10 FE', year: 2025, modelNumbers: ['SM-X520', 'SM-X526'], colors: fan10, traits: { ...fe, camera: 'single', size: 'm', width: '16.5' }, tip: TIP_FE },
-    { id: 'tab-s10-fe-plus', name: 'Galaxy Tab S10 FE+', year: 2025, modelNumbers: ['SM-X620', 'SM-X626'], colors: fan10, traits: { ...fe, camera: 'single', size: 'l', width: '19.5' } },
+    { id: 'tab-s10-fe', name: 'Galaxy Tab S10 FE', year: 2025, modelNumbers: ['SM-X520', 'SM-X526'], colors: fan10, traits: { ...fe, flash: 'no', camera: 'single', size: 'm', width: '16.5' }, tip: TIP_FE },
+    { id: 'tab-s10-fe-plus', name: 'Galaxy Tab S10 FE+', year: 2025, modelNumbers: ['SM-X620', 'SM-X626'], colors: fan10, traits: { ...fe, flash: 'no', frontCamera: 'long', camera: 'single', size: 'l', width: '19.5' } },
     { id: 'tab-s10-lite', name: 'Galaxy Tab S10 Lite', year: 2025, modelNumbers: ['SM-X400', 'SM-X406'], colors: [gray, silver, c('Coral Red', '#e2695c', 'red', 'orange', 'pink')], traits: { ...top, camera: 'single', flash: 'no', pen: 'side', finger: 'none', speakers: '2', size: 'm', width: '16.5', depth: 'mid' } },
     { id: 'tab-s11', name: 'Galaxy Tab S11', year: 2025, modelNumbers: ['SM-X730', 'SM-X736'], colors: [gray, silver], traits: { ...top, camera: 'single', pen: 'side', finger: 'screen', size: 'm', width: '16.5', depth: 'thin' } },
     { id: 'tab-s11-ultra', name: 'Galaxy Tab S11 Ultra', year: 2025, modelNumbers: ['SM-X930', 'SM-X936'], colors: [gray, silver], traits: { ...ultra, notch: 'small', pen: 'side' }, tip: 'Tab S11 Ultra und S12 Ultra sind gleich groß und sehen fast gleich aus. Sicher ist nur die Modellnummer.' },
     { id: 'tab-s12-plus', name: 'Galaxy Tab S12+', year: 2026, modelNumbers: ['SM-X840', 'SM-X846'], colors: [gray, silver], traits: { ...top, camera: 'single', pen: 'side', size: 'l', width: '18.5', depth: 'thin' }, tip: TIP_PLUS },
     { id: 'tab-s12-ultra', name: 'Galaxy Tab S12 Ultra', year: 2026, modelNumbers: ['SM-X940', 'SM-X946'], colors: [gray, silver], traits: { ...ultra, notch: 'small', pen: 'side' }, tip: 'Tab S11 Ultra und S12 Ultra sind gleich groß und sehen fast gleich aus. Sicher ist nur die Modellnummer.' },
 
-    { id: 'tab-a-10-2019', name: 'Galaxy Tab A 10.1 (2019)', year: 2019, modelNumbers: ['SM-T510', 'SM-T515'], colors: [c('Black', '#2c2d30', 'black'), silver, gold], traits: { jack: 'yes', usb: 'c', notch: 'none', camera: 'single', pen: 'none', finger: 'none', depth: 'thick', frontCamera: 'short', size: 'm', width: '15', speakers: '2' } },
-    { id: 'tab-a-8-2019', name: 'Galaxy Tab A 8.0 (2019)', year: 2019, modelNumbers: ['SM-T290', 'SM-T295'], colors: [c('Carbon Black', '#2c2d30', 'black'), c('Silver Gray', '#c4c6ca', 'silver', 'gray')], traits: { ...small, usb: 'micro' } },
-    { id: 'tab-a-8-2020', name: 'Galaxy Tab A 8.4 (2020)', year: 2020, modelNumbers: ['SM-T307'], colors: [c('Mocha', '#75655c', 'gray', 'gold')], traits: small, tip: 'Dieses Tablet gab es vor allem in Nordamerika.' },
-    { id: 'tab-a7', name: 'Galaxy Tab A7', year: 2020, modelNumbers: ['SM-T500', 'SM-T505'], colors: [c('Dark Gray', '#4b4d52', 'gray', 'black'), silver, gold], traits: { ...big, width: '16' } },
-    { id: 'tab-a7-lite', name: 'Galaxy Tab A7 Lite', year: 2021, modelNumbers: ['SM-T220', 'SM-T225'], colors: [gray, silver], traits: small, tip: TIP_SMALL },
-    { id: 'tab-a8', name: 'Galaxy Tab A8', year: 2021, modelNumbers: ['SM-X200', 'SM-X205'], colors: [c('Dark Gray', '#4b4d52', 'gray', 'black'), silver, pinkGold], traits: { ...big, width: '16' } },
+    { id: 'tab-a-10-2019', name: 'Galaxy Tab A 10.1 (2019)', year: 2019, modelNumbers: ['SM-T510', 'SM-T515'], colors: [c('Black', '#2c2d30', 'black'), silver, gold], traits: { jack: 'yes', usb: 'c', notch: 'none', camera: 'single', pen: 'none', depth: 'thick', frontCamera: 'short', size: 'm', width: '15', speakers: '2' } },
+    { id: 'tab-a-8-2019', name: 'Galaxy Tab A 8.0 (2019)', year: 2019, modelNumbers: ['SM-T290', 'SM-T295'], colors: [c('Carbon Black', '#2c2d30', 'black'), c('Silver Gray', '#c4c6ca', 'silver', 'gray')], traits: { ...small, usb: 'micro', flash: 'no', finger: 'none', speakers: '2' } },
+    { id: 'tab-a-8-2020', name: 'Galaxy Tab A 8.4 (2020)', year: 2020, modelNumbers: ['SM-T307'], colors: [c('Mocha', '#75655c', 'gray', 'gold')], traits: { ...small, flash: 'no', speakers: '2' }, tip: 'Dieses Tablet gab es vor allem in Nordamerika.' },
+    { id: 'tab-a7', name: 'Galaxy Tab A7', year: 2020, modelNumbers: ['SM-T500', 'SM-T505'], colors: [c('Dark Gray', '#4b4d52', 'gray', 'black'), silver, gold], traits: { ...big, frontCamera: 'long', width: '16' } },
+    { id: 'tab-a7-lite', name: 'Galaxy Tab A7 Lite', year: 2021, modelNumbers: ['SM-T220', 'SM-T225'], colors: [gray, silver], traits: { ...small, frontCamera: 'short', flash: 'no', finger: 'none', speakers: '2' }, tip: TIP_SMALL },
+    { id: 'tab-a8', name: 'Galaxy Tab A8', year: 2022, modelNumbers: ['SM-X200', 'SM-X205'], colors: [c('Dark Gray', '#4b4d52', 'gray', 'black'), silver, pinkGold], traits: { ...big, frontCamera: 'long', flash: 'no', finger: 'none', width: '16' } },
     { id: 'tab-a9', name: 'Galaxy Tab A9', year: 2023, modelNumbers: ['SM-X110', 'SM-X115'], colors: [graphite, silver, c('Navy', '#36435c', 'blue')], traits: small, tip: TIP_SMALL },
-    { id: 'tab-a9-plus', name: 'Galaxy Tab A9+', year: 2023, modelNumbers: ['SM-X210', 'SM-X216'], colors: [graphite, silver, c('Navy', '#36435c', 'blue')], traits: { ...big, width: '17' }, tip: TIP_A9_PLUS },
-    { id: 'tab-a11', name: 'Galaxy Tab A11', year: 2025, modelNumbers: ['SM-X130', 'SM-X133', 'SM-X135'], colors: [gray, silver], traits: small, tip: TIP_SMALL },
-    { id: 'tab-a11-plus', name: 'Galaxy Tab A11+', year: 2025, modelNumbers: ['SM-X230', 'SM-X236'], colors: [gray, silver], traits: { ...big, width: '17' }, tip: TIP_A9_PLUS },
+    { id: 'tab-a9-plus', name: 'Galaxy Tab A9+', year: 2023, modelNumbers: ['SM-X210', 'SM-X216'], colors: [graphite, silver, c('Navy', '#36435c', 'blue')], traits: { ...big, frontCamera: 'long', flash: 'no', finger: 'none', width: '17' }, tip: TIP_A9_PLUS },
+    { id: 'tab-a11', name: 'Galaxy Tab A11', year: 2025, modelNumbers: ['SM-X130', 'SM-X133', 'SM-X135'], colors: [gray, silver], traits: { ...small, flash: 'no', finger: 'none' }, tip: TIP_SMALL },
+    { id: 'tab-a11-plus', name: 'Galaxy Tab A11+', year: 2025, modelNumbers: ['SM-X230', 'SM-X236'], colors: [gray, silver], traits: { ...big, finger: 'none', width: '17' }, tip: TIP_A9_PLUS },
   ],
 }

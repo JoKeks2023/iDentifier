@@ -1,6 +1,8 @@
 import appleSpecs from './specs/apple.json'
 import consoleSpecs from './specs/consoles.json'
 import googleSpecs from './specs/google.json'
+import samsungSpecs from './specs/samsung.json'
+import samsungASpecs from './specs/samsung-a.json'
 import samsungWearSpecs from './specs/samsung-wear.json'
 import { community } from './community'
 import type { Device } from './types'
@@ -22,7 +24,7 @@ export const SPEC_GROUPS = [
 type Fields = (typeof SPEC_GROUPS)[number]['fields']
 export type SpecId = Fields extends infer F ? (F extends unknown ? keyof F & string : never) : never
 
-const ALL: Record<string, Specs> = { ...appleSpecs, ...googleSpecs, ...consoleSpecs, ...samsungWearSpecs, ...Object.fromEntries(community.filter((e) => Object.keys(e.specs).length).map((e) => [`${e.series}/${e.device.id}`, { ...e.specs, source: e.source }])) }
+const ALL: Record<string, Specs> = { ...appleSpecs, ...googleSpecs, ...samsungSpecs, ...samsungASpecs, ...consoleSpecs, ...samsungWearSpecs, ...Object.fromEntries(community.filter((e) => Object.keys(e.specs).length).map((e) => [`${e.series}/${e.device.id}`, { ...e.specs, source: e.source }])) }
 
 export const specsOf = (device: Device): Specs => ALL[`${catalogOf(device).id}/${device.id}`] ?? {}
 

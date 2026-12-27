@@ -23,6 +23,9 @@ const ALIASES: [RegExp, string][] = [
   [/\bgbc\b/g, 'game boy color'],
   [/\bavp\b/g, 'vision pro'],
   [/\bsnes\b/g, 'super nintendo'],
+  [/\+/g, ' plus'],
+  [/\b(s|note) iii\b/g, '$1 3'],
+  [/\b(s|note) ii\b/g, '$1 2'],
 ]
 const unabbreviate = (s: string) => ALIASES.reduce((x, [from, to]) => x.replace(from, to), s.toLowerCase())
 

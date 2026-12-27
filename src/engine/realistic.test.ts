@@ -10,7 +10,8 @@ const answers = (values: Record<string, string>): Answer[] => Object.entries(val
 
 // Die Werte je Reihe zeigt „node scripts/simulate.mjs“. Hier zählt, dass sie nicht unbemerkt schlechter werden.
 it('erkennt Geräte auch, wenn sich Leute vertun oder etwas nicht wissen', () => {
-  const reports = catalogs.map((c) => ({ id: c.id, ...simulate(c, 12, 1, getAlternatives) }))
+  // Große Reihen haben genug Geräte, da reichen weniger Durchgänge.
+  const reports = catalogs.map((c) => ({ id: c.id, ...simulate(c, c.devices.length > 100 ? 4 : 12, 1, getAlternatives) }))
   const games = reports.reduce((s, r) => s + r.games, 0)
   const mean = (key: 'listed' | 'shown' | 'wrong' | 'tooMany' | 'questions') => reports.reduce((s, r) => s + r[key] * r.games, 0) / games
   expect(mean('listed')).toBeGreaterThan(0.93)
@@ -18,7 +19,10 @@ it('erkennt Geräte auch, wenn sich Leute vertun oder etwas nicht wissen', () =>
   expect(mean('wrong')).toBeLessThan(0.042)
   expect(mean('tooMany')).toBeLessThan(0.01)
   expect(mean('questions')).toBeLessThan(4.7)
-  for (const r of reports) expect(r.listed, r.id).toBeGreaterThan(0.84)
+  for (const r of reports) {
+    expect(r.listed, r.id).toBeGreaterThan(0.84)
+    expect(r.questions, r.id).toBeLessThan(7.2)
+  }
 }, 20_000)
 
 it('zeigt nach einem falschen Ergebnis meist die Antwort, an der es lag', () => {

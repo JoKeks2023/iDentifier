@@ -13,7 +13,7 @@ type Traits = Device['traits']
 
 // Merkmale, die sich ganze Baureihen teilen
 const tizen: Traits = { buttons: '2', store: 'no', temp: 'no' }
-const gear: Traits = { ...tizen, bezel: 'rotate', back: 'small' }
+const gear: Traits = { ...tizen, bezel: 'rotate' }
 const wear: Traits = { buttons: '2', store: 'yes', speaker: 'yes' }
 const slim: Traits = { ...wear, bezel: 'none', shape: 'round', keys: 'flat', strap: '20', depth: 'thin' }
 const watch4: Traits = { ...slim, border: 'wide', temp: 'no' }
@@ -23,7 +23,7 @@ const cushion: Traits = { ...wear, shape: 'cushion', strap: 'own', temp: 'yes' }
 const watch8: Traits = { ...cushion, bezel: 'none', keys: 'flat', border: 'thin', depth: 'thin' }
 const classic: Traits = { ...wear, bezel: 'rotate', shape: 'round', keys: 'flat', strap: '20', depth: 'mid' }
 
-const TIP_ACTIVE = 'Die erste Watch Active gibt es nur mit 40 mm und ohne Lautsprecher. Bei der Active2 sitzen hinten mehrere Punkte im Kreis und das Displaybild ist etwas größer.'
+const TIP_ACTIVE = 'Die erste Watch Active gibt es nur mit 40 mm und ohne Lautsprecher. Bei der Active2 ist das Displaybild etwas größer.'
 const TIP_FE = 'Watch4 (40 mm) und Watch FE haben dasselbe Gehäuse. Pink Gold ist bei der FE blasser. Sicher ist nur die Modellnummer: SM-R861 oder SM-R866 ist die FE.'
 const TIP_4_5 = 'Watch4 und Watch5 sehen fast gleich aus. Nur die Watch5 kann nachts die Hauttemperatur messen. Die Modellnummer steht hinten auf der Uhr.'
 const TIP_6_7 = 'Watch6 und Watch7 sind von außen kaum zu unterscheiden. Grün und Creme gibt es nur bei der Watch7, Graphit und Gold nur bei der Watch6. Bei Silber hilft die Modellnummer hinten auf der Uhr.'
@@ -137,18 +137,6 @@ export const galaxyWatchCatalog: Catalog = {
       ],
     },
     {
-      id: 'back',
-      text: 'Wie sieht der Sensor auf der Rückseite aus?',
-      topic: 'Sensor hinten',
-      help: 'Nimm die Uhr ab und dreh sie um.',
-      ease: 0.8,
-      error: 0.08,
-      options: [
-        { value: 'small', label: 'Ein kleines Feld in der Mitte' },
-        { value: 'ring', label: 'Viele Punkte im Kreis', hint: 'Rund um ein Licht in der Mitte' },
-      ],
-    },
-    {
       id: 'store',
       text: 'Gibt es auf der Uhr den Google Play Store?',
       topic: 'Play Store',
@@ -223,18 +211,18 @@ export const galaxyWatchCatalog: Catalog = {
 
     { id: 'watch-42', name: 'Galaxy Watch (42 mm)', year: 2018, modelNumbers: ['SM-R810', 'SM-R815'], colors: [c('Midnight Black', '#232427', 'black'), c('Rose Gold', '#dfb39a', 'pink', 'gold')], traits: { ...gear, shape: 'round', keys: 'wide', marks: 'yes', speaker: 'yes', size: 's', strap: '20', screen: '30', depth: 'thick' } },
     { id: 'watch-46', name: 'Galaxy Watch (46 mm)', year: 2018, modelNumbers: ['SM-R800', 'SM-R805'], colors: [silver], traits: { ...gear, shape: 'round', keys: 'wide', marks: 'yes', speaker: 'yes', size: 'l', strap: '22', screen: '33', depth: 'thick' }, tip: TIP_46 },
-    { id: 'watch-active', name: 'Galaxy Watch Active', year: 2019, modelNumbers: ['SM-R500'], colors: [black, silver, c('Rose Gold', '#dcb29b', 'pink', 'gold'), c('Sea Green', '#3f6266', 'green', 'blue')], traits: { ...tizen, bezel: 'none', shape: 'round', keys: 'flat', back: 'small', speaker: 'no', size: 's', strap: '20', screen: '28', depth: 'mid', border: 'wide' }, tip: TIP_ACTIVE },
+    { id: 'watch-active', name: 'Galaxy Watch Active', year: 2019, modelNumbers: ['SM-R500'], colors: [black, silver, c('Rose Gold', '#dcb29b', 'pink', 'gold'), c('Sea Green', '#3f6266', 'green', 'blue')], traits: { ...tizen, bezel: 'none', shape: 'round', keys: 'flat', speaker: 'no', size: 's', strap: '20', screen: '28', depth: 'mid', border: 'wide' }, tip: TIP_ACTIVE },
     ...([['40', 'SM-R830', 'SM-R835', 's', '30'], ['44', 'SM-R820', 'SM-R825', 'm', '35']] as const).map(([mm, wifi, lte, size, screen]): Device => ({
       id: `watch-active2-${mm}`,
       name: `Galaxy Watch Active2 (${mm} mm)`,
       year: 2019,
       modelNumbers: [wifi, lte],
       colors: [c('Aqua Black', '#26282b', 'black'), c('Cloud Silver', '#cfd0d3', 'silver'), c('Pink Gold', '#dfb39f', 'pink', 'gold'), rare(c('Black (Edelstahl)', '#1b1c1e', 'black')), rare(c('Silver (Edelstahl)', '#d8d9db', 'silver')), rare(c('Gold (Edelstahl)', '#dcbf95', 'gold'))],
-      traits: { ...tizen, bezel: 'none', shape: 'round', keys: 'flat', back: 'ring', speaker: 'yes', size, strap: '20', screen, depth: 'mid', border: 'wide' },
+      traits: { ...tizen, bezel: 'none', shape: 'round', keys: 'flat', speaker: 'yes', size, strap: '20', screen, depth: 'mid', border: 'wide' },
       tip: TIP_ACTIVE,
     })),
-    { id: 'watch3-41', name: 'Galaxy Watch3 (41 mm)', year: 2020, modelNumbers: ['SM-R850', 'SM-R855'], colors: [c('Mystic Silver', '#cfd0d2', 'silver'), c('Mystic Bronze', '#c99a7d', 'pink', 'gold', 'orange')], traits: { ...tizen, bezel: 'rotate', shape: 'round', keys: 'round', back: 'ring', marks: 'no', speaker: 'yes', size: 's', strap: '20', screen: '30', depth: 'mid' } },
-    { id: 'watch3-45', name: 'Galaxy Watch3 (45 mm)', year: 2020, modelNumbers: ['SM-R840', 'SM-R845'], colors: [c('Mystic Silver', '#cfd0d2', 'silver'), c('Mystic Black', '#242528', 'black'), rare(c('Titanium', '#47484c', 'gray', 'black'))], traits: { ...tizen, bezel: 'rotate', shape: 'round', keys: 'round', back: 'ring', speaker: 'yes', size: 'l', strap: '22', screen: '35', depth: 'mid' } },
+    { id: 'watch3-41', name: 'Galaxy Watch3 (41 mm)', year: 2020, modelNumbers: ['SM-R850', 'SM-R855'], colors: [c('Mystic Silver', '#cfd0d2', 'silver'), c('Mystic Bronze', '#c99a7d', 'pink', 'gold', 'orange')], traits: { ...tizen, bezel: 'rotate', shape: 'round', keys: 'round', marks: 'no', speaker: 'yes', size: 's', strap: '20', screen: '30', depth: 'mid' } },
+    { id: 'watch3-45', name: 'Galaxy Watch3 (45 mm)', year: 2020, modelNumbers: ['SM-R840', 'SM-R845'], colors: [c('Mystic Silver', '#cfd0d2', 'silver'), c('Mystic Black', '#242528', 'black'), rare(c('Titanium', '#47484c', 'gray', 'black'))], traits: { ...tizen, bezel: 'rotate', shape: 'round', keys: 'round', speaker: 'yes', size: 'l', strap: '22', screen: '35', depth: 'mid' } },
 
     { id: 'watch4-40', name: 'Galaxy Watch4 (40 mm)', year: 2021, modelNumbers: ['SM-R860', 'SM-R865'], colors: [black, silver, pinkGold], traits: { ...watch4, size: 's', screen: '30' }, tip: TIP_FE },
     { id: 'watch4-44', name: 'Galaxy Watch4 (44 mm)', year: 2021, modelNumbers: ['SM-R870', 'SM-R875'], colors: [black, silver, c('Green', '#3d4d4b', 'green', 'gray', 'black')], traits: { ...watch4, size: 'm', screen: '35' }, tip: TIP_4_5 },

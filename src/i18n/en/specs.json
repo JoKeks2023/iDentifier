@@ -185,6 +185,7 @@
   "Hauptkamera": "main",
   "Weitwinkel": "wide",
   "Ultraweitwinkel": "ultra wide",
+  "Saphirglas": "sapphire glass",
   "Tele": "telephoto",
   "Teleobjektiv": "telephoto",
   "Periskop": "periscope",
@@ -275,5 +276,6 @@
   "oben 3D ohne Brille": "glasses-free 3D on the upper screen",
   "Touch vorne und hinten": "touch on front and back",
   "zwei Displays, zusammen 23 Millionen Pixel": "two displays, 23 million pixels in total",
-  "mit Case": "with the case"
+  "mit Case": "with the case",
+  "ausfahrbare Hauptkamera": "pop-up main camera"
 }

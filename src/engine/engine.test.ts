@@ -14,10 +14,18 @@ function truth(q: Question, device: Device, color: DeviceColor): string {
   return value !== undefined && q.options.some((o) => o.value === value) ? value : UNKNOWN
 }
 
+/** Viele Spiele beginnen gleich. Dieselbe Frage muss dann nicht jedes Mal neu gesucht werden. */
+const found = new Map<string, Question | null>()
+function ask(catalog: Catalog, answers: Answer[]) {
+  const key = catalog.id + JSON.stringify(answers)
+  if (!found.has(key)) found.set(key, nextQuestion(catalog, answers))
+  return found.get(key)!
+}
+
 function play(catalog: Catalog, device: Device, color: DeviceColor, answer = (q: Question, _step: number) => truth(q, device, color)) {
   const answers: Answer[] = []
   for (let step = 0; step < 30; step++) {
-    const q = nextQuestion(catalog, answers)
+    const q = ask(catalog, answers)
     if (!q) break
     answers.push({ questionId: q.id, value: answer(q, step), shades: q.options.map((o) => o.value) })
   }
@@ -35,7 +43,7 @@ function looksSame(a: Device, b: Device, color: DeviceColor): boolean {
 const NUMBER: Record<string, RegExp> = {
   apple: /^[AM]\d{4}$/, // vor 2003 begannen die Nummern mit M
   google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$|^C\dA$/,
-  samsung: /^SM-[A-Z]\d{3,4}[A-Z]?$/,
+  samsung: /^SM-[A-Z]\d{3,4}[A-Z]?$|^GT-[A-Z]\d{4}$/, // ohne die Buchstaben für Land und Netz
   nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
   playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$/,
   xbox: /^\d{4}$|^RC73[XY]A$/,
@@ -151,6 +159,15 @@ describe('Suche per Nummer', () => {
     expect(find('g1kaw')).toEqual(['pixel-watch-4-45'])
     expect(find('GNN2Z')).toEqual(['pixel-buds-2a'])
     expect(find('C0A')).toEqual(['pixelbook'])
+  })
+  it('erkennt Samsung-Nummern mit und ohne Länderkürzel', () => {
+    for (const input of ['SM-S928', 'SM-S928B', 'S928B/DS', 'SM-S928U', 'sm s928u1', 'SM-S928B/DS', 'S928', 'SM-S9280']) expect(find(input)).toEqual(['s24-ultra'])
+    for (const input of ['GT-I9505', 'I9505', 'gt i9505g']) expect(find(input)).toEqual(['s4'])
+    expect(find('SM-N9005')).toEqual(['note3'])
+    expect(find('SM-S9O1B')).toEqual(['s22'])
+    for (const input of ['SM-A556', 'SM-A556B/DS', 'A556B']) expect(find(input)).toEqual(['a55'])
+    expect(find('SM-G781B/DS')).toEqual(['s20-fe'])
+    for (const input of ['SM-S999B', 'SM-S92', 'S20 5G', 'A52 5G']) expect(find(input)).toEqual([])
   })
   it('findet Samsungs Uhren und Ohrhörer', () => {
     expect(find('SM-R935')).toEqual(['watch6-40'])
