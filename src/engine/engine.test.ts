@@ -45,6 +45,7 @@ const NUMBER: Record<string, RegExp> = {
   google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$|^C\dA$/,
   samsung: /^SM-[A-Z]\d{3,4}[A-Z]?$|^GT-[A-Z]\d{4}$/, // ohne die Buchstaben für Land und Netz
   amazon: /^[A-Z0-9]{6,7}$/, // meist sechs Zeichen, wie sie auf der Unterseite stehen
+  xiaomi: /^M\d{4}[A-Z0-9]{3,8}$|^\d{4,8}[A-Z0-9]{2,10}$|^M(DG|DI)\d$/, // meist beginnt sie mit Jahr und Monat
   nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
   playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$/,
   xbox: /^\d{4}$|^RC73[XY]A$/,
@@ -174,6 +175,13 @@ describe('Suche per Nummer', () => {
     expect(find('SM-R935')).toEqual(['watch6-40'])
     expect(find('smr840')).toEqual(['watch3-45'])
     expect(find('SM-R510')).toEqual(['buds2-pro'])
+  })
+  it('erkennt Xiaomi-Nummern, auch mit dem Buchstaben einer anderen Region', () => {
+    for (const input of ['2201123G', '2201123g', '2201123Y']) expect(find(input)).toEqual(['12'])
+    expect(find('M2012K11AG')).toEqual(['poco-f3'])
+    expect(find('MDG2')).toEqual(['mi-a1'])
+    // In China heißen dieselben Handys oft anders.
+    expect(find('M2012K11AC')).toEqual([])
   })
   it('erkennt Konsolen an der Nummer auf dem Aufkleber', () => {
     expect(find('HAC-001')).toEqual(['switch'])
