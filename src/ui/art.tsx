@@ -9,6 +9,7 @@ import { Extra, ExtraOptionArt } from './Extras'
 import { GalaxyBuds, GalaxyBudsOptionArt, GalaxyTab, GalaxyTabOptionArt, GalaxyWatch, GalaxyWatchOptionArt } from './GalaxyWear'
 import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
 import { Galaxy, GalaxyOptionArt } from './Galaxy'
+import { Xiaomi, XiaomiOptionArt } from './Xiaomi'
 import { Pixelbook, PixelbookOptionArt, PixelBuds, PixelBudsOptionArt, PixelWatch, PixelWatchOptionArt } from './Google'
 import { Ipod, IpodOptionArt } from './Ipod'
 import { FireTablet, FireTabletOptionArt, Kindle, KindleOptionArt } from './Kindle'
@@ -42,6 +43,7 @@ const PixelPair = ({ trait, hex }: { trait: Trait; hex?: string }) => <><Pixel s
 const pixelTrait = (d: Device, hex = d.colors[0].hex): Trait => (id) => [traitOf(d, id, d.colors.find((c) => c.hex === hex))].flat()[0]
 
 const GalaxyPair = (p: { trait: Trait; hex?: string }) => <><Galaxy side="front" {...p} /><Galaxy side="back" {...p} /></>
+const XiaomiPair = (p: { trait: Trait; hex?: string }) => <><Xiaomi side="front" {...p} /><Xiaomi side="back" {...p} /></>
 
 /** Für Reihen, deren Zeichnung nur Merkmale und Farbe braucht */
 function simple(Drawing: (props: { trait: Trait; hex?: string }) => ReactNode, Option: typeof OptionArt): Art {
@@ -104,6 +106,12 @@ const ART: Record<string, Art> = {
   pixelwatch: { ...simple(PixelWatchPair, PixelWatchOptionArt), thumb: (d, hex = d.colors[0].hex) => <PixelWatch side="back" trait={pixelTrait(d, hex)} hex={hex} /> },
   pixelbuds: { ...simple(PixelBudsPair, PixelBudsOptionArt), thumb: (d, hex = d.colors[0].hex) => <PixelBuds side="buds" trait={pixelTrait(d, hex)} hex={hex} /> },
   pixelbook: { ...simple(Pixelbook, PixelbookOptionArt), thumb: undefined },
+  xiaomi: {
+    answers: (trait, hex) => <XiaomiPair trait={trait} hex={hex} />,
+    device: (d, hex = d.colors[0].hex) => <XiaomiPair trait={pixelTrait(d, hex)} hex={hex} />,
+    thumb: (d, hex = d.colors[0].hex) => <Xiaomi side="back" trait={pixelTrait(d, hex)} hex={hex} />,
+    Option: XiaomiOptionArt,
+  },
   galaxywatch: {
     ...simple(GalaxyWatchPair, GalaxyWatchOptionArt),
     // Bei der Gear S2 ist nicht belegt, wie die Rückseite aussieht.

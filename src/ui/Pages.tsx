@@ -399,6 +399,6 @@ export function pageMeta(page?: Page): { title: string; description: string } {
     return { title: `${names.length > 1 ? names.join(` ${t('oder')} `) : t('Geräte vergleichen')} – iDentifier`, description: t('Handys, Tablets, Computer, Uhren, Kopfhörer und Konsolen nebeneinander: technische Daten, Farben, Maße und Aussehen.') }
   }
   if (page?.kind === 'submit') return { title: `${t('Gerät vorschlagen')} – iDentifier`, description: t('Fehlt ein Gerät? Schlag es mit Farben, Merkmalen und Modellnummern vor.') }
-  if (page?.kind === 'search') return { title: `${t('Alle Geräte')} – iDentifier`, description: t('{n} Geräte aus {series} Reihen von Apple, Samsung, Google, Amazon, Nintendo und mehr mit Farben, Modellnummern und technischen Daten.', { n: allDevices.length, series: catalogs.length }) }
-  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Samsung Galaxy, Kindle, Echo, Nintendo, PlayStation, Xbox und mehr.') }
+  if (page?.kind === 'search') return { title: `${t('Alle Geräte')} – iDentifier`, description: t('{n} Geräte aus {series} Reihen von Apple, Samsung, Google, Xiaomi, Amazon und mehr mit Farben, Modellnummern und technischen Daten.', { n: allDevices.length, series: catalogs.length }) }
+  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Samsung Galaxy, Xiaomi, Kindle, Echo, Nintendo, PlayStation, Xbox und mehr.') }
 }

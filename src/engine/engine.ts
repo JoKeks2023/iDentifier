@@ -62,9 +62,11 @@ const SHADE_MERGE = 6
 /** Farbtöne unter dieser Wahrscheinlichkeit stehen nicht zur Auswahl */
 const SHADE_SHOWN = 0.003
 /** Eine Frage muss mindestens so viele Bit bringen */
-const MIN_GAIN = 0.06
+const MIN_GAIN = 0.1
 /** So viel muss eine Frage zwischen den letzten möglichen Geräten bringen, sonst gelten sie als baugleich */
-const CLOSE_GAIN = 0.04
+const CLOSE_GAIN = 0.06
+/** Leicht zu beantwortende Fragen kommen früher dran; bei 0 zählte nur, was eine Frage bringt, bei 1 beides gleich viel */
+const EASE_WEIGHT = 0.7
 /** Ab dieser Wahrscheinlichkeit steht das Ergebnis fest */
 const CONFIDENT = 0.95
 /** Geräte, die um diesen Faktor unwahrscheinlicher sind als das wahrscheinlichste, bestimmen keine Fragen mehr mit */
@@ -326,7 +328,8 @@ export function nextQuestion(catalog: Catalog, answers: Answer[]): Question | nu
     if (g < MIN_GAIN) continue
     // Lassen sich diese Geräte nicht mehr unterscheiden, bringt Weiterfragen nichts.
     useful ||= value(close, q) >= CLOSE_GAIN
-    if (!best || g * ease > best.score) best = { q, score: g * ease }
+    const score = g * ease ** EASE_WEIGHT
+    if (!best || score > best.score) best = { q, score }
   }
   return useful ? best!.q : null
 }
@@ -420,6 +423,10 @@ export function findByNumber(catalogs: Catalog[], input: string): Device[] {
     const hits = devices.filter((d) => d.modelNumbers.includes(base))
     if (hits.length) return hits
   }
+  // Bei Xiaomi steht der letzte Buchstabe für die Region, G heißt weltweit.
+  const xiaomi = text.match(/^((?:M\d{4}|\d{4})[A-Z0-9]{3,})[GYLRET]$/)
+  const world = xiaomi ? devices.filter((d) => d.modelNumbers.includes(`${xiaomi[1]}G`)) : []
+  if (world.length) return world
   const part = text.match(/^([A-Z0-9]{5})(?:[A-Z]{1,2}\/[A-Z])?$/)
   return part ? devices.filter((d) => d.partNumbers?.includes(part[1]) || d.modelNumbers.includes(part[1])) : []
 }
