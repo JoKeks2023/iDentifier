@@ -19,6 +19,13 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Die Seite ist schon zu sehen, bevor die App geladen ist. Ein früher Tipp auf einen Knopf wird danach nachgeholt, siehe main.tsx.
+      addEventListener('click', function early(e) {
+        if (window.appReady) return removeEventListener('click', early)
+        window.earlyTap = e.target.closest('button')?.textContent
+      })
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
