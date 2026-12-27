@@ -1,5 +1,6 @@
 import type { Catalog, ColorFamily, Device, DeviceColor } from './types'
 import { xiaomiQuestions } from './xiaomi-questions'
+import { redmi } from './xiaomi-redmi'
 
 type Traits = Device['traits']
 
@@ -207,7 +208,6 @@ export const xiaomiCatalog: Catalog = {
   plural: 'Xiaomi-Handys',
   colorHelp: 'Gemeint ist die Farbe der Rückseite, ohne Hülle.',
   numberHelp: 'Sie steht in den Einstellungen unter „Über das Telefon“, je nach Handy erst unter „Detaillierte Infos“. Auch auf der Schachtel steht sie.',
-  // Die Redmi-Handys kommen als „...redmi“ aus xiaomi-redmi.ts dazu.
-  devices: [...xiaomi, ...mi, ...mixes, ...pocos],
+  devices: [...xiaomi, ...mi, ...mixes, ...redmi, ...pocos],
   questions: xiaomiQuestions,
 }
