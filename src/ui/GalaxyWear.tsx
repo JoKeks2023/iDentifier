@@ -277,3 +277,94 @@ export function GalaxyBudsOptionArt({ question, value }: { question: string; val
       return null
   }
 }
+
+/* Tablets, hochkant gezeichnet. Die Frontkamera sitzt je nach Modell an der kurzen oder langen Seite. */
+
+const TAB_W = 134
+const TAB_H = 208
+const TAB_SCALE: Record<string, string> = { s: '.74', m: '.84', l: '.93', xl: '1' }
+
+function TabLens({ y, ring = false }: { y: number; ring?: boolean }) {
+  return (
+    <g>
+      {ring && <circle cx="18" cy={y} r="9.5" fill="#fff" fillOpacity=".3" stroke="#000" strokeOpacity=".3" />}
+      <circle cx="18" cy={y} r="7" fill={DARK} stroke="#000" strokeOpacity=".35" />
+      <circle cx="18" cy={y} r="3.8" fill="#2b3040" />
+      <circle cx="16.4" cy={y - 1.8} r="1.1" fill="#c8d4f2" />
+    </g>
+  )
+}
+
+function TabBack({ trait, hex = '#ffffff' }: Props) {
+  const camera = trait('camera')
+  const pen = trait('pen')
+  const y = camera === 'rings' ? 60 : camera === 'field' ? 52 : 34
+  return (
+    <g>
+      <rect width={TAB_W} height={TAB_H} rx="10" fill={hex} {...LINE} />
+      {pen === 'back' && <rect x="13" y={y} width="10" height="104" rx="5" fill="#000" fillOpacity={camera === 'field' ? 0.5 : 0.14} stroke="#000" strokeOpacity=".2" />}
+      {pen === 'side' && <><rect x={TAB_W + 1} y="42" width="8" height="104" rx="4" fill="#eceae5" {...LINE} /><path d={`M${TAB_W + 2} 146h6l-3 9z`} fill="#8b8e96" /></>}
+      {camera === 'single' && <TabLens y={18} ring />}
+      {camera === 'rings' && <><TabLens y={18} ring /><TabLens y={41} ring /></>}
+      {camera === 'field' && <><rect x="7" y="7" width="22" height="42" rx="11" fill="#2a2b2f" {...LINE} /><TabLens y={18} /><TabLens y={38} /></>}
+      {trait('flash') === 'yes' && <circle cx="37" cy={camera === 'field' ? 28 : 18} r="2.8" fill="#fff6dc" stroke="#000" strokeOpacity=".4" />}
+      {camera === undefined && <><rect x="7" y="7" width="32" height="32" rx="9" fill="none" stroke="#000" strokeOpacity=".4" strokeWidth="1.5" strokeDasharray="5 4" /><Unknown x={23} y={30} size={20} /></>}
+    </g>
+  )
+}
+
+function TabFront({ trait, hex = '#ffffff' }: Props) {
+  const notch = trait('notch')
+  const side = trait('frontCamera')
+  const m = notch === 'wide' || notch === 'small' ? 5.5 : 8.5
+  const half = notch === 'wide' ? 15 : 7
+  const mid = TAB_H / 2
+  const w = TAB_W - 2 * m
+  const right = TAB_W - m
+  return (
+    <g>
+      <rect width={TAB_W} height={TAB_H} rx="10" fill={hex} {...LINE} />
+      <rect x="1.8" y="1.8" width={TAB_W - 3.6} height={TAB_H - 3.6} rx="8.6" fill="#0c0c0e" />
+      <rect x={m} y={m} width={w} height={TAB_H - 2 * m} rx="4" fill="#cfe3ff" />
+      <path d={`M${m} 132q${w * 0.4}-34 ${w} 6v${TAB_H - m - 142}q0 4-4 4h-${w - 8}q-4 0-4-4z`} fill="#8fb4ee" />
+      {(notch === 'wide' || notch === 'small') && <path d={`M${right + 0.5} ${mid - half - 4}q0 4-4 4q-4 0-4 4v${2 * half - 8}q0 4 4 4q4 0 4 4z`} fill="#0c0c0e" />}
+      {notch === 'wide' && [-6, 6].map((d) => <circle key={d} cx={right - 2.4} cy={mid + d} r="1.9" fill="#5d6580" />)}
+      {notch === 'small' && <circle cx={right - 2.4} cy={mid} r="1.9" fill="#5d6580" />}
+      {notch !== 'wide' && notch !== 'small' && side && <circle cx={side === 'long' ? TAB_W - 5 : TAB_W / 2} cy={side === 'long' ? mid : 5} r="1.8" fill="#6d7694" />}
+      {notch === undefined && side === undefined && <Unknown x={TAB_W / 2} y={78} />}
+    </g>
+  )
+}
+
+export function GalaxyTab({ trait, hex = '#ffffff', side }: Props & { side: 'front' | 'back' }) {
+  return (
+    <svg viewBox={`-10 -2 ${TAB_W + 20} ${TAB_H + 4}`} style={{ scale: TAB_SCALE[trait('size') ?? 'm'] }} aria-hidden="true">
+      {side === 'front' ? <TabFront trait={trait} hex={hex} /> : <TabBack trait={trait} hex={hex} />}
+    </svg>
+  )
+}
+
+export function GalaxyTabOptionArt({ question, value }: { question: string; value: string }) {
+  const back = (trait: Trait, box: string) => <svg viewBox={box} aria-hidden="true"><TabBack trait={trait} hex={PLAIN} /></svg>
+  const long = value === 'long'
+  switch (question) {
+    case 'camera':
+      return back(one(question, value), '-2 -2 92 66')
+    case 'flash':
+      return back(one(question, value, { camera: 'single' }), '-2 -2 76 50')
+    case 'pen':
+      return back(one(question, value, { camera: 'single' }), `-14 -2 ${TAB_W + 28} ${TAB_H + 4}`)
+    case 'notch':
+      // Quer gedreht, damit die Einkerbung oben sitzt wie in der Frage beschrieben
+      return <svg viewBox="50 -4 108 62" aria-hidden="true"><g transform={`rotate(-90) translate(-${TAB_W} 0)`}><TabFront trait={one(question, value, { frontCamera: 'long' })} hex={PLAIN} /></g></svg>
+    case 'frontCamera':
+      return (
+        <svg viewBox={`-14 -14 ${TAB_W + 28} ${TAB_H + 28}`} aria-hidden="true">
+          <TabFront trait={one(question, value, { notch: 'none' })} hex={PLAIN} />
+          <circle cx={long ? TAB_W - 5 : TAB_W / 2} cy={long ? TAB_H / 2 : 5} r="11" fill="none" stroke="#e0342f" strokeWidth="4" />
+        </svg>
+      )
+    default:
+      return null
+  }
+}
