@@ -5,6 +5,7 @@ import { catalogs } from './catalogs'
 import { questionLabel } from './facts'
 import { allDevices, deviceOf, keyOf, searchDevices, searchedColor, similarDevices } from './find'
 import { SPEC_GROUPS, specKeys, specsOf } from './specs'
+import './specs/all'
 
 describe('Suche', () => {
   it.each([
@@ -55,7 +56,7 @@ describe('Suche', () => {
 
 describe('Technische Daten', () => {
   const fields = new Set<string>([...SPEC_GROUPS.flatMap((g) => Object.keys(g.fields)), 'source'])
-  it('gehören zu bekannten Geräten', () => expect(specKeys.filter((k) => !deviceOf(k))).toEqual([]))
+  it('gehören zu bekannten Geräten', () => expect(specKeys().filter((k) => !deviceOf(k))).toEqual([]))
   it('haben nur bekannte Felder, eine Quelle und keinen Leertext', () => {
     for (const d of allDevices) {
       const s = specsOf(d)

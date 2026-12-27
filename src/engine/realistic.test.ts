@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { catalogs } from '../data/catalogs'
 import { specsOf } from '../data/specs'
+import '../data/specs/all'
 import { traitOf } from '../data/types'
 import { COLOR, getAlternatives, getCandidates, getDoubts, getResult, nextQuestion, UNKNOWN, type Answer } from './engine'
 import { player, randomFrom, simulate } from './simulate'

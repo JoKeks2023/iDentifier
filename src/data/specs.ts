@@ -1,10 +1,3 @@
-import appleSpecs from './specs/apple.json'
-import consoleSpecs from './specs/consoles.json'
-import googleSpecs from './specs/google.json'
-import samsungSpecs from './specs/samsung.json'
-import samsungASpecs from './specs/samsung-a.json'
-import samsungWearSpecs from './specs/samsung-wear.json'
-import { community } from './community'
 import type { Device } from './types'
 import { catalogOf } from './catalogs'
 
@@ -24,10 +17,15 @@ export const SPEC_GROUPS = [
 type Fields = (typeof SPEC_GROUPS)[number]['fields']
 export type SpecId = Fields extends infer F ? (F extends unknown ? keyof F & string : never) : never
 
-const ALL: Record<string, Specs> = { ...appleSpecs, ...googleSpecs, ...samsungSpecs, ...samsungASpecs, ...consoleSpecs, ...samsungWearSpecs, ...Object.fromEntries(community.filter((e) => Object.keys(e.specs).length).map((e) => [`${e.series}/${e.device.id}`, { ...e.specs, source: e.source }])) }
+let all: Record<string, Specs> = {}
+let ready = false
+/** Wird von specs/all.ts gefüllt. Die Daten sind groß, deshalb lädt sie der Browser erst für Geräteseiten und Vergleiche. */
+export const setSpecs = (specs: Record<string, Specs>) => { all = specs; ready = true }
+export const specsReady = () => ready
+export const loadSpecs = async () => { await import('./specs/all') }
 
-export const specsOf = (device: Device): Specs => ALL[`${catalogOf(device).id}/${device.id}`] ?? {}
+export const specsOf = (device: Device): Specs => all[`${catalogOf(device).id}/${device.id}`] ?? {}
 
 /** Trennt Zahl und Einheit nicht und beginnt keine Zeile mit „×“ */
 export const unbroken = (text: string) => text.replace(/ × /g, '\u00a0× ').replace(/(\d) (?=(?:mm|cm|kg|g|GB|TB|MB|KB|MHz|GHz|Zoll|inch(?:es)?|Std\.|hours?|minutes?|ppi|Hz|W|Wh|mAh|MP|Nits|nits|fps|€|US-\$|Mio\.|million)(?![\w]))/g, '$1\u00a0')
-export const specKeys = Object.keys(ALL)
+export const specKeys = () => Object.keys(all)

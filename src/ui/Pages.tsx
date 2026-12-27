@@ -3,7 +3,7 @@ import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
 import { communityOf } from '../data/community'
 import { allDevices, deviceOf, keyOf, looksOf, searchDevices, searchedColor, similarDevices } from '../data/find'
 import { colorName, questionLabel } from '../data/facts'
-import { SPEC_GROUPS, specsOf, unbroken, type SpecId } from '../data/specs'
+import { loadSpecs, SPEC_GROUPS, specsOf, specsReady, unbroken, type SpecId } from '../data/specs'
 import type { Device } from '../data/types'
 import { t } from '../i18n'
 import { specText } from '../i18n/specs'
@@ -105,9 +105,28 @@ export const useHeading = (key: string) => {
 const Swatches = ({ device }: { device: Device }) => <>{device.colors.map((c) => <span key={c.name}><i style={{ background: c.hex }} />{colorName(device, c)}</span>)}</>
 
 /** Alles über ein Gerät */
+/** Lädt die technischen Daten nach, falls sie noch fehlen. */
+function useSpecs() {
+  const [state, setState] = useState<'ready' | 'loading' | 'failed'>(specsReady() ? 'ready' : 'loading')
+  useEffect(() => {
+    if (state !== 'loading') return
+    let current = true
+    loadSpecs().then(() => current && setState('ready'), () => current && setState('failed'))
+    return () => { current = false }
+  }, [state])
+  return state
+}
+
+const SpecsMissing = ({ state }: { state: ReturnType<typeof useSpecs> }) => (
+  <p className="help" role="status">
+    {state === 'failed' ? <>{t('Die technischen Daten ließen sich nicht laden.')} <button onClick={() => window.location.reload()}>{t('Neu laden')}</button></> : t('Technische Daten werden geladen …')}
+  </p>
+)
+
 export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Device; color: number; onColor: (i: number) => void; go: Navigate; onQuiz: () => void }) {
   const heading = useHeading(keyOf(device))
   const catalog = catalogOf(device)
+  const loaded = useSpecs()
   const specs = specsOf(device)
   const fromCommunity = communityOf(device)
   const looks = looksOf(device)
@@ -135,6 +154,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
         <button type="button" onClick={onQuiz}>{t('Ist es das wirklich?')}</button>
       </div>
 
+      {loaded !== 'ready' && <SpecsMissing state={loaded} />}
       {groups.map((g) => (
         <section key={g.label} className="facts">
           <h2>{g.label}</h2>
@@ -174,7 +194,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
       </section>
 
       <footer>
-        {specs.source ? <>{t('Technische Daten:')} <a href={specs.source}>{sourceName(specs.source)}</a>. </> : `${t('Technische Daten sind für dieses Gerät noch nicht erfasst.')} `}
+        {loaded !== 'ready' ? null : specs.source ? <>{t('Technische Daten:')} <a href={specs.source}>{sourceName(specs.source)}</a>. </> : `${t('Technische Daten sind für dieses Gerät noch nicht erfasst.')} `}
         {fromCommunity && <>{t('Vorgeschlagen')} <a href={`https://github.com/JoKeks2023/iDentifier/issues/${fromCommunity.issue}`}>{t('aus der Community')}</a>. </>}
         {t('Farbtöne sind Näherungen.')} <a href="https://github.com/JoKeks2023/iDentifier/issues/new?template=falsch-erkannt.yml">{t('Fehler melden')}</a>
       </footer>
@@ -273,6 +293,7 @@ function CompareTable({ devices, onlyDifferent, go, onRemove }: { devices: Devic
 export function ComparePage({ keys, go }: { keys: string[]; go: Navigate }) {
   const heading = useHeading('compare')
   const [onlyDifferent, setOnlyDifferent] = useState(false)
+  const loaded = useSpecs()
   const devices = keys.map(deviceOf).filter((d) => d !== undefined)
   const set = (next: Device[]) => go({ kind: 'compare', keys: next.map(keyOf) }, true)
   const suggestions = devices.length === 1 ? similarDevices(devices[0]) : []
@@ -298,6 +319,7 @@ export function ComparePage({ keys, go }: { keys: string[]; go: Navigate }) {
           {devices.length > 1 && (
             <label className="check"><input type="checkbox" checked={onlyDifferent} onChange={(e) => setOnlyDifferent(e.target.checked)} /> {t('Nur Unterschiede zeigen')}</label>
           )}
+          {loaded !== 'ready' && <SpecsMissing state={loaded} />}
           <CompareTable devices={devices} onlyDifferent={onlyDifferent && devices.length > 1} go={go} onRemove={(d) => set(devices.filter((x) => x !== d))} />
           <footer>{t('Ein Strich heißt: nicht erfasst oder nicht vorhanden. Die Quelle steht auf der Seite des Geräts.')}</footer>
         </>

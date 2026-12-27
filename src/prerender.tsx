@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { allDevices, keyOf } from './data/find'
+import './data/specs/all'
 import { setLanguage, type Lang } from './i18n'
 import { english } from './i18n/en'
 import { App } from './ui/App'

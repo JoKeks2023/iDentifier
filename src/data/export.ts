@@ -1,5 +1,6 @@
 import { brandOf, catalogs } from './catalogs'
 import { specsOf } from './specs'
+import './specs/all'
 import type { Catalog, Device } from './types'
 
 /** Bei jeder Änderung an den Daten anpassen */
