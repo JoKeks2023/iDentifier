@@ -157,7 +157,7 @@ const all: TraitQuestion[] = [
     id: 'tiny',
     text: 'Ist es nur etwa 10 cm breit?',
     topic: 'Winzig',
-    help: 'Kaum breiter als eine Bankkarte (8,6 cm) und nur halb so hoch.',
+    help: 'Das Gerät ist kaum breiter als eine Bankkarte (8,6 cm) und nur etwa halb so hoch wie breit.',
     ease: 0.93,
     error: 0.03,
     options: yesNo,
@@ -181,7 +181,7 @@ const all: TraitQuestion[] = [
   {
     id: 'digital',
     text: 'Wie viele Bildanschlüsse sind auf der Rückseite?',
-    topic: 'Digital-Ausgang',
+    topic: 'Videoanschlüsse',
     help: 'Neben „ANALOG AV OUT“ steht bei älteren Geräten auch „DIGITAL AV OUT“.',
     ease: 0.85,
     options: [
@@ -222,7 +222,7 @@ export const nintendoHomeCatalog: Catalog = {
   hint: 'Für den Fernseher',
   plural: 'Konsolen',
   colorHelp: 'Es zählt das Gehäuse.',
-  numberHelp: 'Sie steht auf dem Aufkleber hinten oder unten und sieht aus wie HAC-001 oder NTR-001.',
+  numberHelp: 'Sie steht auf dem Aufkleber hinten oder unten und sieht aus wie DOL-001 oder RVL-001.',
   questions: all.filter((q) => ['media', 'box', 'mini', 'gcports', 'digital'].includes(q.id)),
   devices: [
     { id: 'nes', name: 'Nintendo Entertainment System', year: 1987, modelNumbers: ['NES-001', 'NESE-001'], colors: [gray], traits: { media: 'cart', box: 'nes', mini: 'no' } },

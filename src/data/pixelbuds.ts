@@ -41,7 +41,7 @@ export const pixelBudsCatalog: Catalog = {
       options: [
         { value: 'arc', label: 'Dünner Bogen', hint: 'Steht weit ab und ist biegsam' },
         { value: 'nub', label: 'Kleiner Höcker', hint: 'Kurz und fest, sitzt oben auf' },
-        { value: 'none', label: 'Nichts steht ab', hint: 'Ganz rund, nur der Silikonaufsatz' },
+        { value: 'none', label: 'Nichts steht ab', hint: 'Rund und glatt, höchstens mit Silikonaufsatz' },
       ],
     },
     {

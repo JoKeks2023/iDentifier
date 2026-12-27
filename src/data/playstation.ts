@@ -176,7 +176,7 @@ export const playstationHomeCatalog: Catalog = {
   plural: 'Konsolen',
   article: 'eine',
   colorHelp: 'Es zählt das Gehäuse. Bei der PS5 sind das die großen Abdeckungen, die man auch nachkaufen kann.',
-  numberHelp: 'Sie steht auf dem Aufkleber hinten oder unten und beginnt mit SCPH, CECH, CUH, CFI, PSP oder PCH.',
+  numberHelp: 'Sie steht auf dem Aufkleber hinten oder unten und beginnt mit SCPH, CECH, CUH, CFI, PSP, PCH oder VTE.',
   questions: all.filter((q) => ['drive', 'box', 'usb', 'plug', 'top', 'press'].includes(q.id)),
   devices: [
     { id: 'ps1', name: 'PlayStation', year: 1995, modelNumbers: ['SCPH-1000', 'SCPH-5500', 'SCPH-5550', 'SCPH-7000', 'SCPH-7500', 'SCPH-9000'], colors: [c('Grau', '#bdbdb9', 'gray', 'silver')], traits: { drive: 'lid', box: 'ps1', plug: 'direct' } },
@@ -195,7 +195,7 @@ export const playstationHomeCatalog: Catalog = {
     { id: 'ps5', name: 'PlayStation 5', year: 2020, modelNumbers: ['CFI-1000A', 'CFI-1100A', 'CFI-1200A'], colors: ps5, traits: { ...slot, box: 'ps5', plug: 'direct', usb: '2', press: 'click' }, tip: TIP_PS5 },
     { id: 'ps5-digital', name: 'PlayStation 5 Digital Edition', year: 2020, modelNumbers: ['CFI-1000B', 'CFI-1100B', 'CFI-1200B'], colors: ps5, traits: { drive: 'none', box: 'ps5', plug: 'direct', usb: '2', press: 'click' }, tip: TIP_PS5 },
     { id: 'ps5-slim', name: 'PlayStation 5 (Slim)', year: 2023, modelNumbers: ['CFI-2000A', 'CFI-2100A'], colors: ps5slim, traits: { ...slot, box: 'ps5slim', plug: 'direct', usb: '2', press: 'click' }, tip: TIP_PS5 },
-    { id: 'ps5-slim-digital', name: 'PlayStation 5 Digital Edition (Slim)', year: 2023, modelNumbers: ['CFI-2000B', 'CFI-2100B'], colors: ps5slim, traits: { drive: 'none', box: 'ps5slim', plug: 'direct', usb: '2', press: 'click' }, tip: TIP_PS5 },
+    { id: 'ps5-slim-digital', name: 'PlayStation 5 Digital Edition (Slim)', year: 2023, modelNumbers: ['CFI-2000B', 'CFI-2100B'], colors: ps5slim, traits: { drive: ['none', 'slot'], box: 'ps5slim', plug: 'direct', usb: '2', press: 'click' }, tip: TIP_PS5 },
     { id: 'ps5-pro', name: 'PlayStation 5 Pro', year: 2024, modelNumbers: ['CFI-7000', 'CFI-7100'], colors: covers(c('Midnight Black', '#2a2b2e', 'black')), traits: { drive: ['none', 'slot'], box: 'ps5pro', plug: 'direct', usb: '2', press: 'click' }, tip: 'Das Laufwerk ist Zubehör und lässt sich anstecken.' },
     { id: 'ps-classic', name: 'PlayStation Classic', year: 2018, modelNumbers: ['SCPH-1000R'], colors: [c('Grau', '#bdbdb9', 'gray', 'silver')], traits: { drive: 'none', box: 'classic', usb: '2' } },
     { id: 'ps-tv', name: 'PlayStation TV', year: 2014, modelNumbers: ['VTE-1000'], colors: [black, seldom(white)], traits: { drive: 'none', box: 'tv', plug: 'brick' } },
@@ -209,7 +209,7 @@ export const playstationHandheldCatalog: Catalog = {
   plural: 'Handhelds',
   article: 'eine',
   colorHelp: 'Es zählt das Gehäuse.',
-  numberHelp: 'Sie steht auf dem Aufkleber hinten oder unten und beginnt mit SCPH, CECH, CUH, CFI, PSP oder PCH.',
+  numberHelp: 'Sie steht auf dem Aufkleber hinten oder unten und beginnt mit SCPH, CECH, CUH, CFI, PSP, PCH oder VTE.',
   questions: all.filter((q) => ['held', 'sticks', 'mic', 'umd', 'wlan', 'port'].includes(q.id)),
   devices: [
     { id: 'psp-1000', name: 'PSP (PSP-1000)', year: 2005, modelNumbers: ['PSP-1000'], colors: [black, white, seldom(pink)], traits: { ...psp, mic: 'no', umd: 'latch', wlan: 'yes' }, tip: TIP_PSP },

@@ -50,7 +50,7 @@ const questions: TraitQuestion[] = [
   {
     id: 'power',
     text: 'Ist das Netzteil ein eigener Kasten im Kabel?',
-    topic: 'Netzteil',
+    topic: 'Netzteil im Kabel',
     ease: 0.88,
     options: [
       { value: 'brick', label: 'Ja' },
