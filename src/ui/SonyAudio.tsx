@@ -77,6 +77,14 @@ function Key({ x, y, w, h, hex, turn = 0, shiny = false }: { x: number; y: numbe
   )
 }
 
+/** Aufgedrucktes „N“, bewusst nur angedeutet */
+const Mark = ({ x, y, size = 10, hex }: { x: number; y: number; size?: number; hex: string }) => (
+  <g transform={`translate(${x - size / 2} ${y - size / 2}) scale(${size / 10})`} fill="none" stroke={ink(hex)} strokeOpacity=".85" strokeLinecap="round" strokeLinejoin="round">
+    <rect x=".5" y=".5" width="9" height="9" rx="2.2" strokeOpacity=".45" strokeWidth=".7" />
+    <path d="M3 7.5V3l4 4V2.5" strokeWidth="1.4" />
+  </g>
+)
+
 function Cup({ trait, hex = '#ffffff' }: Props) {
   const small = trait('kind') === 'on'
   const [ry, rx, cy] = small ? [40, 38, 88] : [52, 42, 88]
@@ -117,6 +125,7 @@ function Cup({ trait, hex = '#ffffff' }: Props) {
           </g>
         )
       })}
+      {trait('nfc') === 'yes' && <Mark x={65} y={cy - 4} size={13} hex={hex} />}
       {words.map((word, i) => word && (
         <text key={word} x="65" y={foot - 20 - (words.length - 1 - i) * 9} textAnchor="middle" fontSize={words.length > 2 ? 7 : 7.6} fontWeight="700" letterSpacing=".3" fill={text}>{word}</text>
       ))}
@@ -155,7 +164,8 @@ function Bud({ trait, hex = '#ffffff' }: Props) {
   if (kind === 'ring')
     return (
       <g>
-        <Silicone d={trait('opener') === 'no' ? 'M24 38C14 14 40 6 50 22' : 'M26 40C20 22 40 16 48 28'} />
+        {/* Bei den LinkBuds eine Schlaufe, bei den LinkBuds Open ein spitzer Flügel */}
+        {trait('opener') === 'no' ? <Lit><path d="M15 46C13 24 24 6 42 3c7-1 8 6 3 8.5c-8 4-9 11 0 18z" fill={hex} {...LINE} /></Lit> : <Silicone d="M26 40C20 22 40 16 48 28" />}
         <Lit><path fillRule="evenodd" d="M44 62a18 18 0 1 0 .01 0zM44 71.500a8.5 8.5 0 1 1-.01 0z" fill={hex} {...LINE} /></Lit>
         <path d="M31 74q4-8 12-8.5" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="1.8" strokeLinecap="round" />
         <Lit><circle cx="36" cy="48" r="21" fill={hex} {...LINE} /></Lit>
@@ -238,7 +248,11 @@ function Case({ trait, hex = '#ffffff', back = false }: Props & { back?: boolean
           {trait('casebutton') === 'yes' && <Key x={65} y={seam + 13} w={9} h={9} hex={hex} />}
         </>
       ) : (
-        <circle cx="65" cy={seam + 10} r="1.9" fill="#5fd08a" stroke="#000" strokeOpacity=".4" strokeWidth=".7" />
+        <>
+          <circle cx="65" cy={seam + 10} r="1.9" fill="#5fd08a" stroke="#000" strokeOpacity=".4" strokeWidth=".7" />
+          {/* Beim Case mit drehbarem Deckel sitzt das Zeichen hinten. */}
+          {trait('nfc') === 'yes' && look !== 'turn' && <Mark x={65} y={seam + 21} hex={hex} />}
+        </>
       )}
       {shape === undefined && <Unknown x={65} y={seam + 28} size={22} />}
     </g>
@@ -289,6 +303,21 @@ export function SonyAudioOptionArt({ question, value }: { question: string; valu
       return cup()
     case 'power':
       return cup({ keys: '2' })
+    case 'nfc':
+      return <svg viewBox="10 30 110 116" aria-hidden="true"><Cup trait={one('nfc', value, { kind: 'over' })} hex={PLAIN} /></svg>
+    case 'portside':
+      return (
+        <svg viewBox="4 8 122 126" aria-hidden="true">
+          <Headphones trait={one('kind', 'over')} hex={PLAIN} />
+          {[{ x: 27.5, side: 'right', name: 'R' }, { x: 102.5, side: 'left', name: 'L' }].map(({ x, side, name }) => (
+            <g key={side}>
+              <circle cx={x} cy="94" r="9" fill="#fff" stroke="#000" strokeOpacity=".35" />
+              <text x={x} y="98.5" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#24262b">{name}</text>
+              {side === value && <><path d={`M${x} 121v11`} stroke="#5d616b" strokeWidth="3.4" /><rect x={x - 5} y="117" width="10" height="8" rx="2" fill="#17181b" stroke="#fff" strokeOpacity=".4" strokeWidth=".7" /></>}
+            </g>
+          ))}
+        </svg>
+      )
     case 'playkeys':
       return cup({}, '10 30 104 116')
     case 'fold':
