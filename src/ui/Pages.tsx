@@ -3,12 +3,13 @@ import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
 import { communityOf } from '../data/community'
 import { allDevices, deviceOf, keyOf, looksOf, searchDevices, searchedColor, similarDevices } from '../data/find'
 import { colorName, questionLabel } from '../data/facts'
+import { photoOf, photoPath, photoSource } from '../data/photos'
 import { loadSpecs, SPEC_GROUPS, specsOf, specsReady, unbroken, type SpecId } from '../data/specs'
 import type { Device } from '../data/types'
 import { t } from '../i18n'
 import { specText } from '../i18n/specs'
 import { artOf } from './art'
-import { MAX_COMPARE, urlOf, type Page } from './route'
+import { fileUrl, MAX_COMPARE, urlOf, type Page } from './route'
 
 export type Navigate = (page?: Page, replace?: boolean) => void
 
@@ -117,6 +118,23 @@ function useSpecs() {
   return state
 }
 
+/** Echtes Foto als Ergänzung zur Zeichnung, mit Urheber und Lizenz */
+function DevicePhoto({ device }: { device: Device }) {
+  const [failed, setFailed] = useState(false)
+  const photo = photoOf(device)
+  const src = fileUrl(photoPath(device))
+  if (!photo || !src || failed) return null
+  return (
+    <figure className="photo">
+      <img src={src} width={photo.width} height={photo.height} alt={t('Foto: {name}', { name: t(device.name) })} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      <figcaption>
+        {photo.note && <b>{t(photo.note)} </b>}
+        <a href={photoSource(photo)}>{t('Foto')}</a>: {photo.author}, {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}, {t('verkleinert')}
+      </figcaption>
+    </figure>
+  )
+}
+
 const SpecsMissing = ({ state }: { state: ReturnType<typeof useSpecs> }) => (
   <p className="help" role="status">
     {state === 'failed' ? <>{t('Die technischen Daten ließen sich nicht laden.')} <button onClick={() => window.location.reload()}>{t('Neu laden')}</button></> : t('Technische Daten werden geladen …')}
@@ -154,6 +172,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
         <button type="button" onClick={onQuiz}>{t('Ist es das wirklich?')}</button>
       </div>
 
+      <DevicePhoto device={device} />
       {loaded !== 'ready' && <SpecsMissing state={loaded} />}
       {groups.map((g) => (
         <section key={g.label} className="facts">

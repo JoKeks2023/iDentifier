@@ -61,6 +61,12 @@ const root = () => {
   return start(window.location).replace(/\/en\/$/, '/')
 }
 
+/** Adresse einer Datei aus public/. Läuft die Seite als einzelne Datei, gibt es dort keine. */
+export const fileUrl = (path: string) => {
+  const base = root()
+  return base === undefined ? undefined : base + path
+}
+
 /** Adresse einer Seite, auch in der anderen Sprache */
 export const urlOf = (page?: Page, lang = language()) => {
   const base = root()
