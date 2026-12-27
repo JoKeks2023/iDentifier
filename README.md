@@ -8,7 +8,7 @@
 
 <h3 align="center"><a href="https://jokeks2023.github.io/iDentifier/">→ Jetzt ausprobieren</a></h3>
 
-„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät, Google Pixel oder welche Spielkonsole du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
+„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät, Pixel, Samsung Galaxy oder welche Spielkonsole du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
 
 <p align="center">
   <img src="docs/start.png" alt="Startseite mit Auswahl der Marke" width="23%">
@@ -40,6 +40,10 @@
 | Pixel Watch | 8 | 2022 bis 2026 |
 | Pixel Buds | 6 | 2017 bis 2025 |
 | Pixel Tablet, Pixelbook, Chromebook Pixel | 7 | 2013 bis 2023 |
+| **Samsung Galaxy**, Handys der Reihen S, A, Note, Z Fold und Z Flip | 172 | 2010 bis 2026 |
+| Galaxy Watch, Gear | 33 | 2015 bis 2026 |
+| Galaxy Buds | 14 | 2019 bis 2026 |
+| Galaxy Tab S und Tab A | 35 | 2019 bis 2026 |
 | **Nintendo** für den Fernseher: NES bis Wii U | 14 | 1987 bis 2017 |
 | Nintendo zum Mitnehmen: Game Boy, Virtual Boy, DS, 3DS, Switch | 24 | 1990 bis 2025 |
 | **PlayStation** 1 bis 5 | 20 | 1995 bis 2024 |
@@ -75,7 +79,7 @@ Dann [melde es bitte](https://github.com/JoKeks2023/iDentifier/issues/new?templa
 
 ## English
 
-iDentifier is also available in English: **[jokeks2023.github.io/iDentifier/en/](https://jokeks2023.github.io/iDentifier/en/)**. Answer a few simple questions about shape, cameras or color, and it tells you which iPhone, iPad, Mac, Pixel, Nintendo, PlayStation or Xbox you have in front of you. No account needed, and the device doesn't even have to be switched on. Each device has its own page with specs, colors and model numbers, and you can compare up to four side by side.
+iDentifier is also available in English: **[jokeks2023.github.io/iDentifier/en/](https://jokeks2023.github.io/iDentifier/en/)**. Answer a few simple questions about shape, cameras or color, and it tells you which iPhone, iPad, Mac, Pixel, Samsung Galaxy, Nintendo, PlayStation or Xbox you have in front of you. No account needed, and the device doesn't even have to be switched on. Each device has its own page with specs, colors and model numbers, and you can compare up to four side by side.
 
 Everything runs in your browser. The [open data](public/data/) is in German, with English keys. Found a mistake or a missing device? [Suggest a device](https://jokeks2023.github.io/iDentifier/en/suggest/) or [open an issue](https://github.com/JoKeks2023/iDentifier/issues/new/choose), English is fine.
 
@@ -97,4 +101,4 @@ Code und Daten stehen unter der [MIT-Lizenz](LICENSE): frei nutzbar, auch kommer
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple, Google, Nintendo, Sony, Microsoft oder ASUS verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google und Pixel sind Marken von Google LLC. Nintendo, Game Boy, Wii und Nintendo Switch sind Marken von Nintendo, PlayStation, PSP und PS Vita Marken von Sony Interactive Entertainment, Xbox eine Marke von Microsoft, ROG eine Marke von ASUS.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple, Google, Samsung, Nintendo, Sony, Microsoft oder ASUS verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google und Pixel sind Marken von Google LLC. Nintendo, Game Boy, Wii und Nintendo Switch sind Marken von Nintendo, PlayStation, PSP und PS Vita Marken von Sony Interactive Entertainment, Xbox eine Marke von Microsoft, ROG eine Marke von ASUS.</sub>
