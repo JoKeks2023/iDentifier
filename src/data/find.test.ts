@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseLocation, pathOf, urlOf, setStaticRoot, type Page } from '../ui/route'
 import { communityOf } from './community'
-import { catalogs } from './catalogs'
+import { brandOf, catalogOf, catalogs } from './catalogs'
 import { questionLabel } from './facts'
 import { allDevices, deviceOf, keyOf, searchDevices, searchedColor, similarDevices } from './find'
 import { SPEC_GROUPS, specKeys, specsOf } from './specs'
@@ -63,6 +63,8 @@ describe('Technische Daten', () => {
       if (!Object.keys(s).length) continue
       expect(Object.keys(s).filter((f) => !fields.has(f)), d.name).toEqual([])
       if (communityOf(d)) expect(s.source, d.name).toMatch(/^https:\/\//)
+      // Amazon nennt kaum Datenblätter öffentlich, deshalb stehen dort auch Fachseiten und Händler.
+      else if (brandOf(catalogOf(d)).id === 'amazon') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|developer\.amazon\.com|www\.(aboutamazon|aftvnews|androidcentral|bhphotovideo|ifixit|pocket-lint|soundguys|t3|techradar)\.com|www\.expertreviews\.co\.uk)\//)
       else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|news\.samsung\.com|en\.wikipedia\.org)\//)
       for (const v of Object.values(s)) expect(v.trim(), d.name).not.toBe('')
     }

@@ -4,6 +4,7 @@ import { traitOf, type Device } from '../data/types'
 import { Console, ConsoleOptionArt } from './Consoles'
 import { Desktop, DesktopOptionArt } from './Desktop'
 import { Display, DisplayOptionArt } from './Display'
+import { Echo, EchoOptionArt, FireTv, FireTvOptionArt } from './Echo'
 import { Extra, ExtraOptionArt } from './Extras'
 import { GalaxyBuds, GalaxyBudsOptionArt, GalaxyTab, GalaxyTabOptionArt, GalaxyWatch, GalaxyWatchOptionArt } from './GalaxyWear'
 import { AppleTv, AppleTvOptionArt, HomePod, HomePodOptionArt } from './Home'
@@ -113,6 +114,12 @@ const ART: Record<string, Art> = {
     thumb: (d, hex = d.colors[0].hex) => <GalaxyBuds side="buds" trait={pixelTrait(d, hex)} hex={hex} />,
     Option: GalaxyBudsOptionArt,
   },
+  echo: {
+    ...simple(Echo, EchoOptionArt),
+    device: (d, hex = d.colors[0].hex) => <Echo trait={pixelTrait(d, hex)} hex={hex} />,
+    thumb: (d, hex = d.colors[0].hex) => <Echo trait={pixelTrait(d, hex)} hex={hex} />,
+  },
+  firetv: simple(FireTv, FireTvOptionArt),
   'nintendo-home': simple(Console, ConsoleOptionArt),
   'nintendo-handheld': simple(Handheld, ConsoleOptionArt),
   'playstation-home': simple(Console, ConsoleOptionArt),

@@ -44,6 +44,7 @@ const NUMBER: Record<string, RegExp> = {
   apple: /^[AM]\d{4}$/, // vor 2003 begannen die Nummern mit M
   google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$|^C\dA$/,
   samsung: /^SM-[A-Z]\d{3,4}[A-Z]?$|^GT-[A-Z]\d{4}$/, // ohne die Buchstaben für Land und Netz
+  amazon: /^[A-Z0-9]{6,7}$/, // meist sechs Zeichen, wie sie auf der Unterseite stehen
   nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
   playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$/,
   xbox: /^\d{4}$|^RC73[XY]A$/,

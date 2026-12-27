@@ -1,0 +1,575 @@
+{
+ "echo/echo-1": {
+  "size": "235 × 83,5 × 83,5 mm",
+  "weight": "1,06 kg",
+  "material": "Kunststoff",
+  "price": "179,99 €",
+  "released": "26. Oktober 2016 (Deutschland)",
+  "source": "https://www.bhphotovideo.com/c/product/1269026-REG/amazon_echo.html"
+ },
+ "echo/echo-2": {
+  "ports": "Kopfhörer",
+  "size": "148 × 88 × 88 mm",
+  "weight": "821 g",
+  "price": "99,99 US-$ (USA)",
+  "released": "31. Oktober 2017",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Echo"
+ },
+ "echo/echo-3": {
+  "ports": "Kopfhörer",
+  "size": "148 × 99 × 99 mm",
+  "weight": "780 g",
+  "material": "Stoff",
+  "released": "2019",
+  "source": "https://www.androidcentral.com/all-new-echo-vs-echo-plus"
+ },
+ "echo/echo-4": {
+  "ports": "Kopfhörer",
+  "size": "133 × 144 × 144 mm",
+  "weight": "970 g",
+  "material": "Stoff",
+  "released": "2020",
+  "source": "https://www.pocket-lint.com/smart-home/reviews/amazon/154426-amazon-echo-4th-gen-review-2020"
+ },
+ "echo/plus-1": {
+  "material": "Kunststoff",
+  "ports": "Kopfhörer",
+  "released": "31. Oktober 2017",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Echo"
+ },
+ "echo/plus-2": {
+  "ports": "Kopfhörer",
+  "size": "148 × 99 × 99 mm",
+  "weight": "0,77 kg",
+  "material": "Stoff",
+  "released": "2018",
+  "source": "https://www.bhphotovideo.com/c/product/1437071-REG/amazon_b0794lmhly_echo_plus_2nd_generation.html"
+ },
+ "echo/studio-1": {
+  "ports": "Kopfhörer, Micro-USB",
+  "size": "206 × 175 mm (H × B)",
+  "weight": "3,5 kg",
+  "released": "November 2019",
+  "source": "https://www.androidcentral.com/echo-studio-vs-echo-plus"
+ },
+ "echo/studio-2": {
+  "size": "142 × 155 × 147 mm",
+  "weight": "1,63 kg",
+  "material": "Stoff",
+  "price": "219,99 US-$ (USA)",
+  "released": "2025",
+  "source": "https://www.expertreviews.co.uk/technology/headphones-audio/amazon-echo-studio-review-2025"
+ },
+ "echo/studio-camera": {
+  "front": "13 MP",
+  "price": "249,99 US-$ (USA)",
+  "released": "2026",
+  "source": "https://www.aboutamazon.com/news/devices/new-alexa-devices-2026"
+ },
+ "echo/dot-1": {
+  "ports": "Kopfhörer, Micro-USB",
+  "size": "38 × 84 × 84 mm",
+  "weight": "250 g",
+  "material": "Kunststoff",
+  "released": "März 2016 (USA)",
+  "source": "https://www.pocket-lint.com/smart-home/buyers-guides/amazon/145808-new-amazon-echo-dot-vs-old-echo-dot-whats-the-difference"
+ },
+ "echo/dot-2": {
+  "ports": "Kopfhörer, Micro-USB",
+  "size": "32 × 84 × 84 mm",
+  "weight": "163 g",
+  "material": "Kunststoff",
+  "released": "20. Oktober 2016",
+  "source": "https://www.androidcentral.com/amazon-echo-dot-3rd-gen-vs-2nd-gen"
+ },
+ "echo/dot-3": {
+  "ports": "Kopfhörer",
+  "size": "43 × 99 × 99 mm",
+  "weight": "300 g",
+  "material": "Stoff",
+  "released": "2018",
+  "source": "https://www.androidcentral.com/amazon-echo-dot-3rd-gen-vs-2nd-gen"
+ },
+ "echo/dot-3-clock": {
+  "ports": "Kopfhörer",
+  "material": "Stoff",
+  "price": "59,99 US-$ (USA)",
+  "released": "2019",
+  "source": "https://www.androidcentral.com/echo-dot-3rd-gen-vs-echo-dot-clock"
+ },
+ "echo/dot-4": {
+  "ports": "Kopfhörer",
+  "size": "89 × 100 × 100 mm",
+  "material": "Stoff",
+  "released": "2020",
+  "source": "https://www.androidcentral.com/amazon-echo-dot-4th-gen-vs-amazon-echo-dot-3rd-gen"
+ },
+ "echo/dot-4-clock": {
+  "ports": "Kopfhörer",
+  "size": "89 × 100 × 100 mm",
+  "material": "Stoff",
+  "released": "2020",
+  "source": "https://www.androidcentral.com/amazon-echo-dot-and-echo-dot-clock-4th-gen-review"
+ },
+ "echo/dot-4-kids": {
+  "ports": "Kopfhörer",
+  "size": "89 × 100 × 100 mm",
+  "material": "Stoff",
+  "released": "2020",
+  "source": "https://www.androidcentral.com/accessories/smart-home/amazon-echo-dot-kids-2022-5th-gen-vs-echo-dot-kids-2020-4th-gen-roaring-fantastic-speakers"
+ },
+ "echo/dot-5": {
+  "size": "89 × 100 × 100 mm",
+  "weight": "304 g",
+  "material": "Stoff",
+  "released": "2022",
+  "source": "https://www.techradar.com/reviews/amazon-echo-dot-5th-gen"
+ },
+ "echo/dot-5-clock": {
+  "size": "89 × 100 × 100 mm",
+  "material": "Stoff",
+  "released": "2022",
+  "source": "https://www.techradar.com/reviews/amazon-echo-dot-with-clock-5th-gen-review"
+ },
+ "echo/dot-5-kids": {
+  "size": "89 × 100 × 100 mm",
+  "material": "Stoff",
+  "released": "2022",
+  "source": "https://www.bhphotovideo.com/c/product/1731943-REG/amazon_b09b9cd1yb_echo_dot_kids_5th.html"
+ },
+ "echo/dot-6": {
+  "size": "93 × 99,8 × 99,3 mm",
+  "weight": "265 g",
+  "material": "Stoff",
+  "price": "99,99 US-$ (USA)",
+  "released": "28. Oktober 2026",
+  "source": "https://www.soundguys.com/product/amazon-echo-dot-6th-gen"
+ },
+ "echo/dot-max": {
+  "size": "99 × 108 × 108 mm",
+  "weight": "505 g",
+  "material": "Stoff",
+  "price": "99,99 US-$ (USA)",
+  "released": "2025",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Echo"
+ },
+ "echo/pop": {
+  "size": "91 × 99 × 83 mm",
+  "weight": "196 g",
+  "material": "Stoff",
+  "price": "39,99 US-$ (USA)",
+  "released": "31. Mai 2023",
+  "source": "https://www.bhphotovideo.com/c/product/1769115-REG/amazon_53_030793_amazon_echo_pop.html"
+ },
+ "echo/flex": {
+  "ports": "Kopfhörer, USB-A",
+  "size": "67 × 72 × 52 mm",
+  "weight": "150 g",
+  "material": "Kunststoff",
+  "price": "24,99 US-$ (USA)",
+  "released": "14. November 2019",
+  "source": "https://www.bhphotovideo.com/c/product/1509611-REG/amazon_b07mly3jkv_echo_flex_plug_in_smart.html"
+ },
+ "echo/input": {
+  "ports": "Kopfhörer, Micro-USB",
+  "material": "Kunststoff",
+  "price": "39,99 €",
+  "released": "12. Dezember 2018 (Deutschland)",
+  "source": "https://www.pocket-lint.com/smart-home/reviews/amazon/143243-amazon-echo-input-review"
+ },
+ "echo/tap": {
+  "size": "159 × 66 × 66 mm",
+  "weight": "470 g",
+  "released": "2016 (USA)",
+  "source": "https://www.ifixit.com/Device/Amazon_Tap"
+ },
+ "echo/show-1": {
+  "chip": "Intel Atom x5-Z8350",
+  "display": "7 Zoll",
+  "resolution": "1024 × 600",
+  "front": "5 MP",
+  "price": "229,99 US-$ (USA)",
+  "released": "28. Juni 2017",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Echo_Show"
+ },
+ "echo/show-2": {
+  "chip": "Intel Atom x5-Z8350",
+  "display": "10,1 Zoll",
+  "resolution": "1280 × 800",
+  "front": "5 MP",
+  "size": "175 × 246 × 107 mm",
+  "weight": "1,72 kg",
+  "released": "Oktober 2018",
+  "source": "https://developer.amazon.com/docs/device-specs/device-specifications-echo-show.html"
+ },
+ "echo/show-5-1": {
+  "chip": "MediaTek MT8163",
+  "display": "5,5 Zoll",
+  "resolution": "960 × 480",
+  "front": "1 MP",
+  "ports": "Kopfhörer",
+  "size": "86 × 148 × 73 mm",
+  "weight": "410 g",
+  "released": "Juni 2019",
+  "source": "https://www.ifixit.com/Device/Amazon_Echo_Show_5"
+ },
+ "echo/show-5-2": {
+  "chip": "MediaTek MT8163",
+  "display": "5,5 Zoll",
+  "resolution": "960 × 480",
+  "front": "2 MP",
+  "released": "Juni 2021",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Echo_Show"
+ },
+ "echo/show-5-3": {
+  "chip": "MediaTek MT8169B",
+  "display": "5,5 Zoll",
+  "resolution": "960 × 480",
+  "front": "2 MP",
+  "size": "82 × 147 × 91 mm",
+  "weight": "456 g",
+  "released": "Mai 2023",
+  "source": "https://developer.amazon.com/docs/device-specs/device-specifications-echo-show.html"
+ },
+ "echo/show-8-1": {
+  "chip": "MediaTek MT8163",
+  "display": "8 Zoll",
+  "resolution": "1280 × 800",
+  "front": "1 MP",
+  "released": "November 2019",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Echo_Show"
+ },
+ "echo/show-8-2": {
+  "chip": "MediaTek MT8183",
+  "display": "8 Zoll",
+  "resolution": "1280 × 800",
+  "front": "13 MP",
+  "size": "136 × 200 × 99 mm",
+  "weight": "1.037 g",
+  "released": "Juni 2021",
+  "source": "https://www.androidcentral.com/accessories/smart-home/amazon-echo-show-8-3rd-gen-vs-echo-show-8-2nd-gen"
+ },
+ "echo/show-8-3": {
+  "display": "8 Zoll",
+  "resolution": "1280 × 800",
+  "front": "13 MP",
+  "size": "139 × 200 × 106 mm",
+  "weight": "1.034 g",
+  "price": "149,99 US-$ (USA)",
+  "released": "Oktober 2023",
+  "source": "https://www.androidcentral.com/accessories/smart-home/amazon-echo-show-8-3rd-gen-vs-echo-show-8-2nd-gen"
+ },
+ "echo/show-8-4": {
+  "display": "8,7 Zoll",
+  "resolution": "1340 × 800",
+  "front": "13 MP",
+  "price": "179,99 US-$ (USA)",
+  "released": "November 2025",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Echo_Show"
+ },
+ "echo/show-10": {
+  "chip": "MediaTek MT8183",
+  "display": "10,1 Zoll",
+  "resolution": "1280 × 800",
+  "front": "13 MP",
+  "size": "230 × 251 × 172 mm",
+  "weight": "2,56 kg",
+  "price": "249,99 US-$ (USA)",
+  "released": "Februar 2021",
+  "source": "https://developer.amazon.com/docs/device-specs/device-specifications-echo-show.html"
+ },
+ "echo/show-11": {
+  "display": "11 Zoll",
+  "resolution": "1920 × 1200",
+  "front": "13 MP",
+  "size": "183 × 255 × 128 mm",
+  "weight": "1,3 kg",
+  "price": "219,99 US-$ (USA)",
+  "released": "November 2025",
+  "source": "https://developer.amazon.com/docs/device-specs/device-specifications-echo-show.html"
+ },
+ "echo/show-15-1": {
+  "chip": "Amlogic",
+  "display": "15,6 Zoll",
+  "resolution": "1920 × 1080",
+  "front": "5 MP",
+  "size": "251 × 401 × 36 mm",
+  "weight": "2,2 kg",
+  "released": "2021",
+  "source": "https://developer.amazon.com/docs/device-specs/device-specifications-echo-show.html"
+ },
+ "echo/show-15-2": {
+  "display": "15,6 Zoll",
+  "resolution": "1920 × 1080",
+  "front": "13 MP",
+  "price": "299,99 US-$ (USA)",
+  "released": "20. November 2024",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Echo_Show"
+ },
+ "echo/show-16": {
+  "display": "16 Zoll",
+  "resolution": "1920 × 1080",
+  "front": "13 MP",
+  "price": "499,99 US-$ (USA)",
+  "released": "16. Dezember 2026 (USA)",
+  "source": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display",
+  "material": "Aluminium"
+ },
+ "echo/show-21": {
+  "display": "21 Zoll",
+  "resolution": "1920 × 1080",
+  "front": "13 MP",
+  "size": "335,3 × 543,6 × 37,8 mm",
+  "weight": "4,85 kg",
+  "released": "20. November 2024",
+  "source": "https://developer.amazon.com/docs/device-specs/device-specifications-echo-show.html"
+ },
+ "echo/hub": {
+  "display": "8 Zoll",
+  "resolution": "1280 × 800",
+  "size": "137 × 202 × 15 mm",
+  "weight": "365 g",
+  "released": "2024",
+  "source": "https://www.bhphotovideo.com/c/product/1813803-REG/amazon_b0bcr7m9kx_echo_hub_8_smart.html"
+ },
+ "echo/spot-1": {
+  "display": "2,5 Zoll",
+  "ports": "Kopfhörer",
+  "size": "97 × 104 × 91 mm",
+  "weight": "420 g",
+  "price": "129,99 US-$ (USA)",
+  "released": "2017",
+  "source": "https://www.techradar.com/sg/home/smart-speakers/echo-spot-2017-vs-echo-spot-2024-how-do-the-old-and-new-amazon-alexa-smart-speakers-compare"
+ },
+ "echo/spot-2": {
+  "display": "2,83 Zoll",
+  "size": "111 × 113 × 103 mm",
+  "weight": "405 g",
+  "price": "79,99 US-$ (USA)",
+  "released": "9. Juli 2024",
+  "source": "https://www.techradar.com/sg/home/smart-speakers/echo-spot-2017-vs-echo-spot-2024-how-do-the-old-and-new-amazon-alexa-smart-speakers-compare"
+ },
+ "echo/time": {
+  "display": "3,2 Zoll",
+  "resolution": "480 × 480",
+  "size": "114,2 × 127 × 118,5 mm",
+  "weight": "480 g",
+  "material": "Stoff",
+  "price": "199,99 US-$ (USA)",
+  "released": "2026",
+  "source": "https://www.t3.com/home-living/smart-home/echo-time-review"
+ },
+ "firetv/box-1": {
+  "chip": "Qualcomm APQ8064T, 1,7 GHz",
+  "ram": "2 GB",
+  "storage": "8 GB",
+  "output": "1080p",
+  "system": "Fire OS 5",
+  "ports": "HDMI, USB-A, Ethernet, optischer Ausgang",
+  "wireless": "WLAN 4, Bluetooth 4.0",
+  "size": "17,5 × 115 × 115 mm",
+  "weight": "281 g",
+  "price": "99 US-$ (USA)",
+  "released": "12. April 2014",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/box-2": {
+  "chip": "MediaTek MT8173C",
+  "ram": "2 GB",
+  "storage": "8 GB, erweiterbar mit microSD-Karte",
+  "output": "4K",
+  "system": "Fire OS 5",
+  "ports": "HDMI, USB-A, Ethernet",
+  "wireless": "WLAN 5, Bluetooth 4.1",
+  "size": "17,8 × 115 × 115 mm",
+  "released": "29. September 2015",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/box-3": {
+  "chip": "Amlogic S905Z",
+  "ram": "2 GB",
+  "storage": "8 GB",
+  "output": "4K",
+  "system": "Fire OS 6",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 4.2",
+  "size": "65 × 65 × 15 mm",
+  "released": "25. Oktober 2017",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/cube-1": {
+  "chip": "Amlogic S905Z",
+  "ram": "2 GB",
+  "storage": "16 GB",
+  "output": "4K",
+  "system": "Fire OS 6",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 4.2",
+  "size": "76,9 × 86,1 × 86,1 mm",
+  "released": "21. Juni 2018",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/cube-2": {
+  "chip": "Amlogic S922X",
+  "ram": "2 GB",
+  "storage": "16 GB",
+  "output": "4K",
+  "system": "Fire OS 7",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 5.0",
+  "size": "76,9 × 86,1 × 86,1 mm",
+  "released": "10. Oktober 2019",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/cube-3": {
+  "chip": "Amlogic POP1-G",
+  "ram": "2 GB",
+  "storage": "16 GB",
+  "output": "4K",
+  "system": "Fire OS 7",
+  "ports": "zweimal HDMI, USB-A, Ethernet",
+  "wireless": "WLAN 6E, Bluetooth 5.0",
+  "size": "77 × 86 × 86 mm",
+  "weight": "510 g",
+  "released": "25. Oktober 2022",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-1": {
+  "chip": "Broadcom BCM28155, 1 GHz Dual-Core",
+  "ram": "1 GB",
+  "storage": "8 GB",
+  "output": "1080p",
+  "system": "Fire OS 5",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 4, Bluetooth 3.0",
+  "size": "84,9 × 25 × 11,5 mm",
+  "weight": "26 g",
+  "released": "19. November 2014",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-2": {
+  "chip": "MediaTek MT8127D, 1,3 GHz Quad-Core",
+  "ram": "1 GB",
+  "storage": "8 GB",
+  "output": "1080p",
+  "system": "Fire OS 5",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 4.1",
+  "size": "85,9 × 30 × 12,6 mm",
+  "weight": "31 g",
+  "released": "20. Oktober 2016",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-3": {
+  "chip": "MediaTek MT8695D, 1,7 GHz Quad-Core",
+  "ram": "1 GB",
+  "storage": "8 GB",
+  "output": "1080p",
+  "system": "Fire OS 7",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 5.0",
+  "released": "30. September 2020",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-lite": {
+  "chip": "MediaTek MT8695D, 1,7 GHz Quad-Core",
+  "ram": "1 GB",
+  "storage": "8 GB",
+  "output": "1080p",
+  "system": "Fire OS 7",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 5.0",
+  "released": "30. September 2020",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-hd-1": {
+  "chip": "MediaTek MT8695D",
+  "ram": "1 GB",
+  "storage": "8 GB",
+  "output": "1080p",
+  "system": "Fire OS 7",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 5.0",
+  "released": "17. Oktober 2024",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-hd-2": {
+  "output": "1080p",
+  "system": "Vega OS",
+  "ports": "HDMI, USB-C",
+  "price": "34,99 US-$ (USA)",
+  "released": "29. April 2026",
+  "source": "https://www.aftvnews.com/new-fire-tv-stick-hd-announced-with-the-much-hated-vega-os-a-downgrade-in-so-many-ways/"
+ },
+ "firetv/stick-4k-1": {
+  "chip": "MediaTek MT8695, 1,7 GHz Quad-Core",
+  "ram": "1,5 GB",
+  "storage": "8 GB",
+  "output": "4K",
+  "system": "Fire OS 6",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 5.0",
+  "size": "108 × 30 × 14 mm (mit Stecker)",
+  "released": "31. Oktober 2018",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-4k-max-1": {
+  "chip": "MediaTek MT8696, 1,8 GHz Quad-Core",
+  "ram": "2 GB",
+  "storage": "8 GB",
+  "output": "4K",
+  "system": "Fire OS 7",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 6, Bluetooth 5.0",
+  "size": "108 × 30 × 14 mm (mit Stecker)",
+  "released": "7. Oktober 2021",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-4k-2": {
+  "chip": "MediaTek MT8696D, 1,7 GHz Quad-Core",
+  "ram": "2 GB",
+  "storage": "8 GB",
+  "output": "4K",
+  "system": "Fire OS 8",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 6, Bluetooth 5.2",
+  "size": "108 × 30 × 14 mm (mit Stecker)",
+  "released": "27. September 2023",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-4k-max-2": {
+  "chip": "MediaTek MT8696T, 2 GHz Quad-Core",
+  "ram": "2 GB",
+  "storage": "16 GB",
+  "output": "4K",
+  "system": "Fire OS 8",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 6E, Bluetooth 5.2",
+  "size": "108 × 30 × 14 mm (mit Stecker)",
+  "released": "27. September 2023",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-4k-select": {
+  "chip": "MediaTek MT8698",
+  "ram": "1 GB",
+  "storage": "8 GB",
+  "output": "4K",
+  "system": "Vega OS",
+  "ports": "HDMI, Micro-USB",
+  "wireless": "WLAN 5, Bluetooth 5.0",
+  "price": "39,99 US-$ (USA)",
+  "released": "15. Oktober 2025",
+  "source": "https://en.wikipedia.org/wiki/Amazon_Fire_TV"
+ },
+ "firetv/stick-4k-3": {
+  "chip": "MediaTek MT8698E",
+  "ram": "1 GB",
+  "storage": "8 GB",
+  "output": "4K",
+  "system": "Vega OS",
+  "ports": "HDMI, USB-C",
+  "price": "59,99 US-$ (USA)",
+  "released": "30. September 2026",
+  "source": "https://www.androidcentral.com/streaming-tv/amazon-fire-tv/amazon-new-fire-tv-stick-4k-2026-launched"
+ }
+}
