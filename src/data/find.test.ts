@@ -32,6 +32,9 @@ describe('Suche', () => {
     ['2201123G', 'Xiaomi 12'],
     ['poco f3', 'Poco F3'],
     ['xiaomi 13t pro', 'Xiaomi 13T Pro'],
+    ['wh1000xm4', 'Sony WH-1000XM4'],
+    ['YY2954', 'Sony WH-1000XM5'],
+    ['linkbuds s', 'Sony LinkBuds S'],
     ['macbook air 15 m4', 'MacBook Air (15″, M4, 2025)'],
   ])('%s findet zuerst %s', (query, name) => expect(searchDevices(query)[0]?.name).toBe(name))
 
@@ -69,6 +72,7 @@ describe('Technische Daten', () => {
       // Amazon nennt kaum Datenblätter öffentlich, deshalb stehen dort auch Fachseiten und Händler.
       else if (brandOf(catalogOf(d)).id === 'amazon') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|developer\.amazon\.com|www\.(aboutamazon|aftvnews|androidcentral|bhphotovideo|ifixit|pocket-lint|soundguys|t3|techradar)\.com|www\.expertreviews\.co\.uk)\//)
       else if (brandOf(catalogOf(d)).id === 'xiaomi') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|www\.mi\.com)\//)
+      else if (brandOf(catalogOf(d)).id === 'sony') expect(s.source, d.name).toMatch(/^https:\/\/(helpguide\.sony\.net|sony\.mediaroom\.com|www\.sony\.(ca|co\.uk|ee|eu|jp))\//)
       else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|news\.samsung\.com|en\.wikipedia\.org)\//)
       for (const v of Object.values(s)) expect(v.trim(), d.name).not.toBe('')
     }

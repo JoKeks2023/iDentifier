@@ -1,0 +1,293 @@
+{
+ "sonyaudio/mdr-1000x": {
+  "battery": "bis 20 Std. mit Geräuschunterdrückung",
+  "ports": "Micro-USB, Kopfhörer",
+  "wireless": "Bluetooth 4.1, NFC",
+  "weight": "275 g",
+  "source": "https://helpguide.sony.net/mdr/1000x/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-1000xm2": {
+  "battery": "bis 30 Std. mit Geräuschunterdrückung, ohne 38 Std.",
+  "ports": "Micro-USB, Kopfhörer",
+  "weight": "275 g",
+  "released": "7. Oktober 2017 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/wh1000xm2/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-1000xm3": {
+  "battery": "bis 30 Std. mit Geräuschunterdrückung, ohne 38 Std.",
+  "ports": "USB-C, Kopfhörer",
+  "weight": "255 g",
+  "price": "349,99 US-$",
+  "released": "6. Oktober 2018 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/wh1000xm3/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-1000xm4": {
+  "battery": "bis 30 Std. mit Geräuschunterdrückung, ohne 38 Std.",
+  "ports": "USB-C, Kopfhörer",
+  "wireless": "Bluetooth 5.0",
+  "source": "https://helpguide.sony.net/mdr/wh1000xm4/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-1000xm4c": {
+  "battery": "bis 27 Std. mit Geräuschunterdrückung, ohne 34 Std.",
+  "ports": "USB-C, Kopfhörer",
+  "wireless": "Bluetooth 6.0",
+  "weight": "253 g",
+  "price": "299,99 US-$, 250 €",
+  "released": "September 2026",
+  "source": "https://helpguide.sony.net/mdr/3013/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-1000xm5": {
+  "battery": "bis 30 Std. mit Geräuschunterdrückung, ohne 40 Std.",
+  "ports": "USB-C, Kopfhörer",
+  "wireless": "Bluetooth 5.2",
+  "weight": "250 g",
+  "released": "Mai 2022",
+  "source": "https://helpguide.sony.net/mdr/wh1000xm5/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-1000xm6": {
+  "battery": "bis 30 Std. mit Geräuschunterdrückung, ohne 40 Std.",
+  "ports": "USB-C, Kopfhörer",
+  "weight": "254 g",
+  "price": "449,99 US-$, 450 €",
+  "released": "15. Mai 2025",
+  "source": "https://sony.mediaroom.com/2025-05-15-Sony-Introduces-the-Best-Noise-Cancellation-with-the-WH-1000XM6-Headphones"
+ },
+ "sonyaudio/the-collexion": {
+  "battery": "bis 24 Std. mit Geräuschunterdrückung",
+  "ports": "USB-C, Kopfhörer",
+  "wireless": "Bluetooth 6.0",
+  "weight": "320 g",
+  "price": "649,99 US-$, 630 €",
+  "released": "19. Mai 2026",
+  "source": "https://www.sony.co.uk/presscentre/sony-unveils-1000x-the-collexion-where-iconic-sound-meets-refined-design"
+ },
+ "sonyaudio/wh-ch700n": {
+  "battery": "bis 35 Std. mit Geräuschunterdrückung, ohne 40 Std.",
+  "ports": "Micro-USB, Kopfhörer",
+  "wireless": "Bluetooth 4.1",
+  "weight": "240 g",
+  "released": "10. März 2018 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/whch700n/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-ch710n": {
+  "battery": "bis 35 Std. mit Geräuschunterdrückung, ohne 45 Std.",
+  "ports": "USB-C, Kopfhörer",
+  "weight": "223 g",
+  "released": "6. Juni 2020 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/whch710n/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-ch720n": {
+  "battery": "bis 35 Std. mit Geräuschunterdrückung",
+  "ports": "USB-C, Kopfhörer",
+  "weight": "192 g",
+  "released": "März 2023",
+  "source": "https://helpguide.sony.net/mdr/2966/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-ch730n": {
+  "battery": "bis 50 Std. mit Geräuschunterdrückung, ohne 75 Std.",
+  "ports": "USB-C, Kopfhörer",
+  "weight": "207 g",
+  "price": "179,99 US-$, 120 €",
+  "released": "September 2026",
+  "source": "https://helpguide.sony.net/mdr/3006/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-xb900n": {
+  "weight": "254 g",
+  "released": "5. Oktober 2019 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-xb910n": {
+  "weight": "252 g",
+  "released": "8. Oktober 2021 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/whxb910n/v1/en/print.pdf"
+ },
+ "sonyaudio/ult-wear": {
+  "weight": "255 g",
+  "price": "199,99 US-$, 200 €",
+  "released": "April 2024",
+  "source": "https://sony.mediaroom.com/2024-04-11-Sony-Electronics-Introduces-ULT-POWER-SOUND-R-,-A-New-Series-of-Speakers-and-Headphones-to-bring-Massive-Bass-and-the-Ultimate-Vibe"
+ },
+ "sonyaudio/wh-ch400": {
+  "battery": "bis 20 Std.",
+  "ports": "Micro-USB",
+  "wireless": "Bluetooth 4.2, NFC",
+  "weight": "107 g",
+  "released": "März 2018 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/whch400/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-ch500": {
+  "battery": "bis 20 Std.",
+  "ports": "Micro-USB",
+  "wireless": "Bluetooth 4.2, NFC",
+  "weight": "140 g",
+  "released": "Juni 2018 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/whch500/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-ch510": {
+  "battery": "bis 35 Std.",
+  "ports": "USB-C",
+  "weight": "132 g",
+  "released": "5. Oktober 2019 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/whch510/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-ch520": {
+  "battery": "bis 50 Std.",
+  "ports": "USB-C",
+  "weight": "147 g",
+  "released": "März 2023",
+  "source": "https://helpguide.sony.net/mdr/2958/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-ch530": {
+  "battery": "bis 55 Std.",
+  "ports": "USB-C",
+  "weight": "150 g",
+  "price": "69,99 US-$, 60 €",
+  "released": "September 2026",
+  "source": "https://helpguide.sony.net/mdr/3005/v1/en/print.pdf"
+ },
+ "sonyaudio/wh-xb700": {
+  "battery": "bis 30 Std.",
+  "ports": "USB-C, Kopfhörer",
+  "weight": "195 g",
+  "released": "5. Oktober 2019 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/whxb700/v1/en/print.pdf"
+ },
+ "sonyaudio/wf-1000x": {
+  "ports": "Case: Micro-USB",
+  "size": "Case 103 × 42,6 × 24,5 mm",
+  "weight": "6,8 g (ein Ohrhörer), Case 70 g",
+  "source": "https://www.sony.ca/en/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000x/specifications"
+ },
+ "sonyaudio/wf-1000xm3": {
+  "ports": "Case: USB-C",
+  "weight": "8,5 g (ein Ohrhörer), Case 77 g",
+  "price": "229,99 US-$",
+  "released": "13. Juli 2019 (Japan)",
+  "source": "https://sony.mediaroom.com/2019-07-05-Wire-Free-Worry-Free-Introducing-Sonys-New-WF-1000XM3-Truly-Wireless-Headphones-with-Industry-leading-Noise-Cancellation"
+ },
+ "sonyaudio/wf-1000xm4": {
+  "charging": "Case kabellos (Qi)",
+  "ports": "Case: USB-C",
+  "weight": "7,3 g (ein Ohrhörer), Case 41 g",
+  "released": "Juni 2021",
+  "source": "https://helpguide.sony.net/mdr/wf1000xm4/v1/en/print.pdf"
+ },
+ "sonyaudio/wf-1000xm5": {
+  "battery": "bis 8 Std., mit Case 24",
+  "charging": "Case kabellos (Qi)",
+  "ports": "Case: USB-C",
+  "wireless": "Bluetooth 5.3",
+  "size": "Case 64,6 × 40 × 26,5 mm",
+  "weight": "5,9 g (ein Ohrhörer), Case 39 g",
+  "released": "Juli 2023",
+  "source": "https://www.sony.co.uk/headphones/products/wf-1000xm5/spec"
+ },
+ "sonyaudio/wf-1000xm6": {
+  "charging": "Case kabellos (Qi)",
+  "ports": "Case: USB-C",
+  "wireless": "Bluetooth 5.3",
+  "weight": "6,5 g (ein Ohrhörer), Case 47 g",
+  "price": "329,99 US-$, 300 €",
+  "released": "12. Februar 2026",
+  "source": "https://www.sony.eu/presscentre/sony-launches-wf-1000xm6-truly-wireless-earbuds-the-best-noise-cancelling-with-premium-sound"
+ },
+ "sonyaudio/wf-c500": {
+  "battery": "bis 10 Std.",
+  "ports": "Case: USB-C",
+  "size": "Case 80 × 34,9 × 30,9 mm",
+  "weight": "5,4 g (ein Ohrhörer), Case 35 g",
+  "water": "IPX4",
+  "released": "8. Oktober 2021 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/wfc500/v1/en/print.pdf"
+ },
+ "sonyaudio/wf-c510": {
+  "battery": "bis 11 Std., mit Case 22",
+  "ports": "Case: USB-C",
+  "weight": "Case 31 g",
+  "water": "IPX4",
+  "released": "September 2024",
+  "source": "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wf-c510/specifications"
+ },
+ "sonyaudio/wf-c700n": {
+  "ports": "Case: USB-C",
+  "weight": "4,6 g (ein Ohrhörer), Case 31 g",
+  "released": "April 2023",
+  "source": "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wf-c700n/specifications"
+ },
+ "sonyaudio/wf-c710n": {
+  "battery": "bis 8,5 Std., mit Case 30",
+  "ports": "Case: USB-C",
+  "weight": "5,2 g (ein Ohrhörer), Case 38 g",
+  "water": "IPX4",
+  "price": "119 US-$",
+  "released": "25. März 2025",
+  "source": "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wf-c710n/specifications"
+ },
+ "sonyaudio/linkbuds": {
+  "battery": "bis 5,5 Std., mit Case 17,5",
+  "ports": "Case: USB-C",
+  "size": "Case 41,4 × 48,5 × 30,9 mm",
+  "weight": "4,1 g (ein Ohrhörer), Case 34 g",
+  "released": "Februar 2022",
+  "source": "https://www.sony.co.uk/electronics/truly-wireless/wf-l900/specifications"
+ },
+ "sonyaudio/linkbuds-open": {
+  "battery": "bis 8 Std.",
+  "ports": "Case: USB-C",
+  "size": "Case 46 × 46 × 29,4 mm",
+  "weight": "5,1 g (ein Ohrhörer), Case 30,6 g",
+  "released": "11. Oktober 2024 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/2964/v1/en/print.pdf"
+ },
+ "sonyaudio/linkbuds-s": {
+  "battery": "bis 6 Std., mit Case 20",
+  "ports": "Case: USB-C",
+  "size": "Case 42,8 × 60 × 27,6 mm",
+  "weight": "4,8 g (ein Ohrhörer), Case 35 g",
+  "released": "3. Juni 2022 (Japan)",
+  "source": "https://www.sony.ca/en/electronics/truly-wireless/linkbuds-s/specifications"
+ },
+ "sonyaudio/linkbuds-fit": {
+  "ports": "Case: USB-C",
+  "size": "Case 47,2 × 47,2 × 32,6 mm",
+  "weight": "4,9 g (ein Ohrhörer), Case 41 g",
+  "released": "Oktober 2024",
+  "source": "https://helpguide.sony.net/mdr/2975/v1/en/print.pdf"
+ },
+ "sonyaudio/linkbuds-clip": {
+  "battery": "bis 9 Std., mit Case 37",
+  "ports": "Case: USB-C",
+  "size": "Case 50,4 × 50,4 × 32,6 mm",
+  "weight": "6,4 g (ein Ohrhörer), Case 42 g",
+  "water": "IPX4",
+  "price": "229,99 US-$, 200 €",
+  "released": "21. Januar 2026",
+  "source": "https://helpguide.sony.net/mdr/2999/v1/en/print.pdf"
+ },
+ "sonyaudio/wf-sp700n": {
+  "battery": "bis 3 Std., mit Case 9",
+  "ports": "Case: Micro-USB",
+  "wireless": "Bluetooth, NFC",
+  "size": "Case 61,3 × 58,7 × 38 mm",
+  "weight": "7,6 g (ein Ohrhörer), Case 45 g",
+  "water": "IPX4",
+  "released": "2018",
+  "source": "https://www.sony.ee/electronics/truly-wireless/wf-sp700n/specifications"
+ },
+ "sonyaudio/wf-sp800n": {
+  "battery": "bis 9 Std., mit Case 18",
+  "ports": "Case: USB-C",
+  "wireless": "Bluetooth 5.0",
+  "weight": "9,8 g (ein Ohrhörer), Case 59 g",
+  "water": "IP55",
+  "released": "27. Juni 2020 (Japan)",
+  "source": "https://helpguide.sony.net/mdr/wfsp800n/v1/en/print.pdf"
+ },
+ "sonyaudio/wf-sp900": {
+  "storage": "4 GB",
+  "ports": "Case: USB-C",
+  "water": "IPX5 und IPX8",
+  "released": "27. Oktober 2018 (Japan)",
+  "source": "https://www.sony.jp/CorporateCruise/Press/201809/18-0926/"
+ }
+}
