@@ -1,4 +1,5 @@
 import { traitOf, type Catalog, type ColorFamily, type Device, type DeviceColor, type TraitQuestion } from '../data/types'
+import { t, tq } from '../i18n'
 import { colorDistance, FAMILY_INFO } from './color'
 
 /**
@@ -22,7 +23,6 @@ export interface Question {
   id: string
   text: string
   help?: string
-  topic?: string
   options: Option[]
 }
 export interface Answer {
@@ -134,20 +134,28 @@ function gain(catalog: Catalog, hs: Hypothesis[], q: Question): number {
   return before - expected - Math.max(0, 1 - covered) * before
 }
 
-function shadeOptions(hs: Hypothesis[], family: string): Option[] {
+function shadeOptions(catalog: Catalog, hs: Hypothesis[], family: string): Option[] {
   const colors = hs
     .filter((h) => h.p > RELEVANT && h.color.families.includes(family as ColorFamily))
     .sort((a, b) => b.p - a.p)
   const groups: { hex: string; names: Set<string> }[] = []
   for (const { color } of colors) {
     const group = groups.find((g) => colorDistance(g.hex, color.hex) < SHADE_MERGE)
-    if (group) group.names.add(color.name)
-    else groups.push({ hex: color.hex, names: new Set([color.name]) })
+    if (group) group.names.add(tq(catalog.id, color.name))
+    else groups.push({ hex: color.hex, names: new Set([tq(catalog.id, color.name)]) })
   }
   return groups
     .slice(0, 8)
     .map((g) => ({ value: g.hex, swatch: g.hex, label: [...g.names].slice(0, 3).join(' / ') }))
 }
+
+/** Die Frage in der Sprache der Seite */
+const inLanguage = ({ id, text, help, options }: Question): Question => ({
+  id,
+  text: tq(id, text),
+  help: help && tq(id, help),
+  options: options.map((o) => ({ ...o, label: tq(id, o.label), hint: o.hint && tq(id, o.hint) })),
+})
 
 function openQuestions(catalog: Catalog, hs: Hypothesis[], answers: Answer[]): { q: Question; ease: number }[] {
   const asked = new Set(answers.map((a) => a.questionId))
@@ -155,36 +163,36 @@ function openQuestions(catalog: Catalog, hs: Hypothesis[], answers: Answer[]): {
   const relevant = [...devices.keys()].filter((d) => devices.get(d)! > RELEVANT)
   const open: { q: Question; ease: number }[] = []
 
-  for (const tq of catalog.questions) {
-    if (asked.has(tq.id)) continue
-    const known = relevant.filter((d) => d.traits[tq.id] !== undefined)
+  for (const trait of catalog.questions) {
+    if (asked.has(trait.id)) continue
+    const known = relevant.filter((d) => d.traits[trait.id] !== undefined)
     // Nur fragen, wenn das Merkmal bei den wahrscheinlichen Geräten gesichert ist.
     if (known.reduce((sum, d) => sum + devices.get(d)!, 0) < MIN_KNOWN) continue
-    const possible = new Set(known.flatMap((d) => d.traits[tq.id]))
-    const options = tq.options.filter((o) => possible.has(o.value))
-    if (options.length > 1) open.push({ q: { id: tq.id, text: tq.text, help: tq.help, topic: tq.topic, options }, ease: tq.ease })
+    const possible = new Set(known.flatMap((d) => d.traits[trait.id]))
+    const options = trait.options.filter((o) => possible.has(o.value))
+    if (options.length > 1) open.push({ q: inLanguage({ id: trait.id, text: trait.text, help: trait.help, options }), ease: trait.ease })
   }
 
   if (!asked.has(COLOR)) {
     const possible = new Set(hs.filter((h) => h.p > RELEVANT / 4).flatMap((h) => h.color.families))
     const options = FAMILIES.filter((f) => possible.has(f)).map((f) => ({
       value: f,
-      label: FAMILY_INFO[f].label,
+      label: t(FAMILY_INFO[f].label),
       swatch: FAMILY_INFO[f].hex,
     }))
     if (options.length > 1)
-      open.push({ q: { id: COLOR, text: 'Welche Farbe hat das Gerät?', help: catalog.colorHelp, options }, ease: 0.95 })
+      open.push({ q: { id: COLOR, text: t('Welche Farbe hat das Gerät?'), help: t(catalog.colorHelp), options }, ease: 0.95 })
   }
 
   const family = answers.find((a) => a.questionId === COLOR && a.value !== UNKNOWN)?.value
   if (family && !asked.has(SHADE)) {
-    const options = shadeOptions(hs, family)
+    const options = shadeOptions(catalog, hs, family)
     if (options.length > 1)
       open.push({
         q: {
           id: SHADE,
-          text: 'Welcher Farbton passt am besten?',
-          help: 'Die Farbfelder sind Näherungen, je nach Licht und Bildschirm wirken sie etwas anders.',
+          text: t('Welcher Farbton passt am besten?'),
+          help: t('Die Farbfelder sind Näherungen, je nach Licht und Bildschirm wirken sie etwas anders.'),
           options,
         },
         ease: 0.75,
