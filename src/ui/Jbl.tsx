@@ -7,8 +7,14 @@ type Props = { trait: Trait; hex?: string }
 const LINE = { stroke: '#000', strokeOpacity: 0.3, strokeWidth: 1.5 }
 const DARK = '#17181b'
 const RUBBER = '#2c2e33'
-/** Schlaufen und Haken stehen frei vor dem Hintergrund, deshalb heller als das Gummi am Gehäuse */
-const CORD = '#6a6e78'
+/** Schlaufen und Haken stehen frei vor dem Hintergrund, deshalb dunkel mit hellem Rand: sichtbar auf Hell, Dunkel und Grau */
+const CORD = '#a3a7b1'
+const Cord = ({ d, width, color = RUBBER }: { d: string; width: number; color?: string }) => (
+  <g fill="none" strokeLinecap="round">
+    <path d={d} stroke={color === RUBBER ? CORD : '#000'} strokeOpacity={color === RUBBER ? 1 : 0.3} strokeWidth={width + 2} />
+    <path d={d} stroke={color} strokeWidth={width} />
+  </g>
+)
 const PLAIN = '#c3c9d3'
 const MARK = '#e0342f'
 const ORANGE = '#ee6b28'
@@ -151,8 +157,8 @@ function Roll({ trait, hex = '#c3c9d3' }: Props) {
       <Floor y={129} rx={w * 0.52} />
       {/* Ösen für den Schultergurt */}
       {big && [x + 5, x + w - 5].map((cx) => <path key={cx} d={`M${cx - 7} ${cy - r + 6}v-9q0-6 7-6t7 6v9`} fill="none" stroke="#8a8e98" strokeWidth="4" strokeLinejoin="round" />)}
-      {loop === 'push' && length === 'm' && <path d={`M${x + 8} ${cy - r + 5}q${w / 2 - 8} -34 ${w - 16} 0`} fill="none" stroke={CORD} strokeWidth="7" strokeLinecap="round" />}
-      {loop && loop !== 'none' && length !== 'm' && <path d={`M${x + 4} ${cy - r * 0.5}c-26 -14 -38 22 -20 34 10 6 18 -4 22 -12`} fill="none" stroke={loop === 'push' ? ORANGE : CORD} strokeWidth={loop === 'push' ? 5 : 3.6} strokeLinecap="round" />}
+      {loop === 'push' && length === 'm' && <Cord d={`M${x + 8} ${cy - r + 5}q${w / 2 - 8} -34 ${w - 16} 0`} width={6} />}
+      {loop && loop !== 'none' && length !== 'm' && <Cord d={`M${x + 4} ${cy - r * 0.5}c-26 -14 -38 22 -20 34 10 6 18 -4 22 -12`} width={loop === 'push' ? 5 : 3} color={loop === 'push' ? ORANGE : RUBBER} />}
       <Barrel x={x} w={w} cy={cy} r={r} hex={hex} />
       <Skin x={x - r * 0.12} w={w + r * 0.12} cy={cy} r={r} hard={hard} ink={ink} />
       {/* Gummiringe an den Enden */}
@@ -213,7 +219,7 @@ function Block({ trait, hex = '#c3c9d3' }: Props) {
     <g>
       <Floor y={129} rx={w * 0.62} />
       {/* Schlaufe */}
-      {thick && <path d={`M${x + w - 2} ${y}c4 -24 34 -24 32 0 -1 12 -8 14 -14 18`} fill="none" stroke={CORD} strokeWidth="4" strokeLinecap="round" />}
+      {thick && <Cord d={`M${x + w - 2} ${y}c4 -24 34 -24 32 0 -1 12 -8 14 -14 18`} width={3.4} />}
       <Lit><path d={side} fill={thick ? RUBBER : hex} {...LINE} /></Lit>
       <path d={side} fill="#000" fillOpacity=".2" />
       <Lit><rect x={x} y={y} width={w} height={h} rx="13" fill={hex} {...LINE} /></Lit>
@@ -248,10 +254,10 @@ function Clip({ trait, hex = '#c3c9d3' }: Props) {
           <path d={`M${100 + out - 5} ${top - (oval ? 6 : 8)}l10 -5M${100 + out - 5} ${top + 18}h10`} stroke={inkOn(hex)} strokeWidth="2" />
         </g>
       )}
-      {hook === 'fixed' && <><path d={`M84 ${top + 6}V${top - 8}q0 -18 16 -18t16 18v6`} fill="none" stroke="#000" strokeOpacity=".35" strokeWidth="10.5" strokeLinecap="round" /><path d={`M84 ${top + 6}V${top - 8}q0 -18 16 -18t16 18v6`} fill="none" stroke={CORD} strokeWidth="8" strokeLinecap="round" /></>}
+      {hook === 'fixed' && <Cord d={`M84 ${top + 6}V${top - 8}q0 -18 16 -18t16 18v6`} width={8} />}
       {hook === 'loose' && (
         <g fill="none">
-          <path d={`M90 ${top + 6}q0 -18 10 -18t10 18`} stroke={CORD} strokeWidth="6" />
+          <Cord d={`M90 ${top + 6}q0 -18 10 -18t10 18`} width={5} />
           <rect x="84" y={top - 42} width="32" height="38" rx="15" stroke="#000" strokeOpacity=".35" strokeWidth="7.5" transform={`rotate(8 100 ${top - 23})`} />
           <rect x="84" y={top - 42} width="32" height="38" rx="15" stroke={ORANGE} strokeWidth="5.4" transform={`rotate(8 100 ${top - 23})`} />
           <path d={`M113 ${top - 30}l7 1M111 ${top - 13}l7 1`} stroke="#fff" strokeWidth="1.8" />
@@ -284,8 +290,8 @@ function Light({ trait, hex = '#27282b' }: Props) {
       <ellipse cx="100" cy={y + h * 0.55} rx={rx + 17} ry={h * 0.56} fill={GLOW[1]} fillOpacity=".13" />
       <ellipse cx="100" cy={y + h * 0.55} rx={rx + 9} ry={h * 0.52} fill={GLOW[0]} fillOpacity=".14" />
       <Floor y={131} rx={rx + 8} />
-      {kind === 'grip' && <><path d={`M${100 - rx + 6} ${y + 4}V${y - 6}q0 -13 13 -13h${2 * rx - 38}q13 0 13 13v10`} fill="none" stroke={CORD} strokeWidth="11" /><path d={`M${100 - rx + 6} ${y + 4}V${y - 6}q0 -13 13 -13h${2 * rx - 38}q13 0 13 13v10`} fill="none" stroke="#49d6ee" strokeWidth="5" /></>}
-      {kind === 'strap' && <path d={`M${100 - rx + 5} ${y + 6}c-8 -34 22 -28 ${rx - 4} -24s36 2 27 26`} fill="none" stroke={CORD} strokeWidth="5" strokeLinecap="round" />}
+      {kind === 'grip' && <><Cord d={`M${100 - rx + 6} ${y + 4}V${y - 6}q0 -13 13 -13h${2 * rx - 38}q13 0 13 13v10`} width={10} /><path d={`M${100 - rx + 6} ${y + 4}V${y - 6}q0 -13 13 -13h${2 * rx - 38}q13 0 13 13v10`} fill="none" stroke="#49d6ee" strokeWidth="5" /></>}
+      {kind === 'strap' && <Cord d={`M${100 - rx + 5} ${y + 6}c-8 -34 22 -28 ${rx - 4} -24s36 2 27 26`} width={4.4} />}
       <path d={tube(y, y + h)} fill={hex} {...LINE} />
       {dots ? <path d={tube(a, b)} fill="#1b1c22" /> : range(20).map((i) => {
         const step = (b - a) / 20
@@ -315,7 +321,7 @@ function Can({ trait, hex = '#c3c9d3' }: Props) {
       {/* Das Licht sitzt hinten und strahlt an die Wand */}
       {GLOW.slice(0, 4).map((g, i) => <ellipse key={g} cx={136 - i * 3} cy={50 + i * 20} rx="20" ry="24" fill={g} fillOpacity=".3" />)}
       <Floor y={130} rx={31} />
-      <path d="M78 34c-20 4 -22 30 -6 34" fill="none" stroke={CORD} strokeWidth="4" strokeLinecap="round" />
+      <Cord d="M78 34c-20 4 -22 30 -6 34" width={3.4} />
       <Lit round><rect x="74" y="14" width="52" height="115" rx="17" fill={hex} {...LINE} /></Lit>
       {range(23).map((i) => <path key={i} d={`M${i < 1 || i > 21 ? 82 : 76} ${22 + i * 4.5}h${i < 1 || i > 21 ? 36 : 48}`} stroke={ink} strokeOpacity=".17" strokeWidth="2" strokeDasharray="2.6 2.2" strokeDashoffset={i % 2 ? 2.4 : 0} />)}
       <path d="M80 20q20 -8 40 0" fill="none" stroke={RUBBER} strokeWidth="6" strokeLinecap="round" />
