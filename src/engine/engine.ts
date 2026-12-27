@@ -79,6 +79,8 @@ const IN_RESULT = 0.2
 const WORTH_NAMING = 0.03
 /** So viele baugleiche Geräte nennt ein Ergebnis höchstens; sonst fehlen Antworten */
 export const MAX_MATCHES = 10
+/** So viele Fragen, mehr bringt kaum noch etwas; weiter geht es nur, wenn die Liste noch zu lang ist */
+export const MAX_QUESTIONS = 12
 const FAMILIES = Object.keys(FAMILY_INFO) as ColorFamily[]
 /** Grundfarben, die je nach Licht und Geschmack auch anders heißen */
 const RELATED: [ColorFamily, ColorFamily][] = [
@@ -297,6 +299,7 @@ export function getCandidates(catalog: Catalog, answers: Answer[]): Candidate[] 
 
 /** Die sinnvollste nächste Frage, oder null, wenn das Ergebnis feststeht. */
 export function nextQuestion(catalog: Catalog, answers: Answer[]): Question | null {
+  if (answers.length >= MAX_QUESTIONS && getResult(catalog, answers).length <= MAX_MATCHES) return null
   const hs = posterior(catalog, answers)
   // Die wenigen Geräte, unter denen das gesuchte so gut wie sicher ist
   const top = new Set<Device>()

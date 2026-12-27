@@ -40,10 +40,10 @@
 | Pixel Watch | 8 | 2022 bis 2026 |
 | Pixel Buds | 6 | 2017 bis 2025 |
 | Pixel Tablet, Pixelbook, Chromebook Pixel | 7 | 2013 bis 2023 |
-| **Samsung Galaxy**, Handys der Reihen S, A, Note, Z Fold und Z Flip | 172 | 2010 bis 2026 |
+| **Samsung Galaxy**, Handys der Reihen S, A, Note, Z Fold und Z Flip | 183 | 2010 bis 2026 |
 | Galaxy Watch, Gear | 33 | 2015 bis 2026 |
 | Galaxy Buds | 14 | 2019 bis 2026 |
-| Galaxy Tab S und Tab A | 35 | 2019 bis 2026 |
+| Galaxy Tab S, Tab A und Tab Active | 53 | 2015 bis 2026 |
 | **Nintendo** für den Fernseher: NES bis Wii U | 14 | 1987 bis 2017 |
 | Nintendo zum Mitnehmen: Game Boy, Virtual Boy, DS, 3DS, Switch | 24 | 1990 bis 2025 |
 | **PlayStation** 1 bis 5 | 20 | 1995 bis 2024 |

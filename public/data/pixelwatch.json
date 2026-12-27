@@ -10,7 +10,7 @@
     {"id":"size","text":"Wie breit ist das Gehäuse?","help":"Miss das runde Gehäuse ohne Drehrad.","options":[{"value":"41","label":"41 mm"},{"value":"45","label":"45 mm"}]},
     {"id":"border","text":"Wie breit ist der schwarze Rand um das Displaybild?","help":"Am besten bei einem hellen Zifferblatt oder mit eingeschalteter Taschenlampe.","options":[{"value":"wide","label":"Breit","hint":"Gut 5 mm rundum"},{"value":"thin","label":"Schmal","hint":"Das Bild reicht bis in die Rundung"}]},
     {"id":"dome","text":"Wölbt sich auch das Bild am Rand nach unten?","help":"Schau schräg von der Seite auf ein helles Zifferblatt.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein, nur das Glas"}]},
-    {"id":"pulse","text":"Gibt es in den Einstellungen die Pulsverlust-Erkennung?","help":"Auf der Uhr unter Einstellungen > Sicherheit und Notfälle.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
+    {"id":"pulse","text":"Gibt es in der Pixel-Watch-App die Pulsverlust-Erkennung?","help":"Auf dem Handy in der Pixel-Watch-App unter „Notfälle & Sicherheit“. In manchen Ländern fehlt sie ganz.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},
     {"id":"finish","text":"Glänzt das Gehäuse?","options":[{"value":"matte","label":"Nein, matt oder seidig"},{"value":"shiny","label":"Ja, es spiegelt"}]}
   ],
   "devices": [
