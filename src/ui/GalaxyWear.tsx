@@ -47,15 +47,17 @@ function Case({ trait, hex = '#ffffff', side }: Props & { side: 'front' | 'back'
 
 function Ring({ trait, hex = '#ffffff' }: Props) {
   // Bei den großen Uhren mit griffigen dunklen Tasten ist der Drehring immer schwarz.
-  const fill = trait('keys') === 'wide' && trait('size') !== 's' ? '#26272a' : hex
+  const fill = trait('keys') === 'wide' && trait('size') === 'l' ? '#26272a' : hex
   const ink = parseInt(fill.slice(1, 3), 16) < 90 ? '#d9dbe0' : '#000'
   const marks = trait('marks')
+  // Nur bei der Gear S2 ist der Drehring glatt
+  const smooth = trait('strap') === 'own' && trait('shape') === 'round'
   return (
     <g>
       <circle cx="60" cy="85" r="41.5" fill={fill} {...LINE} />
       {trait('bezel') === 'rotate' ? (
         <>
-          {Array.from({ length: 60 }, (_, i) => <path key={i} d={`M${at(i * 6, 40.8).join(' ')}L${at(i * 6, 38.6).join(' ')}`} stroke={ink} strokeOpacity=".5" strokeWidth="1" />)}
+          {!smooth && Array.from({ length: 60 }, (_, i) => <path key={i} d={`M${at(i * 6, 40.8).join(' ')}L${at(i * 6, 38.6).join(' ')}`} stroke={ink} strokeOpacity=".5" strokeWidth="1" />)}
           {marks === 'yes' && ['15', '30', '45', '60'].map((n, i) => { const [x, y] = at(i * 90, 35.2); return <text key={n} x={x} y={y + 2.6} textAnchor="middle" fontSize="7.5" fontWeight="700" fill={ink} fillOpacity=".85">{n}</text> })}
         </>
       ) : <circle cx="60" cy="85" r="38.5" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="1.6" />}
@@ -82,9 +84,26 @@ function WatchFront({ trait, hex }: Props) {
   )
 }
 
+/** Ältere Pulsmesser. Belegt ist, wie viele Lichter und Felder es sind, die genaue Lage ist vereinfacht. */
+function Sensor({ fields }: { fields: string }) {
+  const n = Number(fields)
+  const field = (x: number, y: number, size: number, angle = 0) => <rect key={`${x}${y}`} x={x - size / 2} y={y - size / 2} width={size} height={size} rx="1.8" transform={`rotate(${angle} ${x} ${y})`} fill="#39425a" stroke="#8f9ab8" strokeWidth="1" />
+  return (
+    <g>
+      <circle cx="60" cy="85" r="21" fill="#0c0c0e" stroke="#5d6270" strokeWidth="1.2" />
+      {n === 1 ? <>{field(60, 85, 10)}{[46, 74].map((x) => <circle key={x} cx={x} cy="85" r="3.6" fill="#5fd08a" />)}</> : (
+        <>
+          {Array.from({ length: n }, (_, i) => { const angle = (i * 360) / n; const [x, y] = at(angle, n === 4 ? 12 : 14.5); return field(x, y, n === 4 ? 9 : 6.5, angle) })}
+          <circle cx="60" cy="85" r="4" fill="#5fd08a" />
+        </>
+      )}
+    </g>
+  )
+}
+
 function WatchBack({ trait, hex }: Props) {
-  // Wie der Sensor bei den älteren Uhren aussieht, ist nicht belegt
   const modern = trait('store') === 'yes'
+  const sensor = trait('sensor')
   const dots = Array.from({ length: 8 }, (_, i) => at(i * 45 + 22.5, 21))
   return (
     <g>
@@ -97,7 +116,7 @@ function WatchBack({ trait, hex }: Props) {
           <circle cx="60" cy="85" r="8" fill="#2b3040" stroke="#5d6270" />
           <circle cx="60" cy="85" r="3.4" fill="#5fd08a" />
         </>
-      ) : <Unknown x={60} y={97} fill="#fff" />}
+      ) : sensor ? <Sensor fields={sensor} /> : <Unknown x={60} y={97} fill="#fff" />}
     </g>
   )
 }
@@ -133,6 +152,8 @@ export function GalaxyWatchOptionArt({ question, value }: { question: string; va
       return front(one(question, value, { bezel: 'none' }))
     case 'marks':
       return front(one(question, value, { bezel: 'rotate' }))
+    case 'sensor':
+      return <svg viewBox="24 49 72 72" aria-hidden="true"><WatchBack trait={one(question, value, { strap: '20' })} hex={PLAIN} /></svg>
     case 'strap':
       return front(one(question, value, { bezel: 'none' }), '4 0 112 90')
     default:
@@ -223,6 +244,8 @@ function BudsCase({ trait, hex = '#ffffff' }: Props) {
       <path d={top} fill={clear ? '#aeb6c4' : outside} fillOpacity={clear ? 0.45 : 1} {...LINE} />
       {!clear && <path d={top} transform={`translate(65 ${seam}) scale(.84 .8) translate(-65 -${seam})`} fill={trait('lid') === undefined && shape === undefined ? '#c6c8cf' : hex} {...LINE} />}
       <path d={`M${x} ${seam}h${w}v${base - r}q0 ${r}-${r} ${r}h-${w - 2 * r}q-${r} 0-${r}-${r}z`} fill={outside} {...LINE} />
+      {/* Buds3 und Buds3 Pro: links ein blauer, rechts ein roter Streifen am Platz der Ohrhörer */}
+      {shape === 'tall' && trait('wireless') === 'yes' && [['#2f6fd6', 50], ['#d8403c', 80]].map(([fill, cx]) => <rect key={cx} x={Number(cx) - 6} y={seam - 3} width="12" height="2.6" rx="1.3" fill={String(fill)} />)}
       <circle cx="65" cy={seam + 14} r="2.4" fill="#5fd08a" stroke="#000" strokeOpacity=".35" />
       {shape === undefined && <Unknown x={65} y={seam - 9} size={26} />}
     </g>
@@ -276,9 +299,9 @@ const TAB_W = 134
 const TAB_H = 208
 const TAB_SCALE: Record<string, string> = { s: '.74', m: '.84', l: '.93', xl: '1' }
 
-function TabLens({ y, ring = false }: { y: number; ring?: boolean }) {
+function TabLens({ y, ring = false, x = 18 }: { y: number; ring?: boolean; x?: number }) {
   return (
-    <g>
+    <g transform={`translate(${x - 18} 0)`}>
       {ring && <circle cx="18" cy={y} r="9.5" fill="#fff" fillOpacity=".3" stroke="#000" strokeOpacity=".3" />}
       <circle cx="18" cy={y} r="7" fill={DARK} stroke="#000" strokeOpacity=".35" />
       <circle cx="18" cy={y} r="3.8" fill="#2b3040" />
@@ -297,9 +320,10 @@ function TabBack({ trait, hex = '#ffffff' }: Props) {
       {pen === 'back' && <rect x="13" y={y} width="10" height="104" rx="5" fill="#000" fillOpacity={camera === 'field' ? 0.5 : 0.14} stroke="#000" strokeOpacity=".2" />}
       {pen === 'side' && <><rect x={TAB_W + 1} y="42" width="8" height="104" rx="4" fill="#eceae5" {...LINE} /><path d={`M${TAB_W + 2} 146h6l-3 9z`} fill="#8b8e96" /></>}
       {camera === 'single' && <TabLens y={18} ring />}
+      {camera === 'center' && <TabLens x={TAB_W / 2} y={18} ring />}
       {camera === 'rings' && <><TabLens y={18} ring /><TabLens y={41} ring /></>}
       {camera === 'field' && <><rect x="7" y="7" width="22" height="42" rx="11" fill="#2a2b2f" {...LINE} /><TabLens y={18} /><TabLens y={38} /></>}
-      {trait('flash') === 'yes' && <circle cx="37" cy={camera === 'field' ? 28 : 18} r="2.8" fill="#fff6dc" stroke="#000" strokeOpacity=".4" />}
+      {trait('flash') === 'yes' && <circle cx={camera === 'center' ? TAB_W / 2 + 19 : 37} cy={camera === 'field' ? 28 : 18} r="2.8" fill="#fff6dc" stroke="#000" strokeOpacity=".4" />}
       {camera === undefined && <><rect x="7" y="7" width="32" height="32" rx="9" fill="none" stroke="#000" strokeOpacity=".4" strokeWidth="1.5" strokeDasharray="5 4" /><Unknown x={23} y={30} size={20} /></>}
     </g>
   )
@@ -311,18 +335,28 @@ function TabFront({ trait, hex = '#ffffff' }: Props) {
   const m = notch === 'wide' || notch === 'small' ? 5.5 : 8.5
   const half = notch === 'wide' ? 15 : 7
   const mid = TAB_H / 2
-  const w = TAB_W - 2 * m
+  const home = trait('home')
+  // Mit Tasten vorne ist der Rand an zwei Seiten breit
+  const [mx, my] = [home === 'long' ? 17 : m, home === 'short' ? 19 : m]
+  const w = TAB_W - 2 * mx
+  const h = TAB_H - 2 * my
   const right = TAB_W - m
   return (
     <g>
       <rect width={TAB_W} height={TAB_H} rx="10" fill={hex} {...LINE} />
       <rect x="1.8" y="1.8" width={TAB_W - 3.6} height={TAB_H - 3.6} rx="8.6" fill="#0c0c0e" />
-      <rect x={m} y={m} width={w} height={TAB_H - 2 * m} rx="4" fill="#cfe3ff" />
-      <path d={`M${m} 132q${w * 0.4}-34 ${w} 6v${TAB_H - m - 142}q0 4-4 4h-${w - 8}q-4 0-4-4z`} fill="#8fb4ee" />
+      <rect x={mx} y={my} width={w} height={h} rx="4" fill="#cfe3ff" />
+      <path d={`M${mx} 132q${w * 0.4}-34 ${w} 6v${TAB_H - my - 142}q0 4-4 4h-${w - 8}q-4 0-4-4z`} fill="#8fb4ee" />
+      {(home === 'short' || home === 'long') && (
+        <g transform={home === 'short' ? `translate(${TAB_W / 2} ${TAB_H - 10})` : `translate(9.5 ${mid}) rotate(90)`}>
+          <rect x="-13" y="-4.5" width="26" height="9" rx="4.5" fill="#2b2d33" stroke="#a9adb8" strokeWidth="1.4" />
+          {[-31, 31].map((x) => <path key={x} d={`M${x - 5} 0h10`} stroke="#8b8e96" strokeWidth="1.8" strokeLinecap="round" />)}
+        </g>
+      )}
       {(notch === 'wide' || notch === 'small') && <path d={`M${right + 0.5} ${mid - half - 4}q0 4-4 4q-4 0-4 4v${2 * half - 8}q0 4 4 4q4 0 4 4z`} fill="#0c0c0e" />}
       {notch === 'wide' && [-6, 6].map((d) => <circle key={d} cx={right - 2.4} cy={mid + d} r="1.9" fill="#5d6580" />)}
       {notch === 'small' && <circle cx={right - 2.4} cy={mid} r="1.9" fill="#5d6580" />}
-      {notch !== 'wide' && notch !== 'small' && side && <circle cx={side === 'long' ? TAB_W - 5 : TAB_W / 2} cy={side === 'long' ? mid : 5} r="1.8" fill="#6d7694" />}
+      {notch !== 'wide' && notch !== 'small' && side && <circle cx={side === 'long' ? TAB_W - mx / 2 - 0.7 : TAB_W / 2} cy={side === 'long' ? mid : my / 2 + 0.7} r="1.8" fill="#6d7694" />}
       {notch === undefined && side === undefined && <Unknown x={TAB_W / 2} y={78} />}
     </g>
   )
@@ -341,7 +375,7 @@ export function GalaxyTabOptionArt({ question, value }: { question: string; valu
   const long = value === 'long'
   switch (question) {
     case 'camera':
-      return back(one(question, value), '-2 -2 92 66')
+      return back(one(question, value), value === 'center' ? `-2 -2 ${TAB_W + 4} 99` : '-2 -2 92 66')
     case 'flash':
       return back(one(question, value, { camera: 'single' }), '-2 -2 76 50')
     case 'pen':
@@ -349,6 +383,8 @@ export function GalaxyTabOptionArt({ question, value }: { question: string; valu
     case 'notch':
       // Quer gedreht, damit die Einkerbung oben sitzt wie in der Frage beschrieben
       return <svg viewBox="50 -4 108 62" aria-hidden="true"><g transform={`rotate(-90) translate(-${TAB_W} 0)`}><TabFront trait={one(question, value, { frontCamera: 'long' })} hex={PLAIN} /></g></svg>
+    case 'home':
+      return <svg viewBox={long ? `-6 -6 ${TAB_H + 12} ${TAB_W + 12}` : `-6 -6 ${TAB_W + 12} ${TAB_H + 12}`} aria-hidden="true"><g transform={long ? `rotate(-90) translate(-${TAB_W} 0)` : undefined}><TabFront trait={one(question, value, { notch: 'none' })} hex={PLAIN} /></g></svg>
     case 'frontCamera':
       return (
         <svg viewBox={`-14 -14 ${TAB_W + 28} ${TAB_H + 28}`} aria-hidden="true">

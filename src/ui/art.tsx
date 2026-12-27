@@ -102,8 +102,8 @@ const ART: Record<string, Art> = {
   pixelbook: { ...simple(Pixelbook, PixelbookOptionArt), thumb: undefined },
   galaxywatch: {
     ...simple(GalaxyWatchPair, GalaxyWatchOptionArt),
-    // Bei den älteren Uhren ist nicht belegt, wie die Rückseite aussieht.
-    device: (d, hex = d.colors[0].hex) => (d.traits.store === 'yes' ? <GalaxyWatchPair trait={pixelTrait(d, hex)} hex={hex} /> : <GalaxyWatch side="front" trait={pixelTrait(d, hex)} hex={hex} />),
+    // Bei der Gear S2 ist nicht belegt, wie die Rückseite aussieht.
+    device: (d, hex = d.colors[0].hex) => (d.traits.store === 'yes' || d.traits.sensor ? <GalaxyWatchPair trait={pixelTrait(d, hex)} hex={hex} /> : <GalaxyWatch side="front" trait={pixelTrait(d, hex)} hex={hex} />),
     thumb: (d, hex = d.colors[0].hex) => <GalaxyWatch side="front" trait={pixelTrait(d, hex)} hex={hex} />,
   },
   galaxytab: { ...simple(GalaxyTabPair, GalaxyTabOptionArt), thumb: (d, hex = d.colors[0].hex) => <GalaxyTab side="back" trait={pixelTrait(d, hex)} hex={hex} /> },
