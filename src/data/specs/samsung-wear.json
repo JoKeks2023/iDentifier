@@ -384,7 +384,7 @@
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S_series"
  },
  "galaxytab/tab-s12-plus": {
-  "chip": "MediaTek Dimensity 9500",
+  "chip": "MediaTek Dimensity 9500+",
   "ram": "12 GB",
   "storage": "256, 512 GB",
   "display": "12,6 Zoll",
@@ -392,6 +392,7 @@
   "camera": "13 MP",
   "front": "12 MP",
   "battery": "10.600 mAh",
+  "charging": "bis 45 W",
   "size": "289,5 × 187,8 × 5,3 mm",
   "weight": "553 g (5G: 555 g)",
   "water": "IP68",
@@ -399,7 +400,7 @@
   "source": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S12"
  },
  "galaxytab/tab-s12-ultra": {
-  "chip": "MediaTek Dimensity 9500",
+  "chip": "MediaTek Dimensity 9500+",
   "ram": "12 oder 16 GB",
   "storage": "256, 512 GB, 1 TB",
   "display": "14,6 Zoll",
@@ -407,6 +408,7 @@
   "camera": "13 MP, 8 MP Ultraweitwinkel",
   "front": "12 MP",
   "battery": "11.600 mAh",
+  "charging": "bis 45 W",
   "size": "326,3 × 208,5 × 5,1 mm",
   "weight": "692 g (5G: 695 g)",
   "water": "IP68",
@@ -566,6 +568,8 @@
  },
  "galaxytab/tab-s8-plus": {
   "chip": "Snapdragon 8 Gen 1",
+  "ram": "8 oder 12 GB",
+  "storage": "128, 256 GB",
   "display": "12,4 Zoll",
   "resolution": "2800 × 1752",
   "refresh": "bis 120 Hz",
