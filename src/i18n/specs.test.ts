@@ -20,6 +20,7 @@ const SAME = new Set(`Intel Core Duo Solo Xeon Celeron Pentium Extreme Quad-Core
   Face Touch Optic Lightning MagSafe Thunderbolt FireWire AirPort DisplayPort Ethernet Modem Bluetooth Thread Pixelsnap Wi-Fi Micro-DVI Micro-USB
   Memory Stick Card Micro Disc Discs Blu-ray GameCube Game Boy Switch Joy-Con Wii Virtual Vita PlayStation Xbox Nintendo Famicom Color Pocket Series Ricoh Flash
   iSight iPad iOS PowerVR eDRAM Mini-DVI Mini-VGA Gen
+  Unisoc Tiger Gorilla Elite
   mAh mm cm m kg g ppi x p`.split(/\s+/))
 const translated = new Set(Object.entries(english).filter(([k]) => k.startsWith('spec|')).flatMap(([, v]) => v.match(/\p{L}[\p{L}-]*/gu) ?? []).map((w) => w.toLowerCase()))
 const FROM_RULES = new Set('to up from each at fps st nd rd th generation inch hour minute core january february march april may june july august september october november december'.split(' '))

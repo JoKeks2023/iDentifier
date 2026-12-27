@@ -83,27 +83,21 @@ function WatchFront({ trait, hex }: Props) {
 }
 
 function WatchBack({ trait, hex }: Props) {
-  const back = trait('back')
+  // Wie der Sensor bei den älteren Uhren aussieht, ist nicht belegt
   const modern = trait('store') === 'yes'
-  const dots = Array.from({ length: 8 }, (_, i) => at(i * 45 + 22.5, modern ? 21 : 18))
+  const dots = Array.from({ length: 8 }, (_, i) => at(i * 45 + 22.5, 21))
   return (
     <g>
       <Case trait={trait} hex={hex} side="back" />
-      {back === 'small' ? (
-        <><circle cx="60" cy="85" r="33" fill="#5a5c63" stroke="#000" strokeOpacity=".3" /><circle cx="60" cy="85" r="14" fill={DARK} /><rect x="51" y="81" width="18" height="8" rx="2" fill="#2f3a4a" /><circle cx="55" cy="85" r="2.4" fill="#5fd08a" /><circle cx="65" cy="85" r="2.4" fill="#5fd08a" /></>
-      ) : (
+      <circle cx="60" cy="85" r={modern ? 36 : 33} fill={DARK} stroke="#7d818c" strokeWidth="1.2" />
+      {modern ? (
         <>
-          <circle cx="60" cy="85" r={modern ? 36 : 33} fill={DARK} stroke="#7d818c" strokeWidth="1.2" />
-          {back === undefined && !modern ? <Unknown x={60} y={97} fill="#fff" /> : (
-            <>
-              {modern && <circle cx="60" cy="85" r="30.5" fill="none" stroke="#6b6e78" strokeWidth="4" strokeDasharray="86 10" />}
-              {dots.map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="3.6" fill="#39425a" stroke="#7d87a5" strokeWidth=".8" />)}
-              <circle cx="60" cy="85" r="8" fill="#2b3040" stroke="#5d6270" />
-              <circle cx="60" cy="85" r="3.4" fill="#5fd08a" />
-            </>
-          )}
+          <circle cx="60" cy="85" r="30.5" fill="none" stroke="#6b6e78" strokeWidth="4" strokeDasharray="86 10" />
+          {dots.map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="3.6" fill="#39425a" stroke="#7d87a5" strokeWidth=".8" />)}
+          <circle cx="60" cy="85" r="8" fill="#2b3040" stroke="#5d6270" />
+          <circle cx="60" cy="85" r="3.4" fill="#5fd08a" />
         </>
-      )}
+      ) : <Unknown x={60} y={97} fill="#fff" />}
     </g>
   )
 }
@@ -139,8 +133,6 @@ export function GalaxyWatchOptionArt({ question, value }: { question: string; va
       return front(one(question, value, { bezel: 'none' }))
     case 'marks':
       return front(one(question, value, { bezel: 'rotate' }))
-    case 'back':
-      return <svg viewBox="4 32 112 106" aria-hidden="true"><WatchBack trait={one(question, value)} hex={PLAIN} /></svg>
     case 'strap':
       return front(one(question, value, { bezel: 'none' }), '4 0 112 90')
     default:
