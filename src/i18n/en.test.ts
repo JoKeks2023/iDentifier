@@ -36,3 +36,9 @@ it('behält alle Platzhalter', () => {
   const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join()
   expect(Object.entries(english).filter(([de, en]) => slots(de) !== slots(en))).toEqual([])
 })
+it('hat für jeden Text nur eine Übersetzung', () => {
+  const files = import.meta.glob<Record<string, string>>(['./en/*.json', '!./en/specs.json'], { eager: true, import: 'default' })
+  const found = new Map<string, Set<string>>()
+  for (const [german, translated] of Object.values(files).flatMap(Object.entries<string>)) found.set(german, (found.get(german) ?? new Set()).add(translated))
+  expect([...found].filter(([, all]) => all.size > 1).map(([german, all]) => `${german}: ${[...all].join(' / ')}`)).toEqual([])
+})
