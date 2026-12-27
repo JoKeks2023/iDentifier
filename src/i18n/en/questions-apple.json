@@ -50,7 +50,6 @@
   "Bildschirm": "Display",
   "video|Bildschirm": "A screen",
   "Batterien": "Batteries",
-
   "iPhone": "iPhone",
   "Schau auf die Rückseite, ohne Hülle und bei Tageslicht.": "Look at the back, without a case and in daylight.",
   "Bis iPhone 7 steht sie auf der Rückseite, danach in Einstellungen → Allgemein → Info. Dort auf die Nummer tippen, bis sie mit „A“ beginnt. Ist das Gerät aus, steht sie oft im SIM-Schacht.": "Up to the iPhone 7, it's on the back. On later models, go to Settings > General > About and tap the number until it starts with “A”. If the device won't turn on, check inside the SIM slot. It's often printed there.",
@@ -154,7 +153,7 @@
   "Rechte Seite": "Right side",
   "Linke Seite": "Left side",
   "Beim 3GS glänzt der Schriftzug „iPhone“ auf der Rückseite silbern, beim 3G ist er mattgrau.": "On the 3GS, the word “iPhone” on the back is shiny silver. On the 3G, it's matte gray.",
-  "Das in Europa verkaufte iPhone 4 hat oben im Rahmen einen schwarzen Strich, das 4s nicht.": "The iPhone 4 sold in Europe has a black line at the top of the frame. The 4s doesn't.",
+  "Das iPhone 4 mit SIM-Fach hat oben im Rahmen einen schwarzen Strich, das 4s nicht. Das iPhone 4 ohne SIM-Fach sieht fast aus wie das 4s.": "The iPhone 4 with a SIM tray has a black line at the top of the frame, the 4s doesn't. The iPhone 4 without a SIM tray looks almost like the 4s.",
   "Beim fast gleichen iPhone SE (1. Generation) steht hinten „SE“.": "The nearly identical iPhone SE (1st generation) says “SE” on the back.",
   "Beim iPhone 8 sitzt das Apple-Logo oben, bei den SE-Modellen in der Mitte.": "On the iPhone 8, the Apple logo is near the top. On the SE models, it's in the middle.",
   "Beim iPhone X sind unten links und rechts gleich viele Löcher, beim XS links weniger.": "The iPhone X has the same number of holes on the bottom left and right. The XS has fewer on the left.",
@@ -164,7 +163,6 @@
   "Beim iPhone 17 ist der schwarze Displayrand schmaler und das Gehäuse rund 2 mm höher als beim iPhone 16.": "The iPhone 17 has a narrower black display border and is about 2 mm (0.08 in) taller than the iPhone 16.",
   "Das 17e hat MagSafe, das 16e nicht. Hellrosa gibt es nur beim 17e.": "The 17e has MagSafe, the 16e doesn't. Only the 17e comes in Soft Pink.",
   "Beim 18 Pro ist die Dynamic Island kleiner als beim 17 Pro. In Silber hilft sonst nur die Modellnummer.": "The Dynamic Island is smaller on the 18 Pro than on the 17 Pro. For silver ones, the only other clue is the model number.",
-
   "iPad": "iPad",
   "Schau auf die Rückseite, am besten bei Tageslicht.": "Look at the back, ideally in daylight.",
   "Sie steht in kleiner Schrift auf der Rückseite. Bei neueren iPads fehlt sie dort, dann findest du sie unter Einstellungen > Allgemein > Info.": "It's in small print on the back. If it's missing there, as on newer iPads, go to Settings > General > About.",
@@ -199,12 +197,12 @@
   "Fingerabdrucksensor (Touch ID)": "Fingerprint sensor (Touch ID)",
   "Einfache Metalltaste": "Plain metal button",
   "Entsperrt wird mit dem Gesicht (Face ID)": "Unlocks with your face (Face ID)",
-  "Wo sind drei kleine runde Metallkontakte?": "Where are the three small round metal contacts?",
+  "Gibt es drei kleine runde Metallkontakte?": "Are there three small round metal contacts?",
   "Daran wird eine Tastatur angeschlossen.": "They're used to connect a keyboard.",
   "Drei Kontakte": "Three contacts",
   "Im Rahmen an der langen Seite": "In the frame on the long side",
   "Auf der Rückseite": "On the back",
-  "Wo sind Lautsprecherlöcher?": "Where are the speaker holes?",
+  "Sind Lautsprecherlöcher zu sehen? Wo?": "Can you see speaker holes? Where?",
   "Halte das iPad hochkant. Ein einzelnes winziges Loch ist ein Mikrofon und zählt nicht.": "Hold the iPad upright. A single tiny hole is a microphone and doesn't count.",
   "Lautsprecher": "Speakers",
   "Nur unten": "Only at the bottom",
@@ -251,7 +249,6 @@
   "iPad Air mit M2, M3 und M4 sind von außen baugleich. Den Chip nennt nur das Gerät selbst: Einstellungen > Allgemein > Info.": "The iPad Air models with M2, M3, and M4 are identical on the outside. Only the device itself shows the chip: Settings > General > About.",
   "Beim Modell von 2022 steht hinten „iPad Pro“, bei den älteren nur „iPad“. Die Modelle von 2020 und 2021 sind kaum zu unterscheiden, sicher ist nur die Modellnummer.": "The 2022 model says “iPad Pro” on the back, older ones only “iPad”. The 2020 and 2021 models are hard to tell apart. Only the model number tells you for sure.",
   "Beim M4 steht hinten „iPad Pro“, beim M5 fehlt der Schriftzug.": "The M4 model says “iPad Pro” on the back. The M5 model has no lettering.",
-
   "MacBook": "MacBook",
   "Schau auf den Deckel, am besten bei Tageslicht.": "Look at the lid, ideally in daylight.",
   "Sie steht in kleiner Schrift auf der Unterseite. Läuft der Mac noch, findest du das genaue Modell im Apple-Menü unter „Über diesen Mac“.": "It's in small print on the bottom. If the Mac still works, you'll find the exact model in the Apple menu under “About This Mac”.",
@@ -361,7 +358,6 @@
   "Klick im Aus-Zustand": "Clicks when off",
   "Diese Jahrgänge sind von außen baugleich. Sicher unterscheiden lassen sie sich nur über die Nummer auf der Unterseite oder „Über diesen Mac“.": "These model years are identical on the outside. Only the number on the bottom or “About This Mac” tells you for sure.",
   "Das Neo hat kein MagSafe, keine Notch und helle, zum Gehäuse passende Tasten.": "The Neo has no MagSafe, no notch, and light keys that match the body.",
-
   "Desktop-Mac": "Desktop Mac",
   "iMac, mini, Studio, Pro": "iMac, mini, Studio, Pro",
   "Beim farbigen iMac zählt die Rückseite, vorne ist er heller.": "For a colorful iMac, go by the back. The front is lighter.",
@@ -434,7 +430,6 @@
   "Dann siehst du auch aus der Nähe keine einzelnen Bildpunkte, und Schrift wirkt wie gedruckt.": "If so, you can't see individual pixels even up close, and text looks as if it were printed.",
   "Retina": "Retina",
   "Diese Jahrgänge sind von außen baugleich. Sicher unterscheiden lassen sie sich über „Über diesen Mac“, die Seriennummer oder die Nummer auf der Unterseite.": "These model years are identical on the outside. “About This Mac”, the serial number, or the number on the bottom tells you for sure.",
-
   "Apple Watch": "Apple Watch",
   "Apple Watches": "Apple Watches",
   "Es zählt das Gehäuse, nicht das Armband.": "Go by the case, not the band.",
@@ -507,7 +502,6 @@
   "Series 7, 8 und 9 haben dasselbe Gehäuse. Grün und Blau gibt es in Aluminium nur bei der 7, Rosé nur bei der 9. Lies die winzige Schrift auf der Rückseite, dort steht meist die Serie.": "Series 7, 8, and 9 have the same case. In aluminum, only Series 7 comes in Green and Blue, and only Series 9 comes in Pink. Read the tiny text on the back. It usually names the series.",
   "Alle Ultra-Modelle haben dasselbe Gehäuse, Schwarz gibt es erst ab der Ultra 2. Ultra 3 und 4 haben einen etwas schmaleren Displayrand. Sicher ist nur die Modellnummer.": "All Ultra models have the same case, and Black is only available from the Ultra 2 on. The Ultra 3 and 4 have a slightly narrower display border. Only the model number tells you for sure.",
   "Series 10 und 11 sind fast baugleich. Space Grau gibt es nur bei der 11. Lies die winzige Schrift auf der Rückseite, dort steht meist die Serie.": "Series 10 and 11 are almost identical. Only Series 11 comes in Space Gray. Read the tiny text on the back. It usually names the series.",
-
   "AirPods": "AirPods",
   "AirPods-Modelle": "AirPods models",
   "Bei AirPods Max zählt die Farbe der Ohrmuscheln.": "For AirPods Max, go by the color of the ear cups.",
@@ -555,7 +549,6 @@
   "AirPods 4 und 5 sehen fast gleich aus. Achte auf die Rückseite des Ladecase: Bei den AirPods 5 steht dort nur „Apple • AirPods“, bei den AirPods 4 noch „Designed by Apple in California“.": "AirPods 4 and 5 look almost the same. Check the back of the charging case: On AirPods 5, it only says “Apple • AirPods”. On AirPods 4, it still says “Designed by Apple in California”.",
   "Beim Case der AirPods Pro 3 fehlt die Taste auf der Rückseite. Die Pro 2 gab es mit Lightning und mit USB-C, das Case der Pro 1 hat weder Lautsprecherlöcher noch Öse.": "The AirPods Pro 3 case has no button on the back. The Pro 2 came with either Lightning or USB-C. The Pro 1 case has no speaker holes and no lanyard loop.",
   "AirPods Max mit USB-C und AirPods Max 2 sehen gleich aus, auch die Farben sind dieselben. Die Modellnummer steht hinter dem linken Ohrpolster.": "AirPods Max with USB-C and AirPods Max 2 look the same and come in the same colors. The model number is behind the left ear cushion.",
-
   "iPod": "iPod",
   "Ist die Rückseite verspiegelt, zählt die Vorderseite.": "If the back is mirrored, go by the front.",
   "Sie steht winzig auf der Rückseite, beim shuffle auf dem Clip.": "It's in tiny print on the back, or on the clip of an iPod shuffle.",
@@ -659,7 +652,6 @@
   "Diese Jahrgänge unterscheiden sich nur in den Farben.": "These model years differ only in their colors.",
   "iPod touch 2 und 3 sehen gleich aus. Die Modellnummer steht winzig auf der Rückseite.": "The iPod touch 2 and 3 look the same. The model number is in tiny print on the back.",
   "iPod touch 6 und 7 sehen gleich aus. Die Modellnummer steht winzig auf der Rückseite.": "The iPod touch 6 and 7 look the same. The model number is in tiny print on the back.",
-
   "Retro-Mac": "Retro Mac",
   "iMac G3, iBook, PowerBook": "iMac G3, iBook, PowerBook",
   "Gemeint ist das Gehäuse. Alter Kunststoff vergilbt mit den Jahren.": "Go by the body. Old plastic yellows over the years.",
@@ -704,7 +696,6 @@
   "Beim iMac G3 verrät die Farbe das Baujahr am besten. Indigo, Graphite und Snow gab es in mehreren Jahren.": "On an iMac G3, the color is the best clue to the year. Indigo, Graphite, and Snow were sold over several years.",
   "Indigo und Key Lime gab es nur 2000, Blueberry und Tangerine nur davor. In Graphite hilft der FireWire-Anschluss.": "Indigo and Key Lime were only sold in 2000, Blueberry and Tangerine only before that. For Graphite, check for a FireWire port.",
   "Das iBook G3 hat eine Schublade für CDs, das iBook G4 einen Schlitz.": "The iBook G3 has a tray for CDs. The iBook G4 has a slot.",
-
   "Apple TV": "Apple TV",
   "Gemeint ist die Box, nicht die Fernbedienung.": "Go by the box, not the remote.",
   "Sie steht auf der Unterseite der Box.": "It's on the bottom of the box.",
@@ -748,7 +739,6 @@
   "In der Mitte": "In the middle",
   "Apple TV 2 und 3 sehen gleich aus. Die Modellnummer steht auf der Unterseite.": "Apple TV 2 and 3 look the same. The model number is on the bottom.",
   "Die Modellnummer steht auf der Unterseite der Box.": "The model number is on the bottom of the box.",
-
   "HomePod": "HomePod",
   "Gemeint ist der Stoff.": "Go by the fabric.",
   "Sie steht auf der Unterseite.": "It's on the bottom.",
@@ -774,7 +764,6 @@
   "Zweifarbig": "Two-tone",
   "Den ersten HomePod gab es in Space Grau, den zweiten in Mitternacht. Die Modellnummer steht auf der Unterseite.": "The first HomePod came in Space Gray, the second in Midnight. The model number is on the bottom.",
   "In Weiß und Mitternacht sehen beide HomePod mini fast gleich aus. Beim neuen ist das Apple-Logo auf der Unterseite eingeprägt, beim alten aufgedruckt.": "In White and Midnight, both HomePod mini models look almost the same. The Apple logo on the bottom is pressed in on the new one and printed on the old one.",
-
   "Display": "Display",
   "Studio und Cinema Display": "Studio and Cinema Display",
   "Gemeint sind Rahmen und Fuß.": "Go by the frame and stand.",
@@ -811,7 +800,6 @@
   "Zu finden in den Systemeinstellungen unter „Displays“. Ältere Macs zeigen eventuell nur 60 Hertz.": "You'll find this in System Settings under “Displays”. Older Macs may only show 60 hertz.",
   "120 Hertz": "120 hertz",
   "Die Studio Displays sehen gleich aus. Sicher ist die Modellnummer unter dem Standfuß. Läuft das Display an einem Mac, nennt es auch das Apple-Menü unter „Über diesen Mac“ > „Systembericht“ > „Grafik/Displays“.": "The Studio Displays look the same. The model number under the stand tells you for sure. If the display is connected to a Mac, you can also find its name in the Apple menu under About This Mac > System Report > Graphics/Displays.",
-
   "Zubehör": "Accessories",
   "Pencil, AirTag, Vision Pro, Maus …": "Pencil, AirTag, Vision Pro, mouse …",
   "Zubehörteile": "Accessories",
