@@ -158,8 +158,9 @@ const red = c('Rot', '#c2283a', 'red')
 const blue = c('Blau', '#3f6fc0', 'blue')
 // Bei der PS5 lassen sich die Abdeckungen tauschen; fast alle sind weiß.
 const covers = (...xs: DeviceColor[]) => [white, ...xs.map(seldom)]
-const ps5 = covers(c('Midnight Black', '#2a2b2e', 'black'), c('Cosmic Red', '#b1163a', 'red'), c('Nova Pink', '#e2558f', 'pink'), c('Starlight Blue', '#62a8dc', 'blue'), c('Galactic Purple', '#6a4fa3', 'purple'), c('Gray Camouflage', '#8b8e93', 'gray'))
-const ps5slim = covers(c('Midnight Black', '#2a2b2e', 'black'), c('Volcanic Red', '#a92f36', 'red'), c('Cobalt Blue', '#35549b', 'blue'), c('Sterling Silver', '#b4b7bb', 'silver', 'gray'), c('Chroma Pearl', '#eadfe0', 'pink', 'white'), c('Chroma Indigo', '#4b4a94', 'purple', 'blue'), c('Chroma Teal', '#2f9a98', 'green', 'blue'))
+const deepEarth = [c('Volcanic Red', '#a92f36', 'red'), c('Cobalt Blue', '#35549b', 'blue'), c('Sterling Silver', '#b4b7bb', 'silver', 'gray')]
+const ps5 = covers(c('Midnight Black', '#2a2b2e', 'black'), c('Cosmic Red', '#b1163a', 'red'), c('Nova Pink', '#e2558f', 'pink'), c('Starlight Blue', '#62a8dc', 'blue'), c('Galactic Purple', '#6a4fa3', 'purple'), c('Gray Camouflage', '#8b8e93', 'gray'), ...deepEarth)
+const ps5slim = covers(c('Midnight Black', '#2a2b2e', 'black'), ...deepEarth, c('Chroma Pearl', '#eadfe0', 'pink', 'white'), c('Chroma Indigo', '#4b4a94', 'purple', 'blue'), c('Chroma Teal', '#2f9a98', 'green', 'blue'), c('Techno Red', '#c0283c', 'red', 'black'), c('Remix Green', '#4fae4a', 'green', 'black'), c('Rhythm Blue', '#2f62c8', 'blue', 'black'))
 
 const slot: Traits = { drive: 'slot' }
 const psp: Traits = { held: 'psp', sticks: '1' }
@@ -196,7 +197,7 @@ export const playstationHomeCatalog: Catalog = {
     { id: 'ps5-digital', name: 'PlayStation 5 Digital Edition', year: 2020, modelNumbers: ['CFI-1000B', 'CFI-1100B', 'CFI-1200B'], colors: ps5, traits: { drive: 'none', box: 'ps5', plug: 'direct', usb: '2', press: 'click' }, tip: TIP_PS5 },
     { id: 'ps5-slim', name: 'PlayStation 5 (Slim)', year: 2023, modelNumbers: ['CFI-2000A', 'CFI-2100A'], colors: ps5slim, traits: { ...slot, box: 'ps5slim', plug: 'direct', usb: '2', press: 'click' }, tip: TIP_PS5 },
     { id: 'ps5-slim-digital', name: 'PlayStation 5 Digital Edition (Slim)', year: 2023, modelNumbers: ['CFI-2000B', 'CFI-2100B'], colors: ps5slim, traits: { drive: ['none', 'slot'], box: 'ps5slim', plug: 'direct', usb: '2', press: 'click' }, tip: TIP_PS5 },
-    { id: 'ps5-pro', name: 'PlayStation 5 Pro', year: 2024, modelNumbers: ['CFI-7000', 'CFI-7100'], colors: covers(c('Midnight Black', '#2a2b2e', 'black')), traits: { drive: ['none', 'slot'], box: 'ps5pro', plug: 'direct', usb: '2', press: 'click' }, tip: 'Das Laufwerk ist Zubehör und lässt sich anstecken.' },
+    { id: 'ps5-pro', name: 'PlayStation 5 Pro', year: 2024, modelNumbers: ['CFI-7000', 'CFI-7100'], colors: [white], traits: { drive: ['none', 'slot'], box: 'ps5pro', plug: 'direct', usb: '2', press: 'click' }, tip: 'Das Laufwerk ist Zubehör und lässt sich anstecken.' },
     { id: 'ps-classic', name: 'PlayStation Classic', year: 2018, modelNumbers: ['SCPH-1000R'], colors: [c('Grau', '#bdbdb9', 'gray', 'silver')], traits: { drive: 'none', box: 'classic', usb: '2' } },
     { id: 'ps-tv', name: 'PlayStation TV', year: 2014, modelNumbers: ['VTE-1000'], colors: [black, seldom(white)], traits: { drive: 'none', box: 'tv', plug: 'brick' } },
   ],
@@ -213,7 +214,7 @@ export const playstationHandheldCatalog: Catalog = {
   questions: all.filter((q) => ['held', 'sticks', 'mic', 'umd', 'wlan', 'port'].includes(q.id)),
   devices: [
     { id: 'psp-1000', name: 'PSP (PSP-1000)', year: 2005, modelNumbers: ['PSP-1000'], colors: [black, white, seldom(pink)], traits: { ...psp, mic: 'no', umd: 'latch', wlan: 'yes' }, tip: TIP_PSP },
-    { id: 'psp-2000', name: 'PSP Slim & Lite (PSP-2000)', year: 2007, modelNumbers: ['PSP-2000'], colors: [black, white, silver, pink, c('Lila', '#b3a2d2', 'purple'), c('Türkisgrün', '#a9d8cc', 'green', 'blue'), red], traits: { ...psp, mic: 'no', umd: 'pull', wlan: 'yes' }, tip: TIP_PSP },
+    { id: 'psp-2000', name: 'PSP Slim & Lite (PSP-2000)', year: 2007, modelNumbers: ['PSP-2000'], colors: [black, white, silver, pink, c('Lila', '#b3a2d2', 'purple'), c('Felicia Blue', '#a9cfe4', 'blue'), c('Türkisgrün', '#a9d8cc', 'green', 'blue'), red], traits: { ...psp, mic: 'no', umd: 'pull', wlan: 'yes' }, tip: TIP_PSP },
     { id: 'psp-3000', name: 'PSP (PSP-3000)', year: 2008, modelNumbers: ['PSP-3000'], colors: [black, white, silver, red, c('Vibrant Blue', '#2f7fd0', 'blue'), c('Türkis', '#4fbcc0', 'blue', 'green'), c('Lila', '#b3a2d2', 'purple'), c('Pink', '#ef7fa8', 'pink')], traits: { ...psp, mic: 'yes', umd: 'pull', wlan: 'yes' }, tip: TIP_PSP },
     { id: 'psp-go', name: 'PSP go', year: 2009, modelNumbers: ['PSP-N1000'], colors: [black, white], traits: { held: 'go', sticks: '1', mic: 'yes', wlan: 'yes' } },
     { id: 'psp-street', name: 'PSP Street (PSP-E1000)', year: 2011, modelNumbers: ['PSP-E1000'], colors: [c('Schwarz (matt)', '#38393c', 'black', 'gray'), white], traits: { ...psp, mic: 'no', umd: 'pull', wlan: 'no' }, tip: 'Die PSP Street ist matt und hat kein WLAN.' },

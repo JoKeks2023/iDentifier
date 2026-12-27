@@ -15,6 +15,8 @@ const red = c('(PRODUCT)RED', '#d2233a', 'red')
 // Farben, die sich mehrere Modelle teilen
 const nine = [silver, black, c('Violett', '#7c50a4', 'purple'), c('Blau', '#2e86c8', 'blue'), c('Grün', '#6fb53f', 'green'), c('Gelb', '#f0d02c', 'yellow'), c('Orange', '#ee7f2d', 'orange'), c('Pink', '#e2468c', 'pink'), red]
 const bright2012 = [silver, slate, c('Violett', '#a37fb8', 'purple'), c('Pink', '#ee6d86', 'pink', 'red'), c('Gelb', '#e4e052', 'yellow', 'green'), c('Grün', '#79cfa0', 'green'), c('Blau', '#5ab6d6', 'blue'), red]
+/** Im September 2013 löste Space Grau das Graphit ab. */
+const since2013 = [...bright2012, spaceGray]
 const late2015 = [spaceGray, silver, gold, c('Pink', '#ef4f7b', 'pink', 'red'), c('Blau', '#2d6fc0', 'blue'), red]
 
 // Merkmale, die sich ganze Baureihen teilen
@@ -62,7 +64,7 @@ export const ipods: Device[] = [
   d('nano-4', 'iPod nano (4. Generation)', 2008, ['A1285'], nine, { ...nano, portrait: 'yes', capacity: ['8', '16'] }),
   d('nano-5', 'iPod nano (5. Generation)', 2009, ['A1320'], nine, { ...nano, portrait: 'yes', camera: 'yes', capacity: ['8', '16'] }),
   d('nano-6', 'iPod nano (6. Generation)', 2010, ['A1366'], [silver, slate, c('Blau', '#3f8fc4', 'blue'), c('Grün', '#8cbf4a', 'green'), c('Orange', '#ef8b3c', 'orange'), c('Pink', '#e55a96', 'pink'), red], { kind: 'tiny', shape: 'square' }),
-  d('nano-7', 'iPod nano (7. Generation)', 2012, ['A1446'], bright2012, { kind: 'tiny', shape: 'tall' }, TIP_COLOR),
+  d('nano-7', 'iPod nano (7. Generation)', 2012, ['A1446'], since2013, { kind: 'tiny', shape: 'tall' }, TIP_COLOR),
   d('nano-7-2015', 'iPod nano (7. Generation, Mitte 2015)', 2015, ['A1446'], late2015, { kind: 'tiny', shape: 'tall' }, TIP_COLOR),
 
   d('shuffle-1', 'iPod shuffle (1. Generation)', 2005, ['A1112'], [white], clip('stick')),
@@ -70,14 +72,14 @@ export const ipods: Device[] = [
   d('shuffle-3', 'iPod shuffle (3. Generation)', 2009, ['A1271'], [silver, black], clip('bare'), TIP_COLOR),
   d('shuffle-3-late', 'iPod shuffle (3. Generation, Ende 2009)', 2009, ['A1271'], [silver, black, c('Pink', '#e2578f', 'pink'), c('Blau', '#3c93cc', 'blue'), c('Grün', '#86bf45', 'green'), { ...c('Edelstahl', '#c4c6c9', 'silver', 'gray'), rare: true }], clip('bare'), TIP_COLOR),
   d('shuffle-4', 'iPod shuffle (4. Generation)', 2010, ['A1373'], [silver, c('Blau', '#3f97cf', 'blue'), c('Grün', '#8cc24a', 'green'), c('Orange', '#ef8a38', 'orange'), c('Pink', '#e55b98', 'pink')], clip('square'), TIP_COLOR),
-  d('shuffle-4-2012', 'iPod shuffle (4. Generation, Ende 2012)', 2012, ['A1373'], bright2012, clip('square'), TIP_COLOR),
+  d('shuffle-4-2012', 'iPod shuffle (4. Generation, Ende 2012)', 2012, ['A1373'], since2013, clip('square'), TIP_COLOR),
   d('shuffle-4-2015', 'iPod shuffle (4. Generation, Mitte 2015)', 2015, ['A1373'], late2015, clip('square'), TIP_COLOR),
 
   d('touch-1', 'iPod touch (1. Generation)', 2007, ['A1213'], [black], { ...touch35, volume: 'no', capacity: ['8', '16', '32'] }),
   d('touch-2', 'iPod touch (2. Generation)', 2008, ['A1288', 'A1319'], [black], { ...touch35, capacity: ['8', '16', '32'] }, TIP_TOUCH_2_3),
   d('touch-3', 'iPod touch (3. Generation)', 2009, ['A1318'], [black], { ...touch35, capacity: ['32', '64'] }, TIP_TOUCH_2_3),
   d('touch-4', 'iPod touch (4. Generation)', 2010, ['A1367'], [black, white], { ...touch35, camera: 'yes', capacity: ['8', '16', '32', '64'] }),
-  d('touch-5', 'iPod touch (5. Generation)', 2012, ['A1421', 'A1509'], [slate, silver, c('Pink', '#ee7d87', 'pink', 'red'), c('Gelb', '#dfe26a', 'yellow', 'green'), c('Blau', '#62b9d3', 'blue'), red], { ...touch4in, loop: 'yes' }),
+  d('touch-5', 'iPod touch (5. Generation)', 2012, ['A1421', 'A1509'], [slate, silver, c('Pink', '#ee7d87', 'pink', 'red'), c('Gelb', '#dfe26a', 'yellow', 'green'), c('Blau', '#62b9d3', 'blue'), red, spaceGray], { ...touch4in, loop: 'yes' }),
   d('touch-5-16', 'iPod touch (5. Generation, 16 GB, Mitte 2013)', 2013, ['A1509'], [silver], { ...touch4in, camera: 'no' }),
   d('touch-6', 'iPod touch (6. Generation)', 2015, ['A1574'], late2015, touch4in, TIP_TOUCH_6_7),
   d('touch-7', 'iPod touch (7. Generation)', 2019, ['A2178'], late2015, touch4in, TIP_TOUCH_6_7),

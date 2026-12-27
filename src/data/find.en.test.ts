@@ -34,6 +34,13 @@ describe('Suche auf Englisch', () => {
   })
 })
 
+it('nennt Farben je Gerät so wie der Hersteller', () => {
+  const names = (path: string) => deviceOf(path)!.colors.map((c) => colorName(deviceOf(path)!, c))
+  expect(names('ipod/nano-7')).toContain('Slate')
+  expect(names('ipod/nano-6')).toContain('Graphite')
+  expect(names('playstation-home/ps3-super-slim')).toEqual(['Charcoal Black', 'Classic White', 'Garnet Red', 'Azurite Blue'])
+})
+
 it('übersetzt die Fragen nach Farbe und Farbton', () => {
   const neo = deviceOf('macbook/neo-13')!
   expect(neo.colors.map((c) => colorName(neo, c))).toEqual(['Silver', 'Blush', 'Citrus', 'Indigo'])

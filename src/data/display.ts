@@ -80,7 +80,7 @@ const clearColor = [c('Durchsichtig', '#dfe7ec', 'white', 'silver', 'gray')]
 const slim: Traits = { frame: 'slim', size: '27' }
 const glass: Traits = { frame: 'glass' }
 const clear: Traits = { frame: 'clear' }
-const TIP_STUDIO = 'Die Studio Displays sehen gleich aus. Sicher ist die Modellnummer unter dem Standfuß. Läuft das Display an einem Mac, nennt es auch das Apple-Menü unter „Über diesen Mac“ > „Systembericht“ > „Grafik/Displays“.'
+const TIP_STUDIO = 'Die Studio Displays sehen gleich aus. Sicher ist die Modellnummer unter dem Standfuß. Läuft das Display an einem Mac, nennt es auch das Apple-Menü unter „Über diesen Mac“ > „Weitere Infos“ > „Systembericht“ > „Grafik/Displays“.'
 const d = (id: string, name: string, year: number, modelNumbers: string[], colors: DeviceColor[], traits: Traits, tip?: string): Device => ({ id, name, year, modelNumbers, colors, traits, tip })
 
 export const displayCatalog: Catalog = {

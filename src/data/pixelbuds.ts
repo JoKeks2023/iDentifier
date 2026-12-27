@@ -19,7 +19,7 @@ export const pixelBudsCatalog: Catalog = {
   plural: 'Pixel-Buds-Modelle',
   isPlural: true,
   colorHelp: 'Gemeint ist die Außenseite der Ohrhörer mit dem „G“, nicht das Case.',
-  numberHelp: 'Sie steht auf der Verpackung und in der Pixel-Buds-App unter „Rechtliche Hinweise“. Sie hat fünf Zeichen und beginnt mit „G“.',
+  numberHelp: 'Sie steht auf der Verpackung und in der Pixel-Buds-App unter „Weitere Einstellungen“ > „Sicherheit, Garantie und rechtliche Hinweise“. Sie hat fünf Zeichen und beginnt mit „G“.',
   questions: [
     {
       id: 'cord',

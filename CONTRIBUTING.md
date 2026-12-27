@@ -50,7 +50,7 @@ Die Seite gibt es auf Deutsch und unter `/en/` auf Englisch. Geschrieben wird im
 
 1. Im Code steht `t('Farbe')`, bei Fragen `tq(frage.id, text)`. Beides erst beim Zeichnen aufrufen, nicht beim Laden der Datei: Vorher steht die Sprache nicht fest.
 2. Die Übersetzung kommt nach `src/i18n/en/`: Oberfläche in `ui.json`, Reihen in `catalogs.json`, Geräte und Farben in `names.json`, Fragen und Tipps in `questions-….json`. Zahlen und Namen im Satz stehen als `{name}` da und bleiben so.
-3. Braucht ein Wort je nach Stelle eine andere Übersetzung, kommt die Kennung davor: `"macbook|Rosa": "Blush"` gilt nur für Farben beim MacBook, `"size|Klein"` nur für die Frage `size`.
+3. Braucht ein Wort je nach Stelle eine andere Übersetzung, kommt die Kennung davor: `"macbook|Rosa": "Blush"` gilt nur für Farben beim MacBook, `"ipod/nano-7|Graphit": "Slate"` nur für dieses eine Gerät, `"size|Klein"` nur für die Frage `size`.
 4. Technische Daten bleiben deutsch. Zahlen, Daten und Preise überträgt `src/i18n/specs.ts` nach festen Regeln, die Wörter dazu stehen in `src/i18n/en/specs.json`.
 
 Fehlt etwas, nennt `npm test` jeden Text, der noch keine Übersetzung hat. Geräte aus der Community sind davon ausgenommen und erscheinen so, wie sie vorgeschlagen wurden. Farbnamen heißen auf Englisch so, wie der Hersteller sie dort nennt.
