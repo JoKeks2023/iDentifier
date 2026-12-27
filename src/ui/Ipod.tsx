@@ -1,11 +1,12 @@
+import { Lit } from './kit'
 type Trait = (id: string) => string | undefined
 
 const LINE = { stroke: '#000', strokeOpacity: 0.32, strokeWidth: 1.5 }
 const BOX = '0 0 130 150'
-const SCREEN = '#cfe3ff'
-const HILL = '#8fb4ee'
+const SCREEN = 'url(#k-sky)'
+const HILL = 'url(#k-wave)'
 const MONO = '#c3ccb6'
-const Unknown = ({ y }: { y: number }) => <text x="65" y={y} textAnchor="middle" fontSize="30" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>
+const Unknown = ({ y }: { y: number }) => <text x="65" y={y} textAnchor="middle" fontSize="30" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>
 const isDarkHex = (hex: string) => parseInt(hex.slice(1, 3), 16) + parseInt(hex.slice(3, 5), 16) + parseInt(hex.slice(5, 7), 16) < 300
 
 function Screen({ x, y, w, h, mono }: { x: number; y: number; w: number; h: number; mono?: boolean }) {
@@ -55,7 +56,7 @@ function Body({ trait, hex }: { trait: Trait; hex: string }) {
   const bottom = controls === 'around' ? 14 : 8
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={r} fill={hex} {...LINE} />
+      <Lit><rect x={x} y={y} width={w} height={h} rx={r} fill={hex} {...LINE} /></Lit>
       <Screen x={65 - sw / 2} y={y + 9} w={sw} h={sh} mono={mono} />
       {controls === 'row' && [38, 56, 74, 92].map((cx) => <circle key={cx} cx={cx} cy={y + 9 + sh + 11} r="5" fill="#fbfbfa" stroke="#c0504d" strokeWidth="1.2" />)}
       <Wheel cy={y + h - wheelR - (controls === 'row' ? 5 : bottom)} r={controls === 'row' ? 24 : wheelR} fill={wheel} ink={ink} hub={hex} controls={controls} />
@@ -83,7 +84,7 @@ function Tiny({ trait, hex }: { trait: Trait; hex: string }) {
   if (trait('shape') === 'tall')
     return (
       <g>
-        <rect x="37" y="18" width="56" height="112" rx="9" fill={hex} {...LINE} />
+        <Lit><rect x="37" y="18" width="56" height="112" rx="9" fill={hex} {...LINE} /></Lit>
         <rect x="39.5" y="20.5" width="51" height="107" rx="7" fill={isDarkHex(hex) ? '#1b1b1e' : '#fafafa'} />
         <Screen x={44} y={29} w={42} h={76} />
         <circle cx="65" cy="116.5" r="5" fill="none" stroke="#a5a8af" strokeWidth="1.5" />
@@ -91,7 +92,7 @@ function Tiny({ trait, hex }: { trait: Trait; hex: string }) {
     )
   return (
     <g>
-      <rect x="24" y="36" width="82" height="76" rx="9" fill={hex} {...LINE} />
+      <Lit><rect x="24" y="36" width="82" height="76" rx="9" fill={hex} {...LINE} /></Lit>
       <rect x="31" y="41" width="68" height="66" rx="5" fill="#0c0c0e" />
       <Screen x={36} y={45} w={58} h={58} />
       {trait('shape') === undefined && <Unknown y={86} />}
@@ -107,21 +108,21 @@ function Shuffle({ trait, hex }: { trait: Trait; hex: string }) {
       return (
         <g>
           <rect x="56" y="122" width="18" height="20" fill="#c9cbd1" {...LINE} />
-          <rect x="45" y="8" width="40" height="116" rx="5" fill={hex} {...LINE} />
+          <Lit><rect x="45" y="8" width="40" height="116" rx="5" fill={hex} {...LINE} /></Lit>
           <Wheel cy={42} r={15} fill="#eceef1" ink="#8d9097" hub={hex} />
         </g>
       )
     case 'wide':
       return (
         <g>
-          <rect x="14" y="44" width="102" height="62" rx="7" fill={hex} {...LINE} />
+          <Lit><rect x="14" y="44" width="102" height="62" rx="7" fill={hex} {...LINE} /></Lit>
           <Wheel cx={51} cy={75} r={24} fill={pad} ink={ink} hub={hex} />
         </g>
       )
     case 'bare':
       return (
         <g>
-          <rect x="48" y="12" width="34" height="92" rx="5" fill={hex} {...LINE} />
+          <Lit><rect x="48" y="12" width="34" height="92" rx="5" fill={hex} {...LINE} /></Lit>
           <path d="M48 24h34" stroke="#000" strokeOpacity=".25" />
           <circle cx="58" cy="18" r="2.6" fill="#17181b" />
           <rect x="66" y="15.5" width="11" height="5" rx="2.5" fill="#e9eaed" stroke="#000" strokeOpacity=".4" strokeWidth=".8" />
@@ -131,14 +132,14 @@ function Shuffle({ trait, hex }: { trait: Trait; hex: string }) {
     case 'square':
       return (
         <g>
-          <rect x="24" y="32" width="82" height="86" rx="9" fill={hex} {...LINE} />
+          <Lit><rect x="24" y="32" width="82" height="86" rx="9" fill={hex} {...LINE} /></Lit>
           <Wheel cy={75} r={34} fill={pad} ink={ink} hub={hex} />
         </g>
       )
     default:
       return (
         <g>
-          <rect x="24" y="32" width="82" height="86" rx="9" fill={hex} {...LINE} />
+          <Lit><rect x="24" y="32" width="82" height="86" rx="9" fill={hex} {...LINE} /></Lit>
           <Unknown y={86} />
         </g>
       )

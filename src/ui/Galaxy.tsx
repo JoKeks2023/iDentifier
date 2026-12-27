@@ -263,7 +263,7 @@ function Front({ trait, hex }: { trait: Trait; hex: string }) {
       {front === 'drop' && <path d="M39 4q6 0 7 5 1 5 4 5t4-5q1-5 7-5z" fill="#0c0c0e" />}
       {front === 'hole-right' && hole(80)}{front === 'hole-left' && hole(19)}{front === 'hole' && hole(50)}
       {front === 'flip' && <><Selfie x={50} y={13} r={3.6} /><path d={`M4.5 ${h / 2}h91`} stroke="#0c0c0e" strokeOpacity=".35" strokeWidth="1.5" /><path d={`M0 ${h / 2 - 5}v10M${W} ${h / 2 - 5}v10`} stroke="#4a4c52" strokeWidth="2.5" /></>}
-      {front === undefined && <text x="50" y="82" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" fillOpacity=".85">?</text>}
+      {front === undefined && <text x="50" y="82" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
     </g>
   )
 }

@@ -114,7 +114,7 @@ function Front({ trait, hex }: { trait: Trait; hex: string }) {
       {trait('grille') === 'yes' && <rect x="36" y="192" width="28" height="3" rx="1.5" fill="#55565c" />}
       {front === 'hole-left' && <Selfie x={18} y={17} r={4} />}
       {front === 'hole' && <Selfie x={50} y={16} r={4} />}
-      {front === undefined && <text x="50" y="62" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" fillOpacity=".85">?</text>}
+      {front === undefined && <text x="50" y="62" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
     </g>
   )
 }

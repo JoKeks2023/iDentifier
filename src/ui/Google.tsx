@@ -1,5 +1,6 @@
 import { Laptop } from './Laptop'
 import { Tablet } from './Tablet'
+import { Lit, RoundScreen } from './kit'
 
 type Trait = (id: string) => string | undefined
 type Props = { trait: Trait; hex?: string }
@@ -16,11 +17,11 @@ function Case({ trait, hex, side }: Props & { side: 'front' | 'back' }) {
     <g>
       <path d="M36 52q2-30 4-50h40q2 20 4 50zM36 118q2 30 4 50h40q2-20 4-50z" fill="#eceae5" {...LINE} />
       <g transform={flip}>
-        <rect x="100" y="77" width="9" height="16" rx="3.5" fill={hex} {...LINE} />
+        <Lit><rect x="100" y="77" width="9" height="16" rx="3.5" fill={hex} {...LINE} /></Lit>
         <path d="M95 57q6 7 7.5 14" fill="none" stroke="#000" strokeOpacity=".35" strokeWidth="5" strokeLinecap="round" />
         <path d="M95 57q6 7 7.5 14" fill="none" stroke={hex} strokeWidth="3" strokeLinecap="round" />
       </g>
-      <circle cx="60" cy="85" r="44" fill={hex} {...LINE} />
+      <Lit><circle cx="60" cy="85" r="44" fill={hex} {...LINE} /></Lit>
       {trait('back') === 'side' && <g transform={flip}>{[80, 90].map((y) => <rect key={y} x="15" y={y - 3} width="4" height="6" rx="1.5" fill="#d9b25a" stroke="#000" strokeOpacity=".4" strokeWidth=".8" />)}</g>}
     </g>
   )
@@ -28,13 +29,11 @@ function Case({ trait, hex, side }: Props & { side: 'front' | 'back' }) {
 
 function WatchFront({ trait, hex }: Props) {
   const r = trait('border') === 'thin' ? 36 : 30
-  const x = 60 - r
   return (
     <g>
       <Case trait={trait} hex={hex} side="front" />
       <circle cx="60" cy="85" r="41.5" fill="#0c0c0e" />
-      <circle cx="60" cy="85" r={r} fill="#cfe3ff" />
-      <path d={`M${x + 1} 92q${r * 0.8}-18 ${2 * r - 2} 4a${r} ${r} 0 0 1-${2 * r - 2} -4z`} fill="#8fb4ee" />
+      <RoundScreen x={60} y={85} r={r} />
       {trait('border') === undefined && <Unknown x={60} y={82} />}
     </g>
   )
@@ -70,7 +69,7 @@ function Bud({ trait, hex }: Props) {
       {wing === 'arc' && <path d="M26 50q-2-24 20-20" fill="none" stroke="#8b8e96" strokeWidth="5" strokeLinecap="round" />}
       {wing === 'nub' && <path d="M24 48q4-16 17-11l4 10z" fill={body} {...LINE} />}
       <circle cx="36" cy="68" r="24" fill={body} {...LINE} />
-      <circle cx="32" cy="67" r="18" fill={hex} {...LINE} />
+      <Lit><circle cx="32" cy="67" r="18" fill={hex} {...LINE} /></Lit>
       <text x="32" y="73" textAnchor="middle" fontSize="17" fontWeight="600" fill="#000" fillOpacity=".32">G</text>
     </g>
   )

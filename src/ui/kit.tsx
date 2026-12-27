@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { cloneElement, type ReactElement, type ReactNode, type SVGProps } from 'react'
 
 /**
  * Gemeinsame Bauteile der Gerätezeichnungen: Linsen, Blitz, Gehäuse, Display.
@@ -107,4 +107,19 @@ export function Wallpaper({ x, y, w, h, r, clock = true }: { x: number; y: numbe
       <rect x={x} y={y} width={w} height={h} rx={r} fill="url(#k-shine)" />
     </g>
   )
+}
+
+/** Legt Licht und Schatten auf eine einzelne Fläche: `<Lit><rect fill={hex} /></Lit>`. `round` passt zu Walzen und dünnen, runden Teilen. */
+export const Lit = ({ children, round }: { children: ReactElement<SVGProps<SVGElement>>; round?: boolean }) => (
+  <>
+    {children}
+    {cloneElement(children, { fill: round ? 'url(#k-round)' : 'url(#k-body)', stroke: 'none' })}
+  </>
+)
+
+/** Rundes Display, zum Beispiel einer Uhr */
+export const RoundScreen = ({ x, y, r }: { x: number; y: number; r: number }) => {
+  const at = (side: 1 | -1, down: number) => `${(x + side * r * Math.sqrt(1 - down * down)).toFixed(1)} ${(y + r * down).toFixed(1)}`
+  const wave = (left: number, right: number) => <path d={`M${at(-1, left)}Q${x - r * 0.2} ${y + r * (left - 0.45)} ${x + r * 0.15} ${y + r * (left + 0.08)}T${at(1, right)}A${r} ${r} 0 0 1 ${at(-1, left)}z`} fill="url(#k-wave)" />
+  return <g><circle cx={x} cy={y} r={r} fill="url(#k-sky)" />{wave(0.2, 0)}{wave(0.6, 0.45)}<circle cx={x} cy={y} r={r} fill="url(#k-shine)" /></g>
 }

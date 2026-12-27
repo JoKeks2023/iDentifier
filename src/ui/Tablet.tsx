@@ -74,7 +74,7 @@ function Front({ look }: { look: TabletLook }) {
       <Wallpaper {...screen} clock={look.front !== undefined} />
       {home && <circle cx={W / 2} cy={H - 11.5} r="6.8" fill={white ? '#fafaf9' : '#0c0c0e'} stroke="#8a8a90" strokeWidth="1.3" />}
       {dot && <circle cx={dot[0]} cy={dot[1]} r="1.8" fill="#5d6580" />}
-      {look.front === undefined && <text x={W / 2} y="72" textAnchor="middle" fontSize="38" fontWeight="600" fill="#fff" fillOpacity=".85">?</text>}
+      {look.front === undefined && <text x={W / 2} y="72" textAnchor="middle" fontSize="38" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
     </g>
   )
 }

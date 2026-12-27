@@ -1,4 +1,5 @@
 import { traitOf, type Device } from '../data/types'
+import { Lit, Wallpaper } from './kit'
 
 export interface WatchLook {
   front?: string
@@ -32,13 +33,13 @@ function Case({ look, side }: { look: WatchLook; side: 'front' | 'back' }) {
     <g>
       <path d="M32 44l5-44h46l5 44zM32 126l5 44h46l5-44z" fill="#eceae5" stroke="#000" strokeOpacity=".22" strokeWidth="1.4" />
       <g transform={flip ? 'translate(120 0) scale(-1 1)' : undefined}>
-        {ultra && <path d="M98 52h7q5 0 5 6v44q0 6-5 6h-7z" fill={hex} {...edge} />}
+        {ultra && <Lit><path d="M98 52h7q5 0 5 6v44q0 6-5 6h-7z" fill={hex} {...edge} /></Lit>}
         {ultra && <rect x="13.5" y="70" width="7" height="28" rx="3" fill="#ff7a1a" {...edge} />}
-        <rect x={ultra ? 101 : 98} y="60" width="10" height="20" rx="4" fill={hex} {...edge} />
+        <Lit><rect x={ultra ? 101 : 98} y="60" width="10" height="20" rx="4" fill={hex} {...edge} /></Lit>
         {accent && <rect x={ultra ? 107 : 104} y="62.5" width="3.4" height="15" rx="1.7" fill={accent} />}
-        {!ultra && <rect x="99" y="90" width="4.5" height="24" rx="2.2" fill={hex} {...edge} />}
+        {!ultra && <Lit><rect x="99" y="90" width="4.5" height="24" rx="2.2" fill={hex} {...edge} /></Lit>}
       </g>
-      <rect x="18" y="33" width="84" height="104" rx={ultra ? 25 : 27} fill={hex} {...edge} />
+      <Lit><rect x="18" y="33" width="84" height="104" rx={ultra ? 25 : 27} fill={hex} {...edge} /></Lit>
     </g>
   )
 }
@@ -54,9 +55,8 @@ function Front({ look }: { look: WatchLook }) {
     <g>
       <Case look={look} side="front" />
       <rect x={18 + glass} y={33 + glass} width={84 - 2 * glass} height={104 - 2 * glass} rx={ultra ? 20 : 24.5} fill="#0c0c0e" />
-      <rect x={x} y={y} width={w} height={h} rx={r} fill="#cfe3ff" />
-      <path d={`M${x} ${y + h * 0.6}q${w * 0.4}-22 ${w} 4v${h * 0.4 - 4 - r}q0 ${r}-${r} ${r}h-${w - 2 * r}q-${r} 0-${r}-${r}z`} fill="#8fb4ee" />
-      {look.front === undefined && <text x="60" y="82" textAnchor="middle" fontSize="34" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>}
+      <Wallpaper x={x} y={y} w={w} h={h} r={r} clock={look.front !== undefined} />
+      {look.front === undefined && <text x="60" y="82" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
     </g>
   )
 }

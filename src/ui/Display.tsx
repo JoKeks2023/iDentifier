@@ -1,3 +1,4 @@
+import { Lit } from './kit'
 type Trait = (id: string) => string | undefined
 
 const LINE = { stroke: '#000', strokeOpacity: 0.3, strokeWidth: 1.5, strokeLinejoin: 'round' as const }
@@ -18,11 +19,11 @@ export function Display({ trait, hex = '#ffffff' }: { trait: Trait; hex?: string
   if (frame === 'tube')
     return (
       <svg viewBox="0 0 200 160" aria-hidden="true">
-        <path d="M44 14q56-10 112 0 18 40 0 116-56 10-112 0-18-76 0-116z" fill={hex} {...LINE} />
+        <Lit><path d="M44 14q56-10 112 0 18 40 0 116-56 10-112 0-18-76 0-116z" fill={hex} {...LINE} /></Lit>
         <path d="M52 146l10-16h76l10 16q-48 8-96 0z" fill="#eef2f5" {...LINE} />
         <rect x="50" y="24" width="100" height="82" rx="8" fill={DARK} />
-        <rect x="56" y="30" width="88" height="70" rx="6" fill="#cfe3ff" />
-        <path d="M56 78q36-28 88 4v12q0 6-6 6H62q-6 0-6-6z" fill="#8fb4ee" />
+        <rect x="56" y="30" width="88" height="70" rx="6" fill="url(#k-sky)" />
+        <path d="M56 78q36-28 88 4v12q0 6-6 6H62q-6 0-6-6z" fill="url(#k-wave)" />
       </svg>
     )
   return (
@@ -50,11 +51,11 @@ export function Display({ trait, hex = '#ffffff' }: { trait: Trait; hex?: string
       ) : (
         <g>
           {(frame === 'glass' || frame === 'slim') && <rect x={x + 1.5} y={y + 1.5} width={w - 3} height={h - (frame === 'glass' ? 11 : 3)} rx="4" fill={DARK} />}
-          <rect x={x + side} y={y + side} width={w - 2 * side} height={h - side - bottom} rx="1" fill="#cfe3ff" />
-          <path d={`M${x + side} ${y + h * 0.68}q${w * 0.38}-${h * 0.34} ${w - 2 * side} ${h * 0.04}V${y + h - bottom}H${x + side}z`} fill="#8fb4ee" />
+          <rect x={x + side} y={y + side} width={w - 2 * side} height={h - side - bottom} rx="1" fill="url(#k-sky)" />
+          <path d={`M${x + side} ${y + h * 0.68}q${w * 0.38}-${h * 0.34} ${w - 2 * side} ${h * 0.04}V${y + h - bottom}H${x + side}z`} fill="url(#k-wave)" />
         </g>
       )}
-      {frame === undefined && <text x="100" y={y + h / 2 + 11} textAnchor="middle" fontSize="34" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>}
+      {frame === undefined && <text x="100" y={y + h / 2 + 11} textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
     </svg>
   )
 }

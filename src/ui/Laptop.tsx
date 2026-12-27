@@ -1,4 +1,5 @@
 import type { Device } from '../data/types'
+import { Lit, Wallpaper } from './kit'
 
 export interface LaptopLook {
   top?: string
@@ -30,11 +31,10 @@ function Lid({ look }: { look: LaptopLook }) {
     <g>
       <rect x="20" y="3" width="220" height="145" rx="9" fill={look.hex ?? '#fff'} stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />
       <rect x="22.5" y="5.5" width="215" height="140" rx="7" fill={bezel} />
-      <rect x={x} y={x - 17} width={260 - 2 * x} height={old ? 119 : 130} rx={old ? 0 : 4} fill="#cfe3ff" />
-      <path d={`M${x} 98q80-46 ${260 - 2 * x} 8v${old ? 28 : 33}h-${260 - 2 * x}z`} fill="#8fb4ee" />
+      <Wallpaper x={x} y={x - 17} w={260 - 2 * x} h={old ? 119 : 130} r={old ? 0 : 4} clock={false} />
       {look.top === 'notch' && <path d="M112 8h36v5q0 4-4 4h-28q-4 0-4-4z" fill={bezel} />}
       {look.top === 'island' && <rect x="116" y="13" width="28" height="7" rx="3.5" fill={bezel} />}
-      {look.top === undefined && <text x="130" y="68" textAnchor="middle" fontSize="34" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>}
+      {look.top === undefined && <text x="130" y="68" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
     </g>
   )
 }
@@ -46,8 +46,8 @@ export function Laptop({ look, className }: { look: LaptopLook; className?: stri
   return (
     <svg className={className} viewBox="0 0 260 212" style={{ scale: String(SCALE[look.size ?? '14']) }} aria-hidden="true">
       <Lid look={look} />
-      <path d="M22 149h216l18 50H4z" fill={hex} stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />
-      <path d="M4 199h252v3q0 6-8 6H12q-8 0-8-6z" fill={hex} stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />
+      <Lit><path d="M22 149h216l18 50H4z" fill={hex} stroke="#000" strokeOpacity=".3" strokeWidth="1.5" /></Lit>
+      <Lit><path d="M4 199h252v3q0 6-8 6H12q-8 0-8-6z" fill={hex} stroke="#000" strokeOpacity=".3" strokeWidth="1.5" /></Lit>
       <path d="M4 199h252v3q0 6-8 6H12q-8 0-8-6z" fill="#000" fillOpacity=".14" />
       {rows.map((y, i) => {
         const half = 88 + i * 2.2

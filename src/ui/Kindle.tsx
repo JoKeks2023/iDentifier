@@ -1,3 +1,4 @@
+import { Lit } from './kit'
 type Trait = (id: string) => string | undefined
 type Props = { trait: Trait; hex?: string }
 type Side = { side: 'front' | 'back' }
@@ -8,7 +9,7 @@ const RED = '#e0342f'
 const one = (question: string, value: string, rest: Record<string, string> = {}): Trait => (id) => (id === question ? value : rest[id])
 const isDark = (hex: string) => [1, 3, 5].reduce((sum, i) => sum + parseInt(hex.slice(i, i + 2), 16), 0) < 330
 const Unknown = ({ x, y, size = 34 }: { x: number; y: number; size?: number }) => (
-  <text x={x} y={y} textAnchor="middle" fontSize={size} fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>
+  <text x={x} y={y} textAnchor="middle" fontSize={size} fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>
 )
 /** Markiert in den Antwortbildern die Stelle, um die es geht */
 const Mark = ({ x, y, r = 14 }: { x: number; y: number; r?: number }) => <circle cx={x} cy={y} r={r} fill="none" stroke={RED} strokeWidth="4" />
@@ -83,9 +84,9 @@ function Page({ x, y, w, h, trait }: { x: number; y: number; w: number; h: numbe
 }
 
 const Nub = ({ at, w, h, hex }: { at?: string; w: number; h: number; hex: string }) => {
-  if (at === 'bottom') return <rect x={w / 2 + 12} y={h - 2} width="13" height="5" rx="2" fill={hex} {...LINE} />
-  if (at === 'top') return <rect x={w - 40} y={-3} width="18" height="5" rx="2" fill={hex} {...LINE} />
-  if (at === 'side') return <rect x={w - 2} y={26} width="5" height="18" rx="2" fill={hex} {...LINE} />
+  if (at === 'bottom') return <Lit><rect x={w / 2 + 12} y={h - 2} width="13" height="5" rx="2" fill={hex} {...LINE} /></Lit>
+  if (at === 'top') return <Lit><rect x={w - 40} y={-3} width="18" height="5" rx="2" fill={hex} {...LINE} /></Lit>
+  if (at === 'side') return <Lit><rect x={w - 2} y={26} width="5" height="18" rx="2" fill={hex} {...LINE} /></Lit>
   return null
 }
 
@@ -102,7 +103,7 @@ function KindleFront({ trait, hex = PLAIN }: Props) {
   return (
     <g>
       <Nub at={trait('power')} w={w} h={h} hex={hex} />
-      <rect width={w} height={h} rx={type === 'side' || trait('grip') === 'yes' ? 8 : 11} fill={hex} {...LINE} />
+      <Lit><rect width={w} height={h} rx={type === 'side' || trait('grip') === 'yes' ? 8 : 11} fill={hex} {...LINE} /></Lit>
       <rect x="1.8" y="1.8" width={w - 3.6} height={h - 3.6} rx="9.4" fill={rim} />
       {trait('front') === 'deep' && <path d={`M${x - 3} ${y + sh + 3}v-${sh + 6}h${sw + 6}l-3 3h-${sw}v${sh}z`} fill="#000" fillOpacity=".42" />}
       {trait('front') === 'deep' && <path d={`M${x + sw + 3} ${y - 3}v${sh + 6}h-${sw + 6}l3-3h${sw}v-${sh}z`} fill="#fff" fillOpacity={isDark(rim) ? 0.24 : 0.75} />}
@@ -154,14 +155,14 @@ function KindleBack({ trait, hex = PLAIN }: Props) {
   return (
     <g>
       <g transform={`translate(${w} 0) scale(-1 1)`}><Nub at={trait('power')} w={w} h={h} hex={hex} /></g>
-      <rect width={w} height={h} rx={trait('type') === 'side' || trait('grip') === 'yes' ? 8 : 11} fill={hex} {...LINE} />
+      <Lit><rect width={w} height={h} rx={trait('type') === 'side' || trait('grip') === 'yes' ? 8 : 11} fill={hex} {...LINE} /></Lit>
       {surface === 'metal' && <path d={`M${w * 0.55} 1.5h${w * 0.24}L${w * 0.33} ${h - 1.5}h-${w * 0.24}z`} fill="#fff" fillOpacity=".26" />}
       {surface === 'shimmer' && Array.from({ length: 90 }, (_, i) => <circle key={i} cx={7 + ((i * 0.618) % 1) * (w - 14)} cy={7 + (i / 90) * (h - 14)} r={i % 3 ? 0.9 : 1.4} fill="#fff" fillOpacity={0.35 + (i % 4) * 0.14} />)}
       {/* Beim Oasis und beim ersten Scribe steckt die Technik in einer dickeren Seite */}
       {trait('type') === 'side' && <path d={`M${w * 0.42} 1v${h - 2}`} stroke="#000" strokeOpacity=".28" strokeWidth="2" />}
       {edges === 'slope' && <g fill="none" stroke={ink} strokeOpacity=".4" strokeWidth="1.3"><rect x="15" y="15" width={w - 30} height={h - 30} rx="2" />{[[2, 2, 15, 15], [w - 2, 2, w - 15, 15], [2, h - 2, 15, h - 15], [w - 2, h - 2, w - 15, h - 15]].map(([a, b, c, d]) => <path key={`${a}${b}`} d={`M${a} ${b}L${c} ${d}`} />)}</g>}
       {edges === 'round' && [4, 8, 12].map((d, i) => <rect key={d} x={d} y={d} width={w - 2 * d} height={h - 2 * d} rx={16 - i} fill="none" stroke={ink} strokeOpacity={0.2 - i * 0.05} strokeWidth="3" />)}
-      {trait('power') === 'back' && <circle cx="24" cy="24" r="7" fill={hex} stroke={ink} strokeOpacity=".55" strokeWidth="1.6" />}
+      {trait('power') === 'back' && <Lit><circle cx="24" cy="24" r="7" fill={hex} stroke={ink} strokeOpacity=".55" strokeWidth="1.6" /></Lit>}
       <BackLogo kind={trait('back')} w={w} hex={hex} />
       <path d={`M${w / 2 - 20} ${h - 22}h40M${w / 2 - 14} ${h - 17}h28`} stroke={ink} strokeOpacity=".3" strokeWidth="1.6" />
     </g>
@@ -233,7 +234,7 @@ function FireFront({ trait, hex = PLAIN }: Props) {
   const camera = trait('frontCamera')
   return (
     <g>
-      <rect width={w} height={FIRE_H} rx={trait('shape') === 'angled' ? 4 : 10} fill={hex} {...LINE} />
+      <Lit><rect width={w} height={FIRE_H} rx={trait('shape') === 'angled' ? 4 : 10} fill={hex} {...LINE} /></Lit>
       <rect x="1.8" y="1.8" width={w - 3.6} height={FIRE_H - 3.6} rx={trait('shape') === 'angled' ? 3 : 8.6} fill="#0c0c0e" />
       <rect x={mx} y={my} width={w - 2 * mx} height={FIRE_H - 2 * my} rx="2" fill="#ffe0c2" />
       <path d={`M${mx} 128q${w * 0.36}-34 ${w - 2 * mx} 8v${FIRE_H - my - 136}h-${w - 2 * mx}z`} fill="#f2a267" />
@@ -256,8 +257,8 @@ function FireBack({ trait, hex = PLAIN }: Props) {
   const [cx, cy] = shape === 'angled' ? [11, mid] : [17, 18]
   return (
     <g>
-      {keys === 'edge' && <><rect x="30" y="-3" width="13" height="5" rx="2" fill={hex} {...LINE} /><rect x={w - 52} y="-3" width="28" height="5" rx="2" fill={hex} {...LINE} /></>}
-      <rect width={w} height={FIRE_H} rx={shape === 'angled' ? 4 : 10} fill={hex} {...LINE} />
+      {keys === 'edge' && <><Lit><rect x="30" y="-3" width="13" height="5" rx="2" fill={hex} {...LINE} /></Lit><Lit><rect x={w - 52} y="-3" width="28" height="5" rx="2" fill={hex} {...LINE} /></Lit></>}
+      <Lit><rect width={w} height={FIRE_H} rx={shape === 'angled' ? 4 : 10} fill={hex} {...LINE} /></Lit>
       {shape === 'strip' && (
         <g>
           <rect x={w / 2 - 15} y="1" width="30" height={FIRE_H - 2} fill="#0c0c0e" />
@@ -272,7 +273,7 @@ function FireBack({ trait, hex = PLAIN }: Props) {
           <rect x="22" y="24" width={w - 44} height={FIRE_H - 48} fill="none" stroke={ink} strokeOpacity=".4" strokeWidth="1.3" />
         </g>
       )}
-      {keys === 'back' && <><rect x={w / 2 - 8} y="8" width="16" height="10" rx="5" fill={hex} stroke={ink} strokeOpacity=".6" strokeWidth="1.4" /><rect x={w / 2 - 15} y={FIRE_H - 18} width="30" height="10" rx="5" fill={hex} stroke={ink} strokeOpacity=".6" strokeWidth="1.4" /></>}
+      {keys === 'back' && <><Lit><rect x={w / 2 - 8} y="8" width="16" height="10" rx="5" fill={hex} stroke={ink} strokeOpacity=".6" strokeWidth="1.4" /></Lit><Lit><rect x={w / 2 - 15} y={FIRE_H - 18} width="30" height="10" rx="5" fill={hex} stroke={ink} strokeOpacity=".6" strokeWidth="1.4" /></Lit></>}
       {trait('speakers') === 'back' && shape !== 'strip' && <g stroke={ink} strokeOpacity=".6" strokeWidth="2.2" strokeLinecap="round">{[0, 5, 10, 15].map((d) => <path key={d} d={`M${w - 34} ${FIRE_H - 34 + d}h18`} />)}</g>}
       {trait('speakers') === 'edge' && <path d={shape === 'angled' ? `M1 34v24M1 ${FIRE_H - 58}v24` : `M${w - 1} 34v24M${w - 1} ${FIRE_H - 58}v24`} stroke="#0c0c0e" strokeWidth="3.4" strokeDasharray="2 2.6" />}
       {camera === 'yes' && <g><circle cx={cx} cy={cy} r="7.6" fill="#17181b" stroke="#fff" strokeOpacity=".35" /><circle cx={cx} cy={cy} r="3.8" fill="#2b3040" /><circle cx={cx - 1.6} cy={cy - 1.8} r="1.1" fill="#c8d4f2" /></g>}

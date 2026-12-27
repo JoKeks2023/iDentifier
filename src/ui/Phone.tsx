@@ -108,7 +108,7 @@ function Front({ look }: { look: PhoneLook }) {
       {look.front === 'island' && <><rect x="35" y="10.5" width="30" height="9" rx="4.5" fill="#050506" /><circle cx="59.5" cy="15" r="2" fill="url(#k-glass)" /></>}
       {look.front === 'fold' && <path d="M50 5.400v195.200" stroke="#000" strokeOpacity=".35" strokeWidth="1.5" />}
       {!isHome && look.front !== undefined && <rect x="34" y="194.5" width="32" height="1.8" rx=".9" fill="#fff" fillOpacity=".85" />}
-      {look.front === undefined && <text x="50" y="58" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" fillOpacity=".85">?</text>}
+      {look.front === undefined && <text x="50" y="58" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
     </g>
   )
 }

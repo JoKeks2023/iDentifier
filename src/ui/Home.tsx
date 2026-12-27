@@ -1,4 +1,5 @@
 import { OptionArt } from './Phone'
+import { Lit } from './kit'
 
 type Trait = (id: string) => string | undefined
 
@@ -32,11 +33,11 @@ export function AppleTv({ trait, hex = '#ffffff' }: { trait: Trait; hex?: string
   const light = trait('light')
   return (
     <svg viewBox="0 0 200 160" aria-hidden="true">
-      <path d={`M${x + 4} ${y + 4}L${x + 16} ${y - 24}q2-4 6-4h${w - 44}q4 0 6 4L${x + w - 4} ${y + 4}z`} fill={hex} {...LINE} />
+      <Lit><path d={`M${x + 4} ${y + 4}L${x + 16} ${y - 24}q2-4 6-4h${w - 44}q4 0 6 4L${x + w - 4} ${y + 4}z`} fill={hex} {...LINE} /></Lit>
       <path d={`M${x + 4} ${y + 4}L${x + 16} ${y - 24}q2-4 6-4h${w - 44}q4 0 6 4L${x + w - 4} ${y + 4}z`} fill="#fff" fillOpacity=".12" />
-      <rect x={x} y={y} width={w} height={h} rx="7" fill={hex} {...LINE} />
+      <Lit><rect x={x} y={y} width={w} height={h} rx="7" fill={hex} {...LINE} /></Lit>
       {light && <circle cx={light === 'center' ? x + w / 2 : x + w - 12} cy={y + h / 2} r="2" fill="#fff" />}
-      {box === undefined && <text x={x + w / 2} y={y + h / 2 + 10} textAnchor="middle" fontSize="28" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>}
+      {box === undefined && <text x={x + w / 2} y={y + h / 2 + 10} textAnchor="middle" fontSize="28" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
       {remote && <g transform={`translate(${box === 'silver' ? 182 : 150} 0)`}><Remote kind={remote} /></g>}
     </svg>
   )
@@ -52,7 +53,7 @@ export function HomePod({ trait, hex = '#ffffff' }: { trait: Trait; hex?: string
   const glow = trait('glow') === 'yes'
   return (
     <svg viewBox="0 0 200 160" aria-hidden="true">
-      <path d={shape} fill={hex} {...LINE} />
+      <Lit><path d={shape} fill={hex} {...LINE} /></Lit>
       {trait('twotone') === 'yes' && <path d={shape} fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="7" strokeDasharray="2 3" transform="translate(12 11.3) scale(.88)" />}
       {MESH.map((i) => {
         const y = top + ((bottom - top) / 8) * i
@@ -61,7 +62,7 @@ export function HomePod({ trait, hex = '#ffffff' }: { trait: Trait; hex?: string
       <ellipse cx="100" cy={cy} rx={rx} ry="7" fill={DARK} stroke="#000" strokeOpacity=".4" />
       <ellipse cx="100" cy={cy} rx={glow ? 26 : 13} ry={glow ? 5.4 : 3.4} fill={glow ? '#ff7ab8' : '#8fb4ee'} />
       {glow && <ellipse cx="94" cy={cy} rx="14" ry="3.4" fill="#7ab8ff" />}
-      {body === undefined && <text x="100" y="98" textAnchor="middle" fontSize="38" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>}
+      {body === undefined && <text x="100" y="98" textAnchor="middle" fontSize="38" fontWeight="600" fill="#fff" stroke="#0c0c0e" strokeOpacity=".55" strokeWidth="2.5" paintOrder="stroke">?</text>}
     </svg>
   )
 }

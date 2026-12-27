@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { OptionArt } from './Phone'
+import { Lit } from './kit'
 
 type Trait = (id: string) => string | undefined
 type Props = { trait: Trait; hex: string }
@@ -16,7 +17,7 @@ const Pencil = ({ trait, hex }: Props) => {
   return (
     <g transform="rotate(-14 100 80)">
       <path d="M30 71L10 80l20 9z" fill="#f1f1f0" {...LINE} />
-      <path d={`M30 71h152q8 0 8 9t-8 9H30z`} fill={hex} {...LINE} />
+      <Lit><path d={`M30 71h152q8 0 8 9t-8 9H30z`} fill={hex} {...LINE} /></Lit>
       {end !== 'cap' && end && <path d="M31 75h150" stroke="#000" strokeOpacity=".12" strokeWidth="2" />}
       {end === 'cap' && <path d="M160 71v18M166 71v18" stroke="#b4b7bd" strokeWidth="4" />}
       {end === 'slide' && <path d="M158 71v18" stroke="#000" strokeOpacity=".55" strokeWidth="2" />}
@@ -48,7 +49,7 @@ const Mouse = ({ trait, hex }: Props) => {
   return (
     <g>
       {trait('power') === 'cable' && <path d="M100 20q0-14 30-14" fill="none" stroke="#cfd2d8" strokeWidth="4" strokeLinecap="round" />}
-      <rect x="62" y="16" width="76" height="136" rx={old ? 38 : 34} fill={hex} {...LINE} />
+      <Lit><rect x="62" y="16" width="76" height="136" rx={old ? 38 : 34} fill={hex} {...LINE} /></Lit>
       <rect x="65" y="18" width="70" height="130" rx={old ? 35 : 31} fill={topOf(hex)} />
       {old ? <circle cx="100" cy="46" r="5" fill="#8d9098" /> : <circle cx="100" cy="126" r="5" fill="#a9adb5" />}
     </g>
@@ -60,7 +61,7 @@ const Trackpad = ({ trait, hex }: Props) => {
   const r = trait('radius') === 'round' ? 13 : 5
   return (
     <g>
-      <rect x="20" y="24" width="160" height="118" rx={old ? 7 : r} fill={hex} {...LINE} />
+      <Lit><rect x="20" y="24" width="160" height="118" rx={old ? 7 : r} fill={hex} {...LINE} /></Lit>
       {old ? <rect x="20" y="24" width="160" height="13" rx="6" fill="#000" fillOpacity=".14" /> : <rect x="22" y="25" width="156" height="114" rx={r - 1} fill={topOf(hex)} />}
     </g>
   )
@@ -77,7 +78,7 @@ const Keyboard = ({ trait, hex }: Props) => {
   return (
     <g>
       {trait('power') === 'cable' && <path d="M100 50q0-22 26-26" fill="none" stroke="#cfd2d8" strokeWidth="3.5" strokeLinecap="round" />}
-      <rect x={x} y="46" width={w} height="68" rx={plastic ? 5 : 7} fill={hex} {...LINE} />
+      <Lit><rect x={x} y="46" width={w} height="68" rx={plastic ? 5 : 7} fill={hex} {...LINE} /></Lit>
       {range(5).map((r) => (
         <g key={r} strokeWidth={r === 0 ? 6 : 9.6} strokeDasharray="8.4 1.5">
           <path d={`M${x + 6} ${r === 0 ? 54 : 52.5 + r * 11.3}h${main}`} stroke="#000" strokeOpacity=".3" />
@@ -98,7 +99,7 @@ const Headset = ({ trait, hex }: Props) => {
       <path d="M28 66Q100-34 172 66" fill="none" stroke="#000" strokeOpacity=".3" strokeWidth={dual ? 15 : 27} />
       <path d="M28 66Q100-34 172 66" fill="none" stroke="#c9ccd2" strokeWidth={dual ? 12.5 : 24} strokeDasharray="3 1.2" />
       {dual && <path d="M40 62Q100 6 160 62" fill="none" stroke="#b2b6be" strokeWidth="11" strokeDasharray="3 1.2" />}
-      <path d="M24 66q76-20 152 0 16 6 12 42-6 34-42 34-24 0-34-16-6-9-12-9t-12 9q-10 16-34 16-36 0-42-34-4-36 12-42z" fill={hex} {...LINE} />
+      <Lit><path d="M24 66q76-20 152 0 16 6 12 42-6 34-42 34-24 0-34-16-6-9-12-9t-12 9q-10 16-34 16-36 0-42-34-4-36 12-42z" fill={hex} {...LINE} /></Lit>
       <path d="M31 73q69-17 138 0 11 5 8 33-5 27-32 27-19 0-28-14-9-12-17-12t-17 12q-9 14-28 14-27 0-32-27-3-28 8-33z" fill={DARK} />
       <path d="M44 82q50-11 90-6-60 4-92 28z" fill="#fff" fillOpacity=".16" />
     </g>

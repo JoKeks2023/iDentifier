@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Lit } from './kit'
 
 type Trait = (id: string) => string | undefined
 type Props = { trait: Trait; hex?: string }
@@ -33,7 +34,7 @@ function Top({ trait, hex, cy, rx }: { trait: Trait; hex: string; cy: number; rx
   const volume = trait('volume')
   return (
     <g>
-      <ellipse cx="100" cy={cy} rx={rx} ry={ry} fill={hex} {...LINE} />
+      <Lit><ellipse cx="100" cy={cy} rx={rx} ry={ry} fill={hex} {...LINE} /></Lit>
       {trait('light') === 'top' && <ellipse cx="100" cy={cy} rx={rx - 4} ry={ry - 2} fill="none" stroke={GLOW} strokeWidth="2.6" />}
       {trait('keys') === 'top' && (
         <g opacity=".85">
@@ -58,7 +59,7 @@ function Column({ trait, hex = '#ffffff' }: Props) {
   const side = `M${left} ${y}v${h}a${rx} ${ry} 0 0 0 ${w} 0v${-h}z`
   return (
     <g>
-      <path d={side} fill={hex} {...LINE} />
+      <Lit><path d={side} fill={hex} {...LINE} /></Lit>
       {cover === 'fabric' && <Weave hex={hex} rows={range(Math.floor((h - 8) / 9)).map((i) => [left + 2, y + ry + 6 + i * 9, w - 4])} />}
       {cover === 'wood' && range(5).map((i) => <path key={i} d={`M${left + 7 + i * (w / 5)} ${y + ry}q${i % 2 ? 5 : -4} ${h / 2} 0 ${h - 2}`} fill="none" stroke="#3a2413" strokeOpacity=".35" strokeWidth="1.8" />)}
       {/* Beim hohen Echo ist die untere Hälfte gelocht */}
@@ -112,7 +113,7 @@ function Ball({ trait, hex = '#ffffff' }: Props) {
     <g>
       {light === 'bottom' && <ellipse cx="100" cy="143" rx={foot + 9} ry="6" fill={GLOW} fillOpacity=".95" />}
       {ears && [-1, 1].map((s) => <circle key={s} cx={100 + s * 33} cy={cy - 38} r="11" fill={ears} {...LINE} />)}
-      <path d={`M${100 - foot} 142A${r} ${r} 0 1 1 ${100 + foot} 142a${foot} ${foot * 0.12} 0 0 1 ${-2 * foot} 0z`} fill={hex} {...LINE} />
+      <Lit><path d={`M${100 - foot} 142A${r} ${r} 0 1 1 ${100 + foot} 142a${foot} ${foot * 0.12} 0 0 1 ${-2 * foot} 0z`} fill={hex} {...LINE} /></Lit>
       <Weave hex={hex} rows={rows} />
       {keys === 'top' && !ears && (
         <g opacity=".85">
@@ -135,9 +136,9 @@ function Ball({ trait, hex = '#ffffff' }: Props) {
 function Half({ trait, hex = '#ffffff' }: Props) {
   return (
     <g>
-      <path d="M92 24q58-4 62 54 0 48-34 62l-30 1z" fill={hex} {...LINE} />
+      <Lit><path d="M92 24q58-4 62 54 0 48-34 62l-30 1z" fill={hex} {...LINE} /></Lit>
       <path d="M92 24q58-4 62 54 0 48-34 62l-30 1z" fill="#000" fillOpacity=".16" />
-      <path d="M50 134a57 57 0 1 1 72 0q-36 14-72 0z" fill={hex} {...LINE} />
+      <Lit><path d="M50 134a57 57 0 1 1 72 0q-36 14-72 0z" fill={hex} {...LINE} /></Lit>
       <Weave hex={hex} rows={range(11).map((i) => { const y = 46 + i * 8.5; const c = Math.sqrt(57 * 57 - (y - 90) ** 2) - 4; return [86 - c, y, 2 * c] })} />
       {trait('light') === 'topline' && <path d="M66 32q20-6 40 0" fill="none" stroke={GLOW} strokeWidth="4.5" strokeLinecap="round" />}
       {trait('keys') === 'top' && <g fill={inkOn(hex)} opacity=".8"><circle cx="112" cy="29" r="2.2" /><circle cx="122" cy="33" r="2.2" /><circle cx="131" cy="39" r="2.2" /></g>}
@@ -151,7 +152,7 @@ const Plug = ({ hex = '#ffffff' }: Props) => (
     <rect x="42" y="14" width="116" height="134" rx="10" fill="#c9cdd5" {...LINE} />
     <circle cx="100" cy="50" r="28" fill="#b3b8c2" {...LINE} />
     <circle cx="88" cy="50" r="3.5" fill="#33353b" /><circle cx="112" cy="50" r="3.5" fill="#33353b" />
-    <rect x="62" y="58" width="76" height="80" rx="14" fill={hex} {...LINE} />
+    <Lit><rect x="62" y="58" width="76" height="80" rx="14" fill={hex} {...LINE} /></Lit>
     <rect x="90" y="68" width="20" height="4" rx="2" fill={GLOW} />
     <circle cx="80" cy="70" r="4.5" fill="none" stroke="#6b6e78" strokeWidth="1.5" /><circle cx="120" cy="70" r="4.5" fill="none" stroke="#6b6e78" strokeWidth="1.5" />
     {range(5).map((i) => <path key={i} d={`M74 ${92 + i * 8}h52`} stroke="#000" strokeOpacity=".35" strokeWidth="3" strokeDasharray="0 6.5" strokeLinecap="round" />)}
@@ -160,7 +161,7 @@ const Plug = ({ hex = '#ffffff' }: Props) => (
 
 /** Bild auf dem Display */
 const Picture = ({ x, y, w, h, rx = 2 }: { x: number; y: number; w: number; h: number; rx?: number }) => (
-  <g><rect x={x} y={y} width={w} height={h} rx={rx} fill="#cfe3ff" /><path d={`M${x} ${y + h - 2}v${-h * 0.3}q${w * 0.4} ${-h * 0.35} ${w} ${h * 0.08}v${h * 0.22}z`} fill="#8fb4ee" /></g>
+  <g><rect x={x} y={y} width={w} height={h} rx={rx} fill="url(#k-sky)" /><path d={`M${x} ${y + h - 2}v${-h * 0.3}q${w * 0.4} ${-h * 0.35} ${w} ${h * 0.08}v${h * 0.22}z`} fill="url(#k-wave)" /></g>
 )
 
 const INCH: Record<string, [number, number]> = { xs: [76, 46], s: [100, 54], m: [124, 80], l: [148, 94], xl: [160, 96], xxl: [188, 112] }
@@ -190,7 +191,7 @@ function Show({ trait, hex = '#ffffff' }: Props) {
   if (stand === 'round') return <Clock trait={trait} hex={hex} />
   if (stand === 'boxy') return (
     <g>
-      <path d="M46 24l10-10h88l10 10 10 116q0 6-6 6H42q-6 0-6-6z" fill={hex} {...LINE} />
+      <Lit><path d="M46 24l10-10h88l10 10 10 116q0 6-6 6H42q-6 0-6-6z" fill={hex} {...LINE} /></Lit>
       <EdgeKeys x={82} y={14} />
       <rect x="48" y="26" width="104" height="66" rx="3" fill={DARK} />
       <Picture x={54} y={34} w={92} h={54} />
@@ -205,7 +206,7 @@ function Show({ trait, hex = '#ffffff' }: Props) {
     const b = small ? 6 : metal ? 5 : 15
     return (
       <g>
-        <rect x={x} y={y} width={w} height={h} rx={small ? 8 : 3} fill={hex} {...LINE} />
+        <Lit><rect x={x} y={y} width={w} height={h} rx={small ? 8 : 3} fill={hex} {...LINE} /></Lit>
         {metal && <rect x={x + 2} y={y + 2} width={w - 4} height={h - 4} rx="2" fill="none" stroke="#fff" strokeOpacity=".6" />}
         {/* Heller Rand wie ein Passepartout */}
         {!small && !metal && <rect x={x + 6} y={y + 6} width={w - 12} height={h - 12} fill="#f4f3ef" />}
@@ -219,12 +220,12 @@ function Show({ trait, hex = '#ffffff' }: Props) {
   const b = stand === 'float' ? 6 : 13
   return (
     <g>
-      {stand === 'wedge' && <path d={`M${x + 10} ${y + 10}h${w - 20}l16 ${h - 6}q2 9-7 9H${x + 1}q-9 0-7-9z`} fill={hex} {...LINE} />}
+      {stand === 'wedge' && <Lit><path d={`M${x + 10} ${y + 10}h${w - 20}l16 ${h - 6}q2 9-7 9H${x + 1}q-9 0-7-9z`} fill={hex} {...LINE} /></Lit>}
       {stand === 'wedge' && <Weave hex={hex} rows={[[x - 3, y + h + 5, w + 6]]} />}
-      {stand === 'swivel' && <><path d="M62 60v74a38 10 0 0 0 76 0V60z" fill={hex} {...LINE} /><Weave hex={hex} rows={range(3).map((i) => [64, 116 + i * 9, 72])} /></>}
-      {stand === 'float' && <><rect x={100 - w * 0.36} y="92" width={w * 0.72} height="50" rx="25" fill={hex} {...LINE} /><Weave hex={hex} rows={range(3).map((i) => [100 - w * 0.33, 113 + i * 9, w * 0.66])} /><rect x={100 + w * 0.36 - 5} y="106" width="5" height="9" rx="2" fill="#8a8e98" /><rect x={100 + w * 0.36 - 5} y="119" width="5" height="9" rx="2" fill="#8a8e98" /></>}
+      {stand === 'swivel' && <><Lit><path d="M62 60v74a38 10 0 0 0 76 0V60z" fill={hex} {...LINE} /></Lit><Weave hex={hex} rows={range(3).map((i) => [64, 116 + i * 9, 72])} /></>}
+      {stand === 'float' && <><Lit><rect x={100 - w * 0.36} y="92" width={w * 0.72} height="50" rx="25" fill={hex} {...LINE} /></Lit><Weave hex={hex} rows={range(3).map((i) => [100 - w * 0.33, 113 + i * 9, w * 0.66])} /><rect x={100 + w * 0.36 - 5} y="106" width="5" height="9" rx="2" fill="#8a8e98" /><rect x={100 + w * 0.36 - 5} y="119" width="5" height="9" rx="2" fill="#8a8e98" /></>}
       {trait('keys') === 'top' && stand !== undefined && <EdgeKeys x={x + 14} y={y} />}
-      <rect x={x} y={y} width={w} height={h} rx={stand === 'float' ? 6 : 9} fill={hex} {...LINE} />
+      <Lit><rect x={x} y={y} width={w} height={h} rx={stand === 'float' ? 6 : 9} fill={hex} {...LINE} /></Lit>
       <rect x={x + b - 2} y={y + b - 2} width={w - 2 * b + 4} height={h - 2 * b + 4} rx="3" fill={DARK} />
       <Picture x={x + b} y={y + b} w={w - 2 * b} h={h - 2 * b} />
       <Camera trait={trait} x={x} y={stand === 'float' ? y - 3 : y} w={w} />
@@ -240,7 +241,7 @@ function Clock({ trait, hex = '#ffffff' }: Props) {
   const time = trait('cover') === 'fabric'
   if (glass === 'half') return (
     <g>
-      <path d="M52 134a62 62 0 1 1 96 0q-48 14-96 0z" fill={hex} {...LINE} />
+      <Lit><path d="M52 134a62 62 0 1 1 96 0q-48 14-96 0z" fill={hex} {...LINE} /></Lit>
       <path d="M45 84a55 55 0 0 1 110 0z" fill={DARK} />
       <text x="100" y="72" textAnchor="middle" fontSize="22" fontWeight="700" fill="#cfe3ff">12:34</text>
       <Weave hex={hex} rows={range(5).map((i) => { const y = 96 + i * 9; const c = Math.sqrt(62 * 62 - (y - 94) ** 2) - 5; return [100 - c, y, 2 * c] })} />
@@ -248,11 +249,11 @@ function Clock({ trait, hex = '#ffffff' }: Props) {
   )
   return (
     <g>
-      <path d="M58 138a62 62 0 1 1 84 0q-42 10-84 0z" fill={hex} {...LINE} />
+      <Lit><path d="M58 138a62 62 0 1 1 84 0q-42 10-84 0z" fill={hex} {...LINE} /></Lit>
       {time && <Weave hex={hex} rows={range(12).map((i) => { const y = 40 + i * 8.5; const c = Math.sqrt(62 * 62 - (y - 92) ** 2) - 3; return [100 - c, y, 2 * c] })} />}
       {trait('keys') === 'top' && <EdgeKeys x={82} y={32} />}
       <circle cx="100" cy="90" r={time ? 40 : 50} fill={DARK} />
-      {glass === undefined ? <Unknown y={103} fill="#fff" /> : <><circle cx="100" cy="90" r={time ? 36 : 42} fill="#cfe3ff" /><text x="100" y="98" textAnchor="middle" fontSize="23" fontWeight="700" fill="#20304c">12:34</text></>}
+      {glass === undefined ? <Unknown y={103} fill="#fff" /> : <><circle cx="100" cy="90" r={time ? 36 : 42} fill="url(#k-sky)" /><text x="100" y="98" textAnchor="middle" fontSize="23" fontWeight="700" fill="#fff">12:34</text></>}
       {trait('camera') === 'center' && <circle cx="100" cy="44" r="2.6" fill="#8a8e98" />}
     </g>
   )
@@ -378,7 +379,7 @@ function Stick({ trait, hex = '#26272a', x = 72, y = 72 }: Props & { x?: number;
   return (
     <g>
       <rect x={left - 17} y={y - 8.5} width="19" height="17" rx="1.5" fill="#b9bcc4" {...LINE} />
-      <rect x={left} y={y - h / 2} width={w} height={h} rx={edge === 'square' ? 2 : edge === 'round' ? 11 : 6} fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" />
+      <Lit><rect x={left} y={y - h / 2} width={w} height={h} rx={edge === 'square' ? 2 : edge === 'round' ? 11 : 6} fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" /></Lit>
       {PRINT[trait('print') ?? '']?.(left + w / 2, y)}
     </g>
   )
@@ -386,9 +387,9 @@ function Stick({ trait, hex = '#26272a', x = 72, y = 72 }: Props & { x?: number;
 
 const Cube = ({ trait, hex = '#26272a' }: Props) => (
   <g>
-    <path d="M26 58l16-20h64l16 20z" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" />
+    <Lit><path d="M26 58l16-20h64l16 20z" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" /></Lit>
     <g fill="#8a8e98"><circle cx="62" cy="48" r="2.4" /><circle cx="74" cy="44" r="2.4" /><circle cx="86" cy="48" r="2.4" /><circle cx="74" cy="52" r="2.4" /></g>
-    <rect x="26" y="58" width="96" height="80" rx="4" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" />
+    <Lit><rect x="26" y="58" width="96" height="80" rx="4" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" /></Lit>
     <path d="M30 61.5h88" stroke={GLOW} strokeWidth="3.5" strokeLinecap="round" />
     {trait('sides') === 'gloss' && <path d="M36 70h24l-20 60h-4z" fill="#fff" fillOpacity=".22" />}
     {trait('sides') === 'fabric' && range(7).map((i) => <path key={i} d={`M30 ${74 + i * 9}h88`} stroke="#fff" strokeOpacity=".32" strokeWidth="2" strokeDasharray="3 3" strokeDashoffset={i % 2 ? 3 : 0} />)}
@@ -397,8 +398,8 @@ const Cube = ({ trait, hex = '#26272a' }: Props) => (
 
 const Box = ({ trait, hex = '#26272a' }: Props) => (
   <g>
-    <path d="M14 84l16-34q2-4 6-4h76q4 0 6 4l16 34z" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" />
-    <rect x="12" y="84" width="124" height="20" rx="3" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" />
+    <Lit><path d="M14 84l16-34q2-4 6-4h76q4 0 6 4l16 34z" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" /></Lit>
+    <Lit><rect x="12" y="84" width="124" height="20" rx="3" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" /></Lit>
     {trait('slot') && <Port kind={trait('slot')!} x={74} y={128} />}
   </g>
 )
@@ -407,7 +408,7 @@ const Pendant = ({ hex = '#26272a' }: Props) => (
   <g>
     <path d="M36 32q-14 16 12 26" fill="none" stroke="#4a4c53" strokeWidth="6" strokeLinecap="round" />
     <rect x="28" y="10" width="17" height="24" rx="2" fill="#b9bcc4" {...LINE} />
-    <rect x="42" y="56" width="62" height="62" rx="8" transform="rotate(45 73 87)" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" />
+    <Lit><rect x="42" y="56" width="62" height="62" rx="8" transform="rotate(45 73 87)" fill={hex} stroke="#8a8e98" strokeOpacity=".7" strokeWidth="1.5" /></Lit>
   </g>
 )
 

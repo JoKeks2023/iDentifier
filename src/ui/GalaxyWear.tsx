@@ -1,3 +1,4 @@
+import { Lit, RoundScreen } from './kit'
 type Trait = (id: string) => string | undefined
 type Props = { trait: Trait; hex?: string }
 
@@ -17,10 +18,10 @@ function Button({ kind, angle, cushion, hex }: { kind?: string; angle: number; c
   const [x, y] = cushion ? [105, 85 + angle * 0.72] : at(angle, 45)
   const turn = `translate(${x} ${y})${cushion ? '' : ` rotate(${angle})`}`
   if (kind === 'round')
-    return <g transform={turn}><rect x="-2" y="-3.5" width="6" height="7" fill={hex} {...LINE} /><rect x="3" y="-7" width="6.5" height="14" rx="2" fill={hex} {...LINE} /></g>
+    return <g transform={turn}><Lit><rect x="-2" y="-3.5" width="6" height="7" fill={hex} {...LINE} /></Lit><Lit><rect x="3" y="-7" width="6.5" height="14" rx="2" fill={hex} {...LINE} /></Lit></g>
   if (kind === 'wide')
     return <g transform={turn}><rect x="-3" y="-10" width="9" height="20" rx="3.5" fill="#3a3b40" {...LINE} />{[-5, 0, 5].map((d) => <path key={d} d={`M1 ${d}h4`} stroke="#8b8e96" strokeWidth="1.3" />)}</g>
-  return <rect transform={turn} x="-2" y="-8" width="6" height="16" rx="2.6" fill={hex} {...LINE} />
+  return <Lit><rect transform={turn} x="-2" y="-8" width="6" height="16" rx="2.6" fill={hex} {...LINE} /></Lit>
 }
 
 /** Bei drei Tasten sitzt eine Schnelltaste in der Mitte, bei der Ultra ist sie orange. */
@@ -35,12 +36,12 @@ function Case({ trait, hex = '#ffffff', side }: Props & { side: 'front' | 'back'
   return (
     <g>
       <path d={strap(-1) + strap(1)} fill="#eceae5" {...LINE} />
-      {!own && !cushion && [-1, 1].map((sign) => [-1, 1].map((x) => <path key={`${sign}${x}`} d={`M${60 + x * 34} ${85 + sign * 24}L${60 + x * 28} ${85 + sign * 50}h${-x * 7}L${60 + x * 16} ${85 + sign * 36}z`} fill={hex} {...LINE} />))}
+      {!own && !cushion && [-1, 1].map((sign) => [-1, 1].map((x) => <Lit key={`${sign}${x}`}><path d={`M${60 + x * 34} ${85 + sign * 24}L${60 + x * 28} ${85 + sign * 50}h${-x * 7}L${60 + x * 16} ${85 + sign * 36}z`} fill={hex} {...LINE} /></Lit>))}
       <g transform={side === 'back' ? 'translate(120 0) scale(-1 1)' : undefined}>
         {[-1, 1].map((sign) => <Button key={sign} kind={trait('keys')} angle={sign * (three ? 34 : 27)} cushion={cushion} hex={hex} />)}
         {three && <QuickButton orange={trait('bezel') === 'ring'} hex={hex} />}
       </g>
-      {cushion ? <rect x="16" y="41" width="88" height="88" rx="30" fill={hex} {...LINE} /> : <circle cx="60" cy="85" r="44" fill={hex} {...LINE} />}
+      {cushion ? <Lit><rect x="16" y="41" width="88" height="88" rx="30" fill={hex} {...LINE} /></Lit> : <Lit><circle cx="60" cy="85" r="44" fill={hex} {...LINE} /></Lit>}
     </g>
   )
 }
@@ -71,14 +72,12 @@ function WatchFront({ trait, hex }: Props) {
   const glass = !ring ? 41 : trait('marks') === 'yes' ? 30 : bezel === 'ring' ? 35.5 : 34
   const border = trait('border')
   const r = glass - (border === 'wide' ? (ring ? 5 : 9.5) : border === 'thin' ? 3.5 : ring ? 3 : 6)
-  const x = 60 - r
   return (
     <g>
       <Case trait={trait} hex={hex} side="front" />
       {ring && <Ring trait={trait} hex={hex} />}
       <circle cx="60" cy="85" r={glass} fill="#0c0c0e" />
-      <circle cx="60" cy="85" r={r} fill="#cfe3ff" />
-      <path d={`M${x + 1} 92q${r * 0.8}-18 ${2 * r - 2} 4a${r} ${r} 0 0 1-${2 * r - 2} -4z`} fill="#8fb4ee" />
+      <RoundScreen x={60} y={85} r={r} />
       {bezel === undefined && <Unknown x={60} y={82} />}
     </g>
   )
@@ -173,7 +172,7 @@ function Bud({ trait, hex = '#ffffff' }: Props) {
     case 'bean':
       return (
         <g transform="rotate(14 34 64)">
-          <path d="M34 26c17 0 25 12 21 25c-3 9-3 15 0 25c4 14-5 26-21 26s-23-13-21-28c1-7 1-14 0-21c-2-15 6-27 21-27z" fill={hex} {...LINE} />
+          <Lit><path d="M34 26c17 0 25 12 21 25c-3 9-3 15 0 25c4 14-5 26-21 26s-23-13-21-28c1-7 1-14 0-21c-2-15 6-27 21-27z" fill={hex} {...LINE} /></Lit>
           <ellipse cx="35" cy="45" rx="9" ry="10" fill="#000" fillOpacity=".12" />
           <ellipse cx="35" cy="83" rx="9" ry="10" fill="#000" fillOpacity=".12" />
           <path d="M23 40q3-8 10-9" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="3" strokeLinecap="round" />
@@ -184,8 +183,8 @@ function Bud({ trait, hex = '#ffffff' }: Props) {
         <g>
           <path d="M45 88C68 80 66 34 38 34" fill="none" stroke="#000" strokeOpacity=".35" strokeWidth="13" strokeLinecap="round" />
           <path d="M45 88C68 80 66 34 38 34" fill="none" stroke={hex} strokeWidth="10.5" strokeLinecap="round" />
-          <circle cx="32" cy="40" r="15" fill={hex} {...LINE} />
-          <rect x="18" y="74" width="32" height="26" rx="13" fill={hex} {...LINE} />
+          <Lit><circle cx="32" cy="40" r="15" fill={hex} {...LINE} /></Lit>
+          <Lit><rect x="18" y="74" width="32" height="26" rx="13" fill={hex} {...LINE} /></Lit>
           {[26, 32, 38].map((x) => <circle key={x} cx={x} cy="40" r="1.7" fill="#8b8e96" />)}
         </g>
       )
@@ -195,12 +194,12 @@ function Bud({ trait, hex = '#ffffff' }: Props) {
       return (
         <g>
           {trait('tips') === 'yes' && <ellipse cx="56" cy="48" rx="10" ry="12" transform="rotate(-20 56 48)" fill="#c9cbd1" {...LINE} />}
-          <path d="M22 36q8-13 24-9q14 5 11 20q-4 15-20 15z" fill={hex} {...LINE} />
+          <Lit><path d="M22 36q8-13 24-9q14 5 11 20q-4 15-20 15z" fill={hex} {...LINE} /></Lit>
           {metal ? (
-            <><rect x="19" y="30" width="19" height="86" rx="7" fill={hex} {...LINE} /><rect x="19" y="30" width="19" height="86" rx="7" fill="#8b8e96" fillOpacity=".3" />{[24, 28.5, 33].map((x) => <path key={x} d={`M${x} 38v70`} stroke="#fff" strokeOpacity=".4" strokeWidth="1" />)}</>
+            <><Lit><rect x="19" y="30" width="19" height="86" rx="7" fill={hex} {...LINE} /></Lit><rect x="19" y="30" width="19" height="86" rx="7" fill="#8b8e96" fillOpacity=".3" />{[24, 28.5, 33].map((x) => <path key={x} d={`M${x} 38v70`} stroke="#fff" strokeOpacity=".4" strokeWidth="1" />)}</>
           ) : (
             <>
-              <path d="M18 32q10-6 20 0v72l-10 13l-10-13z" fill={hex} {...LINE} />
+              <Lit><path d="M18 32q10-6 20 0v72l-10 13l-10-13z" fill={hex} {...LINE} /></Lit>
               {known && <path d="M28 29q6 0 10 3v72l-10 13z" fill="#000" fillOpacity=".16" />}
               {trait('light') === 'yes' && <><path d="M28 62v44" stroke="#1d6fd8" strokeOpacity=".45" strokeWidth="7" strokeLinecap="round" /><path d="M28 62v44" stroke="#e6f6ff" strokeWidth="3.2" strokeLinecap="round" /></>}
             </>
@@ -213,7 +212,7 @@ function Bud({ trait, hex = '#ffffff' }: Props) {
         <g>
           {trait('tips') !== 'no' && <Tip />}
           {form === 'wing' && <path d="M20 26q-3-19 9-17q11 3 17 15z" fill="#b9bcc3" {...LINE} />}
-          <circle cx="36" cy="44" r="24" fill={hex} {...LINE} />
+          <Lit><circle cx="36" cy="44" r="24" fill={hex} {...LINE} /></Lit>
           <ellipse cx="32" cy="43" rx="17" ry="18.5" fill="#000" fillOpacity=".07" stroke="#000" strokeOpacity=".2" />
           {trait('finish') !== 'matte' && form && <Shine />}
           {(mics === '1' || mics === '2') && <circle cx="32" cy="65" r="1.9" fill={DARK} stroke="#fff" strokeOpacity=".5" strokeWidth=".6" />}
@@ -240,7 +239,7 @@ function BudsCase({ trait, hex = '#ffffff' }: Props) {
   const clear = trait('lid') === 'clear'
   return (
     <g>
-      {clear && [-1, 1].map((s) => <rect key={s} x={65 + s * 15 - 7} y={seam - 24} width="14" height="34" rx="6" fill={hex} {...LINE} />)}
+      {clear && [-1, 1].map((s) => <Lit key={s}><rect x={65 + s * 15 - 7} y={seam - 24} width="14" height="34" rx="6" fill={hex} {...LINE} /></Lit>)}
       <path d={top} fill={clear ? '#aeb6c4' : outside} fillOpacity={clear ? 0.45 : 1} {...LINE} />
       {!clear && <path d={top} transform={`translate(65 ${seam}) scale(.84 .8) translate(-65 -${seam})`} fill={trait('lid') === undefined && shape === undefined ? '#c6c8cf' : hex} {...LINE} />}
       <path d={`M${x} ${seam}h${w}v${base - r}q0 ${r}-${r} ${r}h-${w - 2 * r}q-${r} 0-${r}-${r}z`} fill={outside} {...LINE} />
@@ -316,7 +315,7 @@ function TabBack({ trait, hex = '#ffffff' }: Props) {
   const y = camera === 'rings' ? 60 : camera === 'field' ? 52 : 34
   return (
     <g>
-      <rect width={TAB_W} height={TAB_H} rx="10" fill={hex} {...LINE} />
+      <Lit><rect width={TAB_W} height={TAB_H} rx="10" fill={hex} {...LINE} /></Lit>
       {pen === 'back' && <rect x="13" y={y} width="10" height="104" rx="5" fill="#000" fillOpacity={camera === 'field' ? 0.5 : 0.14} stroke="#000" strokeOpacity=".2" />}
       {pen === 'side' && <><rect x={TAB_W + 1} y="42" width="8" height="104" rx="4" fill="#eceae5" {...LINE} /><path d={`M${TAB_W + 2} 146h6l-3 9z`} fill="#8b8e96" /></>}
       {camera === 'single' && <TabLens y={18} ring />}
@@ -343,10 +342,10 @@ function TabFront({ trait, hex = '#ffffff' }: Props) {
   const right = TAB_W - m
   return (
     <g>
-      <rect width={TAB_W} height={TAB_H} rx="10" fill={hex} {...LINE} />
+      <Lit><rect width={TAB_W} height={TAB_H} rx="10" fill={hex} {...LINE} /></Lit>
       <rect x="1.8" y="1.8" width={TAB_W - 3.6} height={TAB_H - 3.6} rx="8.6" fill="#0c0c0e" />
-      <rect x={mx} y={my} width={w} height={h} rx="4" fill="#cfe3ff" />
-      <path d={`M${mx} 132q${w * 0.4}-34 ${w} 6v${TAB_H - my - 142}q0 4-4 4h-${w - 8}q-4 0-4-4z`} fill="#8fb4ee" />
+      <rect x={mx} y={my} width={w} height={h} rx="4" fill="url(#k-sky)" />
+      <path d={`M${mx} 132q${w * 0.4}-34 ${w} 6v${TAB_H - my - 142}q0 4-4 4h-${w - 8}q-4 0-4-4z`} fill="url(#k-wave)" />
       {(home === 'short' || home === 'long') && (
         <g transform={home === 'short' ? `translate(${TAB_W / 2} ${TAB_H - 10})` : `translate(9.5 ${mid}) rotate(90)`}>
           <rect x="-13" y="-4.5" width="26" height="9" rx="4.5" fill="#2b2d33" stroke="#a9adb8" strokeWidth="1.4" />
