@@ -63,7 +63,7 @@ button:hover, .button:hover { background: color-mix(in oklab, var(--fill), var(-
 .pictures[data-question='crown'] svg { width: 60px; }
 .pictures[data-question='frontCamera'] svg { width: 62px; }
 .pictures[data-question='top'] svg { width: 118px; }
-.pictures[data-catalog='desktop'] svg, .pictures[data-catalog='appletv'] svg, .pictures[data-catalog='homepod'] svg, .pictures[data-catalog='retro'] svg, .pictures[data-catalog='display'] svg, .pictures[data-catalog='extras'] svg, .pictures[data-catalog='echo'] svg { width: 112px; }
+.pictures[data-catalog='desktop'] svg, .pictures[data-catalog='appletv'] svg, .pictures[data-catalog='homepod'] svg, .pictures[data-catalog='retro'] svg, .pictures[data-catalog='display'] svg, .pictures[data-catalog='extras'] svg, .pictures[data-catalog='echo'] svg, .pictures[data-catalog='jblspeaker'] svg { width: 112px; }
 .pictures[data-question='print'] svg { width: 100%; max-width: 160px; }
 .pictures[data-catalog='pixel'][data-question='front'] svg { width: 58px; }
 .list[data-question='corner'] svg { width: 52px; }

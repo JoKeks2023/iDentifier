@@ -73,6 +73,7 @@ describe('Technische Daten', () => {
       else if (brandOf(catalogOf(d)).id === 'amazon') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|developer\.amazon\.com|www\.(aboutamazon|aftvnews|androidcentral|bhphotovideo|ifixit|pocket-lint|soundguys|t3|techradar)\.com|www\.expertreviews\.co\.uk)\//)
       else if (brandOf(catalogOf(d)).id === 'xiaomi') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|www\.mi\.com)\//)
       else if (brandOf(catalogOf(d)).id === 'sony') expect(s.source, d.name).toMatch(/^https:\/\/(helpguide\.sony\.net|sony\.mediaroom\.com|www\.sony\.(ca|co\.uk|ee|eu|jp))\//)
+      else if (brandOf(catalogOf(d)).id === 'jbl') expect(s.source, d.name).toMatch(/^https:\/\/([a-z]+\.)?jbl\.com\//)
       else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|news\.samsung\.com|en\.wikipedia\.org)\//)
       for (const v of Object.values(s)) expect(v.trim(), d.name).not.toBe('')
     }

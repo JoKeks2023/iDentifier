@@ -173,7 +173,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
       <section className="facts">
         <h2>{t('Nummern')}</h2>
         <dl>
-          <div><dt>{t('Modellnummer')}</dt><dd>{device.modelNumbers.join(', ') || t('noch nicht erfasst')}</dd></div>
+          {(device.modelNumbers.length > 0 || brandOf(catalog).numberExample) && <div><dt>{t('Modellnummer')}</dt><dd>{device.modelNumbers.join(', ') || t('noch nicht erfasst')}</dd></div>}
           {device.caseNumbers && <div><dt>{t('Ladecase')}</dt><dd>{device.caseNumbers.join(', ')}</dd></div>}
           {device.identifiers && <div><dt>{t('Kennung')}</dt><dd>{device.identifiers.join('; ')}</dd></div>}
           {device.partNumbers && <div><dt>{t('Teilenummer')}</dt><dd>{device.partNumbers.join(', ')}</dd></div>}
@@ -400,5 +400,5 @@ export function pageMeta(page?: Page): { title: string; description: string } {
   }
   if (page?.kind === 'submit') return { title: `${t('Gerät vorschlagen')} – iDentifier`, description: t('Fehlt ein Gerät? Schlag es mit Farben, Merkmalen und Modellnummern vor.') }
   if (page?.kind === 'search') return { title: `${t('Alle Geräte')} – iDentifier`, description: t('{n} Geräte aus {series} Reihen von Apple, Samsung, Google, Xiaomi, Amazon und mehr mit Farben, Modellnummern und technischen Daten.', { n: allDevices.length, series: catalogs.length }) }
-  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Samsung Galaxy, Xiaomi, Kindle, Echo, Sony-Kopfhörer, Nintendo, PlayStation, Xbox und mehr.') }
+  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Samsung Galaxy, Xiaomi, Kindle, Echo, Sony-Kopfhörer, JBL-Lautsprecher, Nintendo, PlayStation, Xbox und mehr.') }
 }

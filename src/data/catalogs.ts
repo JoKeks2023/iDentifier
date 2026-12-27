@@ -17,6 +17,7 @@ import { ipadCatalog } from './ipad'
 import { iphoneCatalog } from './iphone'
 import { nintendoHandheldCatalog, nintendoHomeCatalog } from './nintendo'
 import { ipodCatalog } from './ipod'
+import { jblSpeakerCatalog } from './jblspeaker'
 import { kindleCatalog } from './kindle'
 import { macbookCatalog } from './macbook'
 import { pixelCatalog } from './pixel'
@@ -47,6 +48,7 @@ const builtIn: Brand[] = [
   { id: 'amazon', label: 'Amazon', hint: 'Kindle, Fire, Echo und Fire TV', plural: 'Amazon-Geräte', numberExample: 'DP75SDI', catalogs: [kindleCatalog, fireTabletCatalog, echoCatalog, fireTvCatalog] },
   { id: 'xiaomi', label: 'Xiaomi', hint: 'Xiaomi, Redmi und Poco', plural: 'Xiaomi-Handys', numberExample: '2201123G', catalogs: [xiaomiCatalog] },
   { id: 'sony', label: 'Sony', hint: 'Kopfhörer mit Bügel und Ohrhörer', plural: 'Sony-Kopfhörer', numberExample: 'WH-1000XM4', catalogs: [sonyAudioCatalog] },
+  { id: 'jbl', label: 'JBL', hint: 'Flip, Charge, Xtreme, Clip, Go, Pulse und Boombox', plural: 'JBL-Lautsprecher', numberExample: '', catalogs: [jblSpeakerCatalog] },
   { id: 'nintendo', label: 'Nintendo', hint: 'Game Boy bis Switch 2', plural: 'Nintendo-Konsolen', numberExample: 'HAC-001', catalogs: [nintendoHandheldCatalog, nintendoHomeCatalog] },
   { id: 'playstation', label: 'PlayStation', hint: 'PS1 bis PS5, PSP, Vita', plural: 'PlayStation-Konsolen', numberExample: 'CUH-2016A', catalogs: [playstationHomeCatalog, playstationHandheldCatalog] },
   { id: 'xbox', label: 'Xbox', hint: 'Von 2001 bis heute', plural: 'Xbox-Konsolen', numberExample: '1681', catalogs: [xboxCatalog] },

@@ -11,6 +11,7 @@ import { artFor, artOf } from './art'
 import { Console } from './Consoles'
 import { Doubt } from './Doubt'
 import { Echo } from './Echo'
+import { Jbl } from './Jbl'
 import { Browse, LanguageHint, SiteFooter, SiteHeader, Stage } from './Frame'
 import { Kindle } from './Kindle'
 import { Paints } from './kit'
@@ -32,7 +33,7 @@ interface Match {
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
-const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body', 'galaxywatch:bezel', 'galaxywatch:buttons', 'galaxywatch:keys', 'galaxywatch:border', 'galaxywatch:marks', 'galaxywatch:back', 'galaxytab:notch', 'galaxytab:pen', 'galaxybuds:stalk', 'galaxybuds:tips', 'galaxybuds:light', 'galaxybuds:case', 'galaxybuds:lid', 'galaxybuds:mics', 'galaxy:cover', 'galaxy:hinges', 'galaxy:keys', 'galaxy:home', 'galaxy:selfie', 'galaxy:corners', 'galaxy:rings', 'galaxy:bezel', 'galaxy:texture', 'galaxy:sim', 'galaxy:port', 'galaxy:pen', 'galaxy:jack', 'galaxy:back', 'galaxy:finish', 'galaxy:pattern', 'galaxy:module', 'galaxy:ringcolor', 'echo:stand', 'echo:inch', 'echo:face', 'echo:cover', 'echo:light', 'echo:keys', 'echo:volume', 'echo:clock', 'echo:size', 'echo:width', 'echo:cutout', 'echo:glass', 'echo:rim', 'echo:jack', 'firetv:port', 'firetv:length', 'firetv:breadth', 'firetv:sides', 'firetv:slot', 'firetv:volume', 'firetv:apps', 'firetv:numbers', 'firetv:alexa', 'kindle:power', 'kindle:rim', 'kindle:back', 'kindle:word', 'kindle:board', 'kindle:grip', 'kindle:surface', 'kindle:edges', 'firetablet:keys', 'firetablet:speakers', 'xiaomi:popup', 'xiaomi:selfie', 'xiaomi:mini', 'xiaomi:biglens', 'xiaomi:field', 'xiaomi:jack', 'xiaomi:port', 'xiaomi:infrared', 'xiaomi:finish', 'sonyaudio:label', 'sonyaudio:fold', 'sonyaudio:playkeys', 'sonyaudio:keys', 'sonyaudio:power', 'sonyaudio:port', 'sonyaudio:jack', 'sonyaudio:padding', 'sonyaudio:logo', 'sonyaudio:press', 'sonyaudio:case', 'sonyaudio:lid', 'sonyaudio:casebutton', 'sonyaudio:opener', 'sonyaudio:finish']
+const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body', 'galaxywatch:bezel', 'galaxywatch:buttons', 'galaxywatch:keys', 'galaxywatch:border', 'galaxywatch:marks', 'galaxywatch:back', 'galaxytab:notch', 'galaxytab:pen', 'galaxybuds:stalk', 'galaxybuds:tips', 'galaxybuds:light', 'galaxybuds:case', 'galaxybuds:lid', 'galaxybuds:mics', 'galaxy:cover', 'galaxy:hinges', 'galaxy:keys', 'galaxy:home', 'galaxy:selfie', 'galaxy:corners', 'galaxy:rings', 'galaxy:bezel', 'galaxy:texture', 'galaxy:sim', 'galaxy:port', 'galaxy:pen', 'galaxy:jack', 'galaxy:back', 'galaxy:finish', 'galaxy:pattern', 'galaxy:module', 'galaxy:ringcolor', 'echo:stand', 'echo:inch', 'echo:face', 'echo:cover', 'echo:light', 'echo:keys', 'echo:volume', 'echo:clock', 'echo:size', 'echo:width', 'echo:cutout', 'echo:glass', 'echo:rim', 'echo:jack', 'firetv:port', 'firetv:length', 'firetv:breadth', 'firetv:sides', 'firetv:slot', 'firetv:volume', 'firetv:apps', 'firetv:numbers', 'firetv:alexa', 'kindle:power', 'kindle:rim', 'kindle:back', 'kindle:word', 'kindle:board', 'kindle:grip', 'kindle:surface', 'kindle:edges', 'firetablet:keys', 'firetablet:speakers', 'xiaomi:popup', 'xiaomi:selfie', 'xiaomi:mini', 'xiaomi:biglens', 'xiaomi:field', 'xiaomi:jack', 'xiaomi:port', 'xiaomi:infrared', 'xiaomi:finish', 'sonyaudio:label', 'sonyaudio:fold', 'sonyaudio:playkeys', 'sonyaudio:keys', 'sonyaudio:power', 'sonyaudio:port', 'sonyaudio:jack', 'sonyaudio:padding', 'sonyaudio:logo', 'sonyaudio:press', 'sonyaudio:case', 'sonyaudio:lid', 'sonyaudio:casebutton', 'sonyaudio:opener', 'sonyaudio:finish', 'jblspeaker:length', 'jblspeaker:socket', 'jblspeaker:connect', 'jblspeaker:jack', 'jblspeaker:usb', 'jblspeaker:cover', 'jblspeaker:logo', 'jblspeaker:flap', 'jblspeaker:loop', 'jblspeaker:lights', 'jblspeaker:thick', 'jblspeaker:width', 'jblspeaker:hook', 'jblspeaker:pulse', 'jblspeaker:grip']
 
 /** Das Gerät, wie es nach den bisherigen Antworten aussieht. */
 function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; steps: Step[]; candidates: Match[]; hex?: string }) {
@@ -49,6 +50,8 @@ function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; 
 function NumberForm({ help, example, onFound }: { help: string; example: string; onFound: (d: Device[]) => void }) {
   const [input, setInput] = useState('')
   const [failed, setFailed] = useState(false)
+  // Manche Marken drucken keine Nummer auf, dann hilft nur der Hinweis.
+  if (!example) return <p className="help">{help}</p>
   const submit = (e: FormEvent) => {
     e.preventDefault()
     const devices = findByNumber(catalogs, input)
@@ -112,7 +115,7 @@ function DeviceFacts({ device, color }: Match) {
           {device.colors.map((c) => <span key={c.name}><i style={{ background: c.hex }} />{colorName(device, c)}</span>)}
         </dd>
       </div>
-      <div><dt>{device.modelNumbers.length > 1 ? t('Modellnummern') : t('Modellnummer')}</dt><dd>{device.modelNumbers.join(', ') || t('noch nicht erfasst')}</dd></div>
+      {(device.modelNumbers.length > 0 || brandOf(catalogOf(device)).numberExample) && <div><dt>{device.modelNumbers.length > 1 ? t('Modellnummern') : t('Modellnummer')}</dt><dd>{device.modelNumbers.join(', ') || t('noch nicht erfasst')}</dd></div>}
       {device.caseNumbers && <div><dt>{t('Ladecase')}</dt><dd>{device.caseNumbers.join(', ')}</dd></div>}
       {device.identifiers && <div><dt>{t('Kennung')}</dt><dd>{device.identifiers.join('; ')}</dd></div>}
     </dl>
@@ -253,6 +256,7 @@ const BRAND_ART: Record<string, () => ReactNode> = {
   amazon: () => <><Kindle side="front" trait={(id) => heroKindle[id]} hex="#2a2b2d" /><Echo trait={(id) => ({ form: 'ball', size: 'l', light: 'bottom', keys: 'top' })[id]} hex="#4a5f78" /></>,
   xiaomi: () => <><Xiaomi side="front" trait={(id) => ({ front: 'hole', size: 'l' })[id]} hex="#2b2d31" /><Xiaomi side="back" trait={(id) => ({ camera: 'circle', lenses: '4', size: 'l' })[id]} hex="#e8824a" /></>,
   sony: () => <><SonyAudio side="main" trait={(id) => ({ kind: 'over', fold: 'yes' })[id]} hex="#2b3650" /><SonyAudio side="main" trait={(id) => ({ kind: 'buds', press: 'no' })[id]} hex="#d9d5cd" /></>,
+  jbl: () => <><Jbl trait={(id) => ({ form: 'roll', length: 'm', logo: 'large', connect: 'infinity' })[id]} hex="#c4272f" /><Jbl trait={(id) => ({ form: 'clip', hook: 'frame', shape: 'oval' })[id]} hex="#2fa4a4" /></>,
   nintendo: () => <>{hero({ held: 'wide', joycon: 'yes', stand: 'narrow' }, '#1fb6d9')}{hero({ box: 'cube' }, '#5a5596')}</>,
   playstation: () => <>{hero({ box: 'ps5' }, '#f1f1f0')}{hero({ held: 'psp', mic: 'yes' }, '#2a2b2e')}</>,
 }
@@ -375,7 +379,7 @@ function Quiz({ view, go, back, open }: { view: View; go: (next: View) => void; 
   const brand = brands.find((b) => b.id === view.brandId)
   if (!catalog && !found && brand)
     return (
-      <main className={['amazon', 'nintendo', 'playstation'].includes(brand.id) ? 'start duo' : 'start'}>
+      <main className={['amazon', 'jbl', 'nintendo', 'playstation'].includes(brand.id) ? 'start duo' : 'start'}>
         <Stage>
           {(BRAND_ART[brand.id] ?? BRAND_ART.apple)()}
         </Stage>
