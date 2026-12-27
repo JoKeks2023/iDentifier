@@ -135,6 +135,23 @@ export function summarize(s: Submission): string {
   ].join('\n\n')
 }
 
+/**
+ * Adresse des Dienstes aus worker/index.js, der Vorschläge ohne GitHub-Konto annimmt (Einrichtung: docs/ohne-konto.md).
+ * Leer heißt: Das Formular führt wie bisher zu GitHub.
+ */
+export const SEND_URL: string = import.meta.env.VITE_SEND_URL ?? ''
+
+/** Schickt einen geprüften Vorschlag ab und liefert die Adresse, unter der er zu sehen ist */
+export async function send(s: Submission): Promise<{ url: string } | { error: string }> {
+  try {
+    const response = await fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s), signal: AbortSignal.timeout(20_000) })
+    const { url, error } = await response.json()
+    return response.ok && typeof url === 'string' && url.startsWith('https://github.com/') ? { url } : { error: typeof error === 'string' ? error : 'Das hat nicht geklappt.' }
+  } catch {
+    return { error: 'Es kam keine Antwort.' }
+  }
+}
+
 const NEW_ISSUE = 'https://github.com/JoKeks2023/iDentifier/issues/new'
 /** GitHub nimmt nur begrenzt lange Adressen an */
 const MAX_URL = 7500

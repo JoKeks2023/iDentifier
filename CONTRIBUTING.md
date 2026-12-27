@@ -5,11 +5,12 @@
 - `src/data/`: Geräte, Farben und Fragen
 - `src/engine/`: wählt die nächste Frage und berechnet das Ergebnis
 - `src/ui/`: Oberfläche und Zeichnungen
+- `worker/index.js`: nimmt Vorschläge ohne GitHub-Konto an, läuft getrennt von der Webseite
 - `scripts/prerender.mjs`: schreibt beim Build für jedes Gerät eine eigene Seite
 
 ## Ein Gerät vorschlagen, ohne Code
 
-Das geht über das [Formular](https://jokeks2023.github.io/iDentifier/einreichen/). Es legt einen vorausgefüllten Vorschlag auf GitHub an.
+Das geht über das [Formular](https://jokeks2023.github.io/iDentifier/einreichen/). Es legt einen vorausgefüllten Vorschlag auf GitHub an. Wie es auch ohne GitHub-Konto geht, steht in [docs/ohne-konto.md](docs/ohne-konto.md).
 
 So geht es danach weiter (`.github/workflows/community.yml`):
 

@@ -255,11 +255,15 @@ details:last-child { border-bottom: 1px solid var(--rule); }
 summary { min-height: 52px; padding: 13px 0; font-weight: 640; cursor: pointer; }
 details[open] { padding-bottom: 18px; }
 details .field { margin-top: 10px; }
-.submit > .primary { margin-top: 34px; }
+.submit > .primary, .submit > .notice { margin-top: 34px; }
+.submit > .notice + .primary { margin-top: 12px; }
+.submit [aria-disabled='true'] { opacity: .6; cursor: progress; }
 .outcome { outline: none; }
 .outcome > h2 { margin-top: 24px; }
 .outcome ul { margin: 0; padding-left: 1.2em; }
 .outcome p { margin: 0; }
+.outcome p + p { margin-top: 10px; }
+.outcome a:not(.button) { color: var(--ink); }
 .twins { margin-top: 14px; }
 .twins p { margin: 0 0 8px; }
 .submit .clear { margin-top: 18px; background: none; padding: 0; min-height: 44px; color: var(--soft); text-decoration: underline; font-size: 15px; }

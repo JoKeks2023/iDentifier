@@ -3,7 +3,7 @@ import { brandOf, brands, catalogs } from '../data/catalogs'
 import { questionLabel } from '../data/facts'
 import { keyOf } from '../data/find'
 import { SPEC_GROUPS } from '../data/specs'
-import { checkSubmission, issueLink, sameNumber, type Submission } from '../data/submission'
+import { checkSubmission, issueLink, sameNumber, send, SEND_URL, type Submission } from '../data/submission'
 import type { Catalog, ColorFamily, Device } from '../data/types'
 import { colorDistance, FAMILY_INFO } from '../engine/color'
 import { artFor } from './art'
@@ -90,11 +90,15 @@ export function SubmitPage({ series, go }: { series?: string; go: Navigate }) {
   const [errors, setErrors] = useState<string[]>([])
   const [sent, setSent] = useState<ReturnType<typeof issueLink> | null>(null)
   const [copied, setCopied] = useState(false)
+  // Nur mit SEND_URL: Der Vorschlag geht direkt raus, ohne Umweg über GitHub.
+  const [sending, setSending] = useState(false)
+  const [done, setDone] = useState<{ name: string; url: string } | null>(null)
+  const [problem, setProblem] = useState('')
   const alert = useRef<HTMLDivElement>(null)
   useEffect(() => save(draft), [draft])
-  useEffect(() => { if (errors.length || sent) alert.current?.focus() }, [errors, sent])
+  useEffect(() => { if (errors.length || sent || done) alert.current?.focus() }, [errors, sent, done])
 
-  const set = (change: Partial<Draft>) => { setDraft({ ...draft, ...change }); setSent(null); setErrors([]) }
+  const set = (change: Partial<Draft>) => { setDraft({ ...draft, ...change }); setSent(null); setErrors([]); setDone(null) }
   const setColor = (i: number, change: Partial<Draft['colors'][number]>) => set({ colors: draft.colors.map((c, j) => (j === i ? { ...c, ...change } : c)) })
   const catalog = catalogs.find((c) => c.id === draft.series)
   const twins = sameNumber(numbersOf(draft.numbers))
@@ -102,12 +106,26 @@ export function SubmitPage({ series, go }: { series?: string; go: Navigate }) {
   const copy = async (json: string) => {
     try { await navigator.clipboard.writeText(json); setCopied(true) } catch { setCopied(false) }
   }
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
+    if (sending) return
     const checked = checkSubmission(toSubmission(draft))
     setErrors(checked.errors)
-    setSent(checked.submission ? issueLink(checked.submission) : null)
+    setSent(null)
+    setDone(null)
     setCopied(false)
+    if (!checked.submission) return
+    if (SEND_URL) {
+      setSending(true)
+      const result = await send(checked.submission)
+      setSending(false)
+      if ('url' in result) {
+        setDraft(EMPTY)
+        return setDone({ name: checked.submission.name, url: result.url })
+      }
+      setProblem(result.error)
+    }
+    setSent(issueLink(checked.submission))
   }
 
   return (
@@ -117,7 +135,7 @@ export function SubmitPage({ series, go }: { series?: string; go: Navigate }) {
       </Stage>
       <section className="panel">
         <h1 ref={heading} tabIndex={-1}>Gerät vorschlagen</h1>
-        <p className="help">Fehlt ein Gerät? Trag ein, was du weißt. Jeder Vorschlag wird geprüft, bevor er auf der Seite erscheint. Zum Absenden brauchst du ein kostenloses GitHub-Konto.</p>
+        <p className="help">Fehlt ein Gerät? Trag ein, was du weißt. Jeder Vorschlag wird geprüft, bevor er auf der Seite erscheint. {SEND_URL ? 'Ein Konto brauchst du nicht.' : 'Zum Absenden brauchst du ein kostenloses GitHub-Konto.'}</p>
 
         <form className="submit" onSubmit={submit} noValidate>
           <section>
@@ -130,7 +148,7 @@ export function SubmitPage({ series, go }: { series?: string; go: Navigate }) {
                 </select>
               )}
             </Field>
-            <p className="aside">Passt in keine Reihe? <a href="https://github.com/JoKeks2023/iDentifier/issues/new?template=neue-reihe.yml">Neue Marke oder Reihe vorschlagen</a></p>
+            <p className="aside">Passt in keine Reihe? <a href="https://github.com/JoKeks2023/iDentifier/issues/new?template=neue-reihe.yml">Neue Marke oder Reihe vorschlagen</a>{SEND_URL && ' (mit GitHub-Konto)'}</p>
             <Field label="Name">{(id) => <input id={id} value={draft.name} maxLength={60} autoComplete="off" placeholder={catalog ? `z. B. ${catalog.devices[0].name}` : ''} onChange={(e) => set({ name: e.target.value })} />}</Field>
             <Field label="Erschienen im Jahr">{(id) => <input id={id} className="short" inputMode="numeric" maxLength={4} autoComplete="off" value={draft.year} onChange={(e) => set({ year: e.target.value.replace(/\D/g, '') })} />}</Field>
             <Field label="Modellnummern, falls bekannt" help={`Mehrere mit Komma trennen. Bitte keine Seriennummer.${catalog ? ` ${catalog.numberHelp}` : ''}`}>
@@ -202,12 +220,15 @@ export function SubmitPage({ series, go }: { series?: string; go: Navigate }) {
             <Field label="Woran erkennt man es sicher? (freiwillig)">{(id) => <textarea id={id} rows={3} maxLength={300} value={draft.tip} onChange={(e) => set({ tip: e.target.value.replace(/\n/g, ' ') })} />}</Field>
           </section>
 
-          <button type="submit" className="primary">Vorschlag prüfen</button>
+          {SEND_URL && <p className="aside notice">Dein Vorschlag ist danach öffentlich auf GitHub zu sehen, ohne deinen Namen. Verschickt wird er über Cloudflare.</p>}
+          <button type="submit" className="primary" aria-disabled={sending}>{!SEND_URL ? 'Vorschlag prüfen' : sending ? 'Wird gesendet …' : 'Vorschlag abschicken'}</button>
           <div ref={alert} tabIndex={-1} role="status" className="outcome">
             {errors.length > 0 && <><h2>Da fehlt noch etwas</h2><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></>}
+            {done && <><h2>Danke, „{done.name}“ ist angekommen</h2><p>Der Vorschlag wird jetzt geprüft. Wie es weitergeht, siehst du <a href={done.url} target="_blank" rel="noreferrer">auf GitHub</a>. Zum Mitlesen brauchst du kein Konto.</p></>}
             {sent && (
               <>
-                <h2>Alles vollständig</h2>
+                <h2>{SEND_URL ? 'Das Absenden hat nicht geklappt' : 'Alles vollständig'}</h2>
+                {SEND_URL && <p>{problem} Deine Angaben sind noch da. Versuch es später noch einmal oder schick sie mit einem GitHub-Konto ab.</p>}
                 <p>{sent.complete ? 'Auf GitHub ist alles schon ausgefüllt. Dort musst du nur noch absenden. Dein Vorschlag und dein GitHub-Name sind öffentlich zu sehen.' : 'Deine Angaben sind zu lang für den direkten Weg. Kopier zuerst die Daten und füg sie dann auf GitHub in das Feld „Daten“ ein. Dein Vorschlag und dein GitHub-Name sind öffentlich zu sehen.'}</p>
                 <div className="actions">
                   {!sent.complete && <button type="button" onClick={() => copy(sent.json)}>{copied ? 'Kopiert' : 'Daten kopieren'}</button>}
@@ -218,7 +239,7 @@ export function SubmitPage({ series, go }: { series?: string; go: Navigate }) {
               </>
             )}
           </div>
-          {draft !== EMPTY && <button type="button" className="clear" onClick={() => { setDraft(EMPTY); setErrors([]); setSent(null) }}>Formular leeren</button>}
+          {draft !== EMPTY && <button type="button" className="clear" onClick={() => { setDraft(EMPTY); setErrors([]); setSent(null); setDone(null) }}>Formular leeren</button>}
         </form>
       </section>
     </main>
