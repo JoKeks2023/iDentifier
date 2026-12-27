@@ -24,7 +24,7 @@ interface Match {
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
-const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body']
+const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body', 'galaxywatch:bezel', 'galaxywatch:buttons', 'galaxywatch:keys', 'galaxywatch:border', 'galaxywatch:marks', 'galaxywatch:back', 'galaxytab:notch', 'galaxytab:pen', 'galaxybuds:stalk', 'galaxybuds:tips', 'galaxybuds:light', 'galaxybuds:case', 'galaxybuds:lid', 'galaxybuds:mics']
 
 /** Das Gerät, wie es nach den bisherigen Antworten aussieht. */
 function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; steps: Step[]; candidates: Match[]; hex?: string }) {

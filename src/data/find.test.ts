@@ -53,7 +53,7 @@ describe('Technische Daten', () => {
       if (!Object.keys(s).length) continue
       expect(Object.keys(s).filter((f) => !fields.has(f)), d.name).toEqual([])
       if (communityOf(d)) expect(s.source, d.name).toMatch(/^https:\/\//)
-      else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|en\.wikipedia\.org)\//)
+      else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|news\.samsung\.com|en\.wikipedia\.org)\//)
       for (const v of Object.values(s)) expect(v.trim(), d.name).not.toBe('')
     }
   })

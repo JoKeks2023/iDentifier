@@ -4,6 +4,9 @@ import { appleTvCatalog } from './appletv'
 import { desktopCatalog } from './desktop'
 import { displayCatalog } from './display'
 import { extrasCatalog } from './extras'
+import { galaxyBudsCatalog } from './galaxybuds'
+import { galaxyTabCatalog } from './galaxytab'
+import { galaxyWatchCatalog } from './galaxywatch'
 import { homepodCatalog } from './homepod'
 import { ipadCatalog } from './ipad'
 import { iphoneCatalog } from './iphone'
@@ -33,6 +36,7 @@ const builtIn: Brand[] = [
     ],
   },
   { id: 'google', label: 'Google Pixel', hint: 'Handy, Watch, Buds, Tablet und Laptop', plural: 'Google-Geräte', numberExample: 'GUR25', catalogs: [pixelCatalog, pixelWatchCatalog, pixelBudsCatalog, pixelbookCatalog] },
+  { id: 'samsung', label: 'Samsung Galaxy', hint: 'Handy, Watch, Buds und Tablet', plural: 'Samsung-Geräte', numberExample: 'SM-S928B', catalogs: [galaxyWatchCatalog, galaxyBudsCatalog, galaxyTabCatalog] },
   { id: 'nintendo', label: 'Nintendo', hint: 'Game Boy bis Switch 2', plural: 'Nintendo-Konsolen', numberExample: 'HAC-001', catalogs: [nintendoHandheldCatalog, nintendoHomeCatalog] },
   { id: 'playstation', label: 'PlayStation', hint: 'PS1 bis PS5, PSP, Vita', plural: 'PlayStation-Konsolen', numberExample: 'CUH-2016A', catalogs: [playstationHomeCatalog, playstationHandheldCatalog] },
   { id: 'xbox', label: 'Xbox', hint: 'Von 2001 bis heute', plural: 'Xbox-Konsolen', numberExample: '1681', catalogs: [xboxCatalog] },

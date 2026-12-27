@@ -35,6 +35,7 @@ function looksSame(a: Device, b: Device, color: DeviceColor): boolean {
 const NUMBER: Record<string, RegExp> = {
   apple: /^[AM]\d{4}$/, // vor 2003 begannen die Nummern mit M
   google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$|^C\dA$/,
+  samsung: /^SM-[A-Z]\d{3,4}[A-Z]?$/,
   nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
   playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$/,
   xbox: /^\d{4}$|^RC73[XY]A$/,
@@ -150,6 +151,11 @@ describe('Suche per Nummer', () => {
     expect(find('g1kaw')).toEqual(['pixel-watch-4-45'])
     expect(find('GNN2Z')).toEqual(['pixel-buds-2a'])
     expect(find('C0A')).toEqual(['pixelbook'])
+  })
+  it('findet Samsungs Uhren und Ohrhörer', () => {
+    expect(find('SM-R935')).toEqual(['watch6-40'])
+    expect(find('smr840')).toEqual(['watch3-45'])
+    expect(find('SM-R510')).toEqual(['buds2-pro'])
   })
   it('erkennt Konsolen an der Nummer auf dem Aufkleber', () => {
     expect(find('HAC-001')).toEqual(['switch'])
