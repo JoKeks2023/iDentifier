@@ -1,22 +1,24 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
+import { colorName } from '../data/facts'
 import { deviceOf, keyOf } from '../data/find'
 import { traitOf, type Brand, type Catalog, type Device, type DeviceColor } from '../data/types'
 import { FAMILY_INFO } from '../engine/color'
 import { COLOR, findByNumber, getResult, MAX_MATCHES, nextQuestion, SHADE, UNKNOWN, type Answer, type Question } from '../engine/engine'
+import { language, t, tq, type Lang } from '../i18n'
+import { indefinite } from '../i18n/article'
 import { artFor, artOf } from './art'
 import { Console } from './Consoles'
-import { Browse, SiteFooter, SiteHeader, Stage } from './Frame'
+import { Doubt } from './Doubt'
+import { Browse, LanguageHint, SiteFooter, SiteHeader, Stage } from './Frame'
 import { Laptop } from './Laptop'
-import { ComparePage, DevicePage, DeviceRow, PageLink, pageMeta, SearchBox, SearchPage, UNKNOWN_NUMBER, type Navigate } from './Pages'
+import { ComparePage, DevicePage, DeviceRow, PageLink, pageMeta, SearchBox, SearchPage, unknownNumber, type Navigate } from './Pages'
 import { Phone } from './Phone'
 import { Pixel } from './Pixel'
 import { SubmitPage } from './SubmitPage'
 import { MAX_COMPARE, parseLocation, urlOf, type Page } from './route'
 
-interface Step extends Answer {
-  label: string
-}
+type Step = Answer
 interface Match {
   device: Device
   color?: DeviceColor
@@ -24,7 +26,7 @@ interface Match {
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
-const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body']
+const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body', 'galaxywatch:bezel', 'galaxywatch:buttons', 'galaxywatch:keys', 'galaxywatch:border', 'galaxywatch:marks', 'galaxywatch:back', 'galaxytab:notch', 'galaxytab:pen', 'galaxybuds:stalk', 'galaxybuds:tips', 'galaxybuds:light', 'galaxybuds:case', 'galaxybuds:lid', 'galaxybuds:mics']
 
 /** Das Gerät, wie es nach den bisherigen Antworten aussieht. */
 function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; steps: Step[]; candidates: Match[]; hex?: string }) {
@@ -49,44 +51,46 @@ function NumberForm({ help, example, onFound }: { help: string; example: string;
   }
   return (
     <form className="lookup" onSubmit={submit}>
-      <label htmlFor="model-number">Modellnummer bekannt?</label>
+      <label htmlFor="model-number">{t('Modellnummer bekannt?')}</label>
       <div>
         <input
           id="model-number"
           value={input}
           onChange={(e) => { setInput(e.target.value); setFailed(false) }}
-          placeholder={`z. B. ${example}`}
+          placeholder={t('z. B. {example}', { example })}
           autoComplete="off"
           autoCapitalize="characters"
           aria-describedby="model-help"
         />
-        <button type="submit" className="secondary">Suchen</button>
+        <button type="submit" className="secondary">{t('Suchen')}</button>
       </div>
       <p id="model-help" role={failed ? 'alert' : undefined} className={failed ? 'error' : undefined}>
-        {failed ? `Diese Nummer kenne ich nicht. ${UNKNOWN_NUMBER}` : help}
+        {failed ? `${t('Diese Nummer kenne ich nicht.')} ${unknownNumber()}` : help}
       </p>
     </form>
   )
 }
 
-function QuestionView({ catalog, question, onAnswer }: { catalog: Catalog; question: Question; onAnswer: (value: string, label: string) => void }) {
+function QuestionView({ catalog, question, onAnswer }: { catalog: Catalog; question: Question; onAnswer: (value: string) => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus({ preventScroll: true }), [question.id])
   const layout = question.id === COLOR || question.id === SHADE ? 'swatches' : PICTURES.includes(question.id) || PICTURES.includes(`${catalog.id}:${question.id}`) ? 'pictures' : 'list'
   const Art = artFor(catalog.id).Option
+  const [all, setAll] = useState(false)
   return (
     <>
       <h1 ref={heading} tabIndex={-1}>{question.text}</h1>
       {question.help && <p className="help">{question.help}</p>}
       <div className={`options ${layout}`} data-catalog={catalog.id} data-question={question.id}>
-        {question.options.map((o) => (
-          <button key={o.value} onClick={() => onAnswer(o.value, o.label)}>
+        {[...question.options, ...(all ? question.more ?? [] : [])].map((o) => (
+          <button key={o.value} onClick={() => onAnswer(o.value)}>
             {o.swatch ? <i style={{ background: o.swatch }} /> : <Art question={question.id} value={o.value} />}
             <span><b>{o.label}</b>{o.hint && <small>{o.hint}</small>}</span>
           </button>
         ))}
       </div>
-      <button className="unknown" onClick={() => onAnswer(UNKNOWN, 'Weiß nicht')}>Weiß ich nicht</button>
+      {!all && !!question.more?.length && <button className="unknown" onClick={() => setAll(true)}>{t('Nichts davon passt')}</button>}
+      <button className="unknown" onClick={() => onAnswer(UNKNOWN)}>{t('Weiß ich nicht')}</button>
     </>
   )
 }
@@ -94,26 +98,26 @@ function QuestionView({ catalog, question, onAnswer }: { catalog: Catalog; quest
 function DeviceFacts({ device, color }: Match) {
   return (
     <dl>
-      <div><dt>Erschienen</dt><dd>{device.year}</dd></div>
-      {color && device.colors.length > 1 && <div><dt>Farbe</dt><dd>vermutlich {color.name}</dd></div>}
+      <div><dt>{t('Erschienen')}</dt><dd>{device.year}</dd></div>
+      {color && device.colors.length > 1 && <div><dt>{t('Farbe')}</dt><dd>{t('vermutlich {color}', { color: colorName(device, color) })}</dd></div>}
       <div>
-        <dt>{device.colors.length > 1 ? 'Farben' : 'Farbe'}</dt>
+        <dt>{device.colors.length > 1 ? t('Farben') : t('Farbe')}</dt>
         <dd className="colors">
-          {device.colors.map((c) => <span key={c.name}><i style={{ background: c.hex }} />{c.name}</span>)}
+          {device.colors.map((c) => <span key={c.name}><i style={{ background: c.hex }} />{colorName(device, c)}</span>)}
         </dd>
       </div>
-      <div><dt>{device.modelNumbers.length > 1 ? 'Modellnummern' : 'Modellnummer'}</dt><dd>{device.modelNumbers.join(', ') || 'noch nicht erfasst'}</dd></div>
-      {device.caseNumbers && <div><dt>Ladecase</dt><dd>{device.caseNumbers.join(', ')}</dd></div>}
-      {device.identifiers && <div><dt>Kennung</dt><dd>{device.identifiers.join('; ')}</dd></div>}
+      <div><dt>{device.modelNumbers.length > 1 ? t('Modellnummern') : t('Modellnummer')}</dt><dd>{device.modelNumbers.join(', ') || t('noch nicht erfasst')}</dd></div>
+      {device.caseNumbers && <div><dt>{t('Ladecase')}</dt><dd>{device.caseNumbers.join(', ')}</dd></div>}
+      {device.identifiers && <div><dt>{t('Kennung')}</dt><dd>{device.identifiers.join('; ')}</dd></div>}
     </dl>
   )
 }
 
 function leadText(device: Device, byNumber: boolean) {
   const { isPlural, article: usual = 'ein' } = catalogOf(device)
-  const article = device.article ?? usual
-  if (isPlural) return byNumber ? 'Laut Nummer sind es' : 'Das sind sehr wahrscheinlich'
-  return `${byNumber ? 'Laut Nummer ist es' : 'Das ist sehr wahrscheinlich'} ${article}`
+  if (isPlural) return byNumber ? t('Laut Nummer sind es') : t('Das sind sehr wahrscheinlich')
+  const article = language() === 'en' ? indefinite(t(device.name)) : (device.article ?? usual)
+  return byNumber ? t('Laut Nummer ist es {article}', { article }) : t('Das ist sehr wahrscheinlich {article}', { article })
 }
 
 /** Unterscheidet baugleiche Geräte über die Nummer, die auf ihnen steht. */
@@ -124,7 +128,7 @@ function NumberChoice({ matches, onFound }: { matches: Match[]; onFound: (d: Dev
   if (!numbers.some((n) => owners(n).length < devices.length)) return null
   return (
     <div className="numbers">
-      <h2>Welche Modellnummer hat dein Gerät?</h2>
+      <h2>{t('Welche Modellnummer hat dein Gerät?')}</h2>
       <div>{numbers.map((n) => <button key={n} onClick={() => onFound(owners(n))}>{n}</button>)}</div>
     </div>
   )
@@ -138,8 +142,8 @@ function ResultView({ matches, byNumber, help, example, onFound, open }: { match
   if (matches.length > MAX_MATCHES)
     return (
       <>
-        <h1 ref={heading} tabIndex={-1}>Das reicht noch nicht</h1>
-        <p className="help">Mit diesen Antworten kommen noch {matches.length} Modelle in Frage. Geh ein paar Fragen zurück oder such über die Modellnummer.</p>
+        <h1 ref={heading} tabIndex={-1}>{t('Das reicht noch nicht')}</h1>
+        <p className="help">{t('Mit diesen Antworten kommen noch {n} Modelle in Frage. Geh ein paar Fragen zurück oder such über die Modellnummer.', { n: matches.length })}</p>
         <NumberForm help={help} example={example} onFound={onFound} />
       </>
     )
@@ -148,32 +152,32 @@ function ResultView({ matches, byNumber, help, example, onFound, open }: { match
     return (
       <>
         <p className="lead">{leadText(device, byNumber)}</p>
-        <h1 ref={heading} tabIndex={-1} className="result" data-long={device.name.length > 18}>{device.name}</h1>
+        <h1 ref={heading} tabIndex={-1} className="result" data-long={t(device.name).length > 18}>{t(device.name)}</h1>
         <DeviceFacts device={device} color={color} />
         <div className="actions">
-          <PageLink className="button primary" page={{ kind: 'device', key: keyOf(device), color: colorIndex({ device, color }) }} go={open}>Alle Daten ansehen</PageLink>
-          <PageLink className="button" page={{ kind: 'compare', keys: [keyOf(device)] }} go={open}>Vergleichen</PageLink>
+          <PageLink className="button primary" page={{ kind: 'device', key: keyOf(device), color: colorIndex({ device, color }) }} go={open}>{t('Alle Daten ansehen')}</PageLink>
+          <PageLink className="button" page={{ kind: 'compare', keys: [keyOf(device)] }} go={open}>{t('Vergleichen')}</PageLink>
         </div>
-        {device.tip && !byNumber && !['macbook', 'desktop'].includes(catalogOf(device).id) && <p className="tip"><b>Zur Sicherheit:</b> {device.tip}</p>}
+        {device.tip && !byNumber && !['macbook', 'desktop'].includes(catalogOf(device).id) && <p className="tip"><b>{t('Zur Sicherheit:')}</b> {t(device.tip)}</p>}
       </>
     )
   }
   const tips = [...new Set(matches.map((m) => m.device.tip).filter(Boolean))]
-  const sorted = [...matches].sort((a, b) => a.device.year - b.device.year)
+  const sorted = [...matches].sort((a, b) => b.device.year - a.device.year)
   return (
     <>
-      <h1 ref={heading} tabIndex={-1}>Es ist eins von diesen {matches.length}</h1>
-      <p className="help">{byNumber ? 'Diese Nummer gilt für mehrere Modelle.' : 'Von außen sehen sie fast gleich aus.'}</p>
+      <h1 ref={heading} tabIndex={-1}>{t('Es ist eins von diesen {n}', { n: matches.length })}</h1>
+      <p className="help">{byNumber ? t('Diese Nummer gilt für mehrere Modelle.') : t('Von außen sehen sie fast gleich aus.')}</p>
       {!byNumber && <NumberChoice matches={matches} onFound={onFound} />}
       <ul className="matches">
         {sorted.map(({ device, color }) => (
           <li key={device.id}>
-            <DeviceRow device={device} color={colorIndex({ device, color })} go={open} note={<>{device.year}{color && ` · ${color.name}`}{device.modelNumbers.length > 0 && ` · ${device.modelNumbers.join(', ')}`}</>} />
+            <DeviceRow device={device} color={colorIndex({ device, color })} go={open} note={<>{device.year}{color && ` · ${colorName(device, color)}`}{device.modelNumbers.length > 0 && ` · ${device.modelNumbers.join(', ')}`}</>} />
           </li>
         ))}
       </ul>
-      <div className="actions"><PageLink className="button" page={{ kind: 'compare', keys: sorted.slice(0, MAX_COMPARE).map((m) => keyOf(m.device)) }} go={open}>{sorted.length > MAX_COMPARE ? `Die ersten ${MAX_COMPARE} vergleichen` : 'Alle Daten vergleichen'}</PageLink></div>
-      {tips.map((t) => <p className="tip" key={t}><b>Unterschied:</b> {t}</p>)}
+      <div className="actions"><PageLink className="button" page={{ kind: 'compare', keys: sorted.slice(0, MAX_COMPARE).map((m) => keyOf(m.device)) }} go={open}>{sorted.length > MAX_COMPARE ? t('Die ersten {n} vergleichen', { n: MAX_COMPARE }) : t('Alle Daten vergleichen')}</PageLink></div>
+      {tips.map((tip) => <p className="tip" key={tip}><b>{t('Unterschied:')}</b> {t(tip!)}</p>)}
       <NumberForm help={help} example={example} onFound={onFound} />
     </>
   )
@@ -192,9 +196,33 @@ interface View {
 const START: View = { steps: [] }
 const saved = () => window.history.state as { view: View; depth: number } | null
 const pageView = (page?: Page): View => ({ steps: [], page })
-const currentView = () => saved()?.view ?? pageView(parseLocation(window.location))
+const currentView = () => saved()?.view ?? takeAlong() ?? pageView(parseLocation(window.location))
 
-const listFormat = new Intl.ListFormat('de')
+/** Beim Wechsel der Sprache geht das angefangene Quiz mit auf die andere Seite. */
+const LUGGAGE = 'identifier-quiz'
+function carry(view: View, lang: Lang) {
+  try { sessionStorage.setItem(LUGGAGE, JSON.stringify({ lang, view })) } catch { /* Dann beginnt das Quiz von vorn */ }
+}
+function takeAlong(): View | undefined {
+  try {
+    const { lang, view } = JSON.parse(sessionStorage.getItem(LUGGAGE) ?? '{}')
+    return lang === language() && !parseLocation(window.location) ? view : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** Kurzer Text einer Antwort für die Liste unter der Frage, immer in der Sprache der Seite */
+function answerLabel(catalog: Catalog, steps: Step[], i: number) {
+  const { questionId, value } = steps[i]
+  const known = catalog.questions.find((q) => q.id === questionId)
+  const topic = known?.topic && `${tq(questionId, known.topic)}: `
+  if (value === UNKNOWN) return `${topic ?? ''}${t('Weiß nicht')}`
+  if (questionId === COLOR) return t(FAMILY_INFO[value as keyof typeof FAMILY_INFO].label)
+  // Die Namen eines Farbtons stehen nur in der Frage selbst.
+  if (!known) return nextQuestion(catalog, steps.slice(0, i))?.options.find((o) => o.value === value)?.label ?? t('Farbton')
+  return `${topic ?? ''}${tq(questionId, known.options.find((o) => o.value === value)?.label ?? value)}`
+}
 
 const heroPixel: Record<string, string> = { camera: 'pill', lenses: '3', bar: 'part', size: 'l' }
 const PixelHero = () => <Pixel side="back" trait={(id) => heroPixel[id]} hex="#5468b8" />
@@ -217,14 +245,14 @@ function BrandStart({ onPick, open }: { onPick: (b: Brand) => void; open: Naviga
         <PixelHero />
       </Stage>
       <section className="panel">
-        <h1>Welches Gerät ist das?</h1>
-        <p className="help">Beantworte ein paar Fragen zu Aussehen und Farbe. Das Gerät muss dafür nicht eingeschaltet sein. Von welcher Marke ist es?</p>
+        <h1>{t('Welches Gerät ist das?')}</h1>
+        <p className="help">{t('Beantworte ein paar Fragen zu Aussehen und Farbe. Das Gerät muss dafür nicht eingeschaltet sein. Von welcher Marke ist es?')}</p>
         <div className="choose">
-          {brands.map((b) => <button key={b.id} className="primary" onClick={() => onPick(b)}>{b.label}<small>{b.hint}</small></button>)}
+          {brands.map((b) => <button key={b.id} className="primary" onClick={() => onPick(b)}>{t(b.label)}<small>{t(b.hint)}</small></button>)}
         </div>
         <SearchBox
-          label="Oder direkt suchen"
-          placeholder="Name oder Modellnummer"
+          label={t('Oder direkt suchen')}
+          placeholder={t('Name oder Modellnummer')}
           onPick={(d) => open({ kind: 'device', key: keyOf(d) })}
           onSubmit={(query) => open({ kind: 'search', query })}
         />
@@ -236,6 +264,9 @@ function BrandStart({ onPick, open }: { onPick: (b: Brand) => void; open: Naviga
 function useView(initial?: View) {
   const [view, setView] = useState<View>(() => initial ?? currentView())
   useEffect(() => {
+    // Was mitgebracht wurde, gehört ab jetzt zu diesem Eintrag im Verlauf.
+    if (!saved()) window.history.replaceState({ view, depth: 0 }, '')
+    try { sessionStorage.removeItem(LUGGAGE) } catch { /* Ohne Speicher gibt es nichts wegzuräumen */ }
     const onPop = () => setView(currentView())
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -286,7 +317,8 @@ export function App({ initialPage }: { initialPage?: Page | 'start' }) {
   useEffect(() => { document.title = pageMeta(view.page).title }, [view.page])
   return (
     <>
-      <SiteHeader page={view.page} home={home} go={open} />
+      <LanguageHint page={view.page} />
+      <SiteHeader page={view.page} home={home} go={open} onLanguage={(lang) => view.page || carry(view, lang)} />
       {view.page ? (
         <PageView page={view.page} open={open} onQuiz={(d) => go({ brandId: brandOf(catalogOf(d)).id, catalogId: catalogOf(d).id, steps: [] })} />
       ) : home ? (
@@ -326,13 +358,13 @@ function Quiz({ view, go, back, open }: { view: View; go: (next: View) => void; 
           {(BRAND_ART[brand.id] ?? BRAND_ART.apple)()}
         </Stage>
         <section className="panel">
-          <div className="bar"><button onClick={back}>← Zurück</button></div>
-          <h1>Was hast du vor dir?</h1>
+          <div className="bar"><button onClick={back}>← {t('Zurück')}</button></div>
+          <h1>{t('Was hast du vor dir?')}</h1>
           <div className="choose">
-            {brand.catalogs.map((c) => <button key={c.id} className="primary" onClick={() => go({ brandId: brand.id, catalogId: c.id, steps: [] })}>{c.label}{c.hint && <small>{c.hint}</small>}</button>)}
+            {brand.catalogs.map((c) => <button key={c.id} className="primary" onClick={() => go({ brandId: brand.id, catalogId: c.id, steps: [] })}>{t(c.label)}{c.hint && <small>{t(c.hint)}</small>}</button>)}
           </div>
-          <NumberForm example={brand.numberExample} help="Sie steht auf dem Gerät oder in den Einstellungen." onFound={setFound} />
-          <footer>Kennt {listFormat.format(brand.catalogs.map((c) => `${c.devices.length} ${c.plural ?? `${c.label}s`}`))}.</footer>
+          <NumberForm example={brand.numberExample} help={t('Sie steht auf dem Gerät oder in den Einstellungen.')} onFound={setFound} />
+          <footer>{t('Kennt {list}.', { list: new Intl.ListFormat(language()).format(brand.catalogs.map((c) => `${c.devices.length} ${c.plural ? t(c.plural) : `${t(c.label)}s`}`)) })}</footer>
         </section>
       </main>
     )
@@ -351,28 +383,29 @@ function Quiz({ view, go, back, open }: { view: View; go: (next: View) => void; 
       </Stage>
       <section className="panel">
         <div className="bar">
-          <button onClick={back}>← Zurück</button>
-          {!matches && <span>{candidates.length > 1 ? `Noch ${candidates.length} Modelle möglich` : 'Fast geschafft'}</span>}
-          <button onClick={reset}>Von vorn</button>
+          <button onClick={back}>← {t('Zurück')}</button>
+          {!matches && <span>{candidates.length > 1 ? t('Noch {n} Modelle möglich', { n: candidates.length }) : t('Fast geschafft')}</span>}
+          <button onClick={reset}>{t('Von vorn')}</button>
         </div>
         {matches ? (
-          <ResultView matches={matches} byNumber={!!found} help={shownCatalog.numberHelp} example={brandOf(shownCatalog).numberExample} onFound={setFound} open={open} />
+          <ResultView matches={matches} byNumber={!!found} help={t(shownCatalog.numberHelp)} example={brandOf(shownCatalog).numberExample} onFound={setFound} open={open} />
         ) : (
           catalog && question && (
             <QuestionView
               key={question.id}
               catalog={catalog}
               question={question}
-              onAnswer={(value, label) =>
-                setSteps([...steps, { questionId: question.id, value, label: question.topic ? `${question.topic}: ${label}` : label, shades: question.id === SHADE ? question.options.map((o) => o.value) : undefined }])
-              }
+              onAnswer={(value) => setSteps([...steps, { questionId: question.id, value, shades: question.id === SHADE ? question.options.map((o) => o.value) : undefined }])}
             />
           )
         )}
-        {steps.length > 0 && !found && (
+        {catalog && !found && matches && matches.length <= MAX_MATCHES && steps.length > 0 && (
+          <Doubt catalog={catalog} answers={steps} label={(i) => answerLabel(catalog, steps, i)} open={open} onJump={(i) => setSteps(steps.slice(0, i))} />
+        )}
+        {catalog && steps.length > 0 && !found && (
           <div className="history">
-            <span>Deine Antworten, zum Ändern antippen:</span>
-            {steps.map((s, i) => <button key={s.questionId} onClick={() => setSteps(steps.slice(0, i))}>{s.label}</button>)}
+            <span>{t('Deine Antworten, zum Ändern antippen:')}</span>
+            {steps.map((s, i) => <button key={s.questionId} onClick={() => setSteps(steps.slice(0, i))}>{answerLabel(catalog, steps, i)}</button>)}
           </div>
         )}
       </section>

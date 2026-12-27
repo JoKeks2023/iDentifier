@@ -1,4 +1,5 @@
 import { FAMILY_INFO } from '../engine/color'
+import { t } from '../i18n'
 import { brandOf, catalogOf, catalogs } from './catalogs'
 import type { CommunityEntry } from './community'
 import { questionLabel } from './facts'
@@ -49,40 +50,40 @@ const sameName = (catalog: Catalog, name: string) => brandOf(catalog).catalogs.f
 export const sameNumber = (numbers: string[]) => allDevices.filter((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])].some((n) => numbers.includes(n)))
 
 export function checkSubmission(input: unknown): { errors: string[]; submission?: Submission } {
-  if (!isRecord(input)) return { errors: ['Die Daten sind nicht lesbar.'] }
+  if (!isRecord(input)) return { errors: [t('Die Daten sind nicht lesbar.')] }
   const errors: string[] = []
   const need = (ok: boolean, message: string) => { if (!ok) errors.push(message) }
   const { series, name, year, modelNumbers, colors, traits, specs, source, tip } = input
 
-  need(Object.keys(input).every((k) => KEYS.includes(k)), 'Die Daten enthalten unbekannte Felder.')
+  need(Object.keys(input).every((k) => KEYS.includes(k)), t('Die Daten enthalten unbekannte Felder.'))
   const catalog = catalogs.find((c) => c.id === series)
-  if (!catalog) return { errors: ['Wähl eine Reihe aus.'] }
+  if (!catalog) return { errors: [t('Wähl eine Reihe aus.')] }
 
-  if (!isText(name, 60) || !slug(name)) errors.push('Der Name fehlt oder ist zu lang (höchstens 60 Zeichen).')
-  else need(!sameName(catalog, name).length && !catalog.devices.some((d) => d.id === slug(name)), `„${name}“ gibt es schon.`)
-  need(Number.isInteger(year) && (year as number) >= 1970 && (year as number) <= new Date().getFullYear() + 1, 'Das Erscheinungsjahr stimmt nicht.')
+  if (!isText(name, 60) || !slug(name)) errors.push(t('Der Name fehlt oder ist zu lang (höchstens 60 Zeichen).'))
+  else need(!sameName(catalog, name).length && !catalog.devices.some((d) => d.id === slug(name)), t('„{name}“ gibt es schon.', { name: String(name) }))
+  need(Number.isInteger(year) && (year as number) >= 1970 && (year as number) <= new Date().getFullYear() + 1, t('Das Erscheinungsjahr stimmt nicht.'))
 
   if (!Array.isArray(modelNumbers) || modelNumbers.length > MAX_NUMBERS || !modelNumbers.every((n) => isText(n, 20) && /^[A-Z0-9][A-Z0-9()/. -]{2,}$/.test(n)) || new Set(modelNumbers).size !== modelNumbers.length)
-    errors.push('Eine Modellnummer sieht nicht richtig aus. Trenn mehrere mit Komma.')
+    errors.push(t('Eine Modellnummer sieht nicht richtig aus. Trenn mehrere mit Komma.'))
   else {
     const taken = sameNumber(modelNumbers).find((d) => catalogOf(d) !== catalog)
-    need(!taken, `Eine der Modellnummern gehört schon zu „${taken?.name}“.`)
+    need(!taken, t('Eine der Modellnummern gehört schon zu „{name}“.', { name: taken ? t(taken.name) : '' }))
   }
 
-  if (!Array.isArray(colors) || !colors.length || colors.length > MAX_COLORS) errors.push(`Gib mindestens eine Farbe an (höchstens ${MAX_COLORS}).`)
+  if (!Array.isArray(colors) || !colors.length || colors.length > MAX_COLORS) errors.push(t('Gib mindestens eine Farbe an (höchstens {n}).', { n: MAX_COLORS }))
   else {
-    need(colors.every((c) => isRecord(c) && Object.keys(c).length === 3 && isText(c.name, 40) && typeof c.hex === 'string' && /^#[0-9a-f]{6}$/.test(c.hex) && typeof c.family === 'string' && Object.hasOwn(FAMILY_INFO, c.family)), 'Jede Farbe braucht einen Namen (höchstens 40 Zeichen).')
-    need(new Set(colors.map((c) => isRecord(c) && c.name)).size === colors.length, 'Zwei Farben heißen gleich.')
+    need(colors.every((c) => isRecord(c) && Object.keys(c).length === 3 && isText(c.name, 40) && typeof c.hex === 'string' && /^#[0-9a-f]{6}$/.test(c.hex) && typeof c.family === 'string' && Object.hasOwn(FAMILY_INFO, c.family)), t('Jede Farbe braucht einen Namen (höchstens 40 Zeichen).'))
+    need(new Set(colors.map((c) => isRecord(c) && c.name)).size === colors.length, t('Zwei Farben heißen gleich.'))
   }
 
-  if (!isRecord(traits) || !Object.entries(traits).every(([id, v]) => catalog.questions.find((q) => q.id === id)?.options.some((o) => o.value === v))) errors.push('Ein Merkmal passt nicht zu dieser Reihe.')
-  else need(Object.keys(traits).length >= Math.min(3, catalog.questions.length), 'Beantworte mindestens drei Fragen zum Aussehen, sonst kann das Quiz das Gerät nicht finden.')
+  if (!isRecord(traits) || !Object.entries(traits).every(([id, v]) => catalog.questions.find((q) => q.id === id)?.options.some((o) => o.value === v))) errors.push(t('Ein Merkmal passt nicht zu dieser Reihe.'))
+  else need(Object.keys(traits).length >= Math.min(3, catalog.questions.length), t('Beantworte mindestens drei Fragen zum Aussehen, sonst kann das Quiz das Gerät nicht finden.'))
 
-  if (!isRecord(specs) || !Object.keys(specs).every((k) => Object.hasOwn(SPEC_LABELS, k))) errors.push('Unbekanntes Feld bei den technischen Daten.')
-  else for (const [k, v] of Object.entries(specs)) need(isText(v, 160), `„${SPEC_LABELS[k]}“ ist zu lang (höchstens 160 Zeichen) oder enthält ungewöhnliche Zeichen.`)
+  if (!isRecord(specs) || !Object.keys(specs).every((k) => Object.hasOwn(SPEC_LABELS, k))) errors.push(t('Unbekanntes Feld bei den technischen Daten.'))
+  else for (const [k, v] of Object.entries(specs)) need(isText(v, 160), t('„{field}“ ist zu lang (höchstens 160 Zeichen) oder enthält ungewöhnliche Zeichen.', { field: t(SPEC_LABELS[k]) }))
 
-  need(isHttps(source), 'Die Quelle fehlt. Sie muss mit https:// beginnen.')
-  need(tip === undefined || isText(tip, 300), 'Der Hinweis ist zu lang (höchstens 300 Zeichen) oder enthält ungewöhnliche Zeichen.')
+  need(isHttps(source), t('Die Quelle fehlt. Sie muss mit https:// beginnen.'))
+  need(tip === undefined || isText(tip, 300), t('Der Hinweis ist zu lang (höchstens 300 Zeichen) oder enthält ungewöhnliche Zeichen.'))
   return errors.length ? { errors } : { errors, submission: input as unknown as Submission }
 }
 
@@ -146,9 +147,9 @@ export async function send(s: Submission): Promise<{ url: string } | { error: st
   try {
     const response = await fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s), signal: AbortSignal.timeout(20_000) })
     const { url, error } = await response.json()
-    return response.ok && typeof url === 'string' && url.startsWith('https://github.com/') ? { url } : { error: typeof error === 'string' ? error : 'Das hat nicht geklappt.' }
+    return response.ok && typeof url === 'string' && url.startsWith('https://github.com/') ? { url } : { error: typeof error === 'string' ? error : t('Das hat nicht geklappt.') }
   } catch {
-    return { error: 'Es kam keine Antwort.' }
+    return { error: t('Es kam keine Antwort.') }
   }
 }
 

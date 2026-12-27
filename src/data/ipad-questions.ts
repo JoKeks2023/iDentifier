@@ -82,7 +82,7 @@ export const ipadQuestions: TraitQuestion[] = [
   },
   {
     id: 'contacts',
-    text: 'Wo sind drei kleine runde Metallkontakte?',
+    text: 'Gibt es drei kleine runde Metallkontakte?',
     topic: 'Drei Kontakte',
     help: 'Daran wird eine Tastatur angeschlossen.',
     ease: 0.7,
@@ -94,7 +94,7 @@ export const ipadQuestions: TraitQuestion[] = [
   },
   {
     id: 'speakers',
-    text: 'Wo sind Lautsprecherlöcher?',
+    text: 'Sind Lautsprecherlöcher zu sehen? Wo?',
     topic: 'Lautsprecher',
     help: 'Halte das iPad hochkant. Ein einzelnes winziges Loch ist ein Mikrofon und zählt nicht.',
     ease: 0.85,
