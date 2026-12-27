@@ -13,7 +13,7 @@ import { Pixelbook, PixelbookOptionArt, PixelBuds, PixelBudsOptionArt, PixelWatc
 import { Ipod, IpodOptionArt } from './Ipod'
 import { FireTablet, FireTabletOptionArt, Kindle, KindleOptionArt } from './Kindle'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
-import { lookOf, OptionArt, Phone } from './Phone'
+import { lookOf, OptionArt, Phone, phoneLook } from './Phone'
 import { Pixel, PixelOptionArt } from './Pixel'
 import { Pods, podsLook, podsLookOf, PodsOptionArt, type PodsLook } from './Pods'
 import { Retro, RetroOptionArt } from './Retro'
@@ -61,7 +61,7 @@ const Handheld = (p: { trait: Trait; hex?: string }) => <Console {...p} handheld
 
 const ART: Record<string, Art> = {
   iphone: {
-    answers: (trait, hex) => <PhonePair look={{ front: trait('front'), camera: trait('camera'), size: trait('size'), hex }} />,
+    answers: (trait, hex) => <PhonePair look={phoneLook(trait, hex)} />,
     device: (d, hex) => <PhonePair look={lookOf(d, hex)} />,
     thumb: (d, hex) => <Phone side="back" look={lookOf(d, hex)} />,
     Option: OptionArt,

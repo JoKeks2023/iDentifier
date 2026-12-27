@@ -1,4 +1,5 @@
 import { traitOf, type Device } from '../data/types'
+import { Bump, Face, Flash, Lens as Eye, Shell, Wallpaper } from './kit'
 import { OptionArt } from './Phone'
 
 export interface TabletLook {
@@ -26,20 +27,9 @@ const W = 150
 const H = 206
 const SCALE: Record<string, number> = { s: 0.76, m: 0.9, l: 1 }
 
-function Lens({ x, y, r }: { x: number; y: number; r: number }) {
-  return (
-    <g>
-      <circle cx={x} cy={y} r={r} fill="#17181b" stroke="#000" strokeOpacity=".35" />
-      <circle cx={x} cy={y} r={r * 0.55} fill="#2b3040" />
-      <circle cx={x - r * 0.25} cy={y - r * 0.28} r={r * 0.16} fill="#c8d4f2" />
-    </g>
-  )
-}
-
-const Flash = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r="2.6" fill="#fff6dc" stroke="#000" strokeOpacity=".3" />
-const Square = () => <rect x="8" y="8" width="37" height="37" rx="10" fill="#fff" fillOpacity=".22" stroke="#000" strokeOpacity=".25" />
-
-function Camera({ kind }: { kind?: string }) {
+function Camera({ kind, hex }: { kind?: string; hex: string }) {
+  const Lens = (p: { x: number; y: number; r: number }) => <Eye {...p} rim={hex} />
+  const Square = () => <Bump x={8} y={8} w={37} h={37} r={10} hex={hex} />
   switch (kind) {
     case 'none':
       return null
@@ -48,9 +38,9 @@ function Camera({ kind }: { kind?: string }) {
     case 'single-flash':
       return <><Lens x={18} y={18} r={7} /><Flash x={18} y={32} /></>
     case 'single-square':
-      return <><Square /><Lens x={19} y={19} r={8} /><Flash x={35} y={18} /><circle cx="34" cy="34" r="4.5" fill="#17181b" /></>
+      return <><Square /><Lens x={19} y={19} r={8} /><Flash x={35} y={18} /><circle cx="34" cy="34" r="3.6" fill="#0c0d11" stroke="#fff" strokeOpacity=".2" strokeWidth=".5" /></>
     case 'dual-square':
-      return <><Square /><Lens x={18.5} y={18.5} r={7} /><Lens x={18.5} y={35} r={6} /><Flash x={35} y={18} /><circle cx="35" cy="34" r="4.5" fill="#17181b" /></>
+      return <><Square /><Lens x={18.5} y={18.5} r={7} /><Lens x={18.5} y={35} r={6} /><Flash x={35} y={18} /><circle cx="35" cy="34" r="3.6" fill="#0c0d11" stroke="#fff" strokeOpacity=".2" strokeWidth=".5" /></>
     default:
       return (
         <g>
@@ -62,12 +52,11 @@ function Camera({ kind }: { kind?: string }) {
 }
 
 function Back({ look }: { look: TabletLook }) {
+  const home = look.front === 'home'
   return (
     <g>
-      <rect width={W} height={H} rx="12" fill={look.hex ?? '#ffffff'} />
-      <path d={`M${W - 12} 0a12 12 0 0 1 12 12v${H - 24}a12 12 0 0 1-12 12h-8V0z`} fill="#000" fillOpacity=".07" />
-      <rect x=".75" y=".75" width={W - 1.5} height={H - 1.5} rx="11.2" fill="none" stroke="#000" strokeOpacity=".28" strokeWidth="1.5" />
-      <Camera kind={look.camera} />
+      <Shell w={W} h={H} r={12} hex={look.hex ?? '#ffffff'} round={home} />
+      <Camera kind={look.camera} hex={look.hex ?? '#ffffff'} />
       {look.contacts === 'back' && [67, 75, 83].map((x) => <circle key={x} cx={x} cy={H - 12} r="2.4" fill="#fff" stroke="#000" strokeOpacity=".45" />)}
       {look.contacts === 'edge' && [95, 103, 111].map((y) => <circle key={y} cx={W - 3} cy={y} r="2.2" fill="#fff" stroke="#000" strokeOpacity=".55" />)}
     </g>
@@ -81,13 +70,11 @@ function Front({ look }: { look: TabletLook }) {
   const dot = look.frontCamera === 'long' ? [W - 5.5, H / 2] : look.frontCamera === 'short' ? [W / 2, home ? 12 : 5.5] : null
   return (
     <g>
-      <rect width={W} height={H} rx="12" fill={look.hex ?? '#ffffff'} stroke="#000" strokeOpacity=".28" strokeWidth="1.5" />
-      <rect x="1.8" y="1.8" width={W - 3.6} height={H - 3.6} rx="10.5" fill={white ? '#fafaf9' : '#0c0c0e'} />
-      <rect x={screen.x} y={screen.y} width={screen.w} height={screen.h} rx={screen.r} fill="#cfe3ff" />
-      <path d={`M${screen.x} ${screen.y + screen.h * 0.62}q${screen.w * 0.4}-34 ${screen.w} 6v${screen.h * 0.38 - 6 - screen.r}q0 ${screen.r}-${screen.r} ${screen.r}h-${screen.w - 2 * screen.r}q-${screen.r} 0-${screen.r}-${screen.r}z`} fill="#8fb4ee" />
+      <Face w={W} h={H} r={12} hex={look.hex ?? '#ffffff'} glass={white ? '#fafaf9' : undefined} edge={1.8} />
+      <Wallpaper {...screen} clock={look.front !== undefined} />
       {home && <circle cx={W / 2} cy={H - 11.5} r="6.8" fill={white ? '#fafaf9' : '#0c0c0e'} stroke="#8a8a90" strokeWidth="1.3" />}
       {dot && <circle cx={dot[0]} cy={dot[1]} r="1.8" fill="#5d6580" />}
-      {look.front === undefined && <text x={W / 2} y="72" textAnchor="middle" fontSize="38" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>}
+      {look.front === undefined && <text x={W / 2} y="72" textAnchor="middle" fontSize="38" fontWeight="600" fill="#fff" fillOpacity=".85">?</text>}
     </g>
   )
 }

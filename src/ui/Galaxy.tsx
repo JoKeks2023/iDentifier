@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Face, Flash, Hole, Lens as Eye, Selfie, Shell, SideKey, Wallpaper } from './kit'
 import type { OptionArt } from './Phone'
 
 type Trait = (id: string) => string | undefined
@@ -17,13 +18,11 @@ function Lens({ x, y, r = 8, rings }: { x: number; y: number; r?: number; rings?
   return (
     <g>
       {rings === 'thick' && <><circle cx={x} cy={y} r={r + 3} fill="#54565c" {...LINE} />{[1, 2].map((i) => <circle key={i} cx={x} cy={y} r={r + i} fill="none" stroke="#8b8e95" strokeWidth=".4" />)}</>}
-      <circle cx={x} cy={y} r={r} fill="#0b0b0d" stroke={rings === 'thin' ? '#d6d8dd' : '#6a6d75'} strokeWidth={rings === 'thin' ? 1.4 : 1} />
-      <circle cx={x} cy={y} r={r * 0.45} fill="#2b3350" />
-      <circle cx={x - r * 0.3} cy={y - r * 0.3} r={r * 0.16} fill="#fff" fillOpacity=".8" />
+      <Eye x={x} y={y} r={rings === 'thin' ? r + 0.8 : r} rim={rings === 'thin' ? '#d6d8dd' : '#4c4f57'} />
     </g>
   )
 }
-const Dot = ({ x, y, fill = '#fff6dc', r = 2.8 }: { x: number; y: number; fill?: string; r?: number }) => <circle cx={x} cy={y} r={r} fill={fill} stroke="#000" strokeOpacity=".4" strokeWidth=".8" />
+const Dot = ({ x, y, fill, r = 2.8 }: { x: number; y: number; fill?: string; r?: number }) => (fill ? <Hole x={x} y={y} r={r} /> : <Flash x={x} y={y} r={r} />)
 const Unknown = ({ x, y }: { x: number; y: number }) => (
   <g>
     <rect x={x - 23} y={y - 23} width="46" height="46" rx="13" fill="none" stroke="#8b8e95" strokeWidth="1.5" strokeDasharray="5 4" />
@@ -157,23 +156,14 @@ function Body({ w = W, h, rx, hex, trait }: { w?: number; h: number; rx: number;
   return (
     <g>
       {trait('frame') === 'island' && <rect x="-2.5" y="42" width="6" height="58" rx="2.5" fill={hex} stroke="#000" strokeOpacity=".4" />}
-      <rect width={w} height={h} rx={rx} fill={hex} />
+      <Shell w={w} h={h} r={rx} hex={hex} round={round} glossy={trait('finish') === 'glossy'} />
       <Texture kind={trait('texture')} w={w} h={h} rx={rx} />
       <g opacity=".4"><Texture kind={trait('pattern')} w={w} h={h} rx={rx} /></g>
-      <path d={`M${w - rx} 0a${rx} ${rx} 0 0 1 ${rx} ${rx}v${h - 2 * rx}a${rx} ${rx} 0 0 1-${rx} ${rx}h-7V0z`} fill="#000" fillOpacity=".08" />
-      {round && <path d={`M4 ${rx}v${h - 2 * rx}M${w - 4} ${rx}v${h - 2 * rx}`} stroke="#fff" strokeOpacity=".3" strokeWidth="2.5" strokeLinecap="round" />}
-      <rect x=".75" y=".75" width={w - 1.5} height={h - 1.5} rx={Math.max(rx - 0.75, 1)} fill="none" stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />
-      {trait('frame') === 'flat' && <rect x="2.2" y="2.2" width={w - 4.4} height={h - 4.4} rx={Math.max(rx - 2, 1)} fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth=".9" />}
     </g>
   )
 }
 
-const Picture = ({ x, y, w, h, r }: { x: number; y: number; w: number; h: number; r: number }) => (
-  <g>
-    <rect x={x} y={y} width={w} height={h} rx={r} fill="#cfe3ff" />
-    <path d={`M${x} ${y + h * 0.62}q${w * 0.4}-${h * 0.17} ${w} ${h * 0.03}V${y + h - r}a${r} ${r} 0 0 1-${r} ${r}H${x + r}a${r} ${r} 0 0 1-${r}-${r}z`} fill="#8fb4ee" />
-  </g>
-)
+const Picture = (p: { x: number; y: number; w: number; h: number; r: number; clock?: boolean }) => <Wallpaper clock={false} {...p} />
 
 /** Ende des Stifts, das unten herausschaut */
 const Pen = ({ x, y }: { x: number; y: number }) => <><rect x={x - 3.5} y={y - 3} width="7" height="12" rx="2" fill="#3a3c42" {...LINE} /><path d={`M${x - 3.5} ${y + 5.5}h7`} stroke="#9a9da5" /></>
@@ -229,12 +219,12 @@ function Back({ trait, hex }: { trait: Trait; hex: string }) {
   )
 }
 
-const key = (x: number, y: number, h: number) => <rect key={`${x} ${y}`} x={x} y={y} width="5" height={h} rx="1.8" fill="#5b5e66" {...LINE} />
+const key = (x: number, y: number, h: number, hex = '#5b5e66') => <SideKey key={`${x} ${y}`} side={x < 50 ? 'left' : 'right'} x={x} y={y} h={h} hex={hex} />
 /** Tasten am Rahmen, von vorne gesehen */
-function Keys({ kind }: { kind?: string }) {
+function Keys({ kind, hex }: { kind?: string; hex: string }) {
   if (!kind) return null
   const [left, right] = { volume: [[[40, 30]], [[52, 17]]], bixby: [[[34, 28], [72, 16]], [[60, 16]]], all: [[[34, 28], [72, 16]], []], none: [[], [[36, 28], [74, 16]]] }[kind] ?? [[], []]
-  return <>{left.map(([y, h]) => key(-3.2, y, h))}{right.map(([y, h]) => key(W - 1.8, y, h))}</>
+  return <>{left.map(([y, h]) => key(0, y, h, hex))}{right.map(([y, h]) => key(W, y, h, hex))}</>
 }
 
 function Front({ trait, hex }: { trait: Trait; hex: string }) {
@@ -245,8 +235,7 @@ function Front({ trait, hex }: { trait: Trait; hex: string }) {
     const y = (206 - h) / 2
     return (
       <g>
-        <rect x="0" y={y} width={W} height={h} rx="7" fill={hex} stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />
-        <rect x="1.5" y={y + 1.5} width={W - 3} height={h - 3} rx="6" fill="#0c0c0e" />
+        <g transform={`translate(0 ${y})`}><Face w={W} h={h} r={7} hex={hex} edge={1.5} /></g>
         <Picture x={3.5} y={y + 3.5} w={93} h={h - 7} r={4} />
         <path d={twice ? `M34 ${y + 3}v${h - 6}M66 ${y + 3}v${h - 6}` : `M50 ${y + 3}v${h - 6}`} stroke="#0c0c0e" strokeOpacity=".4" strokeWidth="1.5" />
       </g>
@@ -259,23 +248,22 @@ function Front({ trait, hex }: { trait: Trait; hex: string }) {
   const home = front === 'home'
   const [top, bottom] = home ? [21, 26] : front === 'plain' ? [15, 14] : [4.5, trait('bezel') === 'chin' ? 10 : front === 'drop' ? 8 : 4.5]
   const two = trait('selfie') === 'two'
-  const hole = (cx: number) => (two ? <rect x={cx - 11} y="11.5" width="20" height="9" rx="4.5" fill="#0c0c0e" /> : <circle cx={cx} cy="16" r="4.2" fill="#0c0c0e" />)
+  const hole = (cx: number) => (two ? <rect x={cx - 11} y="11.5" width="20" height="9" rx="4.5" fill="#0c0c0e" /> : <Selfie x={cx} y={16} r={3.8} />)
   return (
     <g>
-      <Keys kind={trait('keys')} />
+      <Keys kind={trait('keys')} hex={hex} />
       {trait('frame') === 'island' && <rect x={W - 3.5} y="32" width="6" height="62" rx="2.5" fill={hex} stroke="#000" strokeOpacity=".4" />}
       {trait('pen') === 'yes' && <Pen x={penLeft(trait) ? 16 : 84} y={h} />}
-      <rect width={W} height={h} rx={rx} fill={hex} stroke="#000" strokeOpacity=".3" strokeWidth="1.5" />
-      <rect x="1.5" y="1.5" width={W - 3} height={h - 3} rx={Math.max(rx - 1.5, 2)} fill={home ? hex : '#0c0c0e'} />
-      <Picture x={x} y={top} w={W - 2 * x} h={h - top - bottom} r={home ? 1.5 : Math.max(rx - 4, 2)} />
+      <Face w={W} h={h} r={rx} hex={hex} glass={home ? hex : undefined} edge={1.6} />
+      <Picture x={x} y={top} w={W - 2 * x} h={h - top - bottom} r={home ? 1.5 : Math.max(rx - 4, 2)} clock={front !== undefined} />
       {curved && <path d={`M${x + 3} ${top + 12}v${h - top - bottom - 24}M${W - x - 3} ${top + 12}v${h - top - bottom - 24}`} stroke="#fff" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" />}
       {(home || front === 'plain') && <><rect x="38" y={home ? 10 : 7} width="24" height="2.5" rx="1.2" fill="#3a3c42" /><circle cx="74" cy={home ? 11 : 8} r="2.4" fill="#22242a" stroke="#6d7078" strokeWidth=".5" /></>}
       {home && trait('home') !== 'three' && <><rect x="35" y={h - 18} width="30" height="11" rx="5.5" fill={hex} stroke="#4a4c52" strokeWidth="1.2" /><rect x="35" y={h - 18} width="30" height="11" rx="5.5" fill="#fff" fillOpacity=".15" /></>}
       {home && trait('home') === 'three' && [17, 40, 63].map((k) => <rect key={k} x={k} y={h - 17} width="20" height="8" rx="4" fill="#9a9da5" stroke="#33363d" />)}
       {front === 'drop' && <path d="M39 4q6 0 7 5 1 5 4 5t4-5q1-5 7-5z" fill="#0c0c0e" />}
       {front === 'hole-right' && hole(80)}{front === 'hole-left' && hole(19)}{front === 'hole' && hole(50)}
-      {front === 'flip' && <><circle cx="50" cy="13" r="3.8" fill="#0c0c0e" /><path d={`M4.5 ${h / 2}h91`} stroke="#0c0c0e" strokeOpacity=".35" strokeWidth="1.5" /><path d={`M0 ${h / 2 - 5}v10M${W} ${h / 2 - 5}v10`} stroke="#4a4c52" strokeWidth="2.5" /></>}
-      {front === undefined && <text x="50" y="82" textAnchor="middle" fontSize="34" fontWeight="600" fill="#0c0c0e" fillOpacity=".55">?</text>}
+      {front === 'flip' && <><Selfie x={50} y={13} r={3.6} /><path d={`M4.5 ${h / 2}h91`} stroke="#0c0c0e" strokeOpacity=".35" strokeWidth="1.5" /><path d={`M0 ${h / 2 - 5}v10M${W} ${h / 2 - 5}v10`} stroke="#4a4c52" strokeWidth="2.5" /></>}
+      {front === undefined && <text x="50" y="82" textAnchor="middle" fontSize="34" fontWeight="600" fill="#fff" fillOpacity=".85">?</text>}
     </g>
   )
 }
@@ -335,7 +323,7 @@ export const GalaxyOptionArt: typeof OptionArt = ({ question, value }) => {
     case 'edge':
       return <Slice rx={10} curved={value === 'curved'} />
     case 'frame':
-      return value === 'island' ? <svg viewBox="40 14 68 96" aria-hidden="true"><Front trait={(id) => ({ front: 'hole', frame: 'island' })[id]} hex={GRAY} /><g>{key(W + 1, 38, 28)}{key(W + 1, 72, 16)}</g></svg> : <Slice rx={value === 'round' ? 13 : 3} />
+      return value === 'island' ? <svg viewBox="40 14 68 96" aria-hidden="true"><Front trait={(id) => ({ front: 'hole', frame: 'island' })[id]} hex={GRAY} /><g>{key(W + 2.5, 38, 28)}{key(W + 2.5, 72, 16)}</g></svg> : <Slice rx={value === 'round' ? 13 : 3} />
     case 'sensor': {
       if (value === 'beside' || value === 'below') return <svg viewBox="-4 -2 108 92" aria-hidden="true"><Back trait={only({ camera: 'center' })} hex={GRAY} /></svg>
       if (value === 'home') return <svg viewBox="-4 106 108 92" aria-hidden="true"><Front trait={only({ front: 'home' })} hex="#e4e4e6" /><rect x="35" y="172" width="30" height="11" rx="5.5" fill="#2f6fd6" /><Print x={50} y={176.5} s={0.6} /></svg>

@@ -13,6 +13,7 @@ import { Doubt } from './Doubt'
 import { Echo } from './Echo'
 import { Browse, LanguageHint, SiteFooter, SiteHeader, Stage } from './Frame'
 import { Kindle } from './Kindle'
+import { Paints } from './kit'
 import { Laptop } from './Laptop'
 import { ComparePage, DevicePage, DeviceRow, PageLink, pageMeta, SearchBox, SearchPage, unknownNumber, type Navigate } from './Pages'
 import { Phone } from './Phone'
@@ -333,6 +334,7 @@ export function App({ initialPage }: { initialPage?: Page | 'start' }) {
   useEffect(() => { document.title = pageMeta(view.page).title }, [view.page])
   return (
     <>
+      <Paints />
       <LanguageHint page={view.page} />
       <SiteHeader page={view.page} home={home} go={open} onLanguage={(lang) => view.page || carry(view, lang)} />
       {view.page ? (
