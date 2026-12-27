@@ -38,3 +38,9 @@ Stand: 27.12.2026
 - Die Farbfelder sind Näherungen.
 - **Breite bei iPhone und Pixel:** Die Antworten auf „Wie breit ist …?“ folgen aus den Maßen in den technischen Daten. Liegt ein Modell genau auf der Grenze, fehlt die Angabe.
 - **Trefferquoten:** Bisher nur simuliert, nicht mit echten Geräten gemessen. Wie oft sich jemand vertut, ist geschätzt.
+
+## Fotos
+
+Die Fotos auf den Geräteseiten kommen von [Wikimedia Commons](https://commons.wikimedia.org/). Verwendet werden nur Bilder, die gemeinfrei sind oder unter CC0, CC BY oder CC BY-SA stehen. Jedes Bild wurde einzeln angesehen: Es muss genau dieses Modell zeigen oder ein baugleiches, dann steht dessen Name darunter. Welches Modell zu sehen ist, sagt der Dateiname oder die Beschreibung auf Commons.
+
+Urheber, Lizenz und Dateiname stehen in [`src/data/photos.json`](../src/data/photos.json), die verkleinerten Bilder in [`public/photos/`](../public/photos). Die MIT-Lizenz des Projekts gilt für sie nicht.

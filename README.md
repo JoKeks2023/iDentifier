@@ -104,7 +104,7 @@ Gebaut mit React, TypeScript und Vite. Wie du ein Gerät oder eine ganze Produkt
 
 ## Lizenz
 
-Code und Daten stehen unter der [MIT-Lizenz](LICENSE): frei nutzbar, auch kommerziell, solange der Lizenzhinweis dabeibleibt. Die Schrift Hanken Grotesk hat eine eigene Lizenz (SIL Open Font License 1.1).
+Code und Daten stehen unter der [MIT-Lizenz](LICENSE): frei nutzbar, auch kommerziell, solange der Lizenzhinweis dabeibleibt. Die Fotos auf den Geräteseiten stammen von Wikimedia Commons und gehören nicht dazu: Jedes hat eine eigene freie Lizenz, die mit Urheber und Quelle unter dem Bild steht. Die Schrift Hanken Grotesk hat eine eigene Lizenz (SIL Open Font License 1.1).
 
 ---
 

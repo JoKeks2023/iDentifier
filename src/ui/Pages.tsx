@@ -129,7 +129,7 @@ function DevicePhoto({ device }: { device: Device }) {
       <img src={src} width={photo.width} height={photo.height} alt={t('Foto: {name}', { name: t(device.name) })} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       <figcaption>
         {photo.shows && <b>{t('Im Bild: das baugleiche {name}.', { name: photo.shows })} </b>}
-        <a href={photoSource(photo)}>{t('Foto')}</a>: {photo.author}, {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}, {t('verkleinert')}
+        <a href={photoSource(photo)}>{t('Foto')}</a>: {photo.author}, {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : t(photo.license)}, {t('verkleinert')}
       </figcaption>
     </figure>
   )
