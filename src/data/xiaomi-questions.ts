@@ -32,6 +32,7 @@ export const xiaomiQuestions: TraitQuestion[] = [
       { value: 'center', label: 'Oben in der Mitte', hint: 'Eine Linse oder mehrere übereinander' },
       { value: 'middle', label: 'Kasten in der Mitte', hint: 'Fast quadratisch, mit runden Ecken' },
       { value: 'circle', label: 'Großer Kreis in der Mitte' },
+      { value: 'corner', label: 'Großer Kreis links' },
       { value: 'across', label: 'Quer über die ganze Breite' },
     ],
   },

@@ -16,6 +16,7 @@ import { Laptop } from './Laptop'
 import { ComparePage, DevicePage, DeviceRow, PageLink, pageMeta, SearchBox, SearchPage, unknownNumber, type Navigate } from './Pages'
 import { Phone } from './Phone'
 import { Galaxy } from './Galaxy'
+import { Xiaomi } from './Xiaomi'
 import { Pixel } from './Pixel'
 import { SubmitPage } from './SubmitPage'
 import { MAX_COMPARE, parseLocation, urlOf, type Page } from './route'
@@ -28,7 +29,7 @@ interface Match {
 
 const valueOf = (steps: Step[], id: string) => steps.find((s) => s.questionId === id && s.value !== UNKNOWN)?.value
 /** Fragen, deren Antworten sich am besten als Bilder nebeneinander zeigen lassen */
-const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body', 'galaxywatch:bezel', 'galaxywatch:buttons', 'galaxywatch:keys', 'galaxywatch:border', 'galaxywatch:marks', 'galaxywatch:back', 'galaxytab:notch', 'galaxytab:pen', 'galaxybuds:stalk', 'galaxybuds:tips', 'galaxybuds:light', 'galaxybuds:case', 'galaxybuds:lid', 'galaxybuds:mics', 'galaxy:cover', 'galaxy:hinges', 'galaxy:keys', 'galaxy:home', 'galaxy:selfie', 'galaxy:corners', 'galaxy:rings', 'galaxy:bezel', 'galaxy:texture', 'galaxy:sim', 'galaxy:port', 'galaxy:pen', 'galaxy:jack', 'galaxy:back', 'galaxy:finish', 'galaxy:pattern', 'galaxy:module', 'galaxy:ringcolor', 'echo:stand', 'echo:inch', 'echo:face', 'echo:cover', 'echo:light', 'echo:keys', 'echo:volume', 'echo:clock', 'echo:size', 'echo:width', 'echo:cutout', 'echo:glass', 'echo:rim', 'echo:jack', 'firetv:port', 'firetv:length', 'firetv:breadth', 'firetv:sides', 'firetv:slot', 'firetv:volume', 'firetv:apps', 'firetv:numbers', 'firetv:alexa']
+const PICTURES = ['front', 'camera', 'top', 'frontCamera', 'crown', 'type', 'stem', 'form', 'edge', 'kind', 'body', 'controls', 'clip', 'shape', 'box', 'remote', 'print', 'look', 'shell', 'frame', 'thing', 'end', 'tagText', 'numpad', 'radius', 'band', 'pencilText', 'opening', 'bar', 'flash', 'sensor', 'wing', 'held', 'pixelwatch:back', 'pixelwatch:border', 'pixelbuds:body', 'galaxywatch:bezel', 'galaxywatch:buttons', 'galaxywatch:keys', 'galaxywatch:border', 'galaxywatch:marks', 'galaxywatch:back', 'galaxytab:notch', 'galaxytab:pen', 'galaxybuds:stalk', 'galaxybuds:tips', 'galaxybuds:light', 'galaxybuds:case', 'galaxybuds:lid', 'galaxybuds:mics', 'galaxy:cover', 'galaxy:hinges', 'galaxy:keys', 'galaxy:home', 'galaxy:selfie', 'galaxy:corners', 'galaxy:rings', 'galaxy:bezel', 'galaxy:texture', 'galaxy:sim', 'galaxy:port', 'galaxy:pen', 'galaxy:jack', 'galaxy:back', 'galaxy:finish', 'galaxy:pattern', 'galaxy:module', 'galaxy:ringcolor', 'echo:stand', 'echo:inch', 'echo:face', 'echo:cover', 'echo:light', 'echo:keys', 'echo:volume', 'echo:clock', 'echo:size', 'echo:width', 'echo:cutout', 'echo:glass', 'echo:rim', 'echo:jack', 'firetv:port', 'firetv:length', 'firetv:breadth', 'firetv:sides', 'firetv:slot', 'firetv:volume', 'firetv:apps', 'firetv:numbers', 'firetv:alexa', 'xiaomi:popup', 'xiaomi:selfie', 'xiaomi:mini', 'xiaomi:biglens', 'xiaomi:field', 'xiaomi:jack', 'xiaomi:port', 'xiaomi:infrared', 'xiaomi:finish']
 
 /** Das Gerät, wie es nach den bisherigen Antworten aussieht. */
 function AnswerDrawing({ catalog, steps, candidates, hex }: { catalog: Catalog; steps: Step[]; candidates: Match[]; hex?: string }) {
@@ -246,6 +247,7 @@ const BRAND_ART: Record<string, () => ReactNode> = {
   google: () => <><Laptop look={{ top: 'plain', size: '17', hex: '#eccdc2' }} /><PixelHero /></>,
   samsung: () => <><Galaxy side="front" trait={(id) => heroFold[id]} hex="#3f4e78" /><Galaxy side="back" trait={(id) => heroUltra[id]} hex="#b9c6dc" /></>,
   amazon: () => <><Echo trait={(id) => ({ form: 'ball', size: 'l', light: 'bottom', keys: 'top' })[id]} hex="#4a5f78" /><Echo trait={(id) => ({ stand: 'wedge', inch: 'm', keys: 'top', camera: 'center' })[id]} hex="#dcd8d0" /></>,
+  xiaomi: () => <><Xiaomi side="front" trait={(id) => ({ front: 'hole', size: 'l' })[id]} hex="#2b2d31" /><Xiaomi side="back" trait={(id) => ({ camera: 'circle', lenses: '4', size: 'l' })[id]} hex="#e8824a" /></>,
   nintendo: () => <>{hero({ held: 'wide', joycon: 'yes', stand: 'narrow' }, '#1fb6d9')}{hero({ box: 'cube' }, '#5a5596')}</>,
   playstation: () => <>{hero({ box: 'ps5' }, '#f1f1f0')}{hero({ held: 'psp', mic: 'yes' }, '#2a2b2e')}</>,
 }

@@ -420,6 +420,10 @@ export function findByNumber(catalogs: Catalog[], input: string): Device[] {
     const hits = devices.filter((d) => d.modelNumbers.includes(base))
     if (hits.length) return hits
   }
+  // Bei Xiaomi steht der letzte Buchstabe für die Region, G heißt weltweit.
+  const xiaomi = text.match(/^((?:M\d{4}|\d{4})[A-Z0-9]{3,})[GYLRET]$/)
+  const world = xiaomi ? devices.filter((d) => d.modelNumbers.includes(`${xiaomi[1]}G`)) : []
+  if (world.length) return world
   const part = text.match(/^([A-Z0-9]{5})(?:[A-Z]{1,2}\/[A-Z])?$/)
   return part ? devices.filter((d) => d.partNumbers?.includes(part[1]) || d.modelNumbers.includes(part[1])) : []
 }

@@ -13,7 +13,7 @@ const SCALE: Record<string, number> = { xxs: 0.76, xs: 0.83, s: 0.89, m: 0.93, l
 const heightOf = (trait: Trait) => (trait('front') === 'home' ? 190 : 206) - (trait('pen') === 'yes' ? 9 : 0)
 const cornerOf = (trait: Trait) => (trait('corners') === 'square' ? 5 : 15)
 
-function Lens({ x, y, r = 8, rings }: { x: number; y: number; r?: number; rings?: string }) {
+export function Lens({ x, y, r = 8, rings }: { x: number; y: number; r?: number; rings?: string }) {
   return (
     <g>
       {rings === 'thick' && <><circle cx={x} cy={y} r={r + 3} fill="#54565c" {...LINE} />{[1, 2].map((i) => <circle key={i} cx={x} cy={y} r={r + i} fill="none" stroke="#8b8e95" strokeWidth=".4" />)}</>}
@@ -23,8 +23,8 @@ function Lens({ x, y, r = 8, rings }: { x: number; y: number; r?: number; rings?
     </g>
   )
 }
-const Dot = ({ x, y, fill = '#fff6dc', r = 2.8 }: { x: number; y: number; fill?: string; r?: number }) => <circle cx={x} cy={y} r={r} fill={fill} stroke="#000" strokeOpacity=".4" strokeWidth=".8" />
-const Unknown = ({ x, y }: { x: number; y: number }) => (
+export const Dot = ({ x, y, fill = '#fff6dc', r = 2.8 }: { x: number; y: number; fill?: string; r?: number }) => <circle cx={x} cy={y} r={r} fill={fill} stroke="#000" strokeOpacity=".4" strokeWidth=".8" />
+export const Unknown = ({ x, y }: { x: number; y: number }) => (
   <g>
     <rect x={x - 23} y={y - 23} width="46" height="46" rx="13" fill="none" stroke="#8b8e95" strokeWidth="1.5" strokeDasharray="5 4" />
     <text x={x} y={y + 9} textAnchor="middle" fontSize="25" fontWeight="600" fill="#8b8e95">?</text>
@@ -152,7 +152,7 @@ function Texture({ kind, w, h, rx }: { kind?: string; w: number; h: number; rx: 
   )
 }
 
-function Body({ w = W, h, rx, hex, trait }: { w?: number; h: number; rx: number; hex: string; trait: Trait }) {
+export function Body({ w = W, h, rx, hex, trait }: { w?: number; h: number; rx: number; hex: string; trait: Trait }) {
   const round = trait('edge') === 'curved' || trait('frame') === 'round'
   return (
     <g>
@@ -168,7 +168,7 @@ function Body({ w = W, h, rx, hex, trait }: { w?: number; h: number; rx: number;
   )
 }
 
-const Picture = ({ x, y, w, h, r }: { x: number; y: number; w: number; h: number; r: number }) => (
+export const Picture = ({ x, y, w, h, r }: { x: number; y: number; w: number; h: number; r: number }) => (
   <g>
     <rect x={x} y={y} width={w} height={h} rx={r} fill="#cfe3ff" />
     <path d={`M${x} ${y + h * 0.62}q${w * 0.4}-${h * 0.17} ${w} ${h * 0.03}V${y + h - r}a${r} ${r} 0 0 1-${r} ${r}H${x + r}a${r} ${r} 0 0 1-${r}-${r}z`} fill="#8fb4ee" />
@@ -237,7 +237,7 @@ function Keys({ kind }: { kind?: string }) {
   return <>{left.map(([y, h]) => key(-3.2, y, h))}{right.map(([y, h]) => key(W - 1.8, y, h))}</>
 }
 
-function Front({ trait, hex }: { trait: Trait; hex: string }) {
+export function Front({ trait, hex }: { trait: Trait; hex: string }) {
   const front = trait('front')
   if (front === 'fold') {
     const twice = trait('hinges') === 'twice'
@@ -301,7 +301,7 @@ const Slice = ({ rx, curved }: { rx: number; curved?: boolean }) => (
   </svg>
 )
 
-const PORTS: Record<string, ReactNode> = {
+export const PORTS: Record<string, ReactNode> = {
   usbc: <><rect x="28" y="14" width="44" height="16" rx="8" fill="#0c0c0e" stroke="#6d7078" strokeWidth="2" /><rect x="37" y="20.5" width="26" height="3" rx="1.5" fill="#8b8e95" /></>,
   micro: <><path d="M29 13h42v9l-6 8H35l-6-8z" fill="#0c0c0e" stroke="#6d7078" strokeWidth="2" strokeLinejoin="round" /><rect x="38" y="19" width="24" height="3" rx="1" fill="#8b8e95" /></>,
   micro3: <><path d="M12 13h40v9l-5 8H17l-5-8zM55 13h32v17H58l-3-6z" fill="#0c0c0e" stroke="#6d7078" strokeWidth="2" strokeLinejoin="round" /><path d="M20 19h22v3H20zM62 19h18v3H62z" fill="#8b8e95" /></>,
