@@ -50,10 +50,10 @@
 | PSP, PS Vita, PlayStation Portal | 8 | 2005 bis 2023 |
 | **Xbox**, alle Generationen und ROG Xbox Ally | 13 | 2001 bis 2025 |
 
-- **Kurz:** im Schnitt zwei bis sechs Fragen, „Weiß ich nicht“ geht immer.
+- **Kurz:** im Schnitt zwei bis sieben Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
 - **Achtet auf Kleinigkeiten:** Bei fast baugleichen Modellen fragt es nach Details wie dem Aufdruck auf dem Ladecase.
-- **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus.
+- **Verzeiht Fehler:** Eine falsche Antwort macht ein Gerät unwahrscheinlicher, schließt es aber nicht aus. Passt das Ergebnis nicht, zeigt „Stimmt nicht?“, welche Antworten einen zweiten Blick wert sind.
 - **Sagt, wenn es nicht eindeutig ist:** Manche Jahrgänge sind von außen baugleich. Dann nennt iDentifier alle, die in Frage kommen, und du tippst die Nummer an, die auf deinem steht.
 - **Gerätesuche:** nach Name, Farbe, Jahr oder Nummer, zum Beispiel „switch rot“ oder „A2882“.
 - **Eine Seite je Gerät:** technische Daten, Farben, Modellnummern, Erkennungsmerkmale und ähnliche Geräte.

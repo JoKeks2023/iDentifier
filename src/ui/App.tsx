@@ -135,6 +135,13 @@ function NumberChoice({ matches, onFound }: { matches: Match[]; onFound: (d: Dev
   )
 }
 
+/** Widerspricht sich kein bekanntes Merkmal, sind die Geräte von außen kaum zu unterscheiden. */
+const lookAlike = (matches: Match[]) =>
+  matches.every((a) => matches.every((b) => Object.keys(a.device.traits).every((id) => {
+    const [x, y] = [a, b].map(({ device, color }) => traitOf(device, id, color))
+    return x === undefined || y === undefined || [x].flat().some((v) => [y].flat().includes(v))
+  })))
+
 const colorIndex = ({ device, color }: Match) => (color ? device.colors.indexOf(color) : undefined)
 
 function ResultView({ matches, byNumber, help, example, onFound, open }: { matches: Match[]; byNumber: boolean; help: string; example: string; onFound: (d: Device[]) => void; open: Navigate }) {
@@ -168,7 +175,7 @@ function ResultView({ matches, byNumber, help, example, onFound, open }: { match
   return (
     <>
       <h1 ref={heading} tabIndex={-1}>{t('Es ist eins von diesen {n}', { n: matches.length })}</h1>
-      <p className="help">{byNumber ? t('Diese Nummer gilt für mehrere Modelle.') : t('Von außen sehen sie fast gleich aus.')}</p>
+      <p className="help">{byNumber ? t('Diese Nummer gilt für mehrere Modelle.') : lookAlike(matches) ? t('Von außen sehen sie fast gleich aus.') : t('Deine Antworten passen zu mehreren Geräten.')}</p>
       {!byNumber && <NumberChoice matches={matches} onFound={onFound} />}
       <ul className="matches">
         {sorted.map(({ device, color }) => (
