@@ -6,6 +6,7 @@ import { SPEC_GROUPS } from '../data/specs'
 import { checkSubmission, issueLink, sameNumber, send, SEND_URL, type Submission } from '../data/submission'
 import type { Catalog, ColorFamily, Device } from '../data/types'
 import { colorDistance, FAMILY_INFO } from '../engine/color'
+import { t, tq } from '../i18n'
 import { artFor } from './art'
 import { Stage } from './Frame'
 import { DeviceRow, useHeading, type Navigate } from './Pages'
@@ -134,112 +135,112 @@ export function SubmitPage({ series, go }: { series?: string; go: Navigate }) {
         {catalog ? artFor(catalog.id).answers((id) => draft.traits[id], draft.colors[0]?.hex) : artFor('iphone').answers(() => undefined)}
       </Stage>
       <section className="panel">
-        <h1 ref={heading} tabIndex={-1}>Gerät vorschlagen</h1>
-        <p className="help">Fehlt ein Gerät? Trag ein, was du weißt. Jeder Vorschlag wird geprüft, bevor er auf der Seite erscheint. {SEND_URL ? 'Ein Konto brauchst du nicht.' : 'Zum Absenden brauchst du ein kostenloses GitHub-Konto.'}</p>
+        <h1 ref={heading} tabIndex={-1}>{t('Gerät vorschlagen')}</h1>
+        <p className="help">{t('Fehlt ein Gerät? Trag ein, was du weißt. Jeder Vorschlag wird geprüft, bevor er auf der Seite erscheint.')} {SEND_URL ? t('Ein Konto brauchst du nicht.') : t('Zum Absenden brauchst du ein kostenloses GitHub-Konto.')}</p>
 
         <form className="submit" onSubmit={submit} noValidate>
           <section>
-            <h2>Das Gerät</h2>
-            <Field label="Reihe">
+            <h2>{t('Das Gerät')}</h2>
+            <Field label={t('Reihe')}>
               {(id) => (
                 <select id={id} value={draft.series} onChange={(e) => set({ series: e.target.value, traits: {} })}>
-                  <option value="">Bitte wählen</option>
-                  {brands.map((b) => <optgroup key={b.id} label={b.label}>{b.catalogs.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>)}
+                  <option value="">{t('Bitte wählen')}</option>
+                  {brands.map((b) => <optgroup key={b.id} label={t(b.label)}>{b.catalogs.map((c) => <option key={c.id} value={c.id}>{t(c.label)}</option>)}</optgroup>)}
                 </select>
               )}
             </Field>
-            <p className="aside">Passt in keine Reihe? <a href="https://github.com/JoKeks2023/iDentifier/issues/new?template=neue-reihe.yml">Neue Marke oder Reihe vorschlagen</a>{SEND_URL && ' (mit GitHub-Konto)'}</p>
-            <Field label="Name">{(id) => <input id={id} value={draft.name} maxLength={60} autoComplete="off" placeholder={catalog ? `z. B. ${catalog.devices[0].name}` : ''} onChange={(e) => set({ name: e.target.value })} />}</Field>
-            <Field label="Erschienen im Jahr">{(id) => <input id={id} className="short" inputMode="numeric" maxLength={4} autoComplete="off" value={draft.year} onChange={(e) => set({ year: e.target.value.replace(/\D/g, '') })} />}</Field>
-            <Field label="Modellnummern, falls bekannt" help={`Mehrere mit Komma trennen. Bitte keine Seriennummer.${catalog ? ` ${catalog.numberHelp}` : ''}`}>
-              {(id, help) => <input id={id} aria-describedby={help} autoComplete="off" autoCapitalize="characters" placeholder={catalog && `z. B. ${brandOf(catalog).numberExample}`} value={draft.numbers} onChange={(e) => set({ numbers: e.target.value })} />}
+            <p className="aside">{t('Passt in keine Reihe?')} <a href="https://github.com/JoKeks2023/iDentifier/issues/new?template=neue-reihe.yml">{t('Neue Marke oder Reihe vorschlagen')}</a>{SEND_URL && ` ${t('(mit GitHub-Konto)')}`}</p>
+            <Field label={t('Name')}>{(id) => <input id={id} value={draft.name} maxLength={60} autoComplete="off" placeholder={catalog ? t('z. B. {example}', { example: t(catalog.devices[0].name) }) : ''} onChange={(e) => set({ name: e.target.value })} />}</Field>
+            <Field label={t('Erschienen im Jahr')}>{(id) => <input id={id} className="short" inputMode="numeric" maxLength={4} autoComplete="off" value={draft.year} onChange={(e) => set({ year: e.target.value.replace(/\D/g, '') })} />}</Field>
+            <Field label={t('Modellnummern, falls bekannt')} help={`${t('Mehrere mit Komma trennen. Bitte keine Seriennummer.')}${catalog ? ` ${t(catalog.numberHelp)}` : ''}`}>
+              {(id, help) => <input id={id} aria-describedby={help} autoComplete="off" autoCapitalize="characters" placeholder={catalog && t('z. B. {example}', { example: brandOf(catalog).numberExample })} value={draft.numbers} onChange={(e) => set({ numbers: e.target.value })} />}
             </Field>
             {twins.length > 0 && (
-              <div className="twins"><p>Diese Nummer kennt iDentifier schon:</p><ul className="matches">{twins.slice(0, 4).map((d) => <li key={keyOf(d)}><DeviceRow device={d} go={go} /></li>)}</ul></div>
+              <div className="twins"><p>{t('Diese Nummer kennt iDentifier schon:')}</p><ul className="matches">{twins.slice(0, 4).map((d) => <li key={keyOf(d)}><DeviceRow device={d} go={go} /></li>)}</ul></div>
             )}
           </section>
 
           <section>
-            <h2>Farben</h2>
-            <p className="help">Der Farbton muss nicht genau stimmen. {catalog?.colorHelp}</p>
+            <h2>{t('Farben')}</h2>
+            <p className="help">{t('Der Farbton muss nicht genau stimmen.')} {catalog && t(catalog.colorHelp)}</p>
             <ul className="colorlist">
               {draft.colors.map((c, i) => (
                 <li key={i}>
-                  <input type="color" aria-label={`Farbton ${i + 1}`} value={c.hex} onChange={(e) => setColor(i, { hex: e.target.value })} />
-                  <input aria-label={`Name der Farbe ${i + 1}`} placeholder="Name, z. B. Mitternacht" maxLength={40} autoComplete="off" value={c.name} onChange={(e) => setColor(i, { name: e.target.value })} />
-                  <select aria-label={`Grundfarbe ${i + 1}`} value={c.family ?? familyOf(c.hex)} onChange={(e) => setColor(i, { family: e.target.value as ColorFamily })}>
-                    {FAMILIES.map((f) => <option key={f} value={f}>{FAMILY_INFO[f].label}</option>)}
+                  <input type="color" aria-label={t('Farbton {n}', { n: i + 1 })} value={c.hex} onChange={(e) => setColor(i, { hex: e.target.value })} />
+                  <input aria-label={t('Name der Farbe {n}', { n: i + 1 })} placeholder={t('Name, z. B. Mitternacht')} maxLength={40} autoComplete="off" value={c.name} onChange={(e) => setColor(i, { name: e.target.value })} />
+                  <select aria-label={t('Grundfarbe {n}', { n: i + 1 })} value={c.family ?? familyOf(c.hex)} onChange={(e) => setColor(i, { family: e.target.value as ColorFamily })}>
+                    {FAMILIES.map((f) => <option key={f} value={f}>{t(FAMILY_INFO[f].label)}</option>)}
                   </select>
-                  {draft.colors.length > 1 && <button type="button" onClick={() => set({ colors: draft.colors.filter((_, j) => j !== i) })} aria-label={`Farbe ${c.name || i + 1} entfernen`}>Entfernen</button>}
+                  {draft.colors.length > 1 && <button type="button" onClick={() => set({ colors: draft.colors.filter((_, j) => j !== i) })} aria-label={t('Farbe {name} entfernen', { name: c.name || i + 1 })}>{t('Entfernen')}</button>}
                 </li>
               ))}
             </ul>
-            {draft.colors.length < 16 && <button type="button" onClick={() => set({ colors: [...draft.colors, { name: '', hex: '#c8c8cc' }] })}>Weitere Farbe</button>}
+            {draft.colors.length < 16 && <button type="button" onClick={() => set({ colors: [...draft.colors, { name: '', hex: '#c8c8cc' }] })}>{t('Weitere Farbe')}</button>}
           </section>
 
           <section>
-            <h2>Aussehen</h2>
+            <h2>{t('Aussehen')}</h2>
             {catalog ? (
               <>
-                <p className="help">Beantworte mindestens drei Fragen. Was du nicht weißt, lass einfach offen. Die Zeichnung ändert sich mit.</p>
+                <p className="help">{t('Beantworte mindestens drei Fragen. Was du nicht weißt, lass einfach offen. Die Zeichnung ändert sich mit.')}</p>
                 {questionsFor(catalog, draft.traits).map((q) => (
                   <fieldset key={q.id}>
                     <legend>{questionLabel(q)}</legend>
-                    <p>{q.text}</p>
+                    <p>{tq(q.id, q.text)}</p>
                     <div className="picks">
                       {q.options.map((o) => {
                         const on = draft.traits[q.id] === o.value
                         const { [q.id]: _, ...others } = draft.traits
-                        return <button key={o.value} type="button" aria-pressed={on} onClick={() => set({ traits: on ? others : { ...others, [q.id]: o.value } })}>{o.label}{o.hint && <small>{o.hint}</small>}</button>
+                        return <button key={o.value} type="button" aria-pressed={on} onClick={() => set({ traits: on ? others : { ...others, [q.id]: o.value } })}>{tq(q.id, o.label)}{o.hint && <small>{tq(q.id, o.hint)}</small>}</button>
                       })}
                     </div>
                   </fieldset>
                 ))}
               </>
-            ) : <p className="help">Wähl oben zuerst eine Reihe, dann erscheinen hier die passenden Fragen.</p>}
+            ) : <p className="help">{t('Wähl oben zuerst eine Reihe, dann erscheinen hier die passenden Fragen.')}</p>}
           </section>
 
           <section>
-            <h2>Technische Daten</h2>
-            <p className="help">Alles hier ist freiwillig.</p>
+            <h2>{t('Technische Daten')}</h2>
+            <p className="help">{t('Alles hier ist freiwillig.')}</p>
             {SPEC_GROUPS.map((g) => (
               <details key={g.label}>
-                <summary>{g.label}</summary>
+                <summary>{t(g.label)}</summary>
                 {Object.entries(g.fields).map(([k, label]) => (
-                  <Field key={k} label={label}>{(id) => <input id={id} maxLength={160} autoComplete="off" value={draft.specs[k] ?? ''} onChange={(e) => set({ specs: { ...draft.specs, [k]: e.target.value } })} />}</Field>
+                  <Field key={k} label={t(label)}>{(id) => <input id={id} maxLength={160} autoComplete="off" value={draft.specs[k] ?? ''} onChange={(e) => set({ specs: { ...draft.specs, [k]: e.target.value } })} />}</Field>
                 ))}
               </details>
             ))}
           </section>
 
           <section>
-            <h2>Quelle</h2>
-            <Field label="Link, auf dem man das nachlesen kann" help="Am besten eine Seite des Herstellers oder Wikipedia.">
+            <h2>{t('Quelle')}</h2>
+            <Field label={t('Link, auf dem man das nachlesen kann')} help={t('Am besten eine Seite des Herstellers oder Wikipedia.')}>
               {(id, help) => <input id={id} type="url" aria-describedby={help} maxLength={300} autoComplete="off" placeholder="https://" value={draft.source} onChange={(e) => set({ source: e.target.value })} />}
             </Field>
-            <Field label="Woran erkennt man es sicher? (freiwillig)">{(id) => <textarea id={id} rows={3} maxLength={300} value={draft.tip} onChange={(e) => set({ tip: e.target.value.replace(/\n/g, ' ') })} />}</Field>
+            <Field label={t('Woran erkennt man es sicher? (freiwillig)')}>{(id) => <textarea id={id} rows={3} maxLength={300} value={draft.tip} onChange={(e) => set({ tip: e.target.value.replace(/\n/g, ' ') })} />}</Field>
           </section>
 
-          {SEND_URL && <p className="aside notice">Dein Vorschlag ist danach öffentlich auf GitHub zu sehen, ohne deinen Namen. Verschickt wird er über Cloudflare.</p>}
-          <button type="submit" className="primary" aria-disabled={sending}>{!SEND_URL ? 'Vorschlag prüfen' : sending ? 'Wird gesendet …' : 'Vorschlag abschicken'}</button>
+          {SEND_URL && <p className="aside notice">{t('Dein Vorschlag ist danach öffentlich auf GitHub zu sehen, ohne deinen Namen. Verschickt wird er über Cloudflare.')}</p>}
+          <button type="submit" className="primary" aria-disabled={sending}>{!SEND_URL ? t('Vorschlag prüfen') : sending ? t('Wird gesendet …') : t('Vorschlag abschicken')}</button>
           <div ref={alert} tabIndex={-1} role="status" className="outcome">
-            {errors.length > 0 && <><h2>Da fehlt noch etwas</h2><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></>}
-            {done && <><h2>Danke, „{done.name}“ ist angekommen</h2><p>Der Vorschlag wird jetzt geprüft. Wie es weitergeht, siehst du <a href={done.url} target="_blank" rel="noreferrer">auf GitHub</a>. Zum Mitlesen brauchst du kein Konto.</p></>}
+            {errors.length > 0 && <><h2>{t('Da fehlt noch etwas')}</h2><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></>}
+            {done && <><h2>{t('Danke, „{name}“ ist angekommen', { name: done.name })}</h2><p>{t('Der Vorschlag wird jetzt geprüft. Wie es weitergeht, siehst du')} <a href={done.url} target="_blank" rel="noreferrer">{t('auf GitHub')}</a>. {t('Zum Mitlesen brauchst du kein Konto.')}</p></>}
             {sent && (
               <>
-                <h2>{SEND_URL ? 'Das Absenden hat nicht geklappt' : 'Alles vollständig'}</h2>
-                {SEND_URL && <p>{problem} Deine Angaben sind noch da. Versuch es später noch einmal oder schick sie mit einem GitHub-Konto ab.</p>}
-                <p>{sent.complete ? 'Auf GitHub ist alles schon ausgefüllt. Dort musst du nur noch absenden. Dein Vorschlag und dein GitHub-Name sind öffentlich zu sehen.' : 'Deine Angaben sind zu lang für den direkten Weg. Kopier zuerst die Daten und füg sie dann auf GitHub in das Feld „Daten“ ein. Dein Vorschlag und dein GitHub-Name sind öffentlich zu sehen.'}</p>
+                <h2>{SEND_URL ? t('Das Absenden hat nicht geklappt') : t('Alles vollständig')}</h2>
+                {SEND_URL && <p>{t(problem)} {t('Deine Angaben sind noch da. Versuch es später noch einmal oder schick sie mit einem GitHub-Konto ab.')}</p>}
+                <p>{sent.complete ? t('Auf GitHub ist alles schon ausgefüllt. Dort musst du nur noch absenden. Dein Vorschlag und dein GitHub-Name sind öffentlich zu sehen.') : t('Deine Angaben sind zu lang für den direkten Weg. Kopier zuerst die Daten und füg sie dann auf GitHub in das Feld „Daten“ ein. Dein Vorschlag und dein GitHub-Name sind öffentlich zu sehen.')}</p>
                 <div className="actions">
-                  {!sent.complete && <button type="button" onClick={() => copy(sent.json)}>{copied ? 'Kopiert' : 'Daten kopieren'}</button>}
-                  <a className="button primary" href={sent.url} target="_blank" rel="noreferrer">Weiter zu GitHub</a>
-                  {sent.complete && <button type="button" onClick={() => copy(sent.json)}>{copied ? 'Kopiert' : 'Daten kopieren'}</button>}
+                  {!sent.complete && <button type="button" onClick={() => copy(sent.json)}>{copied ? t('Kopiert') : t('Daten kopieren')}</button>}
+                  <a className="button primary" href={sent.url} target="_blank" rel="noreferrer">{t('Weiter zu GitHub')}</a>
+                  {sent.complete && <button type="button" onClick={() => copy(sent.json)}>{copied ? t('Kopiert') : t('Daten kopieren')}</button>}
                 </div>
-                {sent.complete && <p className="aside">Ist das Feld „Daten“ auf GitHub leer? Dann kopier die Daten hier und füg sie dort ein.</p>}
+                {sent.complete && <p className="aside">{t('Ist das Feld „Daten“ auf GitHub leer? Dann kopier die Daten hier und füg sie dort ein.')}</p>}
               </>
             )}
           </div>
-          {draft !== EMPTY && <button type="button" className="clear" onClick={() => { setDraft(EMPTY); setErrors([]); setSent(null); setDone(null) }}>Formular leeren</button>}
+          {draft !== EMPTY && <button type="button" className="clear" onClick={() => { setDraft(EMPTY); setErrors([]); setSent(null); setDone(null) }}>{t('Formular leeren')}</button>}
         </form>
       </section>
     </main>

@@ -2,9 +2,11 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent,
 import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
 import { communityOf } from '../data/community'
 import { allDevices, deviceOf, keyOf, looksOf, searchDevices, searchedColor, similarDevices } from '../data/find'
-import { questionLabel } from '../data/facts'
+import { colorName, questionLabel } from '../data/facts'
 import { SPEC_GROUPS, specsOf, unbroken, type SpecId } from '../data/specs'
 import type { Device } from '../data/types'
+import { t } from '../i18n'
+import { specText } from '../i18n/specs'
 import { artOf } from './art'
 import { MAX_COMPARE, urlOf, type Page } from './route'
 
@@ -27,7 +29,7 @@ export function DeviceRow({ device, go, note, color }: { device: Device; go: Nav
     <PageLink page={{ kind: 'device', key: keyOf(device), color }} go={go}>
       <Thumb device={device} hex={color === undefined ? undefined : device.colors[color].hex} />
       <div>
-        <b>{device.name}</b>
+        <b>{t(device.name)}</b>
         <span>{note ?? <>{device.year}{device.modelNumbers.length > 0 && ` · ${device.modelNumbers.slice(0, 4).join(', ')}${device.modelNumbers.length > 4 ? ' …' : ''}`}</>}</span>
       </div>
     </PageLink>
@@ -35,7 +37,7 @@ export function DeviceRow({ device, go, note, color }: { device: Device; go: Nav
 }
 
 /** Hilfe, wenn eine eingegebene Nummer zu keinem Gerät gehört */
-export const UNKNOWN_NUMBER = 'Modellnummern sehen so aus: bei Apple ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A). Bei Google sind es fünf Zeichen, vorne ein „G“. Bei Konsolen hilft der Aufkleber hinten oder unten, zum Beispiel HAC-001 oder CUH-2016A.'
+export const unknownNumber = () => t('Modellnummern sehen so aus: bei Apple ein „A“ mit vier Ziffern, bei Macs geht auch die Teilenummer (z. B. MC654D/A). Bei Google sind es fünf Zeichen, vorne ein „G“. Bei Konsolen hilft der Aufkleber hinten oder unten, zum Beispiel HAC-001 oder CUH-2016A.')
 
 /** Suchfeld mit Vorschlägen. Eine Auswahl öffnet das Gerät, Absenden die ganze Trefferliste. */
 export function SearchBox({ onPick, onSubmit, label, placeholder, exclude = [] }: { onPick: (d: Device) => void; onSubmit?: (query: string) => void; label: string; placeholder: string; exclude?: Device[] }) {
@@ -77,17 +79,17 @@ export function SearchBox({ onPick, onSubmit, label, placeholder, exclude = [] }
             setActive((a) => (e.key === 'ArrowDown' ? (a + 1) % hits.length : (a <= 0 ? hits.length : a) - 1))
           }}
         />
-        <button type="submit" className="secondary">{onSubmit ? 'Suchen' : 'Hinzufügen'}</button>
+        <button type="submit" className="secondary">{onSubmit ? t('Suchen') : t('Hinzufügen')}</button>
       </div>
       {open && input.trim() !== '' && (
-        <ul className="hits" id={`${id}-list`} role="listbox" aria-label="Vorschläge">
+        <ul className="hits" id={`${id}-list`} role="listbox" aria-label={t('Vorschläge')}>
           {hits.map((d, i) => (
             <li key={keyOf(d)} id={`${id}-${i}`} role="option" aria-selected={i === active} tabIndex={-1} onClick={() => pick(d)}>
               <Thumb device={d} />
-              <div><b>{d.name}</b><span>{d.year}</span></div>
+              <div><b>{t(d.name)}</b><span>{d.year}</span></div>
             </li>
           ))}
-          {!hits.length && <li className="none">Dazu finde ich kein Gerät.</li>}
+          {!hits.length && <li className="none">{t('Dazu finde ich kein Gerät.')}</li>}
         </ul>
       )}
     </form>
@@ -100,7 +102,7 @@ export const useHeading = (key: string) => {
   return heading
 }
 
-const Swatches = ({ device }: { device: Device }) => <>{device.colors.map((c) => <span key={c.name}><i style={{ background: c.hex }} />{c.name}</span>)}</>
+const Swatches = ({ device }: { device: Device }) => <>{device.colors.map((c) => <span key={c.name}><i style={{ background: c.hex }} />{colorName(device, c)}</span>)}</>
 
 /** Alles über ein Gerät */
 export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Device; color: number; onColor: (i: number) => void; go: Navigate; onQuiz: () => void }) {
@@ -110,71 +112,71 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
   const fromCommunity = communityOf(device)
   const looks = looksOf(device)
   const similar = similarDevices(device)
-  const groups = SPEC_GROUPS.map((g) => ({ label: g.label, rows: Object.entries(g.fields).filter(([id]) => specs[id as SpecId]) })).filter((g) => g.rows.length)
+  const groups = SPEC_GROUPS.map((g) => ({ label: t(g.label), rows: Object.entries(g.fields).filter(([id]) => specs[id as SpecId]) })).filter((g) => g.rows.length)
   return (
     <>
-      <nav className="crumbs" aria-label="Du bist hier">
-        <PageLink page={{ kind: 'search', query: '' }} go={go}>Geräte</PageLink>
-        <PageLink page={{ kind: 'search', query: '', series: brandOf(catalog).id }} go={go}>{brandOf(catalog).label}</PageLink>
-        {brandOf(catalog).catalogs.length > 1 && <PageLink page={{ kind: 'search', query: '', series: catalog.id }} go={go}>{catalog.label}</PageLink>}
+      <nav className="crumbs" aria-label={t('Du bist hier')}>
+        <PageLink page={{ kind: 'search', query: '' }} go={go}>{t('Geräte')}</PageLink>
+        <PageLink page={{ kind: 'search', query: '', series: brandOf(catalog).id }} go={go}>{t(brandOf(catalog).label)}</PageLink>
+        {brandOf(catalog).catalogs.length > 1 && <PageLink page={{ kind: 'search', query: '', series: catalog.id }} go={go}>{t(catalog.label)}</PageLink>}
       </nav>
-      <h1 ref={heading} tabIndex={-1} className="result" data-long={device.name.length > 18}>{device.name}</h1>
-      <p className="lead">Erschienen {device.year}</p>
+      <h1 ref={heading} tabIndex={-1} className="result" data-long={t(device.name).length > 18}>{t(device.name)}</h1>
+      <p className="lead">{t('Erschienen {year}', { year: device.year })}</p>
       {device.colors.length > 1 ? (
         <fieldset className="tints">
-          <legend>Farbe: <b>{device.colors[color]?.name}</b></legend>
+          <legend>{t('Farbe:')} <b>{device.colors[color] && colorName(device, device.colors[color])}</b></legend>
           {device.colors.map((c, i) => (
-            <button key={c.name} type="button" aria-pressed={i === color} aria-label={c.name} title={c.name} onClick={() => onColor(i)}><i style={{ background: c.hex }} /></button>
+            <button key={c.name} type="button" aria-pressed={i === color} aria-label={colorName(device, c)} title={colorName(device, c)} onClick={() => onColor(i)}><i style={{ background: c.hex }} /></button>
           ))}
         </fieldset>
-      ) : <p className="help">Nur in {device.colors[0].name}</p>}
+      ) : <p className="help">{t('Nur in {color}', { color: colorName(device, device.colors[0]) })}</p>}
       <div className="actions">
-        <PageLink className="button primary" page={{ kind: 'compare', keys: [keyOf(device)] }} go={go}>Vergleichen</PageLink>
-        <button type="button" onClick={onQuiz}>Ist es das wirklich?</button>
+        <PageLink className="button primary" page={{ kind: 'compare', keys: [keyOf(device)] }} go={go}>{t('Vergleichen')}</PageLink>
+        <button type="button" onClick={onQuiz}>{t('Ist es das wirklich?')}</button>
       </div>
 
       {groups.map((g) => (
         <section key={g.label} className="facts">
           <h2>{g.label}</h2>
-          <dl>{g.rows.map(([id, label]) => <div key={id}><dt>{label}</dt><dd>{unbroken(specs[id as SpecId]!)}</dd></div>)}</dl>
+          <dl>{g.rows.map(([id, label]) => <div key={id}><dt>{t(label)}</dt><dd>{unbroken(specText(specs[id as SpecId]!))}</dd></div>)}</dl>
         </section>
       ))}
 
       {looks.length > 0 && (
         <section className="facts">
-          <h2>Daran erkennst du es</h2>
+          <h2>{t('Daran erkennst du es')}</h2>
           <dl>{looks.map((l) => <div key={l.id}><dt>{l.label}</dt><dd>{l.value}</dd></div>)}</dl>
-          {device.tip && <p className="tip">{device.tip}</p>}
+          {device.tip && <p className="tip">{t(device.tip)}</p>}
         </section>
       )}
 
       <section className="facts">
-        <h2>Nummern</h2>
+        <h2>{t('Nummern')}</h2>
         <dl>
-          <div><dt>Modellnummer</dt><dd>{device.modelNumbers.join(', ') || 'noch nicht erfasst'}</dd></div>
-          {device.caseNumbers && <div><dt>Ladecase</dt><dd>{device.caseNumbers.join(', ')}</dd></div>}
-          {device.identifiers && <div><dt>Kennung</dt><dd>{device.identifiers.join('; ')}</dd></div>}
-          {device.partNumbers && <div><dt>Teilenummer</dt><dd>{device.partNumbers.join(', ')}</dd></div>}
+          <div><dt>{t('Modellnummer')}</dt><dd>{device.modelNumbers.join(', ') || t('noch nicht erfasst')}</dd></div>
+          {device.caseNumbers && <div><dt>{t('Ladecase')}</dt><dd>{device.caseNumbers.join(', ')}</dd></div>}
+          {device.identifiers && <div><dt>{t('Kennung')}</dt><dd>{device.identifiers.join('; ')}</dd></div>}
+          {device.partNumbers && <div><dt>{t('Teilenummer')}</dt><dd>{device.partNumbers.join(', ')}</dd></div>}
         </dl>
-        <p className="help">{catalog.numberHelp}</p>
+        <p className="help">{t(catalog.numberHelp)}</p>
       </section>
 
       <section className="facts">
-        <h2>Ähnliche Geräte</h2>
+        <h2>{t('Ähnliche Geräte')}</h2>
         <ul className="matches">
           {similar.map((d) => (
             <li key={d.id}>
               <DeviceRow device={d} go={go} note={d.year} />
-              <PageLink className="button" page={{ kind: 'compare', keys: [keyOf(device), keyOf(d)] }} go={go}>Vergleichen</PageLink>
+              <PageLink className="button" page={{ kind: 'compare', keys: [keyOf(device), keyOf(d)] }} go={go}>{t('Vergleichen')}</PageLink>
             </li>
           ))}
         </ul>
       </section>
 
       <footer>
-        {specs.source ? <>Technische Daten: <a href={specs.source}>{sourceName(specs.source)}</a>. </> : 'Technische Daten sind für dieses Gerät noch nicht erfasst. '}
-        {fromCommunity && <>Vorgeschlagen <a href={`https://github.com/JoKeks2023/iDentifier/issues/${fromCommunity.issue}`}>aus der Community</a>. </>}
-        Farbtöne sind Näherungen. <a href="https://github.com/JoKeks2023/iDentifier/issues/new?template=falsch-erkannt.yml">Fehler melden</a>
+        {specs.source ? <>{t('Technische Daten:')} <a href={specs.source}>{sourceName(specs.source)}</a>. </> : `${t('Technische Daten sind für dieses Gerät noch nicht erfasst.')} `}
+        {fromCommunity && <>{t('Vorgeschlagen')} <a href={`https://github.com/JoKeks2023/iDentifier/issues/${fromCommunity.issue}`}>{t('aus der Community')}</a>. </>}
+        {t('Farbtöne sind Näherungen.')} <a href="https://github.com/JoKeks2023/iDentifier/issues/new?template=falsch-erkannt.yml">{t('Fehler melden')}</a>
       </footer>
     </>
   )
@@ -185,27 +187,27 @@ const sourceName = (url: string) => (url.includes('support.apple.com') ? 'Apple'
 interface Row { label: string; cells: ReactNode[]; same: boolean }
 
 function compareRows(devices: Device[]): { label: string; rows: Row[] }[] {
-  const row = (label: string, texts: (string | undefined)[], cells: ReactNode[] = texts.map((t) => t ?? '–')): Row => ({ label, cells, same: new Set(texts).size === 1 })
+  const row = (label: string, texts: (string | undefined)[], cells: ReactNode[] = texts.map((x) => x ?? '–')): Row => ({ label, cells, same: new Set(texts).size === 1 })
   const specs = devices.map(specsOf)
   const groups = [{
-    label: 'Überblick',
+    label: t('Überblick'),
     rows: [
-      row('Erschienen', devices.map((d) => String(d.year))),
-      row('Farben', devices.map((d) => d.colors.map((c) => c.name).join()), devices.map((d) => <span className="colors" key={d.id}><Swatches device={d} /></span>)),
+      row(t('Erschienen'), devices.map((d) => String(d.year))),
+      row(t('Farben'), devices.map((d) => d.colors.map((c) => c.name).join()), devices.map((d) => <span className="colors" key={d.id}><Swatches device={d} /></span>)),
     ],
   }]
   for (const g of SPEC_GROUPS) {
-    const rows = Object.entries(g.fields).filter(([id]) => specs.some((s) => s[id as SpecId])).map(([id, label]) => row(label, specs.map((s) => s[id as SpecId] && unbroken(s[id as SpecId]!))))
-    if (rows.length) groups.push({ label: g.label, rows })
+    const rows = Object.entries(g.fields).filter(([id]) => specs.some((s) => s[id as SpecId])).map(([id, label]) => row(t(label), specs.map((s) => s[id as SpecId] && unbroken(specText(s[id as SpecId]!)))))
+    if (rows.length) groups.push({ label: t(g.label), rows })
   }
   // Äußere Merkmale nur innerhalb einer Reihe: Dort sind die Fragen dieselben.
   const catalog = catalogOf(devices[0])
   if (devices.every((d) => catalogOf(d) === catalog)) {
     const looks = devices.map((d) => new Map(looksOf(d).map((l) => [l.id, l.value])))
     const rows = catalog.questions.filter((q) => looks.some((l) => l.has(q.id))).map((q) => row(questionLabel(q), looks.map((l) => l.get(q.id))))
-    if (rows.length) groups.push({ label: 'Aussehen', rows })
+    if (rows.length) groups.push({ label: t('Aussehen'), rows })
   }
-  groups.push({ label: 'Nummern', rows: [row('Modellnummer', devices.map((d) => d.modelNumbers.join(', ') || undefined))] })
+  groups.push({ label: t('Nummern'), rows: [row(t('Modellnummer'), devices.map((d) => d.modelNumbers.join(', ') || undefined))] })
   return groups
 }
 
@@ -232,9 +234,9 @@ function CompareTable({ devices, onlyDifferent, go, onRemove }: { devices: Devic
   return (
     <div className="compare" style={columns}>
       <div className="pinned" data-on={pinned} aria-hidden="true">
-        <div ref={bar}><div>{devices.map((d) => <b key={keyOf(d)}><Thumb device={d} />{d.name}</b>)}</div></div>
+        <div ref={bar}><div>{devices.map((d) => <b key={keyOf(d)}><Thumb device={d} />{t(d.name)}</b>)}</div></div>
       </div>
-      <div className="table" tabIndex={0} role="region" aria-label="Vergleichstabelle" onScroll={(e) => { bar.current!.scrollLeft = e.currentTarget.scrollLeft }}>
+      <div className="table" tabIndex={0} role="region" aria-label={t('Vergleichstabelle')} onScroll={(e) => { bar.current!.scrollLeft = e.currentTarget.scrollLeft }}>
         <table role="table">
           <thead ref={head} role="rowgroup">
             <tr role="row">
@@ -242,8 +244,8 @@ function CompareTable({ devices, onlyDifferent, go, onRemove }: { devices: Devic
               {devices.map((d) => (
                 <th key={keyOf(d)} scope="col" role="columnheader">
                   <Thumb device={d} />
-                  <PageLink page={{ kind: 'device', key: keyOf(d) }} go={go}>{d.name}</PageLink>
-                  <button aria-label={`${d.name} entfernen`} onClick={() => onRemove(d)}>Entfernen</button>
+                  <PageLink page={{ kind: 'device', key: keyOf(d) }} go={go}>{t(d.name)}</PageLink>
+                  <button aria-label={t('{name} entfernen', { name: t(d.name) })} onClick={() => onRemove(d)}>{t('Entfernen')}</button>
                 </th>
               ))}
             </tr>
@@ -276,28 +278,28 @@ export function ComparePage({ keys, go }: { keys: string[]; go: Navigate }) {
   const suggestions = devices.length === 1 ? similarDevices(devices[0]) : []
   return (
     <>
-      <h1 ref={heading} tabIndex={-1}>Geräte vergleichen</h1>
+      <h1 ref={heading} tabIndex={-1}>{t('Geräte vergleichen')}</h1>
       {devices.length < MAX_COMPARE && (
         <SearchBox
-          label={devices.length ? 'Noch ein Gerät' : 'Welche Geräte?'}
-          placeholder="z. B. iPhone 15"
+          label={devices.length ? t('Noch ein Gerät') : t('Welche Geräte?')}
+          placeholder={t('z. B. {example}', { example: 'iPhone 15' })}
           exclude={devices}
           onPick={(d) => set([...devices, d])}
         />
       )}
       {devices.length === 0 && (
-        <div className="chips"><span>Oder zum Beispiel:</span>{EXAMPLES.map((x) => <button key={keyOf(x[0])} onClick={() => set(x)}>{x.map((d) => d.name).join(' und ')}</button>)}</div>
+        <div className="chips"><span>{t('Oder zum Beispiel:')}</span>{EXAMPLES.map((x) => <button key={keyOf(x[0])} onClick={() => set(x)}>{x.map((d) => t(d.name)).join(` ${t('und')} `)}</button>)}</div>
       )}
       {suggestions.length > 0 && (
-        <div className="chips"><span>Oft verwechselt mit:</span>{suggestions.map((d) => <button key={d.id} onClick={() => set([...devices, d])}>{d.name}</button>)}</div>
+        <div className="chips"><span>{t('Oft verwechselt mit:')}</span>{suggestions.map((d) => <button key={d.id} onClick={() => set([...devices, d])}>{t(d.name)}</button>)}</div>
       )}
       {devices.length > 0 && (
         <>
           {devices.length > 1 && (
-            <label className="check"><input type="checkbox" checked={onlyDifferent} onChange={(e) => setOnlyDifferent(e.target.checked)} /> Nur Unterschiede zeigen</label>
+            <label className="check"><input type="checkbox" checked={onlyDifferent} onChange={(e) => setOnlyDifferent(e.target.checked)} /> {t('Nur Unterschiede zeigen')}</label>
           )}
           <CompareTable devices={devices} onlyDifferent={onlyDifferent && devices.length > 1} go={go} onRemove={(d) => set(devices.filter((x) => x !== d))} />
-          <footer>Ein Strich heißt: nicht erfasst oder nicht vorhanden. Die Quelle steht auf der Seite des Geräts.</footer>
+          <footer>{t('Ein Strich heißt: nicht erfasst oder nicht vorhanden. Die Quelle steht auf der Seite des Geräts.')}</footer>
         </>
       )}
     </>
@@ -326,28 +328,28 @@ export function SearchPage({ query, series = '', go }: { query: string; series?:
   const chip = (label: string, id: string | undefined, active: boolean) => <button key={label} type="button" aria-pressed={active} onClick={() => show(id)}>{label}</button>
   return (
     <>
-      <h1 ref={heading} tabIndex={-1}>{catalog && brand ? (brand.catalogs.length > 1 ? `${brand.label}: ${catalog.label}` : brand.label) : brand ? `Alles von ${brand.label}` : 'Alle Geräte'}</h1>
+      <h1 ref={heading} tabIndex={-1}>{catalog && brand ? (brand.catalogs.length > 1 ? `${t(brand.label)}: ${t(catalog.label)}` : t(brand.label)) : brand ? t('Alles von {brand}', { brand: t(brand.label) }) : t('Alle Geräte')}</h1>
       <form className="lookup filter" role="search" onSubmit={(e) => { e.preventDefault(); show(series) }}>
-        <label htmlFor="all-search">Name, Farbe, Jahr oder Modellnummer</label>
-        <input id="all-search" type="search" autoComplete="off" value={input} placeholder="z. B. iPhone blau 2023" onChange={(e) => setInput(e.target.value)} />
+        <label htmlFor="all-search">{t('Name, Farbe, Jahr oder Modellnummer')}</label>
+        <input id="all-search" type="search" autoComplete="off" value={input} placeholder={t('z. B. iPhone blau 2023')} onChange={(e) => setInput(e.target.value)} />
       </form>
       <div ref={tabs}>
-        <div className="tabs" role="group" aria-label="Marke">
-          {chip('Alle Marken', undefined, !brand)}
-          {brands.map((b) => chip(b.label, b.id, b === brand))}
+        <div className="tabs" role="group" aria-label={t('Marke')}>
+          {chip(t('Alle Marken'), undefined, !brand)}
+          {brands.map((b) => chip(t(b.label), b.id, b === brand))}
         </div>
         {brand && brand.catalogs.length > 1 && (
-          <div className="tabs small" role="group" aria-label="Reihe">
-            {chip('Alle', brand.id, !catalog)}
-            {brand.catalogs.map((c) => chip(c.label, c.id, c === catalog))}
+          <div className="tabs small" role="group" aria-label={t('Reihe')}>
+            {chip(t('Alle'), brand.id, !catalog)}
+            {brand.catalogs.map((c) => chip(t(c.label), c.id, c === catalog))}
           </div>
         )}
       </div>
-      <p className="count" role="status">{hits.length === 1 ? '1 Gerät' : `${hits.length} Geräte`}</p>
+      <p className="count" role="status">{hits.length === 1 ? t('1 Gerät') : t('{n} Geräte', { n: hits.length })}</p>
       <ul className="matches">{hits.slice(0, limit).map((d) => <li key={keyOf(d)}><DeviceRow device={d} go={leave} color={searchedColor(d, input)} /></li>)}</ul>
-      {hits.length > limit && <button className="unknown" onClick={() => setLimit(limit + 80)}>Mehr anzeigen</button>}
-      {hits.length === 0 && <p className="help">Dazu finde ich {brand ? `bei ${brand.label} ` : ''}nichts. Weniger Wörter helfen oft. {/\d/.test(input) && UNKNOWN_NUMBER}</p>}
-      {hits.length <= limit && <p className="help suggest">Nicht dabei? <PageLink page={{ kind: 'submit', series: catalog?.id }} go={leave}>Gerät vorschlagen</PageLink></p>}
+      {hits.length > limit && <button className="unknown" onClick={() => setLimit(limit + 80)}>{t('Mehr anzeigen')}</button>}
+      {hits.length === 0 && <p className="help">{brand ? t('Dazu finde ich bei {brand} nichts.', { brand: t(brand.label) }) : t('Dazu finde ich nichts.')} {t('Weniger Wörter helfen oft.')} {/\d/.test(input) && unknownNumber()}</p>}
+      {hits.length <= limit && <p className="help suggest">{t('Nicht dabei?')} <PageLink page={{ kind: 'submit', series: catalog?.id }} go={leave}>{t('Gerät vorschlagen')}</PageLink></p>}
     </>
   )
 }
@@ -357,17 +359,24 @@ export function pageMeta(page?: Page): { title: string; description: string } {
   const device = page?.kind === 'device' ? deviceOf(page.key) : undefined
   if (device) {
     const s = specsOf(device)
-    const facts = [s.chip, s.display, s.weight].filter(Boolean).join(', ')
+    const facts = [s.chip, s.display, s.weight].filter((x) => x !== undefined).map(specText).join(', ')
+    const [name, { year }] = [t(device.name), device]
     return {
-      title: `${device.name} (${device.year}): Daten, Farben und Modellnummern – iDentifier`,
-      description: `${device.name} von ${device.year}: ${facts ? `${facts}. ` : ''}Farben ${device.colors.slice(0, 5).map((c) => c.name).join(', ')}.${device.modelNumbers.length ? ` Modellnummern ${device.modelNumbers.slice(0, 5).join(', ')}.` : ''} Mit ähnlichen Geräten vergleichen.`,
+      title: `${t('{name} ({year}): Daten, Farben und Modellnummern', { name, year })} – iDentifier`,
+      description: [
+        t('{name} von {year}:', { name, year }),
+        facts && `${facts}.`,
+        t('Farben {list}.', { list: device.colors.slice(0, 5).map((c) => colorName(device, c)).join(', ') }),
+        device.modelNumbers.length && t('Modellnummern {list}.', { list: device.modelNumbers.slice(0, 5).join(', ') }),
+        t('Mit ähnlichen Geräten vergleichen.'),
+      ].filter(Boolean).join(' '),
     }
   }
   if (page?.kind === 'compare') {
-    const names = page.keys.map((k) => deviceOf(k)?.name).filter(Boolean)
-    return { title: `${names.length > 1 ? names.join(' oder ') : 'Geräte vergleichen'} – iDentifier`, description: 'Handys, Tablets, Computer, Uhren, Kopfhörer und Konsolen nebeneinander: technische Daten, Farben, Maße und Aussehen.' }
+    const names = page.keys.map(deviceOf).filter((d) => d !== undefined).map((d) => t(d.name))
+    return { title: `${names.length > 1 ? names.join(` ${t('oder')} `) : t('Geräte vergleichen')} – iDentifier`, description: t('Handys, Tablets, Computer, Uhren, Kopfhörer und Konsolen nebeneinander: technische Daten, Farben, Maße und Aussehen.') }
   }
-  if (page?.kind === 'submit') return { title: 'Gerät vorschlagen – iDentifier', description: 'Fehlt ein Gerät? Schlag es mit Farben, Merkmalen und Modellnummern vor.' }
-  if (page?.kind === 'search') return { title: 'Alle Geräte – iDentifier', description: `${allDevices.length} Geräte aus ${catalogs.length} Reihen von Apple, Google, Nintendo, PlayStation und Xbox mit Farben, Modellnummern und technischen Daten.` }
-  return { title: 'iDentifier – Welches Gerät ist das?', description: 'Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Nintendo, PlayStation, Xbox und mehr.' }
+  if (page?.kind === 'submit') return { title: `${t('Gerät vorschlagen')} – iDentifier`, description: t('Fehlt ein Gerät? Schlag es mit Farben, Merkmalen und Modellnummern vor.') }
+  if (page?.kind === 'search') return { title: `${t('Alle Geräte')} – iDentifier`, description: t('{n} Geräte aus {series} Reihen von Apple, Google, Nintendo, PlayStation und Xbox mit Farben, Modellnummern und technischen Daten.', { n: allDevices.length, series: catalogs.length }) }
+  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel, Nintendo, PlayStation, Xbox und mehr.') }
 }

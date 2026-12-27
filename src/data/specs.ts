@@ -27,5 +27,5 @@ const ALL: Record<string, Specs> = { ...appleSpecs, ...googleSpecs, ...consoleSp
 export const specsOf = (device: Device): Specs => ALL[`${catalogOf(device).id}/${device.id}`] ?? {}
 
 /** Trennt Zahl und Einheit nicht und beginnt keine Zeile mit „×“ */
-export const unbroken = (text: string) => text.replace(/ × /g, '\u00a0× ').replace(/(\d) (?=(?:mm|cm|kg|g|GB|TB|MB|KB|MHz|GHz|Zoll|Std\.|ppi|Hz|W|Wh|mAh|MP|Nits|€|US-\$|Mio\.)(?![\w]))/g, '$1\u00a0')
+export const unbroken = (text: string) => text.replace(/ × /g, '\u00a0× ').replace(/(\d) (?=(?:mm|cm|kg|g|GB|TB|MB|KB|MHz|GHz|Zoll|inch(?:es)?|Std\.|hours?|minutes?|ppi|Hz|W|Wh|mAh|MP|Nits|nits|fps|€|US-\$|Mio\.|million)(?![\w]))/g, '$1\u00a0')
 export const specKeys = Object.keys(ALL)

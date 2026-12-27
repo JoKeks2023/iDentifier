@@ -73,6 +73,12 @@ https://jokeks2023.github.io/iDentifier/data/all.json
 
 Dann [melde es bitte](https://github.com/JoKeks2023/iDentifier/issues/new?template=falsch-erkannt.yml). Tests mit echten Geräten helfen am meisten.
 
+## English
+
+iDentifier is also available in English: **[jokeks2023.github.io/iDentifier/en/](https://jokeks2023.github.io/iDentifier/en/)**. Answer a few simple questions about shape, cameras or color, and it tells you which iPhone, iPad, Mac, Pixel, Nintendo, PlayStation or Xbox you have in front of you. No account needed, and the device doesn't even have to be switched on. Each device has its own page with specs, colors and model numbers, and you can compare up to four side by side.
+
+Everything runs in your browser. The [open data](public/data/) is in German, with English keys. Found a mistake or a missing device? [Suggest a device](https://jokeks2023.github.io/iDentifier/en/suggest/) or [open an issue](https://github.com/JoKeks2023/iDentifier/issues/new/choose), English is fine.
+
 ## Selbst starten
 
 ```sh
