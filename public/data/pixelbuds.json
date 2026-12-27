@@ -7,7 +7,7 @@
   "source": "https://github.com/JoKeks2023/iDentifier",
   "questions": [
     {"id":"cord","text":"Sind die beiden Ohrhörer mit einer Schnur verbunden?","options":[{"value":"yes","label":"Ja","hint":"Eine Stoffschnur im Nacken"},{"value":"no","label":"Nein","hint":"Beide sind einzeln"}]},
-    {"id":"wing","text":"Womit halten die Ohrhörer im Ohr?","help":"Schau, ob oben am Ohrhörer etwas absteht.","options":[{"value":"arc","label":"Dünner Bogen","hint":"Steht weit ab und ist biegsam"},{"value":"nub","label":"Kleiner Höcker","hint":"Kurz und fest, sitzt oben auf"},{"value":"none","label":"Nichts steht ab","hint":"Ganz rund, nur der Silikonaufsatz"}]},
+    {"id":"wing","text":"Womit halten die Ohrhörer im Ohr?","help":"Schau, ob oben am Ohrhörer etwas absteht.","options":[{"value":"arc","label":"Dünner Bogen","hint":"Steht weit ab und ist biegsam"},{"value":"nub","label":"Kleiner Höcker","hint":"Kurz und fest, sitzt oben auf"},{"value":"none","label":"Nichts steht ab","hint":"Rund und glatt, höchstens mit Silikonaufsatz"}]},
     {"id":"body","text":"Welche Farbe hat die Innenseite der Ohrhörer?","help":"Der Teil, der im Ohr sitzt, ohne den Silikonaufsatz.","options":[{"value":"black","label":"Mattschwarz","hint":"Nur außen farbig"},{"value":"color","label":"Wie die Außenseite"}]},
     {"id":"inside","text":"Welche Farbe hat das Case innen?","options":[{"value":"black","label":"Schwarz"},{"value":"color","label":"Weiß oder farbig","hint":"Passend zu den Ohrhörern"}]},
     {"id":"speaker","text":"Hat das Ladecase unten einen kleinen Lautsprecher?","help":"Ein paar kleine Löcher beim Ladeanschluss. Das Case klingelt dann, wenn man es über „Mein Gerät finden“ sucht.","options":[{"value":"yes","label":"Ja"},{"value":"no","label":"Nein"}]},

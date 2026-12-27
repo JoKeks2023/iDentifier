@@ -497,6 +497,260 @@ pixelbook,pixelbook,Pixelbook,2017,C0A,,,,Silber,google
 pixelbook,pixel-slate,Pixel Slate,2018,C1A,,,,Midnight Blue,google
 pixelbook,pixelbook-go,Pixelbook Go,2019,G021A,,,,Just Black | Not Pink,google
 pixelbook,pixel-tablet,Pixel Tablet,2023,GTU8P,,,,Porcelain | Hazel | Rose,google
+galaxy,s,Galaxy S,2010,GT-I9000,,,,Metallic Black | Ceramic White,samsung
+galaxy,s-plus,Galaxy S Plus,2011,GT-I9001,,,,Metallic Black,samsung
+galaxy,s2,Galaxy S II,2011,GT-I9100 | GT-I9210,,,,Noble Black | Ceramic White | Vivid Pink,samsung
+galaxy,s2-plus,Galaxy S II Plus,2013,GT-I9105,,,,Chic White | Dark Blue,samsung
+galaxy,s3,Galaxy S III,2012,GT-I9300 | GT-I9305,,,,Pebble Blue | Marble White | Sapphire Black | Titanium Grey | Garnet Red | Amber Brown | La Fleur,samsung
+galaxy,s3-neo,Galaxy S III Neo,2014,GT-I9301,,,,Pebble Blue | Marble White,samsung
+galaxy,s3-mini,Galaxy S III mini,2012,GT-I8190 | GT-I8200,,,,Pebble Blue | Marble White | Onyx Black | Titan Gray | Garnet Red | Amber Brown,samsung
+galaxy,s4,Galaxy S4,2013,GT-I9500 | GT-I9505 | GT-I9506 | GT-I9515,,,,Black Mist | White Frost | Arctic Blue | Red Aurora | Purple Mirage | Pink Twilight | Brown Autumn,samsung
+galaxy,s4-mini,Galaxy S4 mini,2013,GT-I9190 | GT-I9192 | GT-I9195,,,,Black Mist | White Frost | Blue | Pink | Orange | Purple,samsung
+galaxy,s4-active,Galaxy S4 Active,2013,GT-I9295,,,,Urban Gray | Dive Blue,samsung
+galaxy,s5,Galaxy S5,2014,SM-G900 | SM-G901 | SM-G906,,,,Charcoal Black | Shimmery White | Electric Blue | Copper Gold,samsung
+galaxy,s5-neo,Galaxy S5 Neo,2015,SM-G903,,,,Black | Gold | Silver,samsung
+galaxy,s5-mini,Galaxy S5 mini,2014,SM-G800,,,,Charcoal Black | Shimmery White | Electric Blue | Copper Gold,samsung
+galaxy,s6,Galaxy S6,2015,SM-G920,,,,Black Sapphire | White Pearl | Gold Platinum | Blue Topaz,samsung
+galaxy,s6-edge,Galaxy S6 edge,2015,SM-G925,,,,Black Sapphire | White Pearl | Gold Platinum | Green Emerald,samsung
+galaxy,s6-edge-plus,Galaxy S6 edge+,2015,SM-G928,,,,Black Sapphire | White Pearl | Gold Platinum | Silver Titan,samsung
+galaxy,s7,Galaxy S7,2016,SM-G930,,,,Black Onyx | White Pearl | Gold Platinum | Silver Titanium | Pink Gold,samsung
+galaxy,s7-edge,Galaxy S7 edge,2016,SM-G935,,,,Black Onyx | White Pearl | Gold Platinum | Silver Titanium | Pink Gold | Blue Coral | Black Pearl,samsung
+galaxy,s8,Galaxy S8,2017,SM-G950,,,,Midnight Black | Orchid Gray | Arctic Silver | Coral Blue | Maple Gold | Burgundy Red,samsung
+galaxy,s8-plus,Galaxy S8+,2017,SM-G955,,,,Midnight Black | Orchid Gray | Arctic Silver | Coral Blue | Maple Gold | Burgundy Red | Rose Pink,samsung
+galaxy,s9,Galaxy S9,2018,SM-G960,,,,Midnight Black | Coral Blue | Lilac Purple | Titanium Gray | Sunrise Gold | Burgundy Red | Polaris Blue | Ice Blue,samsung
+galaxy,s9-plus,Galaxy S9+,2018,SM-G965,,,,Midnight Black | Coral Blue | Lilac Purple | Titanium Gray | Sunrise Gold | Burgundy Red | Polaris Blue | Ice Blue,samsung
+galaxy,s10e,Galaxy S10e,2019,SM-G970,,,,Prism White | Prism Black | Prism Green | Prism Blue | Prism Silver | Cardinal Red | Flamingo Pink | Smoke Blue | Canary Yellow,samsung
+galaxy,s10,Galaxy S10,2019,SM-G973,,,,Prism White | Prism Black | Prism Green | Prism Blue | Prism Silver | Cardinal Red | Flamingo Pink | Smoke Blue,samsung
+galaxy,s10-plus,Galaxy S10+,2019,SM-G975,,,,Prism White | Prism Black | Prism Green | Prism Blue | Prism Silver | Cardinal Red | Flamingo Pink | Smoke Blue | Ceramic Black | Ceramic White,samsung
+galaxy,s10-5g,Galaxy S10 5G,2019,SM-G977,,,,Crown Silver | Majestic Black | Royal Gold,samsung
+galaxy,s10-lite,Galaxy S10 Lite,2020,SM-G770,,,,Prism White | Prism Black | Prism Blue,samsung
+galaxy,s20,Galaxy S20,2020,SM-G980 | SM-G981,,,,Cosmic Gray | Cosmic Black | Cloud Blue | Cloud Pink | Aura Red,samsung
+galaxy,s20-plus,Galaxy S20+,2020,SM-G985 | SM-G986,,,,Cosmic Gray | Cosmic Black | Cloud Blue | Cloud Pink | Aura Red | Aura Blue,samsung
+galaxy,s20-ultra,Galaxy S20 Ultra,2020,SM-G988,,,,Cosmic Gray | Cosmic Black | Cloud White,samsung
+galaxy,s20-fe,Galaxy S20 FE,2020,SM-G780 | SM-G781,,,,Cloud Navy | Cloud Lavender | Cloud Mint | Cloud Red | Cloud Orange | Cloud White,samsung
+galaxy,s21,Galaxy S21,2021,SM-G991,,,,Phantom Gray | Phantom White | Phantom Violet | Phantom Pink,samsung
+galaxy,s21-plus,Galaxy S21+,2021,SM-G996,,,,Phantom Silver | Phantom Black | Phantom Violet | Phantom Gold | Phantom Red,samsung
+galaxy,s21-ultra,Galaxy S21 Ultra,2021,SM-G998,,,,Phantom Silver | Phantom Black | Phantom Titanium | Phantom Navy | Phantom Brown,samsung
+galaxy,s21-fe,Galaxy S21 FE,2022,SM-G990,,,,White | Graphite | Lavender | Olive,samsung
+galaxy,s22,Galaxy S22,2022,SM-S901,,,,Phantom White | Phantom Black | Green | Pink Gold | Graphite | Sky Blue | Cream | Violet,samsung
+galaxy,s22-plus,Galaxy S22+,2022,SM-S906,,,,Phantom White | Phantom Black | Green | Pink Gold | Graphite | Sky Blue | Cream | Violet,samsung
+galaxy,s22-ultra,Galaxy S22 Ultra,2022,SM-S908,,,,Phantom Black | Phantom White | Green | Burgundy | Graphite | Sky Blue | Red,samsung
+galaxy,s23,Galaxy S23,2023,SM-S911,,,,Phantom Black | Cream | Green | Lavender | Graphite | Lime,samsung
+galaxy,s23-plus,Galaxy S23+,2023,SM-S916,,,,Phantom Black | Cream | Green | Lavender | Graphite | Lime,samsung
+galaxy,s23-ultra,Galaxy S23 Ultra,2023,SM-S918,,,,Phantom Black | Cream | Green | Lavender | Graphite | Lime | Sky Blue | Red,samsung
+galaxy,s23-fe,Galaxy S23 FE,2023,SM-S711,,,,Graphite | Cream | Purple | Mint | Indigo | Tangerine,samsung
+galaxy,s24,Galaxy S24,2024,SM-S921,,,,Onyx Black | Marble Gray | Cobalt Violet | Amber Yellow | Jade Green | Sapphire Blue | Sandstone Orange,samsung
+galaxy,s24-plus,Galaxy S24+,2024,SM-S926,,,,Onyx Black | Marble Gray | Cobalt Violet | Amber Yellow | Jade Green | Sapphire Blue | Sandstone Orange,samsung
+galaxy,s24-ultra,Galaxy S24 Ultra,2024,SM-S928,,,,Titanium Black | Titanium Gray | Titanium Violet | Titanium Yellow | Titanium Green | Titanium Blue | Titanium Orange,samsung
+galaxy,s24-fe,Galaxy S24 FE,2024,SM-S721,,,,Graphite | Gray | Blue | Mint | Yellow,samsung
+galaxy,s25,Galaxy S25,2025,SM-S931,,,,Icyblue | Mint | Navy | Silver Shadow | Blueblack | Pinkgold | Coralred,samsung
+galaxy,s25-plus,Galaxy S25+,2025,SM-S936,,,,Icyblue | Mint | Navy | Silver Shadow | Blueblack | Pinkgold | Coralred,samsung
+galaxy,s25-ultra,Galaxy S25 Ultra,2025,SM-S938,,,,Titanium Silverblue | Titanium Black | Titanium Whitesilver | Titanium Gray | Titanium Jetblack | Titanium Jadegreen | Titanium Pinkgold,samsung
+galaxy,s25-edge,Galaxy S25 Edge,2025,SM-S937,,,,Titanium Icyblue | Titanium Silver | Titanium Jetblack,samsung
+galaxy,s25-fe,Galaxy S25 FE,2025,SM-S731,,,,Icyblue | Jetblack | Navy | White,samsung
+galaxy,s26,Galaxy S26,2026,SM-S942,,,,Black | White | Cobalt Violet | Sky Blue | Silver Shadow | Pink Gold,samsung
+galaxy,s26-plus,Galaxy S26+,2026,SM-S946,,,,Black | White | Cobalt Violet | Sky Blue | Silver Shadow | Pink Gold,samsung
+galaxy,s26-ultra,Galaxy S26 Ultra,2026,SM-S948,,,,Black | White | Cobalt Violet | Sky Blue | Silver Shadow | Pink Gold,samsung
+galaxy,s26-fe,Galaxy S26 FE,2026,SM-S741,,,,Graphite | Blueberry | Pistachio,samsung
+galaxy,a3-2016,Galaxy A3 (2016),2016,SM-A310,,,,Black | White | Gold | Pink,samsung
+galaxy,a5-2016,Galaxy A5 (2016),2016,SM-A510,,,,Black | White | Gold | Pink,samsung
+galaxy,a7-2016,Galaxy A7 (2016),2016,SM-A710,,,,Black | White | Gold | Pink,samsung
+galaxy,a3-2017,Galaxy A3 (2017),2017,SM-A320,,,,Black Sky | Gold Sand | Blue Mist | Peach Cloud,samsung
+galaxy,a5-2017,Galaxy A5 (2017),2017,SM-A520,,,,Black Sky | Gold Sand | Blue Mist | Peach Cloud,samsung
+galaxy,a7-2017,Galaxy A7 (2017),2017,SM-A720,,,,Black Sky | Gold Sand | Blue Mist | Peach Cloud,samsung
+galaxy,a6-2018,Galaxy A6 (2018),2018,SM-A600,,,,Black | Gold | Blue | Lavender,samsung
+galaxy,a6-plus-2018,Galaxy A6+ (2018),2018,SM-A605,,,,Black | Gold | Blue | Lavender,samsung
+galaxy,a7-2018,Galaxy A7 (2018),2018,SM-A750,,,,Black | Blue | Gold | Pink,samsung
+galaxy,a8-2018,Galaxy A8 (2018),2018,SM-A530,,,,Black | Orchid Gray | Gold | Blue,samsung
+galaxy,a8-plus-2018,Galaxy A8+ (2018),2018,SM-A730,,,,Black | Orchid Gray | Gold | Blue,samsung
+galaxy,a9-2018,Galaxy A9 (2018),2018,SM-A920,,,,Caviar Black | Lemonade Blue | Bubblegum Pink,samsung
+galaxy,a10,Galaxy A10,2019,SM-A105,,,,Black | Blue | Red,samsung
+galaxy,a20e,Galaxy A20e,2019,SM-A202,,,,Black | White | Blue | Coral,samsung
+galaxy,a20,Galaxy A20,2019,SM-A205,,,,Black | Deep Blue | Red | Coral Orange,samsung
+galaxy,a20s,Galaxy A20s,2019,SM-A207,,,,Black | Blue | Red | Green,samsung
+galaxy,a30,Galaxy A30,2019,SM-A305,,,,Black | White | Blue | Red,samsung
+galaxy,a30s,Galaxy A30s,2019,SM-A307,,,,Prism Crush Black | Prism Crush White | Prism Crush Green | Prism Crush Violet,samsung
+galaxy,a40,Galaxy A40,2019,SM-A405,,,,Black | White | Blue | Coral,samsung
+galaxy,a50,Galaxy A50,2019,SM-A505,,,,Black | White | Blue | Coral,samsung
+galaxy,a70,Galaxy A70,2019,SM-A705,,,,Black | White | Blue | Coral,samsung
+galaxy,a80,Galaxy A80,2019,SM-A805,,,,Phantom Black | Ghost White | Angel Gold,samsung
+galaxy,a90,Galaxy A90 5G,2019,SM-A908,,,,Classic Black | Classic White,samsung
+galaxy,a01,Galaxy A01,2020,SM-A015,,,,Black | Blue | Red,samsung
+galaxy,a11,Galaxy A11,2020,SM-A115,,,,Black | White | Blue | Red,samsung
+galaxy,a21s,Galaxy A21s,2020,SM-A217,,,,Black | White | Blue | Red,samsung
+galaxy,a31,Galaxy A31,2020,SM-A315,,,,Prism Crush Black | Prism Crush White | Prism Crush Blue | Prism Crush Red,samsung
+galaxy,a41,Galaxy A41,2020,SM-A415,,,,Prism Crush Black | Prism Crush White | Prism Crush Blue,samsung
+galaxy,a42,Galaxy A42 5G,2020,SM-A426,,,,Prism Dot Black | Prism Dot White | Prism Dot Gray,samsung
+galaxy,a51,Galaxy A51,2019,SM-A515,,,,Prism Crush Black | Prism Crush White | Prism Crush Blue | Prism Crush Pink | Haze Crush Silver,samsung
+galaxy,a51-5g,Galaxy A51 5G,2020,SM-A516,,,,Prism Cube Black | Prism Cube White | Prism Cube Pink,samsung
+galaxy,a71,Galaxy A71,2020,SM-A715,,,,Prism Crush Black | Prism Crush Silver | Prism Crush Blue | Prism Crush Pink | Haze Crush Silver,samsung
+galaxy,a71-5g,Galaxy A71 5G,2020,SM-A716,,,,Prism Cube Black | Prism Cube Silver | Prism Cube Blue,samsung
+galaxy,a02s,Galaxy A02s,2021,SM-A025,,,,Black | White | Blue | Red,samsung
+galaxy,a12,Galaxy A12,2020,SM-A125 | SM-A127,,,,Black | White | Blue | Red,samsung
+galaxy,a22,Galaxy A22,2021,SM-A225,,,,Black | White | Mint | Violet,samsung
+galaxy,a22-5g,Galaxy A22 5G,2021,SM-A226,,,,Gray | White | Mint | Violet,samsung
+galaxy,a32,Galaxy A32,2021,SM-A325,,,,Awesome Black | Awesome White | Awesome Violet | Awesome Blue,samsung
+galaxy,a32-5g,Galaxy A32 5G,2021,SM-A326,,,,Awesome Black | Awesome White | Awesome Violet | Awesome Blue,samsung
+galaxy,a52,Galaxy A52,2021,SM-A525 | SM-A526,,,,Awesome Black | Awesome White | Awesome Violet | Awesome Blue,samsung
+galaxy,a52s,Galaxy A52s 5G,2021,SM-A528,,,,Awesome Black | Awesome White | Awesome Violet | Awesome Mint,samsung
+galaxy,a72,Galaxy A72,2021,SM-A725,,,,Awesome Black | Awesome White | Awesome Violet | Awesome Blue,samsung
+galaxy,a03,Galaxy A03,2022,SM-A035,,,,Black | Blue | Red,samsung
+galaxy,a03s,Galaxy A03s,2021,SM-A037,,,,Black | White | Blue | Red,samsung
+galaxy,a13,Galaxy A13,2022,SM-A135 | SM-A137,,,,Black | White | Blue | Peach,samsung
+galaxy,a13-5g,Galaxy A13 5G,2021,SM-A136,,,,Black | White | Blue | Peach,samsung
+galaxy,a23,Galaxy A23,2022,SM-A235,,,,Black | White | Blue | Peach,samsung
+galaxy,a23-5g,Galaxy A23 5G,2022,SM-A236,,,,Black | White | Blue | Peach,samsung
+galaxy,a33,Galaxy A33 5G,2022,SM-A336,,,,Awesome Black | Awesome White | Awesome Blue | Awesome Peach,samsung
+galaxy,a53,Galaxy A53 5G,2022,SM-A536,,,,Awesome Black | Awesome White | Awesome Blue | Awesome Peach,samsung
+galaxy,a73,Galaxy A73 5G,2022,SM-A736,,,,Awesome Gray | Awesome White | Awesome Mint,samsung
+galaxy,a04,Galaxy A04,2022,SM-A045,,,,Black | White | Green | Copper,samsung
+galaxy,a04s,Galaxy A04s,2022,SM-A047,,,,Black | White | Green | Copper,samsung
+galaxy,a14,Galaxy A14,2023,SM-A145,,,,Black | Silver | Light Green | Dark Red,samsung
+galaxy,a14-5g,Galaxy A14 5G,2023,SM-A146,,,,Black | Silver | Light Green | Dark Red,samsung
+galaxy,a24,Galaxy A24,2023,SM-A245,,,,Black | Silver | Light Green | Dark Red,samsung
+galaxy,a34,Galaxy A34 5G,2023,SM-A346,,,,Awesome Graphite | Awesome Silver | Awesome Lime | Awesome Violet,samsung
+galaxy,a54,Galaxy A54 5G,2023,SM-A546,,,,Awesome Graphite | Awesome White | Awesome Lime | Awesome Violet,samsung
+galaxy,a05,Galaxy A05,2023,SM-A055,,,,Black | Silver | Light Green,samsung
+galaxy,a05s,Galaxy A05s,2023,SM-A057,,,,Black | Silver | Light Green | Light Violet,samsung
+galaxy,a15,Galaxy A15,2023,SM-A155,,,,Blue Black | Blue | Light Blue | Yellow,samsung
+galaxy,a15-5g,Galaxy A15 5G,2023,SM-A156,,,,Blue Black | Blue | Light Blue | Yellow,samsung
+galaxy,a25,Galaxy A25 5G,2023,SM-A256,,,,Blue Black | Blue | Light Blue | Yellow,samsung
+galaxy,a35,Galaxy A35 5G,2024,SM-A356,,,,Awesome Navy | Awesome Iceblue | Awesome Lilac | Awesome Lemon,samsung
+galaxy,a55,Galaxy A55 5G,2024,SM-A556,,,,Awesome Navy | Awesome Iceblue | Awesome Lilac | Awesome Lemon,samsung
+galaxy,a06,Galaxy A06,2024,SM-A065,,,,Black | Light Blue | Gold | White | Light Green,samsung
+galaxy,a16,Galaxy A16,2024,SM-A165,,,,Black | Gray | Light Green,samsung
+galaxy,a16-5g,Galaxy A16 5G,2024,SM-A166,,,,Blue Black | Light Gray | Gold | Light Green,samsung
+galaxy,a06-5g,Galaxy A06 5G,2025,SM-A066,,,,Black | Light Gray | Light Green,samsung
+galaxy,a26,Galaxy A26 5G,2025,SM-A266,,,,Black | White | Mint | Peach Pink,samsung
+galaxy,a36,Galaxy A36 5G,2025,SM-A366,,,,Awesome Black | Awesome White | Awesome Lavender | Awesome Lime,samsung
+galaxy,a56,Galaxy A56 5G,2025,SM-A566,,,,Awesome Graphite | Awesome Light Gray | Awesome Olive | Awesome Pink,samsung
+galaxy,a07,Galaxy A07,2025,SM-A075 | SM-A077,,,,Black | Green | Light Violet,samsung
+galaxy,a17,Galaxy A17,2025,SM-A175,,,,Black | Gray | Light Blue,samsung
+galaxy,a17-5g,Galaxy A17 5G,2025,SM-A176,,,,Black | Gray | Blue,samsung
+galaxy,a07-5g,Galaxy A07 5G,2026,SM-A076,,,,Black | Light Violet | Light Green,samsung
+galaxy,a27,Galaxy A27 5G,2026,SM-A276,,,,Black | Blue | Light Green | Light Pink,samsung
+galaxy,a37,Galaxy A37 5G,2026,SM-A376,,,,Awesome Charcoal | Awesome White | Awesome Graygreen | Awesome Lavender,samsung
+galaxy,a57,Galaxy A57 5G,2026,SM-A576,,,,Awesome Navy | Awesome Icyblue | Awesome Gray | Awesome Lilac,samsung
+galaxy,a08,Galaxy A08,2026,SM-A085,,,,Dark Blue | Silver | Green,samsung
+galaxy,a18,Galaxy A18,2026,SM-A185,,,,Black | Silver | Light Blue,samsung
+galaxy,note,Galaxy Note,2011,GT-N7000 | GT-N7005,,,,Carbon Blue | Ceramic White | Pink,samsung
+galaxy,note2,Galaxy Note II,2012,GT-N7100 | GT-N7105,,,,Titanium Gray | Marble White | Amber Brown | Ruby Wine,samsung
+galaxy,note3,Galaxy Note 3,2013,SM-N900,,,,Jet Black | Classic White | Blush Pink | Merlot Red | Rose Gold Black | Rose Gold White,samsung
+galaxy,note3-neo,Galaxy Note 3 Neo,2014,SM-N750,,,,Black | White | Green,samsung
+galaxy,note4,Galaxy Note 4,2014,SM-N910 | SM-N916,,,,Charcoal Black | Frost White | Bronze Gold | Blossom Pink,samsung
+galaxy,note-edge,Galaxy Note Edge,2014,SM-N915,,,,Charcoal Black | Frost White,samsung
+galaxy,note5,Galaxy Note 5,2015,SM-N920,,,,Black Sapphire | White Pearl | Gold Platinum | Silver Titan,samsung
+galaxy,note7,Galaxy Note 7,2016,SM-N930,,,,Black Onyx | Blue Coral | Gold Platinum | Silver Titanium,samsung
+galaxy,note-fe,Galaxy Note FE,2017,SM-N935,,,,Black Onyx | Blue Coral | Gold Platinum | Silver Titanium,samsung
+galaxy,note8,Galaxy Note 8,2017,SM-N950,,,,Midnight Black | Orchid Gray | Maple Gold | Deepsea Blue | Star Pink,samsung
+galaxy,note9,Galaxy Note 9,2018,SM-N960,,,,Ocean Blue | Midnight Black | Lavender Purple | Metallic Copper | Cloud Silver | Alpine White,samsung
+galaxy,note10,Galaxy Note 10,2019,SM-N970 | SM-N971,,,,Aura Glow | Aura Black | Aura White | Aura Pink | Aura Red,samsung
+galaxy,note10-plus,Galaxy Note 10+,2019,SM-N975 | SM-N976,,,,Aura Glow | Aura Black | Aura White | Aura Blue,samsung
+galaxy,note10-lite,Galaxy Note 10 Lite,2020,SM-N770,,,,Aura Glow | Aura Black | Aura Red,samsung
+galaxy,note20,Galaxy Note 20,2020,SM-N980 | SM-N981,,,,Mystic Gray | Mystic Bronze | Mystic Green,samsung
+galaxy,note20-ultra,Galaxy Note 20 Ultra,2020,SM-N985 | SM-N986,,,,Mystic Bronze | Mystic Black | Mystic White,samsung
+galaxy,fold,Galaxy Fold,2019,SM-F900 | SM-F907,,,,Cosmos Black | Space Silver | Martian Green | Astro Blue,samsung
+galaxy,fold2,Galaxy Z Fold 2,2020,SM-F916,,,,Mystic Black | Mystic Bronze,samsung
+galaxy,fold3,Galaxy Z Fold 3,2021,SM-F926,,,,Phantom Black | Phantom Silver | Phantom Green,samsung
+galaxy,fold4,Galaxy Z Fold 4,2022,SM-F936,,,,Graygreen | Phantom Black | Beige | Burgundy,samsung
+galaxy,fold5,Galaxy Z Fold 5,2023,SM-F946,,,,Icy Blue | Phantom Black | Cream | Gray | Blue,samsung
+galaxy,fold6,Galaxy Z Fold 6,2024,SM-F956,,,,Silver Shadow | Pink | Navy | Crafted Black | White,samsung
+galaxy,fold-se,Galaxy Z Fold Special Edition,2024,SM-F958,,,,Black Shadow,samsung
+galaxy,fold7,Galaxy Z Fold 7,2025,SM-F966,,,,Blue Shadow | Silver Shadow | Jetblack | Mint,samsung
+galaxy,trifold,Galaxy Z TriFold,2025,SM-F968,,,,Crafted Black,samsung
+galaxy,fold8,Galaxy Z Fold 8,2026,SM-F971,,,,Graphite | Cream | Lavender | Pistachio,samsung
+galaxy,fold8-ultra,Galaxy Z Fold 8 Ultra,2026,SM-F976,,,,Graphite | Cream | Violet Shadow | Green Shadow,samsung
+galaxy,flip,Galaxy Z Flip,2020,SM-F700,,,,Mirror Purple | Mirror Black | Mirror Gold,samsung
+galaxy,flip-5g,Galaxy Z Flip 5G,2020,SM-F707,,,,Mystic Gray | Mystic Bronze | Mystic White,samsung
+galaxy,flip3,Galaxy Z Flip 3,2021,SM-F711,,,,Cream | Green | Lavender | Phantom Black | Gray | White | Pink,samsung
+galaxy,flip4,Galaxy Z Flip 4,2022,SM-F721,,,,Bora Purple | Graphite | Pink Gold | Blue,samsung
+galaxy,flip5,Galaxy Z Flip 5,2023,SM-F731,,,,Mint | Graphite | Cream | Lavender | Gray | Blue | Green | Yellow,samsung
+galaxy,flip6,Galaxy Z Flip 6,2024,SM-F741,,,,Blue | Silver Shadow | Yellow | Mint | Crafted Black | White | Peach,samsung
+galaxy,flip7,Galaxy Z Flip 7,2025,SM-F766,,,,Blue Shadow | Jetblack | Coral Red | Mint,samsung
+galaxy,flip7-fe,Galaxy Z Flip 7 FE,2025,SM-F761,,,,Black | White,samsung
+galaxy,flip8,Galaxy Z Flip 8,2026,SM-F776,,,,Graphite | Cream | Pink | Mint,samsung
+galaxywatch,gear-s2,Samsung Gear S2,2015,SM-R720 | SM-R730,,,,Dark Gray | Silver,samsung
+galaxywatch,gear-s2-classic,Samsung Gear S2 classic,2015,SM-R732 | SM-R735,,,,Black | Rose Gold | Platinum,samsung
+galaxywatch,gear-s3-frontier,Samsung Gear S3 frontier,2016,SM-R760 | SM-R765,,,,Black,samsung
+galaxywatch,gear-s3-classic,Samsung Gear S3 classic,2016,SM-R770 | SM-R775,,,,Silver,samsung
+galaxywatch,gear-sport,Samsung Gear Sport,2017,SM-R600,,,,Black | Blue,samsung
+galaxywatch,watch-42,Galaxy Watch (42 mm),2018,SM-R810 | SM-R815,,,,Midnight Black | Rose Gold,samsung
+galaxywatch,watch-46,Galaxy Watch (46 mm),2018,SM-R800 | SM-R805,,,,Silver,samsung
+galaxywatch,watch-active,Galaxy Watch Active,2019,SM-R500,,,,Black | Silver | Rose Gold | Sea Green,samsung
+galaxywatch,watch-active2-40,Galaxy Watch Active2 (40 mm),2019,SM-R830 | SM-R835,,,,Aqua Black | Cloud Silver | Pink Gold | Black (Edelstahl) | Silver (Edelstahl) | Gold (Edelstahl),samsung
+galaxywatch,watch-active2-44,Galaxy Watch Active2 (44 mm),2019,SM-R820 | SM-R825,,,,Aqua Black | Cloud Silver | Pink Gold | Black (Edelstahl) | Silver (Edelstahl) | Gold (Edelstahl),samsung
+galaxywatch,watch3-41,Galaxy Watch3 (41 mm),2020,SM-R850 | SM-R855,,,,Mystic Silver | Mystic Bronze,samsung
+galaxywatch,watch3-45,Galaxy Watch3 (45 mm),2020,SM-R840 | SM-R845,,,,Mystic Silver | Mystic Black | Titanium,samsung
+galaxywatch,watch4-40,Galaxy Watch4 (40 mm),2021,SM-R860 | SM-R865,,,,Black | Silver | Pink Gold,samsung
+galaxywatch,watch4-44,Galaxy Watch4 (44 mm),2021,SM-R870 | SM-R875,,,,Black | Silver | Green,samsung
+galaxywatch,watch4-classic-42,Galaxy Watch4 Classic (42 mm),2021,SM-R880 | SM-R885,,,,Black | Silver,samsung
+galaxywatch,watch4-classic-46,Galaxy Watch4 Classic (46 mm),2021,SM-R890 | SM-R895,,,,Black | Silver,samsung
+galaxywatch,watch5-40,Galaxy Watch5 (40 mm),2022,SM-R900 | SM-R905,,,,Graphite | Silver | Pink Gold,samsung
+galaxywatch,watch5-44,Galaxy Watch5 (44 mm),2022,SM-R910 | SM-R915,,,,Graphite | Silver | Sapphire,samsung
+galaxywatch,watch5-pro,Galaxy Watch5 Pro,2022,SM-R920 | SM-R925,,,,Black Titanium | Gray Titanium,samsung
+galaxywatch,watch6-40,Galaxy Watch6 (40 mm),2023,SM-R930 | SM-R935,,,,Graphite | Gold,samsung
+galaxywatch,watch6-44,Galaxy Watch6 (44 mm),2023,SM-R940 | SM-R945,,,,Graphite | Silver,samsung
+galaxywatch,watch6-classic-43,Galaxy Watch6 Classic (43 mm),2023,SM-R950 | SM-R955,,,,Black | Silver,samsung
+galaxywatch,watch6-classic-47,Galaxy Watch6 Classic (47 mm),2023,SM-R960 | SM-R965,,,,Black | Silver,samsung
+galaxywatch,watch-fe,Galaxy Watch FE,2024,SM-R861 | SM-R866,,,,Black | Silver | Pink Gold,samsung
+galaxywatch,watch7-40,Galaxy Watch7 (40 mm),2024,SM-L300 | SM-L305,,,,Green | Cream,samsung
+galaxywatch,watch7-44,Galaxy Watch7 (44 mm),2024,SM-L310 | SM-L315,,,,Green | Silver,samsung
+galaxywatch,watch-ultra,Galaxy Watch Ultra,2024,SM-L705 | SM-L705F | SM-L705N | SM-L705U,,,,Titanium Gray | Titanium White | Titanium Silver | Titanium Blue,samsung
+galaxywatch,watch8-40,Galaxy Watch8 (40 mm),2025,SM-L320 | SM-L325,,,,Graphite | Silver,samsung
+galaxywatch,watch8-44,Galaxy Watch8 (44 mm),2025,SM-L330 | SM-L335,,,,Graphite | Silver,samsung
+galaxywatch,watch8-classic,Galaxy Watch8 Classic,2025,SM-L500 | SM-L505 | SM-L505U,,,,Black | White,samsung
+galaxywatch,watch9-40,Galaxy Watch9 (40 mm),2026,SM-L340 | SM-L345,,,,Graphite | Cream,samsung
+galaxywatch,watch9-44,Galaxy Watch9 (44 mm),2026,SM-L350 | SM-L355,,,,Graphite | Silver,samsung
+galaxywatch,watch-ultra2,Galaxy Watch Ultra2,2026,SM-L715,,,,Titanium Silver | Titanium Gray,samsung
+galaxybuds,buds-1,Galaxy Buds,2019,SM-R170,,,,White | Black | Yellow | Aura Glow Silver,samsung
+galaxybuds,buds-plus,Galaxy Buds+,2020,SM-R175,,,,White | Cosmic Black | Cloud Blue | Aura Red | Cloud Pink | Aura Blue,samsung
+galaxybuds,buds-live,Galaxy Buds Live,2020,SM-R180,,,,Mystic Bronze | Mystic White | Mystic Black | Mystic Blue | Mystic Red,samsung
+galaxybuds,buds-pro,Galaxy Buds Pro,2021,SM-R190,,,,Phantom Black | Phantom Silver | Phantom Violet,samsung
+galaxybuds,buds2,Galaxy Buds2,2021,SM-R177,,,,Graphite | White | Lavender | Olive | Onyx,samsung
+galaxybuds,buds2-pro,Galaxy Buds2 Pro,2022,SM-R510,,,,Graphite | White | Bora Purple,samsung
+galaxybuds,buds-fe,Galaxy Buds FE,2023,SM-R400,,,,Graphite | White,samsung
+galaxybuds,buds3,Galaxy Buds3,2024,SM-R530,,,,Silver | White,samsung
+galaxybuds,buds3-pro,Galaxy Buds3 Pro,2024,SM-R630,,,,Silver | White,samsung
+galaxybuds,buds-core,Galaxy Buds Core,2025,SM-R410,,,,White | Black,samsung
+galaxybuds,buds3-fe,Galaxy Buds3 FE,2025,SM-R420,,,,Black | Gray,samsung
+galaxybuds,buds4,Galaxy Buds4,2026,SM-R540,,,,White | Black,samsung
+galaxybuds,buds4-pro,Galaxy Buds4 Pro,2026,SM-R640,,,,White | Black | Pink Gold,samsung
+galaxybuds,buds-on,Galaxy Buds On,2026,,,,,Black,samsung
+galaxytab,tab-s5e,Galaxy Tab S5e,2019,SM-T720 | SM-T725,,,,Black | Silver | Gold,samsung
+galaxytab,tab-s6,Galaxy Tab S6,2019,SM-T860 | SM-T865 | SM-T866,,,,Mountain Gray | Cloud Blue | Rose Blush,samsung
+galaxytab,tab-s6-lite-2020,Galaxy Tab S6 Lite (2020),2020,SM-P610 | SM-P615,,,,Oxford Gray | Angora Blue | Chiffon Pink,samsung
+galaxytab,tab-s6-lite-2022,Galaxy Tab S6 Lite (2022),2022,SM-P613 | SM-P619,,,,Oxford Gray | Angora Blue | Chiffon Pink,samsung
+galaxytab,tab-s6-lite-2024,Galaxy Tab S6 Lite (2024),2024,SM-P620 | SM-P625,,,,Oxford Gray | Chiffon Pink | Mint,samsung
+galaxytab,tab-s7,Galaxy Tab S7,2020,SM-T870 | SM-T875 | SM-T878,,,,Mystic Black | Mystic Silver | Mystic Bronze | Mystic Navy,samsung
+galaxytab,tab-s7-plus,Galaxy Tab S7+,2020,SM-T970 | SM-T976,,,,Mystic Black | Mystic Silver | Mystic Bronze | Mystic Navy,samsung
+galaxytab,tab-s7-fe,Galaxy Tab S7 FE,2021,SM-T730 | SM-T733 | SM-T735 | SM-T736,,,,Mystic Black | Mystic Silver | Mystic Green | Mystic Pink,samsung
+galaxytab,tab-s8,Galaxy Tab S8,2022,SM-X700 | SM-X706,,,,Graphite | Silver | Pink Gold,samsung
+galaxytab,tab-s8-plus,Galaxy Tab S8+,2022,SM-X800 | SM-X806,,,,Graphite | Silver | Pink Gold,samsung
+galaxytab,tab-s8-ultra,Galaxy Tab S8 Ultra,2022,SM-X900 | SM-X906,,,,Graphite,samsung
+galaxytab,tab-s9,Galaxy Tab S9,2023,SM-X710 | SM-X716,,,,Graphite | Beige,samsung
+galaxytab,tab-s9-plus,Galaxy Tab S9+,2023,SM-X810 | SM-X816,,,,Graphite | Beige,samsung
+galaxytab,tab-s9-ultra,Galaxy Tab S9 Ultra,2023,SM-X910 | SM-X916,,,,Graphite | Beige,samsung
+galaxytab,tab-s9-fe,Galaxy Tab S9 FE,2023,SM-X510 | SM-X516,,,,Gray | Silver | Mint | Lavender,samsung
+galaxytab,tab-s9-fe-plus,Galaxy Tab S9 FE+,2023,SM-X610 | SM-X616,,,,Gray | Silver | Mint | Lavender,samsung
+galaxytab,tab-s10-plus,Galaxy Tab S10+,2024,SM-X820 | SM-X826,,,,Moonstone Gray | Platinum Silver,samsung
+galaxytab,tab-s10-ultra,Galaxy Tab S10 Ultra,2024,SM-X920 | SM-X926,,,,Moonstone Gray | Platinum Silver,samsung
+galaxytab,tab-s10-fe,Galaxy Tab S10 FE,2025,SM-X520 | SM-X526,,,,Gray | Silver | Blue,samsung
+galaxytab,tab-s10-fe-plus,Galaxy Tab S10 FE+,2025,SM-X620 | SM-X626,,,,Gray | Silver | Blue,samsung
+galaxytab,tab-s10-lite,Galaxy Tab S10 Lite,2025,SM-X400 | SM-X406,,,,Gray | Silver | Coral Red,samsung
+galaxytab,tab-s11,Galaxy Tab S11,2025,SM-X730 | SM-X736,,,,Gray | Silver,samsung
+galaxytab,tab-s11-ultra,Galaxy Tab S11 Ultra,2025,SM-X930 | SM-X936,,,,Gray | Silver,samsung
+galaxytab,tab-s12-plus,Galaxy Tab S12+,2026,SM-X840 | SM-X846,,,,Gray | Silver,samsung
+galaxytab,tab-s12-ultra,Galaxy Tab S12 Ultra,2026,SM-X940 | SM-X946,,,,Gray | Silver,samsung
+galaxytab,tab-a-10-2019,Galaxy Tab A 10.1 (2019),2019,SM-T510 | SM-T515,,,,Black | Silver | Gold,samsung
+galaxytab,tab-a-8-2019,Galaxy Tab A 8.0 (2019),2019,SM-T290 | SM-T295,,,,Carbon Black | Silver Gray,samsung
+galaxytab,tab-a-8-2020,Galaxy Tab A 8.4 (2020),2020,SM-T307,,,,Mocha,samsung
+galaxytab,tab-a7,Galaxy Tab A7,2020,SM-T500 | SM-T505,,,,Dark Gray | Silver | Gold,samsung
+galaxytab,tab-a7-lite,Galaxy Tab A7 Lite,2021,SM-T220 | SM-T225,,,,Gray | Silver,samsung
+galaxytab,tab-a8,Galaxy Tab A8,2022,SM-X200 | SM-X205,,,,Dark Gray | Silver | Pink Gold,samsung
+galaxytab,tab-a9,Galaxy Tab A9,2023,SM-X110 | SM-X115,,,,Graphite | Silver | Navy,samsung
+galaxytab,tab-a9-plus,Galaxy Tab A9+,2023,SM-X210 | SM-X216,,,,Graphite | Silver | Navy,samsung
+galaxytab,tab-a11,Galaxy Tab A11,2025,SM-X130 | SM-X133 | SM-X135,,,,Gray | Silver,samsung
+galaxytab,tab-a11-plus,Galaxy Tab A11+,2025,SM-X230 | SM-X236,,,,Gray | Silver,samsung
 nintendo-handheld,game-boy,Game Boy,1990,DMG-01,,,,Grau | Rot | Gelb | Grün | Schwarz | Transparent | Blau | Weiß,nintendo
 nintendo-handheld,game-boy-pocket,Game Boy Pocket,1996,MGB-001,,,,Silber | Schwarz | Rot | Gelb | Grün | Blau | Rosa | Transparent,nintendo
 nintendo-handheld,game-boy-light,Game Boy Light,1998,MGB-101,,,,Gold | Silber,nintendo

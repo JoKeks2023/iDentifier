@@ -30,6 +30,7 @@ for (const { lang, path, paths, root, title, description, html } of pages) {
   page = replace(page, /(?<=<meta property="og:title" content=")[^"]*/, escape(title))
   page = replace(page, /(?<=<meta property="og:description" content=")[^"]*/, escape(description))
   page = replace(page, /(?<=<meta property="og:url" content=")[^"]*/, url)
+  if (lang === 'en') page = replace(page, `${SITE}og.png`, `${SITE}og-en.png`)
   page = replace(page, '<div id="root"></div>', `<div id="root">${html}</div>`)
   await mkdir(new URL(path, dist), { recursive: true })
   await writeFile(new URL(`${path}index.html`, dist), page)
