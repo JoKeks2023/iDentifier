@@ -18,7 +18,7 @@ it('hat kein Foto ohne Eintrag', () => {
 
 it('nennt Urheber und eine freie Lizenz', () => {
   const free = /^(Gemeinfrei|CC0|CC BY(-SA)? [1-4]\.\d( \w+)?)$/
-  expect(entries.filter(([, p]) => !p.author || !free.test(p.license) || (p.license.startsWith('CC BY') && !p.licenseUrl?.startsWith('https://creativecommons.org/'))).map(([k]) => k)).toEqual([])
+  expect(entries.filter(([, p]) => !p.author || p.author.length > 90 || !free.test(p.license) || (p.license.startsWith('CC BY') && !p.licenseUrl?.startsWith('https://creativecommons.org/'))).map(([k]) => k)).toEqual([])
 })
 
 it('hält die Fotos klein', () => {
