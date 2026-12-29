@@ -497,6 +497,50 @@ pixelbook,pixelbook,Pixelbook,2017,C0A,,,,Silber,google
 pixelbook,pixel-slate,Pixel Slate,2018,C1A,,,,Midnight Blue,google
 pixelbook,pixelbook-go,Pixelbook Go,2019,G021A,,,,Just Black | Not Pink,google
 pixelbook,pixel-tablet,Pixel Tablet,2023,GTU8P,,,,Porcelain | Hazel | Rose,google
+nest,home,Google Home,2016,H0ME,,,,Slate | Mango | Marine | Violet | Carbon | Copper | Snow,google
+nest,home-mini,Google Home Mini,2017,H0A,,,,Chalk | Charcoal | Coral | Aqua,google
+nest,home-max,Google Home Max,2017,,,,,Chalk | Charcoal,google
+nest,nest-mini,Google Nest Mini (2. Generation),2019,H2C,,,,Chalk | Charcoal | Coral | Sky,google
+nest,nest-audio,Google Nest Audio,2020,GXCA6,,,,Chalk | Charcoal | Sage | Sand | Sky,google
+nest,home-speaker,Google Home Speaker,2026,G99E5,,,,Porcelain | Hazel | Berry | Jade,google
+nest,nest-hub,Google Nest Hub (1. Generation),2018,H1A,,,,Chalk | Charcoal | Sand | Aqua,google
+nest,nest-hub-max,Google Nest Hub Max,2019,H2A,,,,Chalk | Charcoal,google
+nest,nest-hub-2,Google Nest Hub (2. Generation),2021,GUIK2,,,,Chalk | Charcoal | Sand | Mist,google
+nest,wifi,Google Wifi,2016,NLS-1304-25 | AC-1304 | GJ2CQ,,,,Weiß,google
+nest,nest-wifi-router,Google Nest Wifi (Router),2019,H2D,,,,Snow,google
+nest,nest-wifi-point,Google Nest Wifi (Zugangspunkt),2019,H2E,,,,Snow | Sand | Mist,google
+nest,nest-wifi-pro,Google Nest Wifi Pro,2022,G6ZUC,,,,Snow | Linen | Fog | Lemongrass,google
+nest,learning-1,Nest Learning Thermostat (1. Generation),2011,,,,,Edelstahl,google
+nest,learning-2,Nest Learning Thermostat (2. Generation),2012,,,,,Edelstahl,google
+nest,learning-3,Nest Learning Thermostat (3. Generation),2015,A0001 | A0003 | A0103,,,,Edelstahl | Copper | White | Black | Brass | Polished Steel | Mirror Black,google
+nest,thermostat-e,Nest Thermostat E,2017,A0131 | A0132,,,,Weiß,google
+nest,thermostat,Google Nest Thermostat,2020,G4CVZ,,,,Snow | Sand | Fog | Charcoal,google
+nest,learning-4,Google Nest Learning Thermostat (4. Generation),2024,GJQ8U,,,,Polished Silver | Polished Gold | Polished Obsidian,google
+nest,protect-1,Nest Protect (1. Generation),2013,,,,,Weiß | Schwarz,google
+nest,protect-2,Google Nest Protect (2. Generation),2015,A13 | A14,,,,Weiß,google
+nest,cam-indoor-1,Nest Cam Indoor,2015,,,,,Schwarz,google
+nest,cam-outdoor-1,Nest Cam Outdoor,2016,,,,,Weiß,google
+nest,cam-iq-indoor,Nest Cam IQ Indoor,2017,,,,,Weiß,google
+nest,cam-iq-outdoor,Nest Cam IQ Outdoor,2017,,,,,Weiß,google
+nest,cam-battery,Google Nest Cam (mit Akku),2021,G3AL9,,,,Snow,google
+nest,cam-floodlight,Google Nest Cam mit Flutlicht,2021,GM493,,,,Snow,google
+nest,cam-indoor-2,"Google Nest Cam (Indoor, mit Kabel, 2. Generation)",2021,GJQ9T,,,,Snow | Linen | Fog | Sand (Fuß aus Ahornholz),google
+nest,cam-indoor-3,"Google Nest Cam (Indoor, mit Kabel, 3. Generation)",2025,G1NRR,,,,Snow | Hazel | Berry,google
+nest,cam-outdoor-2,"Google Nest Cam (Outdoor, mit Kabel, 2. Generation)",2025,G7LYP,,,,Snow | Hazel,google
+nest,hello,"Nest Hello / Google Nest Doorbell (mit Kabel, 1. Generation)",2018,A0077,,,,Schwarz und Weiß,google
+nest,doorbell-battery,Google Nest Doorbell (mit Akku),2021,GWX3T,,,,Snow | Linen | Ash | Ivy,google
+nest,doorbell-2,"Google Nest Doorbell (mit Kabel, 2. Generation)",2022,G28DR,,,,Snow | Linen | Ash | Ivy,google
+nest,doorbell-3,"Google Nest Doorbell (mit Kabel, 3. Generation)",2025,G6PPP,,,,Snow | Linen | Hazel,google
+chromecast,chromecast-1,Chromecast (1. Generation),2013,H2G2-42,,,,Schwarz,google
+chromecast,chromecast-2,Chromecast (2. Generation),2015,NC2-6A5,,,,Schwarz | Gelb | Rot,google
+chromecast,chromecast-audio,Chromecast Audio,2015,RUX-J42,,,,Schwarz,google
+chromecast,chromecast-ultra,Chromecast Ultra,2016,NC2-6A5-D,,,,Schwarz,google
+chromecast,chromecast-3,Chromecast (3. Generation),2018,NC2-6A5B,,,,Charcoal | Chalk,google
+chromecast,google-tv-4k,Chromecast mit Google TV (4K),2020,GZRNL,,,,Snow | Sunrise | Sky,google
+chromecast,google-tv-hd,Chromecast mit Google TV (HD),2022,G454V,,,,Snow,google
+chromecast,google-tv-streamer,Google TV Streamer (4K),2024,GRS6B,,,,Porcelain | Hazel,google
+chromecast,nexus-player,Google Nexus Player,2014,,,,,Schwarz,google
+chromecast,nexus-q,Google Nexus Q,2012,,,,,Schwarz,google
 galaxy,s,Galaxy S,2010,GT-I9000,,,,Metallic Black | Ceramic White,samsung
 galaxy,s-plus,Galaxy S Plus,2011,GT-I9001,,,,Metallic Black,samsung
 galaxy,s2,Galaxy S II,2011,GT-I9100 | GT-I9210,,,,Noble Black | Ceramic White | Vivid Pink,samsung
