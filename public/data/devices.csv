@@ -1400,3 +1400,64 @@ xbox-controller,adaptive,Xbox Adaptive Controller,2018,,,,,Weiß,xbox
 xbox-controller,elite-2,Xbox Elite Wireless Controller Series 2,2019,1797,,,,Schwarz | Halo Infinite,xbox
 xbox-controller,elite-2-core,Xbox Elite Wireless Controller Series 2 Core,2022,1797,,,,Weiß | Rot | Blau,xbox
 xbox-controller,series,Xbox Wireless Controller (2020),2020,1914,,,,Robot White | Carbon Black | Shock Blue | Pulse Red | Electric Volt | Deep Pink | Velocity Green | Astral Purple | Daystrike Camo | Mineral Camo | Arctic Camo | Aqua Shift | Lunar Shift | Stellar Shift | Stormcloud Vapor | Gold Shadow | Remix | 20 Jahre Xbox,xbox
+surface,rt,Surface RT,2012,1516,,,,Dunkles Titan,microsoft
+surface,pro-1,Surface Pro (2013),2013,1514,,,,Schwarz,microsoft
+surface,surface-2,Surface 2,2013,1572,,,,Silber,microsoft
+surface,pro-2,Surface Pro 2,2013,1601,,,,Schwarz,microsoft
+surface,pro-3,Surface Pro 3,2014,1631,,,,Silber,microsoft
+surface,surface-3,Surface 3,2015,1645 | 1657,,,,Silber,microsoft
+surface,pro-4,Surface Pro 4,2015,1724,,,,Platin,microsoft
+surface,pro-5,Surface Pro (2017),2017,1796 | 1807,,,,Platin,microsoft
+surface,pro-6,Surface Pro 6,2018,1796,,,,Platin | Schwarz,microsoft
+surface,pro-7,Surface Pro 7,2019,1866,,,,Platin | Schwarz,microsoft
+surface,pro-7-plus,Surface Pro 7+,2021,1960 | 1961,,,,Platin | Schwarz,microsoft
+surface,pro-x,Surface Pro X,2019,1876 | 2010,,,,Schwarz | Platin,microsoft
+surface,pro-8,Surface Pro 8,2021,1983 | 1982,,,,Platin | Graphit,microsoft
+surface,pro-9,Surface Pro 9,2022,2038,,,,Platin | Graphit | Saphir | Forest,microsoft
+surface,pro-9-5g,Surface Pro 9 mit 5G,2022,1996 | 1997,,,,Platin,microsoft
+surface,pro-10,Surface Pro 10 for Business,2024,2079 | 2077,,,,Platin | Schwarz,microsoft
+surface,pro-11,Surface Pro 11,2024,2076 | 2085 | 2077 | 2103,,,,Platin | Schwarz | Saphir | Dune,microsoft
+surface,pro-12-inch,"Surface Pro (12″, 2025)",2025,2109 | 2110,,,,Platin | Ocean | Violet,microsoft
+surface,pro-12,"Surface Pro 12 (13″, 2026)",2026,2076 | 2085 | 2077 | 2078 | 2103,,,,Platin | Schwarz | Dune,microsoft
+surface,pro-12-inch-2,"Surface Pro (12″, 2026)",2026,2148 | 2149 | 2150,,,,Platin | Schwarz | Violet,microsoft
+surface,go,Surface Go,2018,1824 | 1825,,,,Platin,microsoft
+surface,go-2,Surface Go 2,2020,1901 | 1926 | 1927,,,,Platin,microsoft
+surface,go-3,Surface Go 3,2021,1901 | 1926 | 2022,,,,Platin | Mattschwarz,microsoft
+surface,go-4,Surface Go 4,2023,2067,,,,Platin,microsoft
+surface,book,Surface Book,2015,1703,,,,Platin,microsoft
+surface,book-2-13,"Surface Book 2 (13,5″)",2017,1832,,,,Platin,microsoft
+surface,book-2-15,Surface Book 2 (15″),2017,1793,,,,Platin,microsoft
+surface,book-3-13,"Surface Book 3 (13,5″)",2020,1900,,,,Platin,microsoft
+surface,book-3-15,Surface Book 3 (15″),2020,1899,,,,Platin,microsoft
+surface,laptop-1,Surface Laptop,2017,1769 | 1782,,,,Platin | Burgunder | Kobaltblau | Graphitgold,microsoft
+surface,laptop-2,Surface Laptop 2,2018,1769,,,,Platin | Schwarz | Burgunder | Kobaltblau,microsoft
+surface,laptop-3-13,"Surface Laptop 3 (13,5″)",2019,1867 | 1868,,,,Platin | Mattschwarz | Sandstein | Kobaltblau,microsoft
+surface,laptop-3-15,Surface Laptop 3 (15″),2019,1872 | 1873,,,,Platin | Mattschwarz,microsoft
+surface,laptop-4-13,"Surface Laptop 4 (13,5″)",2021,1950 | 1951 | 1958 | 1959,,,,Platin | Eisblau | Mattschwarz | Sandstein,microsoft
+surface,laptop-4-15,Surface Laptop 4 (15″),2021,1952 | 1953 | 1978 | 1979,,,,Platin | Mattschwarz,microsoft
+surface,laptop-5-13,"Surface Laptop 5 (13,5″)",2022,1950 | 1951,,,,Platin | Mattschwarz | Salbei | Sandstein,microsoft
+surface,laptop-5-15,Surface Laptop 5 (15″),2022,1979,,,,Platin | Mattschwarz,microsoft
+surface,laptop-6-13,"Surface Laptop 6 (13,5″)",2024,2033,,,,Platin | Schwarz,microsoft
+surface,laptop-6-15,Surface Laptop 6 (15″),2024,2035,,,,Platin | Schwarz,microsoft
+surface,laptop-7-13,"Surface Laptop 7 (13,8″)",2024,2036 | 2107 | 2119,,,,Platin | Schwarz | Saphir | Dune,microsoft
+surface,laptop-7-15,Surface Laptop 7 (15″),2024,2037 | 2108,,,,Platin | Schwarz,microsoft
+surface,laptop-13,"Surface Laptop (13″, 2025)",2025,2095,,,,Platin | Ocean | Violet,microsoft
+surface,laptop-8-13,"Surface Laptop 8 (13,8″)",2026,2036 | 2107,,,,Platin | Schwarz | Dune | Jade,microsoft
+surface,laptop-8-15,Surface Laptop 8 (15″),2026,2037 | 2108,,,,Platin | Schwarz,microsoft
+surface,laptop-13-intel,"Surface Laptop (13″, Intel, 2026)",2026,2156,,,,Platin,microsoft
+surface,laptop-13-2,"Surface Laptop (13″, 2026)",2026,2145,,,,Platin | Schwarz | Violet,microsoft
+surface,laptop-ultra,Surface Laptop Ultra,2026,2115,,,,Platin | Nightfall,microsoft
+surface,laptop-go,Surface Laptop Go,2020,1943,,,,Platin | Eisblau | Sandstein,microsoft
+surface,laptop-go-2,Surface Laptop Go 2,2022,2013,,,,Platin | Eisblau | Sandstein | Salbei,microsoft
+surface,laptop-go-3,Surface Laptop Go 3,2023,2013,,,,Platin | Eisblau | Sandstein | Salbei,microsoft
+surface,laptop-se,Surface Laptop SE,2022,2016,,,,Glacier,microsoft
+surface,laptop-studio,Surface Laptop Studio,2021,1964,,,,Platin,microsoft
+surface,laptop-studio-2,Surface Laptop Studio 2,2023,2029,,,,Platin,microsoft
+surface,studio-1,Surface Studio,2016,,,,,Platin,microsoft
+surface,studio-2,Surface Studio 2,2018,1707,,,,Platin,microsoft
+surface,studio-2-plus,Surface Studio 2+,2022,2028,,,,Platin,microsoft
+surface,duo,Surface Duo,2020,1930,,,,Glacier,microsoft
+surface,duo-2,Surface Duo 2,2021,1968,,,,Glacier | Obsidian,microsoft
+surface,headphones,Surface Headphones,2018,1830,,,,Hellgrau,microsoft
+surface,headphones-2,Surface Headphones 2,2020,1919,,,,Hellgrau | Mattschwarz,microsoft
+surface,earbuds,Surface Earbuds,2020,1852 | 1938,,,,Glacier | Graphit,microsoft
