@@ -20,16 +20,19 @@ import { ipodCatalog } from './ipod'
 import { jblSpeakerCatalog } from './jblspeaker'
 import { kindleCatalog } from './kindle'
 import { macbookCatalog } from './macbook'
+import { nintendoControllerCatalog } from './nintendo-controller'
 import { pixelCatalog } from './pixel'
 import { pixelbookCatalog } from './pixelbook'
 import { pixelBudsCatalog } from './pixelbuds'
 import { pixelWatchCatalog } from './pixelwatch'
 import { playstationHandheldCatalog, playstationHomeCatalog } from './playstation'
+import { playstationControllerCatalog } from './playstation-controller'
 import { retroCatalog } from './retro'
 import { sonyAudioCatalog } from './sonyaudio'
 import type { Brand, Catalog, Device } from './types'
 import { watchCatalog } from './watch'
 import { xboxCatalog } from './xbox'
+import { xboxControllerCatalog } from './xbox-controller'
 
 const builtIn: Brand[] = [
   {
@@ -49,9 +52,9 @@ const builtIn: Brand[] = [
   { id: 'xiaomi', label: 'Xiaomi', hint: 'Xiaomi, Redmi und Poco', plural: 'Xiaomi-Handys', numberExample: '2201123G', catalogs: [xiaomiCatalog] },
   { id: 'sony', label: 'Sony', hint: 'Kopfhörer mit Bügel und Ohrhörer', plural: 'Sony-Kopfhörer', numberExample: 'WH-1000XM4', catalogs: [sonyAudioCatalog] },
   { id: 'jbl', label: 'JBL', hint: 'Flip, Charge, Xtreme, Clip, Go, Pulse und Boombox', plural: 'JBL-Lautsprecher', numberExample: '', catalogs: [jblSpeakerCatalog] },
-  { id: 'nintendo', label: 'Nintendo', hint: 'Game Boy bis Switch 2', plural: 'Nintendo-Konsolen', numberExample: 'HAC-001', catalogs: [nintendoHandheldCatalog, nintendoHomeCatalog] },
-  { id: 'playstation', label: 'PlayStation', hint: 'PS1 bis PS5, PSP, Vita', plural: 'PlayStation-Konsolen', numberExample: 'CUH-2016A', catalogs: [playstationHomeCatalog, playstationHandheldCatalog] },
-  { id: 'xbox', label: 'Xbox', hint: 'Von 2001 bis heute', plural: 'Xbox-Konsolen', numberExample: '1681', catalogs: [xboxCatalog] },
+  { id: 'nintendo', label: 'Nintendo', hint: 'Game Boy bis Switch 2 und Controller', plural: 'Nintendo-Geräte', numberExample: 'HAC-001', catalogs: [nintendoHandheldCatalog, nintendoHomeCatalog, nintendoControllerCatalog] },
+  { id: 'playstation', label: 'PlayStation', hint: 'PS1 bis PS5, PSP, Vita und Controller', plural: 'PlayStation-Geräte', numberExample: 'CUH-2016A', catalogs: [playstationHomeCatalog, playstationHandheldCatalog, playstationControllerCatalog] },
+  { id: 'xbox', label: 'Xbox', hint: 'Konsolen und Controller', plural: 'Xbox-Geräte', numberExample: '1681', catalogs: [xboxCatalog, xboxControllerCatalog] },
 ]
 /** Dazu kommen die freigegebenen Geräte aus der Community. */
 const withCommunity = (c: Catalog): Catalog => {

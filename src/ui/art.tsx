@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { catalogOf } from '../data/catalogs'
 import { traitOf, type Device } from '../data/types'
 import { Console, ConsoleOptionArt } from './Consoles'
+import { NintendoPad, NintendoPadOptionArt, PlaystationPad, PlaystationPadOptionArt, XboxPad, XboxPadOptionArt } from './Controllers'
 import { Desktop, DesktopOptionArt } from './Desktop'
 import { Display, DisplayOptionArt } from './Display'
 import { Echo, EchoOptionArt, FireTv, FireTvOptionArt } from './Echo'
@@ -144,6 +145,9 @@ const ART: Record<string, Art> = {
     device: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
     thumb: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
   },
+  'nintendo-controller': simple(NintendoPad, NintendoPadOptionArt),
+  'playstation-controller': simple(PlaystationPad, PlaystationPadOptionArt),
+  'xbox-controller': simple(XboxPad, XboxPadOptionArt),
   firetv: simple(FireTv, FireTvOptionArt),
   kindle: {
     ...simple(KindlePair, KindleOptionArt),
