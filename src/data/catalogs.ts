@@ -1,3 +1,4 @@
+import { chromecastCatalog } from './chromecast'
 import { community } from './community'
 import { airpodsCatalog } from './airpods'
 import { appleTvCatalog } from './appletv'
@@ -15,6 +16,7 @@ import { xiaomiCatalog } from './xiaomi'
 import { homepodCatalog } from './homepod'
 import { ipadCatalog } from './ipad'
 import { iphoneCatalog } from './iphone'
+import { nestCatalog } from './nest'
 import { nintendoHandheldCatalog, nintendoHomeCatalog } from './nintendo'
 import { ipodCatalog } from './ipod'
 import { jblSpeakerCatalog } from './jblspeaker'
@@ -43,7 +45,7 @@ const builtIn: Brand[] = [
       ipodCatalog, retroCatalog, appleTvCatalog, homepodCatalog, displayCatalog, extrasCatalog,
     ],
   },
-  { id: 'google', label: 'Google Pixel', hint: 'Handy, Watch, Buds, Tablet und Laptop', plural: 'Google-Geräte', numberExample: 'GUR25', catalogs: [pixelCatalog, pixelWatchCatalog, pixelBudsCatalog, pixelbookCatalog] },
+  { id: 'google', label: 'Google', hint: 'Pixel, Nest, Google Home und Chromecast', plural: 'Google-Geräte', numberExample: 'GUR25', catalogs: [pixelCatalog, pixelWatchCatalog, pixelBudsCatalog, pixelbookCatalog, nestCatalog, chromecastCatalog] },
   { id: 'samsung', label: 'Samsung Galaxy', hint: 'Handy, Watch, Buds und Tablet', plural: 'Samsung-Geräte', numberExample: 'SM-S928B', catalogs: [galaxyCatalog, galaxyWatchCatalog, galaxyBudsCatalog, galaxyTabCatalog] },
   { id: 'amazon', label: 'Amazon', hint: 'Kindle, Fire, Echo und Fire TV', plural: 'Amazon-Geräte', numberExample: 'DP75SDI', catalogs: [kindleCatalog, fireTabletCatalog, echoCatalog, fireTvCatalog] },
   { id: 'xiaomi', label: 'Xiaomi', hint: 'Xiaomi, Redmi und Poco', plural: 'Xiaomi-Handys', numberExample: '2201123G', catalogs: [xiaomiCatalog] },
