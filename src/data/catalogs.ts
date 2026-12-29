@@ -32,6 +32,7 @@ import { playstationHandheldCatalog, playstationHomeCatalog } from './playstatio
 import { playstationControllerCatalog } from './playstation-controller'
 import { retroCatalog } from './retro'
 import { sonyAudioCatalog } from './sonyaudio'
+import { surfaceCatalog } from './surface'
 import type { Brand, Catalog, Device } from './types'
 import { watchCatalog } from './watch'
 import { xboxCatalog } from './xbox'
@@ -59,6 +60,7 @@ const builtIn: Brand[] = [
   { id: 'nintendo', label: 'Nintendo', hint: 'Game Boy bis Switch 2 und Controller', plural: 'Nintendo-Geräte', numberExample: 'HAC-001', catalogs: [nintendoHandheldCatalog, nintendoHomeCatalog, nintendoControllerCatalog] },
   { id: 'playstation', label: 'PlayStation', hint: 'PS1 bis PS5, PSP, Vita und Controller', plural: 'PlayStation-Geräte', numberExample: 'CUH-2016A', catalogs: [playstationHomeCatalog, playstationHandheldCatalog, playstationControllerCatalog] },
   { id: 'xbox', label: 'Xbox', hint: 'Konsolen und Controller', plural: 'Xbox-Geräte', numberExample: '1681', catalogs: [xboxCatalog, xboxControllerCatalog] },
+  { id: 'microsoft', label: 'Microsoft Surface', hint: 'Pro, Go, Laptop, Book, Studio und Duo', plural: 'Surface-Geräte', numberExample: '1796', catalogs: [surfaceCatalog] },
 ]
 /** Dazu kommen die freigegebenen Geräte aus der Community. */
 const withCommunity = (c: Catalog): Catalog => {

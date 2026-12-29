@@ -24,6 +24,7 @@ import { lookOf, OptionArt, Phone, phoneLook } from './Phone'
 import { Pixel, PixelOptionArt } from './Pixel'
 import { Pods, podsLook, podsLookOf, PodsOptionArt, type PodsLook } from './Pods'
 import { Retro, RetroOptionArt } from './Retro'
+import { Surface, SurfaceOptionArt, SurfaceViews } from './Surface'
 import { Tablet, tabletLook, tabletLookOf, TabletOptionArt, type TabletLook } from './Tablet'
 import { Watch, watchLook, watchLookOf, WatchOptionArt, type WatchLook } from './Watch'
 
@@ -152,6 +153,11 @@ const ART: Record<string, Art> = {
     ...simple(Jbl, JblOptionArt),
     device: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
     thumb: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
+  },
+  surface: {
+    ...simple(SurfaceViews, SurfaceOptionArt),
+    device: (d, hex = d.colors[0].hex) => <SurfaceViews trait={pixelTrait(d, hex)} hex={hex} />,
+    thumb: (d, hex = d.colors[0].hex) => <Surface trait={pixelTrait(d, hex)} hex={hex} />,
   },
   nest: simple(Nest, NestOptionArt),
   chromecast: simple(Chromecast, ChromecastOptionArt),

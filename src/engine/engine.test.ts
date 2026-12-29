@@ -51,6 +51,7 @@ const NUMBER: Record<string, RegExp> = {
   jbl: /^$/, // JBL druckt nur den Namen auf
   nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
   playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$|^(CECH|CUH|CFI)-?ZC[MPST]\d$|^CECHZC\d$|^CFI-ZAC\d$/,
+  microsoft: /^\d{4}$/,
   xbox: /^\d{4}$|^RC73[XY]A$/,
 }
 
