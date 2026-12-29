@@ -136,17 +136,17 @@ function DevicePhoto({ device }: { device: Device }) {
   )
 }
 
-/** Großer Verweis auf iFixit. Name ja, Logo nein: Das Logo erlaubt iFixit nur auf Anfrage. */
-function Repair({ device }: { device: Device }) {
+/** Plakette mit Verweis auf iFixit. Name ja, Logo nein: Das Logo erlaubt iFixit nur auf Anfrage. */
+function RepairBadge({ device }: { device: Device }) {
   const title = ifixitTitle(device)
+  const label = title ? t('Reparieren mit iFixit: {title}', { title }) : t('Dieses Gerät bei iFixit suchen')
   return (
-    <a className="repair" href={title ? ifixitUrl(title) : ifixitSearch(t(device.name))}>
-      <svg viewBox="0 0 48 48" aria-hidden="true">
+    <a className="badge" href={title ? ifixitUrl(title) : ifixitSearch(t(device.name))} aria-label={label} title={label}>
+      <svg viewBox="4 4 40 40" aria-hidden="true">
         <path d="M30.5 6.6a11 11 0 0 0-12.9 14.1L6.9 31.4a5.2 5.2 0 0 0 0 7.4l2.3 2.3a5.2 5.2 0 0 0 7.4 0l10.7-10.7A11 11 0 0 0 41.4 17.5l-6.2 6.2-6.4-1.7-1.7-6.4Z" />
         <circle cx="12.6" cy="35.4" r="2.3" />
       </svg>
-      <span><b>{t('Reparieren mit iFixit')}</b><small>{title ? t('Anleitungen, Teile und Hilfe: {title}', { title }) : t('Dort nach diesem Gerät suchen')}</small></span>
-      <i aria-hidden="true">↗</i>
+      <span><small>{title ? t('Reparieren mit') : t('Suchen bei')}</small><b>iFixit</b></span>
     </a>
   )
 }
@@ -174,7 +174,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
         {brandOf(catalog).catalogs.length > 1 && <PageLink page={{ kind: 'search', query: '', series: catalog.id }} go={go}>{t(catalog.label)}</PageLink>}
       </nav>
       <h1 ref={heading} tabIndex={-1} className="result" data-long={t(device.name).length > 18}>{t(device.name)}</h1>
-      <p className="lead">{t('Erschienen {year}', { year: device.year })}</p>
+      <div className="since"><p className="lead">{t('Erschienen {year}', { year: device.year })}</p><RepairBadge device={device} /></div>
       {device.colors.length > 1 ? (
         <fieldset className="tints">
           <legend>{t('Farbe:')} <b>{device.colors[color] && colorName(device, device.colors[color])}</b></legend>
@@ -187,7 +187,6 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
         <PageLink className="button primary" page={{ kind: 'compare', keys: [keyOf(device)] }} go={go}>{t('Vergleichen')}</PageLink>
         <button type="button" onClick={onQuiz}>{t('Ist es das wirklich?')}</button>
       </div>
-      <Repair device={device} />
 
       <DevicePhoto device={device} />
       {loaded !== 'ready' && <SpecsMissing state={loaded} />}

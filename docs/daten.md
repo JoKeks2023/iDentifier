@@ -41,9 +41,9 @@ Stand: 27.12.2026
 
 ## Links zu iFixit
 
-Das Feld „Reparieren mit iFixit“ führt zur Seite des Geräts bei [iFixit](https://www.ifixit.com/), die Zuordnung steht in [`src/data/ifixit.json`](../src/data/ifixit.json). Für 1071 der 1255 Geräte gibt es dort eine Seite, bei den übrigen öffnet sich die Suche. Ähnliche Modelle teilen sich manchmal eine Seite, zum Beispiel beide Größen einer Uhr. Die Zuordnung ist nach Namen und Modellnummern gemacht, nur Zweifelsfälle sind einzeln nachgelesen.
+Die Plakette „Reparieren mit iFixit“ führt zur Seite des Geräts bei [iFixit](https://www.ifixit.com/), die Zuordnung steht in [`src/data/ifixit.json`](../src/data/ifixit.json). Für 1071 der 1255 Geräte gibt es dort eine Seite, bei den übrigen öffnet sich die Suche. Ähnliche Modelle teilen sich manchmal eine Seite, zum Beispiel beide Größen einer Uhr. Die Zuordnung ist nach Namen und Modellnummern gemacht, nur Zweifelsfälle sind einzeln nachgelesen.
 
-Übernommen werden nur die Verweise, keine Texte oder Bilder. In den offenen Daten fehlen sie, weil iFixit in seinen [Nutzungsbedingungen](https://www.ifixit.com/Info/Terms_of_Use) keine abgeleiteten Datensätze erlaubt. Das Logo gibt iFixit nur [auf Anfrage](https://www.ifixit.com/Info/Media) frei, deshalb zeigt das Feld ein eigenes Zeichen. iFixit ist an diesem Projekt nicht beteiligt.
+Übernommen werden nur die Verweise, keine Texte oder Bilder. In den offenen Daten fehlen sie, weil iFixit in seinen [Nutzungsbedingungen](https://www.ifixit.com/Info/Terms_of_Use) keine abgeleiteten Datensätze erlaubt. Das Logo gibt iFixit nur [auf Anfrage](https://www.ifixit.com/Info/Media) frei, deshalb zeigt die Plakette ein eigenes Zeichen. iFixit ist an diesem Projekt nicht beteiligt.
 
 ## Fotos
 

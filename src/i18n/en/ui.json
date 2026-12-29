@@ -254,7 +254,8 @@
   "Die Angaben sind nicht lesbar.": "The entries cannot be read.",
   "Gerade kommen zu viele Vorschläge an. Versuch es später noch einmal.": "Too many suggestions are arriving right now. Try again later.",
   "GitHub nimmt den Vorschlag gerade nicht an.": "GitHub is not accepting the suggestion right now.",
-  "Reparieren mit iFixit": "Repair with iFixit",
-  "Anleitungen, Teile und Hilfe: {title}": "Guides, parts and help: {title}",
-  "Dort nach diesem Gerät suchen": "Search there for this device"
+  "Reparieren mit iFixit: {title}": "Repair with iFixit: {title}",
+  "Dieses Gerät bei iFixit suchen": "Search iFixit for this device",
+  "Reparieren mit": "Repair with",
+  "Suchen bei": "Search on"
 }
