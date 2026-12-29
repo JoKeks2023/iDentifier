@@ -1,0 +1,237 @@
+{
+  "beats/studio": {
+    "ports": "3,5 mm",
+    "battery": "2 × AAA",
+    "weight": "241 g",
+    "released": "Juli 2008",
+    "source": "https://www.ifixit.com/Device/Beats_Studio_First_Generation"
+  },
+  "beats/studio-2013": {
+    "battery": "bis 20 Std.",
+    "ports": "3,5 mm",
+    "weight": "261 g",
+    "released": "2013",
+    "source": "https://www.ifixit.com/Device/Beats_Studio_2.0"
+  },
+  "beats/studio-wireless": {
+    "battery": "bis 20 Std.",
+    "wireless": "Bluetooth",
+    "released": "2013",
+    "source": "https://www.ifixit.com/Device/Beats_Studio_2_Wireless"
+  },
+  "beats/studio3-wireless": {
+    "battery": "bis 22 Std. mit Geräuschunterdrückung, ohne 40",
+    "ports": "Micro-USB, 3,5 mm",
+    "wireless": "Bluetooth, W1",
+    "weight": "260 g",
+    "released": "Oktober 2017",
+    "source": "https://www.ifixit.com/Device/Beats_Studio3_Wireless"
+  },
+  "beats/studio-pro": {
+    "battery": "bis 40 Std.",
+    "ports": "USB-C, 3,5 mm",
+    "wireless": "Bluetooth 5.3",
+    "size": "177,8 × 181 × 78,7 mm",
+    "weight": "260 g",
+    "price": "349,99 US-$",
+    "released": "19. Juli 2023",
+    "source": "https://www.ifixit.com/Device/Beats_Studio_Pro"
+  },
+  "beats/beats-360": {
+    "ports": "USB-C",
+    "water": "IPX4",
+    "wireless": "Bluetooth",
+    "released": "2026",
+    "source": "https://support.apple.com/guide/beats/dev1695611e8/web"
+  },
+  "beats/solo": {
+    "ports": "3,5 mm",
+    "weight": "179 g",
+    "released": "2009",
+    "source": "https://www.ifixit.com/Device/Beats_Solo"
+  },
+  "beats/solo-hd": {
+    "ports": "3,5 mm",
+    "source": "https://www.ifixit.com/Device/Beats_Solo_HD"
+  },
+  "beats/mixr": {
+    "weight": "210 g",
+    "released": "Januar 2012",
+    "source": "https://www.ifixit.com/Device/Beats_Mixr"
+  },
+  "beats/solo2": {
+    "weight": "205 g",
+    "ports": "3,5 mm",
+    "released": "Juni 2014",
+    "source": "https://www.ifixit.com/Device/Beats_Solo_2"
+  },
+  "beats/solo2-wireless": {
+    "battery": "bis 12 Std., 350 mAh",
+    "wireless": "Bluetooth",
+    "weight": "215 g",
+    "released": "2014",
+    "source": "https://www.ifixit.com/Device/Beats_Solo_2_Wireless"
+  },
+  "beats/solo3-wireless": {
+    "battery": "bis 40 Std.",
+    "ports": "Micro-USB, 3,5 mm",
+    "wireless": "Bluetooth",
+    "source": "https://support.apple.com/en-us/102326"
+  },
+  "beats/solo-pro": {
+    "released": "2019",
+    "ended": "November 2021",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/solo-4": {
+    "battery": "bis 50 Std.",
+    "ports": "USB-C, 3,5 mm",
+    "wireless": "Bluetooth 5.3",
+    "size": "175,3 × 157,5 × 68,6 mm",
+    "weight": "217 g",
+    "price": "199 US-$",
+    "released": "30. April 2024",
+    "source": "https://www.ifixit.com/Device/Beats_Solo_4"
+  },
+  "beats/tour": {
+    "released": "2008",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/powerbeats": {
+    "released": "2010",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/urbeats": {
+    "released": "2012",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/powerbeats2-wireless": {
+    "wireless": "Bluetooth",
+    "released": "2014",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/powerbeats3-wireless": {
+    "wireless": "Bluetooth, W1",
+    "weight": "29 g",
+    "released": "September 2016",
+    "source": "https://www.ifixit.com/Device/PowerBeats3_Wireless_Headphones_by_Dr._Dre"
+  },
+  "beats/beatsx": {
+    "ports": "Lightning",
+    "wireless": "Bluetooth 4.0, W1",
+    "released": "2017",
+    "source": "https://www.ifixit.com/Device/beatsx"
+  },
+  "beats/powerbeats-2020": {
+    "released": "18. März 2020",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/flex": {
+    "battery": "bis 12 Std.",
+    "ports": "USB-C",
+    "wireless": "Bluetooth",
+    "released": "2020",
+    "source": "https://support.apple.com/guide/beats/devd3f7c0875/web"
+  },
+  "beats/powerbeats-pro": {
+    "chip": "H1",
+    "battery": "bis 9 Std.",
+    "ports": "Case: Lightning",
+    "wireless": "Bluetooth 5.0",
+    "water": "IPX4",
+    "released": "Mai 2019",
+    "source": "https://www.ifixit.com/Device/Powerbeats_Pro"
+  },
+  "beats/studio-buds": {
+    "released": "Juni 2021",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/fit-pro": {
+    "released": "November 2021",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/studio-buds-plus": {
+    "released": "Mai 2023",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/solo-buds": {
+    "ports": "Case: USB-C",
+    "released": "2024",
+    "source": "https://support.apple.com/guide/beats/devd3f7c0875/web"
+  },
+  "beats/powerbeats-pro-2": {
+    "ports": "Case: USB-C",
+    "charging": "Case kabellos (Qi)",
+    "released": "2025",
+    "source": "https://support.apple.com/guide/beats/devd3f7c0875/web"
+  },
+  "beats/powerbeats-fit": {
+    "released": "September 2025",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/executive": {
+    "released": "Oktober 2012",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/pro": {
+    "ports": "2 × 3,5 mm",
+    "source": "https://www.soundguys.com/beats-pro-review-save-your-money-22102/"
+  },
+  "beats/ep": {
+    "released": "September 2016",
+    "source": "https://www.macrumors.com/2016/09/07/beats-ep-wired-3-5mm-headphone/"
+  },
+  "beats/tour-2": {
+    "price": "129,95 US-$ (2015)",
+    "source": "https://www.macrumors.com/2015/09/24/beats-active-collection-headphones/"
+  },
+  "beats/urbeats3": {
+    "released": "September 2017",
+    "source": "https://www.macrumors.com/2017/09/12/apple-unveils-urbeats3-headphones/"
+  },
+  "beats/beatbox": {
+    "price": "399,95 US-$",
+    "source": "https://www.ecoustics.com/products/monster-beatbox-dr-dre-ipod/"
+  },
+  "beats/beatbox-portable": {
+    "battery": "bis 15 Std.",
+    "price": "399 US-$",
+    "source": "https://www.ecoustics.com/products/beats-dr-dre-beatbox-portable/"
+  },
+  "beats/pill": {
+    "ports": "Micro-USB, 3,5 mm",
+    "wireless": "Bluetooth, NFC",
+    "released": "2012",
+    "source": "https://en.wikipedia.org/wiki/Beats_Pill"
+  },
+  "beats/pill-2": {
+    "battery": "bis 7 Std.",
+    "wireless": "Bluetooth",
+    "weight": "310 g",
+    "released": "2013",
+    "source": "https://www.ifixit.com/Device/Beats_Pill_2.0"
+  },
+  "beats/pill-xl": {
+    "released": "2013",
+    "ended": "Juni 2015",
+    "source": "https://en.wikipedia.org/wiki/Beats_(brand)"
+  },
+  "beats/pill-plus": {
+    "battery": "bis 12 Std.",
+    "ports": "Lightning",
+    "wireless": "Bluetooth",
+    "released": "Oktober 2015",
+    "source": "https://en.wikipedia.org/wiki/Beats_Pill"
+  },
+  "beats/pill-2024": {
+    "battery": "bis 24 Std.",
+    "ports": "USB-C",
+    "wireless": "Bluetooth 5.3",
+    "size": "70 × 219 × 71 mm",
+    "weight": "680 g",
+    "water": "IP67",
+    "price": "150 US-$",
+    "released": "Juni 2024",
+    "source": "https://www.ifixit.com/Device/Beats_Pill_2024"
+  }
+}

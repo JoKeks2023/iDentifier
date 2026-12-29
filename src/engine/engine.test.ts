@@ -47,6 +47,7 @@ const NUMBER: Record<string, RegExp> = {
   amazon: /^D\d{5}$|^KF[A-Z]{2,5}$|^(?=.*\d)[A-Z\d]{4,7}$/, // D01100, dann KFTT oder gemischt wie DP75SDI und C2N6L4
   xiaomi: /^M\d{4}[A-Z0-9]{3,8}$|^\d{4,8}[A-Z0-9]{2,10}$|^M[DE][CEGIT]\dS?$/, // meist beginnt sie mit Jahr und Monat
   sony: /^(MDR|WH|WF)-[A-Z0-9]+$|^YY\d{4}$/, // neuere tragen zusätzlich einen Code wie YY2954
+  beats: /^[AB]\d{4}$|^190003-00$/, // B05xx bis 2014, danach wie bei Apple; nur der erste Studio weicht ab
   jbl: /^$/, // JBL druckt nur den Namen auf
   nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
   playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$/,
