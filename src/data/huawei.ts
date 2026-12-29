@@ -62,7 +62,7 @@ const TIP_MATE50 = 'Das Mate 50 hat ein rundes Loch im Display, das Mate 50 Pro 
 const TIP_MATE60 = 'Das Mate 60 Pro hat mehrere Löcher im Display, das Mate 60 nur eines. Beide gab es offiziell nur in China.'
 const TIP_MATE70 = 'Das Mate 70 Pro ist fast 4 mm höher als das Mate 70. Beide gab es offiziell nur in China.'
 const TIP_MATEX = `Mate X und Mate Xs sehen gleich aus. Das Mate X gab es nur in China. ${NUMBER}`
-const TIP_MATEX3 = `Mate X3 und Mate X5 haben dasselbe Gehäuse. Das Mate X5 gab es nur in China. ${NUMBER}`
+const TIP_MATEX3 = `Mate X3 und Mate X5 sehen fast gleich aus. Das Mate X5 gab es nur in China. ${NUMBER}`
 
 const devices: Device[] = [
   phone('p8', 'P8', 2015, ['GRA-L09'], 144.9, [titanium, c('Mystic Champagne', '#d8c4a8', 'gold'), c('Carbon Black', '#2a2b2e', 'black'), prestige], { ...early, camera: 'single', lenses: '1', mark: 'none', sensor: 'none', jack: JACK, port: 'micro', back: 'metal' }),
@@ -126,7 +126,7 @@ const devices: Device[] = [
   phone('mate-xs', 'Mate Xs', 2020, ['TAH-N29M'], 161.3, [c('Interstellar Blue', '#2b3a5e', 'blue')], { ...fold, folding: 'outside', camera: 'strip', mark: 'leica' }, TIP_MATEX),
   phone('mate-xs-2', 'Mate Xs 2', 2022, ['PAL-LX9'], 156.5, [black, white, c('Violet', '#c9b9df', 'purple')], { ...fold, folding: 'outside', camera: 'strip', lenses: '3' }),
   phone('mate-x3', 'Mate X3', 2023, ['ALT-L29'], 156.9, [black, white, c('Violet', '#b7a8d0', 'purple'), finish('leather', c('Dark Green', '#2f4f45', 'green')), c('Gold', '#d3bd98', 'gold')], { ...fold, folding: 'inside', camera: 'circle', lenses: '3' }, TIP_MATEX3),
-  phone('mate-x5', 'Mate X5', 2023, ['ALT-AL10'], 156.9, [black, white, c('Purple', '#b7a8d0', 'purple'), c('Dark Green', '#2f4f45', 'green'), c('Gold', '#d3bd98', 'gold')], { ...fold, folding: 'inside', lenses: '3' }, TIP_MATEX3),
+  phone('mate-x5', 'Mate X5', 2023, ['ALT-AL10'], 156.9, [black, white, c('Purple', '#b7a8d0', 'purple'), c('Dark Green', '#2f4f45', 'green'), c('Gold', '#d3bd98', 'gold')], { ...fold, camera: ['circle', 'octagon'], folding: 'inside', lenses: '3' }, TIP_MATEX3),
   phone('mate-x6', 'Mate X6', 2024, ['ICL-LX9'], 156.6, [finish('leather', c('Nebula Red', '#8d2f3c', 'red')), finish('leather', black), c('Nebula Gray', '#8d8f95', 'gray')], { ...fold, folding: 'inside', camera: 'circle' }),
   phone('mate-x7', 'Mate X7', 2025, ['DEL-LX9'], 156.8, [c('Brocade White', '#e8e6e1', 'white'), c('Nebula Red', '#8d2f3c', 'red'), black], { ...fold, folding: 'inside', camera: 'octagon' }),
   phone('mate-xt', 'Mate XT', 2024, [], 156.7, [finish('leather', c('Red', '#a3212f', 'red')), finish('leather', black)], { ...fold, folding: 'twice', camera: 'octagon' }, 'Das Mate XT hat zwei Gelenke und drei Teile. Alle anderen Handys zum Aufklappen haben hier nur ein Gelenk.'),

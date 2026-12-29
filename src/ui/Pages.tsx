@@ -438,5 +438,5 @@ export function pageMeta(page?: Page): { title: string; description: string } {
   }
   if (page?.kind === 'submit') return { title: `${t('Gerät vorschlagen')} – iDentifier`, description: t('Fehlt ein Gerät? Schlag es mit Farben, Merkmalen und Modellnummern vor.') }
   if (page?.kind === 'search') return { title: `${t('Alle Geräte')} – iDentifier`, description: t('{n} Geräte aus {series} Reihen von Apple, Samsung, Google, Xiaomi, Amazon und mehr mit Farben, Modellnummern und technischen Daten.', { n: allDevices.length, series: catalogs.length }) }
-  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel und Nest, Samsung Galaxy, Microsoft Surface, Xiaomi, Kindle, Echo, Kopfhörer von Sony und Beats, JBL-Lautsprecher, Nintendo, PlayStation, Xbox, Controller und mehr.') }
+  return { title: `iDentifier – ${t('Welches Gerät ist das?')}`, description: t('Finde mit ein paar einfachen Fragen heraus, welches Gerät du vor dir hast: iPhone, iPad, Mac, Apple Watch, AirPods, Google Pixel und Nest, Samsung Galaxy, Microsoft Surface, Xiaomi, Huawei, Kindle, Echo, Kopfhörer von Sony und Beats, JBL-Lautsprecher, Nintendo, PlayStation, Xbox, Controller und mehr.') }
 }

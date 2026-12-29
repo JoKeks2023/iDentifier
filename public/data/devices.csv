@@ -1135,6 +1135,165 @@ xiaomi,poco-c40,Poco C40,2022,220333QPG,,,,Power Black | Coral Green | Poco Yell
 xiaomi,poco-c65,Poco C65,2023,2310FPCA4G,,,,Black | Blue | Purple,xiaomi
 xiaomi,poco-c75,Poco C75,2024,2410FPCC5G,,,,Black | Green | Gold,xiaomi
 xiaomi,poco-c85,Poco C85,2025,25078PC3EG | 25078PC3EE,,,,Black | Purple | Green,xiaomi
+huawei,p8,Huawei P8,2015,GRA-L09,,,,Titanium Grey | Mystic Champagne | Carbon Black | Prestige Gold,huawei
+huawei,p8-lite,Huawei P8 lite,2015,ALE-L21 | ALE-L04,,,,Black | White | Gold,huawei
+huawei,p8-lite-2017,Huawei P8 lite (2017),2017,PRA-LX1 | PRA-LA1,,,,Black | White | Blue | Gold,huawei
+huawei,p9,Huawei P9,2016,EVA-L09 | EVA-L19 | EVA-L29,,,,Titanium Grey | Mystic Silver | Prestige Gold | Haze Gold | Rose Gold | Ceramic White | Red | Blue,huawei
+huawei,p9-plus,Huawei P9 Plus,2016,VIE-L09 | VIE-L29,,,,Quartz Grey | Haze Gold | Ceramic White,huawei
+huawei,p9-lite,Huawei P9 lite,2016,VNS-L21 | VNS-L22 | VNS-L31,,,,Black | White | Gold,huawei
+huawei,p10,Huawei P10,2017,VTR-L29,,,,Graphite Black | Mystic Silver | Rose Gold | Dazzling Gold | Dazzling Blue | Greenery,huawei
+huawei,p10-plus,Huawei P10 Plus,2017,VKY-L09 | VKY-L29,,,,Graphite Black | Mystic Silver | Rose Gold | Dazzling Gold | Dazzling Blue | Greenery | Ceramic White,huawei
+huawei,p10-lite,Huawei P10 lite,2017,WAS-LX1 | WAS-LX1A | WAS-LX2 | WAS-LX2J | WAS-LX3 | WAS-L03T,,,,Graphite Black | Pearl White | Platinum Gold | Sapphire Blue,huawei
+huawei,p20,Huawei P20,2018,EML-L29,,,,Black | Midnight Blue | Twilight | Pink Gold | Pearl White,huawei
+huawei,p20-pro,Huawei P20 Pro,2018,CLT-L09 | CLT-L29,,,,Black | Midnight Blue | Twilight | Pink Gold | Pearl White,huawei
+huawei,p20-lite,Huawei P20 lite,2018,ANE-LX1 | ANE-LX2J,,,,Midnight Black | Klein Blue | Sakura Pink | Platinum Gold,huawei
+huawei,p20-lite-2019,Huawei P20 lite (2019),2019,GLK-LX1U,,,,Black | Blue | Red,huawei
+huawei,p30,Huawei P30,2019,ELE-L04 | ELE-L09 | ELE-L29,,,,Black | Aurora | Breathing Crystal | Amber Sunrise | Pearl White,huawei
+huawei,p30-pro,Huawei P30 Pro,2019,VOG-L04 | VOG-L09 | VOG-L29,,,,Black | Aurora | Breathing Crystal | Amber Sunrise | Pearl White | Misty Lavender | Mystic Blue | Silver Frost,huawei
+huawei,p30-lite,Huawei P30 lite,2019,MAR-LX1A,,,,Midnight Black | Peacock Blue | Breathing Crystal | Pearl White,huawei
+huawei,p40,Huawei P40,2020,ANA-NX9 | ANA-LX4,,,,Black | Ice White | Deep Sea Blue | Silver Frost | Blush Gold,huawei
+huawei,p40-pro,Huawei P40 Pro,2020,ELS-NX9 | ELS-N04,,,,Black | Ice White | Deep Sea Blue | Silver Frost | Blush Gold,huawei
+huawei,p40-pro-plus,Huawei P40 Pro+,2020,ELS-N39,,,,Black Ceramic | White Ceramic,huawei
+huawei,p40-lite,Huawei P40 lite,2020,JNY-LX1 | JNY-LX2,,,,Midnight Black | Crush Green | Sakura Pink,huawei
+huawei,p40-lite-5g,Huawei P40 lite 5G,2020,CDY-NX9A | CDY-N29A,,,,Midnight Black | Space Silver | Crush Green,huawei
+huawei,p40-lite-e,Huawei P40 lite E,2020,ART-L29,,,,Midnight Black | Aurora Blue,huawei
+huawei,p50,Huawei P50,2021,,,,,Golden Black | Cocoa Gold | Pearl White,huawei
+huawei,p50-pro,Huawei P50 Pro,2021,JAD-LX9,,,,Golden Black | Cocoa Gold | Pearl White | Charm Pink,huawei
+huawei,p50-pocket,Huawei P50 Pocket,2021,BAL-L49,,,,Black | White | Premium Gold,huawei
+huawei,p60-pro,Huawei P60 Pro,2023,MNA-LX9,,,,Rococo Pearl | Black,huawei
+huawei,pura-70,Huawei Pura 70,2024,ADY-LX9,,,,Black | White | Rose Pink,huawei
+huawei,pura-70-pro,Huawei Pura 70 Pro,2024,HBN-LX9,,,,Black | White,huawei
+huawei,pura-70-ultra,Huawei Pura 70 Ultra,2024,HBP-LX9,,,,Black | Green | Brown,huawei
+huawei,pura-80,Huawei Pura 80,2025,HED-LX9,,,,Frosted Black | Frosted White | Frosted Gold,huawei
+huawei,pura-80-pro,Huawei Pura 80 Pro,2025,LMR-LX9,,,,Glazed Red | Glazed White | Glazed Black,huawei
+huawei,pura-80-ultra,Huawei Pura 80 Ultra,2025,LMU-LX9,,,,Prestige Gold | Golden Black,huawei
+huawei,pura-90s-pro,Huawei Pura 90s Pro,2026,MLN-LX9,,,,Guava Soda | Orange Soda | Coconut White | Mulberry Black,huawei
+huawei,pura-90s-pro-max,Huawei Pura 90s Pro Max,2026,SCA-LX9,,,,Blush Gold | Orange Ocean | Blaze Purple | Graphite Black,huawei
+huawei,mate-s,Huawei Mate S,2015,CRR-L09,,,,Titanium Grey | Luxurious Gold | Mystic Champagne,huawei
+huawei,mate-8,Huawei Mate 8,2015,NXT-L29,,,,Champagne Gold | Moonlight Silver | Space Gray | Mocha Brown,huawei
+huawei,mate-9,Huawei Mate 9,2016,MHA-L09 | MHA-L29,,,,Space Gray | Moonlight Silver | Champagne Gold | Mocha Brown | Ceramic White | Black,huawei
+huawei,mate-10,Huawei Mate 10,2017,ALP-L09 | ALP-L29,,,,Black | Pink Gold | Champagne Gold | Mocha Brown,huawei
+huawei,mate-10-pro,Huawei Mate 10 Pro,2017,BLA-L09 | BLA-L29 | BLA-A09,,,,Midnight Blue | Titanium Grey | Mocha Brown | Pink Gold,huawei
+huawei,mate-10-lite,Huawei Mate 10 lite,2017,RNE-L01 | RNE-L21,,,,Graphite Black | Prestige Gold | Aurora Blue,huawei
+huawei,mate-20,Huawei Mate 20,2018,HMA-L29,,,,Black | Emerald Green | Midnight Blue | Twilight | Pink Gold,huawei
+huawei,mate-20-pro,Huawei Mate 20 Pro,2018,LYA-L29,,,,Black | Emerald Green | Midnight Blue | Twilight | Pink Gold,huawei
+huawei,mate-20-x,Huawei Mate 20 X,2018,EVR-L29 | EVR-N29,,,,Midnight Blue | Phantom Silver | Emerald Green,huawei
+huawei,mate-20-lite,Huawei Mate 20 lite,2018,SNE-LX1 | SNE-LX2,,,,Black | Sapphire Blue | Platinum Gold,huawei
+huawei,mate-30,Huawei Mate 30,2019,TAS-L09 | TAS-L29,,,,Black | Space Silver | Cosmic Purple | Emerald Green,huawei
+huawei,mate-30-pro,Huawei Mate 30 Pro,2019,LIO-L09 | LIO-L29,,,,Black | Space Silver | Cosmic Purple | Emerald Green,huawei
+huawei,mate-40,Huawei Mate 40,2020,OCE-AN10,,,,Black | White | Mystic Silver | Green | Yellow,huawei
+huawei,mate-40-pro,Huawei Mate 40 Pro,2020,NOH-NX9,,,,Black | Mystic Silver | White | Green | Yellow,huawei
+huawei,mate-50,Huawei Mate 50,2022,CET-LX9,,,,Black | Silver,huawei
+huawei,mate-50-pro,Huawei Mate 50 Pro,2022,DCO-LX9,,,,Black | Silver | Orange,huawei
+huawei,mate-60,Huawei Mate 60,2023,BRA-AL00,,,,Black | Silver | Green | Purple,huawei
+huawei,mate-60-pro,Huawei Mate 60 Pro,2023,ALN-AL00 | ALN-AL80,,,,Black | Silver | Green | Purple,huawei
+huawei,mate-70,Huawei Mate 70,2024,CLS-AL00,,,,Obsidian Black | Snow White | Spruce Green | Hyacinth Purple,huawei
+huawei,mate-70-pro,Huawei Mate 70 Pro,2024,PLR-AL00,,,,Obsidian Black | Snow White | Spruce Green | Hyacinth Purple,huawei
+huawei,mate-80-pro,Huawei Mate 80 Pro,2025,SGT-LX9,,,,Black | Green | Gold,huawei
+huawei,mate-x,Huawei Mate X,2019,,,,,Interstellar Blue,huawei
+huawei,mate-xs,Huawei Mate Xs,2020,TAH-N29M,,,,Interstellar Blue,huawei
+huawei,mate-xs-2,Huawei Mate Xs 2,2022,PAL-LX9,,,,Black | White | Violet,huawei
+huawei,mate-x3,Huawei Mate X3,2023,ALT-L29,,,,Black | White | Violet | Dark Green | Gold,huawei
+huawei,mate-x5,Huawei Mate X5,2023,ALT-AL10,,,,Black | White | Purple | Dark Green | Gold,huawei
+huawei,mate-x6,Huawei Mate X6,2024,ICL-LX9,,,,Nebula Red | Black | Nebula Gray,huawei
+huawei,mate-x7,Huawei Mate X7,2025,DEL-LX9,,,,Brocade White | Nebula Red | Black,huawei
+huawei,mate-xt,Huawei Mate XT,2024,,,,,Red | Black,huawei
+huawei,p-smart,Huawei P smart,2018,FIG-LA1 | FIG-LX1 | FIG-LX2 | FIG-LX3,,,,Black | Blue | Gold | Rose Gold,huawei
+huawei,p-smart-plus,Huawei P smart+,2018,INE-LX1,,,,Black | Pearl White | Iris Purple,huawei
+huawei,p-smart-2019,Huawei P smart (2019),2019,POT-LX1 | POT-LX1A | POT-LX1AF | POT-LX2J | POT-LX3,,,,Midnight Black | Aurora Blue | Sapphire Blue | Coral Red,huawei
+huawei,p-smart-z,Huawei P smart Z,2019,STK-LX1,,,,Midnight Black | Emerald Green | Sapphire Blue,huawei
+huawei,p-smart-pro,Huawei P smart Pro,2019,STK-L21,,,,Midnight Black | Breathing Crystal,huawei
+huawei,p-smart-2020,Huawei P smart (2020),2020,POT-LX1A,,,,Midnight Black | Aurora Blue | Emerald Green,huawei
+huawei,p-smart-s,Huawei P smart S,2020,AQM-LX1,,,,Midnight Black | Breathing Crystal,huawei
+huawei,p-smart-2021,Huawei P smart (2021),2020,PPA-LX1 | PPA-LX2 | PPA-L22,,,,Midnight Black | Blush Gold | Crush Green,huawei
+huawei,nova,Huawei nova,2016,CAN-L01 | CAN-L11 | CAN-L12,,,,Mystic Silver | Titanium Grey | Prestige Gold,huawei
+huawei,nova-plus,Huawei nova plus,2016,MLA-L11,,,,Mystic Silver | Titanium Grey | Prestige Gold,huawei
+huawei,nova-5t,Huawei nova 5T,2019,YAL-L21 | YAL-L61 | YAL-L61D | YAL-L71,,,,Black | Crush Blue | Midsummer Purple | Crush Green,huawei
+huawei,nova-8i,Huawei nova 8i,2021,,,,,Starry Black | Moonlight Silver | Interstellar Blue,huawei
+huawei,nova-9,Huawei nova 9,2021,NAM-LX9,,,,Starry Blue | Black,huawei
+huawei,nova-9-se,Huawei nova 9 SE,2022,JLN-LX1,,,,Crystal Blue | Pearl White | Midnight Black,huawei
+huawei,nova-10,Huawei nova 10,2022,NCO-LX1 | NCO-LX3,,,,Starry Silver | Starry Black | Provence,huawei
+huawei,nova-10-pro,Huawei nova 10 Pro,2022,GLA-LX1,,,,Starry Silver | Starry Black,huawei
+huawei,nova-10-se,Huawei nova 10 SE,2022,BNE-LX1,,,,Starry Silver | Starry Black | Mint Green,huawei
+huawei,nova-11,Huawei nova 11,2023,FOA-LX9,,,,Green | Black | Gold,huawei
+huawei,nova-11-pro,Huawei nova 11 Pro,2023,GOA-LX9,,,,Green | Black,huawei
+huawei,nova-11i,Huawei nova 11i,2023,MAO-LX9,,,,Starry Black | Mint Green,huawei
+huawei,nova-12s,Huawei nova 12s,2024,FOA-LX9,,,,Blue | White | Black,huawei
+huawei,nova-12-se,Huawei nova 12 SE,2024,,,,,Green | Black | White,huawei
+huawei,nova-12i,Huawei nova 12i,2024,CTR-L81,,,,Black | Green,huawei
+huawei,nova-13,Huawei nova 13,2024,BLK-LX9,,,,Loden Green | White | Black,huawei
+huawei,nova-13-pro,Huawei nova 13 Pro,2024,MIS-LX9,,,,Loden Green | White | Black,huawei
+huawei,nova-13i,Huawei nova 13i,2024,,,,,White | Blue,huawei
+huawei,nova-14,Huawei nova 14,2025,TLR-LX9,,,,Crystal Blue | White | Black,huawei
+huawei,nova-14-pro,Huawei nova 14 Pro,2025,MIA-LX9,,,,Crystal Blue | White | Black,huawei
+huawei,nova-14i,Huawei nova 14i,2025,STG-LX2,,,,Black | Blue,huawei
+huawei,nova-y60,Huawei nova Y60,2021,,,,,Midnight Black | Crush Green,huawei
+huawei,nova-y61,Huawei nova Y61,2022,EVE-LX3 | EVE-LX9 | EVE-LX9N,,,,Midnight Black | Sapphire Blue | Mint Green,huawei
+huawei,nova-y70,Huawei nova Y70,2022,MGA-LX3 | MGA-LX9 | MGA-LX9N,,,,Midnight Black | Pearl White | Crystal Blue,huawei
+huawei,nova-y90,Huawei nova Y90,2022,CTR-LX1 | CTR-LX2 | CTR-LX3,,,,Midnight Black | Pearl White | Crystal Blue | Emerald Green,huawei
+huawei,nova-y91,Huawei nova Y91,2023,STG-LX1 | STG-LX2,,,,Starry Black | Moonlight Silver,huawei
+huawei,y5-2018,Huawei Y5 (2018),2018,DRA-L21,,,,Black | Blue | Gold,huawei
+huawei,y5-2019,Huawei Y5 (2019),2019,AMN-LX1 | AMN-LX2 | AMN-LX3 | AMN-LX9,,,,Midnight Black | Modern Black | Phantom Blue | Amber Brown,huawei
+huawei,y5p,Huawei Y5p,2020,DRA-LX9,,,,Midnight Black | Phantom Blue | Mint Green,huawei
+huawei,y6-2017,Huawei Y6 (2017),2017,,,,,White | Gold | Gray,huawei
+huawei,y6-2018,Huawei Y6 (2018),2018,ATU-L21,,,,Black | Blue | Gold,huawei
+huawei,y6-2019,Huawei Y6 (2019),2019,MRD-LX1,,,,Midnight Black | Sapphire Blue | Amber Brown,huawei
+huawei,y6p,Huawei Y6p,2020,MED-LX9 | MED-LX9N,,,,Midnight Black | Emerald Green | Phantom Purple,huawei
+huawei,y7-2018,Huawei Y7 (2018),2018,LDN-L01 | LDN-L21 | LDN-L23 | LDN-LX1 | LDN-LX2 | LDN-LX3,,,,Black | Blue | Gold,huawei
+huawei,y7-2019,Huawei Y7 (2019),2019,DUB-L21 | DUB-L22 | DUB-L23 | DUB-LX1 | DUB-LX2 | DUB-LX3,,,,Midnight Black | Aurora Blue | Coral Red,huawei
+huawei,y8s,Huawei Y8s,2020,JKM-LX1 | JKM-LX3,,,,Midnight Black | Emerald Green,huawei
+huawei,y9-2018,Huawei Y9 (2018),2018,FLA-L22 | FLA-LX1 | FLA-LX2 | FLA-LX3,,,,Black | Blue | Gold,huawei
+huawei,y9a,Huawei Y9a,2020,FRL-L22,,,,Midnight Black | Space Silver | Sakura Pink,huawei
+huaweiwear,watch,Huawei Watch,2015,,,,,Stainless Steel | Black | Rose Gold,huawei
+huaweiwear,watch-2,Huawei Watch 2,2017,LEO-B09 | LEO-BX9,,,,Carbon Black | Concrete Grey | Dynamic Orange,huawei
+huaweiwear,watch-gt,Huawei Watch GT,2018,FTN-B19,,,,Black | Stainless Steel,huawei
+huaweiwear,watch-gt-2-46,Huawei Watch GT 2 (46 mm),2019,LTN-B19,,,,Matte Black | Titanium Grey,huawei
+huaweiwear,watch-gt-2-42,Huawei Watch GT 2 (42 mm),2019,DAN-B19,,,,Night Black | Refined Gold,huawei
+huaweiwear,watch-gt-2e,Huawei Watch GT 2e,2020,HCT-B19,,,,Graphite Black | Lava Red | Mint Green | Icy White,huawei
+huaweiwear,watch-gt-2-pro,Huawei Watch GT 2 Pro,2020,VID-B19,,,,Night Black | Nebula Gray,huawei
+huaweiwear,watch-3,Huawei Watch 3,2021,,,,,Black | Stainless Steel,huawei
+huaweiwear,watch-3-pro,Huawei Watch 3 Pro,2021,,,,,Titanium,huawei
+huaweiwear,watch-gt-3-46,Huawei Watch GT 3 (46 mm),2021,,,,,Black | Stainless Steel,huawei
+huaweiwear,watch-gt-3-42,Huawei Watch GT 3 (42 mm),2021,,,,,Black | Gold,huawei
+huaweiwear,watch-gt-3-pro-titanium,Huawei Watch GT 3 Pro (Titan),2022,,,,,Titanium,huawei
+huaweiwear,watch-gt-3-pro-ceramic,Huawei Watch GT 3 Pro (Keramik),2022,,,,,White Ceramic,huawei
+huaweiwear,watch-4,Huawei Watch 4,2023,,,,,Black,huawei
+huaweiwear,watch-4-pro,Huawei Watch 4 Pro,2023,,,,,Titanium,huawei
+huaweiwear,watch-ultimate,Huawei Watch Ultimate,2023,,,,,Expedition Black | Voyage Blue | Green,huawei
+huaweiwear,watch-gt-4-46,Huawei Watch GT 4 (46 mm),2023,PNX-B19,,,,Black | Stainless Steel,huawei
+huaweiwear,watch-gt-4-41,Huawei Watch GT 4 (41 mm),2023,ARA-B19,,,,Stainless Steel | Gold,huawei
+huaweiwear,watch-gt-5-46,Huawei Watch GT 5 (46 mm),2024,,,,,Black | Stainless Steel,huawei
+huaweiwear,watch-gt-5-41,Huawei Watch GT 5 (41 mm),2024,,,,,Gold | Stainless Steel | Black,huawei
+huaweiwear,watch-gt-5-pro-46,Huawei Watch GT 5 Pro (46 mm),2024,,,,,Titanium | Black,huawei
+huaweiwear,watch-gt-5-pro-42,Huawei Watch GT 5 Pro (42 mm),2024,,,,,White Ceramic,huawei
+huaweiwear,watch-5,Huawei Watch 5,2025,,,,,Black | Silver | Brown | Purple | Sand Gold | Beige | White | Green,huawei
+huaweiwear,watch-gt-6-46,Huawei Watch GT 6 (46 mm),2025,,,,,Black | Stainless Steel,huawei
+huaweiwear,watch-gt-6-41,Huawei Watch GT 6 (41 mm),2025,,,,,Gold | Stainless Steel | Black,huawei
+huaweiwear,watch-gt-6-pro,Huawei Watch GT 6 Pro,2025,,,,,Titanium | Black | Brown,huawei
+huaweiwear,watch-fit,Huawei Watch Fit,2020,,,,,Graphite Black | Sakura Pink | Mint Green,huawei
+huaweiwear,watch-fit-2,Huawei Watch Fit 2,2022,,,,,Midnight Black | Isle Blue | Sakura Pink | Moon White | Nebula Gray | Premium Gold | Silver Frost,huawei
+huaweiwear,watch-fit-3,Huawei Watch Fit 3,2024,,,,,Black | White | Grey | Green | Pink,huawei
+huaweiwear,watch-fit-4,Huawei Watch Fit 4,2025,,,,,Black | White | Grey | Purple,huawei
+huaweiwear,watch-fit-4-pro,Huawei Watch Fit 4 Pro,2025,,,,,Black | Blue | Green,huawei
+huaweiwear,watch-fit-5-pro,Huawei Watch Fit 5 Pro,2026,,,,,Danxia Orange | Glacier White | Yardang Black,huawei
+huaweiwear,freebuds-3,Huawei FreeBuds 3,2019,,,,,Carbon Black | Ceramic White,huawei
+huaweiwear,freebuds-3i,Huawei FreeBuds 3i,2020,,,,,Ceramic White | Carbon Black,huawei
+huaweiwear,freebuds-pro,Huawei FreeBuds Pro,2020,,,,,Silver Frost | Ceramic White | Carbon Black,huawei
+huaweiwear,freebuds-4i,Huawei FreeBuds 4i,2021,,,,,Ceramic White | Carbon Black | Red | Silver Frost,huawei
+huaweiwear,freebuds-4,Huawei FreeBuds 4,2021,,,,,Ceramic White | Silver Frost,huawei
+huaweiwear,freebuds-pro-2,Huawei FreeBuds Pro 2,2022,,,,,Silver Blue | Silver Frost | Ceramic White,huawei
+huaweiwear,freebuds-5i,Huawei FreeBuds 5i,2023,,,,,Isle Blue | Nebula Black | Ceramic White,huawei
+huaweiwear,freebuds-5,Huawei FreeBuds 5,2023,,,,,Ceramic White | Silver Frost | Coral Orange,huawei
+huaweiwear,freebuds-se-2,Huawei FreeBuds SE 2,2023,,,,,Isle Blue | Ceramic White | Graphite Black | Taro Purple,huawei
+huaweiwear,freebuds-pro-3,Huawei FreeBuds Pro 3,2023,,,,,Ceramic White | Silver Frost | Green,huawei
+huaweiwear,freebuds-6i,Huawei FreeBuds 6i,2024,,,,,Ceramic White | Black | Purple,huawei
+huaweiwear,freebuds-se-3,Huawei FreeBuds SE 3,2024,,,,,Beige | Black,huawei
+huaweiwear,freebuds-pro-4,Huawei FreeBuds Pro 4,2024,,,,,Black | Green | Ceramic White,huawei
+huaweiwear,freebuds-6,Huawei FreeBuds 6,2025,,,,,Black | White | Purple,huawei
+huaweiwear,freebuds-se-4-anc,Huawei FreeBuds SE 4 ANC,2025,,,,,White | Black | Blue,huawei
+huaweiwear,freebuds-pro-5,Huawei FreeBuds Pro 5,2026,,,,,Sand Gold | White | Grey | Blue,huawei
+huaweiwear,freeclip,Huawei FreeClip,2023,,,,,Black | Purple | Beige | Rose Gold,huawei
+huaweiwear,freeclip-2,Huawei FreeClip 2,2025,,,,,Blue | White | Black | Rose Gold,huawei
 sonyaudio,mdr-1000x,Sony MDR-1000X,2016,MDR-1000X,,,,Black | Gray Beige,sony
 sonyaudio,wh-1000xm2,Sony WH-1000XM2,2017,WH-1000XM2,,,,Black | Champagne Gold,sony
 sonyaudio,wh-1000xm3,Sony WH-1000XM3,2018,WH-1000XM3,,,,Black | Platinum Silver,sony
