@@ -40,6 +40,8 @@
 | Pixel Watch | 8 | 2022 bis 2026 |
 | Pixel Buds | 6 | 2017 bis 2025 |
 | Pixel Tablet, Pixelbook, Chromebook Pixel | 7 | 2013 bis 2023 |
+| Google Home und Nest: Lautsprecher, Displays, WLAN, Thermostate, Rauchmelder, Kameras, Klingeln | 34 | 2011 bis 2026 |
+| Chromecast, Google TV Streamer, Nexus Player und Nexus Q | 10 | 2012 bis 2024 |
 | **Samsung Galaxy**, Handys der Reihen S, A, Note, Z Fold und Z Flip | 183 | 2010 bis 2026 |
 | Galaxy Watch, Gear | 33 | 2015 bis 2026 |
 | Galaxy Buds | 14 | 2019 bis 2026 |
@@ -53,9 +55,12 @@
 | **JBL**: Flip, Charge, Xtreme, Clip, Go, Pulse und Boombox | 46 | 2012 bis 2026 |
 | **Nintendo** für den Fernseher: NES bis Wii U | 14 | 1987 bis 2017 |
 | Nintendo zum Mitnehmen: Game Boy, Virtual Boy, DS, 3DS, Switch | 24 | 1990 bis 2025 |
+| Nintendo-Controller: NES bis Switch 2 | 30 | 1986 bis 2025 |
 | **PlayStation** 1 bis 5 | 20 | 1995 bis 2024 |
 | PSP, PS Vita, PlayStation Portal | 8 | 2005 bis 2023 |
+| PlayStation-Controller, Move und VR2 Sense | 17 | 1994 bis 2023 |
 | **Xbox**, alle Generationen und ROG Xbox Ally | 13 | 2001 bis 2025 |
+| Xbox-Controller, Elite und Adaptive | 14 | 2001 bis 2022 |
 
 - **Kurz:** im Schnitt zwei bis sieben Fragen, „Weiß ich nicht“ geht immer.
 - **Farbe zählt mit:** Fast jede Generation hat eigene Farben, das grenzt oft am schnellsten ein.
@@ -86,7 +91,7 @@ Dann [melde es bitte](https://github.com/JoKeks2023/iDentifier/issues/new?templa
 
 ## English
 
-iDentifier is also available in English: **[jokeks2023.github.io/iDentifier/en/](https://jokeks2023.github.io/iDentifier/en/)**. Answer a few simple questions about shape, cameras or color, and it tells you which iPhone, iPad, Mac, Pixel, Samsung Galaxy, Xiaomi, Kindle, Echo, Sony headphones, JBL speakers, Nintendo, PlayStation or Xbox you have in front of you. No account needed, and the device doesn't even have to be switched on. Each device has its own page with specs, colors and model numbers, and you can compare up to four side by side.
+iDentifier is also available in English: **[jokeks2023.github.io/iDentifier/en/](https://jokeks2023.github.io/iDentifier/en/)**. Answer a few simple questions about shape, cameras or color, and it tells you which iPhone, iPad, Mac, Pixel, Nest device, Samsung Galaxy, Xiaomi, Kindle, Echo, Sony headphones, JBL speakers, Nintendo, PlayStation or Xbox you have in front of you. No account needed, and the device doesn't even have to be switched on. Each device has its own page with specs, colors and model numbers, and you can compare up to four side by side.
 
 Everything runs in your browser. The [open data](public/data/) is in German, with English keys. Found a mistake or a missing device? [Suggest a device](https://jokeks2023.github.io/iDentifier/en/suggest/) or [open an issue](https://github.com/JoKeks2023/iDentifier/issues/new/choose), English is fine.
 
@@ -108,4 +113,4 @@ Code und Daten stehen unter der [MIT-Lizenz](LICENSE): frei nutzbar, auch kommer
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple, Google, Samsung, Xiaomi, Amazon, Nintendo, Sony, Microsoft oder ASUS verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google und Pixel sind Marken von Google LLC. Nintendo, Game Boy, Wii und Nintendo Switch sind Marken von Nintendo, PlayStation, PSP und PS Vita Marken von Sony Interactive Entertainment, Xbox eine Marke von Microsoft, ROG eine Marke von ASUS, Kindle, Echo, Alexa und Fire Marken von Amazon, Redmi und Poco Marken von Xiaomi, JBL eine Marke von Harman.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple, Google, Samsung, Xiaomi, Amazon, Nintendo, Sony, Microsoft oder ASUS verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google, Pixel, Nest und Chromecast sind Marken von Google LLC. Nintendo, Game Boy, Wii und Nintendo Switch sind Marken von Nintendo, PlayStation, PSP und PS Vita Marken von Sony Interactive Entertainment, Xbox eine Marke von Microsoft, ROG eine Marke von ASUS, Kindle, Echo, Alexa und Fire Marken von Amazon, Redmi und Poco Marken von Xiaomi, JBL eine Marke von Harman.</sub>
