@@ -16,6 +16,8 @@ import { Xiaomi, XiaomiOptionArt } from './Xiaomi'
 import { Pixelbook, PixelbookOptionArt, PixelBuds, PixelBudsOptionArt, PixelWatch, PixelWatchOptionArt } from './Google'
 import { Ipod, IpodOptionArt } from './Ipod'
 import { FireTablet, FireTabletOptionArt, Kindle, KindleOptionArt } from './Kindle'
+import { Huawei, HuaweiOptionArt } from './Huawei'
+import { HuaweiWear, HuaweiWearOptionArt, HuaweiWearPair } from './HuaweiWear'
 import { Beats, BeatsOptionArt, BeatsPair } from './Beats'
 import { Jbl, JblOptionArt } from './Jbl'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
@@ -50,6 +52,7 @@ const pixelTrait = (d: Device, hex = d.colors[0].hex): Trait => (id) => [traitOf
 
 const GalaxyPair = (p: { trait: Trait; hex?: string }) => <><Galaxy side="front" {...p} /><Galaxy side="back" {...p} /></>
 const XiaomiPair = (p: { trait: Trait; hex?: string }) => <><Xiaomi side="front" {...p} /><Xiaomi side="back" {...p} /></>
+const HuaweiPair = (p: { trait: Trait; hex?: string }) => <><Huawei side="front" {...p} /><Huawei side="back" {...p} /></>
 
 /** Für Reihen, deren Zeichnung nur Merkmale und Farbe braucht */
 function simple(Drawing: (props: { trait: Trait; hex?: string }) => ReactNode, Option: typeof OptionArt): Art {
@@ -142,6 +145,16 @@ const ART: Record<string, Art> = {
     ...simple(Echo, EchoOptionArt),
     device: (d, hex = d.colors[0].hex) => <Echo trait={pixelTrait(d, hex)} hex={hex} />,
     thumb: (d, hex = d.colors[0].hex) => <Echo trait={pixelTrait(d, hex)} hex={hex} />,
+  },
+  huawei: {
+    answers: (trait, hex) => <HuaweiPair trait={trait} hex={hex} />,
+    device: (d, hex = d.colors[0].hex) => <HuaweiPair trait={pixelTrait(d, hex)} hex={hex} />,
+    thumb: (d, hex = d.colors[0].hex) => <Huawei side="back" trait={pixelTrait(d, hex)} hex={hex} />,
+    Option: HuaweiOptionArt,
+  },
+  huaweiwear: {
+    ...simple(HuaweiWearPair, HuaweiWearOptionArt),
+    thumb: (d, hex = d.colors[0].hex) => <HuaweiWear trait={pixelTrait(d, hex)} hex={hex} />,
   },
   beats: {
     ...simple(BeatsPair, BeatsOptionArt),

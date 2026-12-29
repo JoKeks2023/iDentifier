@@ -15,7 +15,7 @@ const SAME = new Set(`Intel Core Duo Solo Xeon Celeron Pentium Extreme Quad-Core
   Apple Mac Retina Liquid Super Always-On Micro-OLED Mini-LED IPS-LCD Dynamic Infinity Flex True Tone ProMotion Digital Crown
   AMD ATI Nvidia Radeon GeForce Rage Mobility Quadro Vega Iris Graphics FirePro Maxwell Ampere Xenos Flipper Hollywood Broadway Gekko Espresso Latte Xenon Tegra
   Emotion Synthesizer Reality Cell Broadband Jaguar Zen Ryzen Expansion Pak Mali Adreno Kryo Mongoose Exynos Snapdragon Tensor Qualcomm MediaTek Dimensity Helio Samsung Sharp Google Titan
-  Broadcom Unisoc Octa Hexa Elite Gorilla Glass
+  Broadcom Unisoc Octa Hexa Elite Gorilla Glass Kirin
   Cortex Android Wear ChromeOS Linux Windows Home One Tizen TouchWiz Experience Galaxy Go
   Face Touch Optic Lightning MagSafe Thunderbolt FireWire AirPort DisplayPort Ethernet Modem Bluetooth Thread Pixelsnap Wi-Fi Micro-DVI Micro-USB
   Memory Stick Card Micro Disc Discs Blu-ray GameCube Game Boy Switch Joy-Con Wii Virtual Vita PlayStation Xbox Nintendo Famicom Color Pocket Series Ricoh Flash

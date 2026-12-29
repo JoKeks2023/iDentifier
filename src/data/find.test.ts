@@ -32,6 +32,10 @@ describe('Suche', () => {
     ['2201123G', 'Xiaomi 12'],
     ['poco f3', 'Poco F3'],
     ['xiaomi 13t pro', 'Xiaomi 13T Pro'],
+    ['VOG-L29', 'Huawei P30 Pro'],
+    ['VOG-L04', 'Huawei P30 Pro'],
+    ['ane-lx1', 'Huawei P20 lite'],
+    ['p30 lite', 'Huawei P30 lite'],
     ['wh1000xm4', 'Sony WH-1000XM4'],
     ['YY2954', 'Sony WH-1000XM5'],
     ['linkbuds s', 'Sony LinkBuds S'],
@@ -75,6 +79,7 @@ describe('Technische Daten', () => {
       else if (brandOf(catalogOf(d)).id === 'sony') expect(s.source, d.name).toMatch(/^https:\/\/(helpguide\.sony\.net|sony\.mediaroom\.com|www\.sony\.(ca|co\.uk|ee|eu|jp))\//)
       else if (brandOf(catalogOf(d)).id === 'jbl') expect(s.source, d.name).toMatch(/^https:\/\/([a-z]+\.)?jbl\.com\//)
       else if (brandOf(catalogOf(d)).id === 'playstation') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|www\.playstation\.com)\//)
+      else if (brandOf(catalogOf(d)).id === 'huawei') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|consumer\.huawei\.com|(www|m)\.gsmarena\.com)\//)
       else if (brandOf(catalogOf(d)).id === 'beats') expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|en\.wikipedia\.org|www\.(ifixit|macrumors|soundguys|ecoustics)\.com)\//)
       else expect(s.source, d.name).toMatch(/^https:\/\/(support\.apple\.com|support\.google\.com|news\.samsung\.com|en\.wikipedia\.org)\//)
       for (const v of Object.values(s)) expect(v.trim(), d.name).not.toBe('')
