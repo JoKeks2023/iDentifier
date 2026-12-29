@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { catalogOf } from '../data/catalogs'
 import { traitOf, type Device } from '../data/types'
+import { Chromecast, ChromecastOptionArt } from './Chromecast'
 import { Console, ConsoleOptionArt } from './Consoles'
 import { Desktop, DesktopOptionArt } from './Desktop'
 import { Display, DisplayOptionArt } from './Display'
@@ -16,6 +17,7 @@ import { Ipod, IpodOptionArt } from './Ipod'
 import { FireTablet, FireTabletOptionArt, Kindle, KindleOptionArt } from './Kindle'
 import { Jbl, JblOptionArt } from './Jbl'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
+import { Nest, NestOptionArt } from './Nest'
 import { lookOf, OptionArt, Phone, phoneLook } from './Phone'
 import { Pixel, PixelOptionArt } from './Pixel'
 import { Pods, podsLook, podsLookOf, PodsOptionArt, type PodsLook } from './Pods'
@@ -144,6 +146,8 @@ const ART: Record<string, Art> = {
     device: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
     thumb: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
   },
+  nest: simple(Nest, NestOptionArt),
+  chromecast: simple(Chromecast, ChromecastOptionArt),
   firetv: simple(FireTv, FireTvOptionArt),
   kindle: {
     ...simple(KindlePair, KindleOptionArt),

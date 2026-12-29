@@ -1,0 +1,255 @@
+{
+ "nest/home": {
+  "chip": "Marvell 88DE3006, 1,2 GHz",
+  "wireless": "WLAN, Bluetooth 4.1",
+  "size": "143 × 96 × 96 mm",
+  "weight": "477 g",
+  "price": "129 US-$",
+  "released": "4. November 2016",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/home-mini": {
+  "chip": "Marvell 88DE3006, 1,2 GHz",
+  "wireless": "WLAN, Bluetooth 4.1",
+  "size": "42 × 98 × 98 mm",
+  "weight": "173 g",
+  "price": "49 US-$",
+  "released": "19. Oktober 2017",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/home-max": {
+  "chip": "Amlogic A113G, 1,5 GHz",
+  "wireless": "WLAN, Bluetooth 4.2",
+  "size": "188 × 335 × 152 mm",
+  "weight": "5,3 kg",
+  "price": "399 US-$",
+  "released": "11. Dezember 2017",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/nest-mini": {
+  "chip": "Synaptics AS-370, 1,4 GHz",
+  "wireless": "WLAN, Bluetooth 5.0",
+  "size": "42 × 98 × 98 mm",
+  "weight": "181 g",
+  "price": "49 US-$",
+  "released": "22. Oktober 2019",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/nest-audio": {
+  "chip": "Synaptics AS-370, 1,8 GHz",
+  "wireless": "WLAN, Bluetooth 5.0",
+  "size": "175 × 124 × 78 mm",
+  "weight": "1,2 kg",
+  "price": "99,99 US-$",
+  "released": "30. September 2020",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/home-speaker": {
+  "chip": "4 Kerne, 2 GHz",
+  "wireless": "WLAN, Bluetooth 5.4",
+  "size": "86 × 107 × 107 mm",
+  "weight": "408 g",
+  "price": "99 US-$",
+  "released": "25. Juni 2026",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/nest-hub": {
+  "chip": "Amlogic S905D2, 1,5 GHz",
+  "wireless": "WLAN, Bluetooth 5.0",
+  "size": "118 × 178 × 67 mm",
+  "weight": "480 g",
+  "price": "149 US-$",
+  "released": "22. Oktober 2018",
+  "display": "7 Zoll",
+  "resolution": "1024 × 600",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/nest-hub-max": {
+  "chip": "Amlogic T931",
+  "wireless": "WLAN, Bluetooth 5.0",
+  "size": "183 × 250 × 101 mm",
+  "weight": "1,32 kg",
+  "price": "229 US-$",
+  "released": "9. September 2019",
+  "display": "10 Zoll",
+  "resolution": "1280 × 800",
+  "front": "6,5 MP",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/nest-hub-2": {
+  "chip": "Amlogic S905D3, 1,9 GHz",
+  "wireless": "WLAN, Bluetooth 5.0",
+  "size": "119 × 178 × 69 mm",
+  "weight": "558 g",
+  "price": "99 US-$",
+  "released": "30. März 2021",
+  "display": "7 Zoll",
+  "resolution": "1024 × 600",
+  "source": "https://en.wikipedia.org/wiki/Google_Nest_(smart_speakers)"
+ },
+ "nest/wifi": {
+  "chip": "Qualcomm IPQ4019",
+  "size": "69 × 106 × 106 mm",
+  "weight": "340 g",
+  "released": "5. Dezember 2016 (USA)",
+  "source": "https://en.wikipedia.org/wiki/Nest_Wifi"
+ },
+ "nest/nest-wifi-router": {
+  "chip": "Qualcomm QCS404",
+  "size": "90 × 110 × 110 mm",
+  "weight": "369 g",
+  "released": "4. November 2019 (USA)",
+  "source": "https://en.wikipedia.org/wiki/Nest_Wifi"
+ },
+ "nest/nest-wifi-point": {
+  "chip": "Qualcomm QCS405",
+  "size": "87 × 102 × 102 mm",
+  "weight": "340 g",
+  "released": "4. November 2019 (USA)",
+  "source": "https://en.wikipedia.org/wiki/Nest_Wifi"
+ },
+ "nest/nest-wifi-pro": {
+  "chip": "Qualcomm IPQ5018",
+  "size": "130 × 117 mm (H × B)",
+  "weight": "450 g",
+  "released": "27. Oktober 2022 (USA)",
+  "source": "https://en.wikipedia.org/wiki/Nest_Wifi"
+ },
+ "nest/learning-1": {
+  "released": "25. Oktober 2011",
+  "size": "83 mm Durchmesser",
+  "source": "https://en.wikipedia.org/wiki/Nest_Thermostat"
+ },
+ "nest/learning-2": {
+  "resolution": "320 × 320",
+  "size": "32 mm dick, 83 mm Durchmesser",
+  "weight": "252 g",
+  "source": "https://support.google.com/googlehome/answer/9230098"
+ },
+ "nest/learning-3": {
+  "resolution": "480 × 480, 229 ppi",
+  "size": "31 mm dick, 84 mm Durchmesser",
+  "weight": "244 g",
+  "source": "https://support.google.com/googlehome/answer/9230098"
+ },
+ "nest/thermostat-e": {
+  "resolution": "320 × 320, 182 ppi",
+  "size": "29 mm dick, 81 mm Durchmesser",
+  "weight": "139 g",
+  "source": "https://support.google.com/googlehome/answer/9230098"
+ },
+ "nest/thermostat": {
+  "display": "2,4 Zoll",
+  "resolution": "240 × 320",
+  "battery": "2 AAA-Batterien",
+  "size": "27 mm dick, 84 mm Durchmesser",
+  "weight": "139 g",
+  "source": "https://support.google.com/googlehome/answer/9230098"
+ },
+ "nest/learning-4": {
+  "display": "2,68 Zoll",
+  "resolution": "600 × 600",
+  "size": "29 mm dick, 98 mm Durchmesser",
+  "weight": "162 g",
+  "source": "https://support.google.com/googlehome/answer/9230098"
+ },
+ "nest/protect-1": {
+  "size": "134 × 134 × 41 mm",
+  "weight": "372 g (mit Batterien), 352 g (mit Kabel)",
+  "source": "https://support.google.com/googlehome/answer/9229922"
+ },
+ "nest/protect-2": {
+  "size": "134 × 134 × 39 mm",
+  "weight": "379 g (mit Batterien), 375 g (mit Kabel)",
+  "source": "https://support.google.com/googlehome/answer/9229922"
+ },
+ "nest/cam-indoor-1": {
+  "video": "3 MP, 1080p mit 30 Bildern/s",
+  "size": "114 × 73 × 73 mm",
+  "weight": "213 g",
+  "ports": "Micro-USB",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/cam-outdoor-1": {
+  "video": "3 MP, 1080p mit 30 Bildern/s",
+  "size": "72 × 72 × 89 mm",
+  "weight": "313 g",
+  "water": "IP65",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/cam-iq-indoor": {
+  "video": "8 MP, 1080p mit 30 Bildern/s",
+  "size": "124 × 74 × 74 mm",
+  "weight": "357 g",
+  "ports": "USB-C",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/cam-iq-outdoor": {
+  "video": "8 MP, 1080p mit 30 Bildern/s",
+  "size": "93 × 93 × 128 mm",
+  "weight": "568 g",
+  "ports": "USB-C",
+  "water": "IP66",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/cam-battery": {
+  "video": "2 MP, 1080p mit 30 Bildern/s",
+  "size": "83 × 83 × 83 mm",
+  "weight": "398 g",
+  "water": "IP54",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/cam-floodlight": {
+  "video": "2 MP, 1080p mit 30 Bildern/s",
+  "size": "93 × 315 × 165 mm",
+  "water": "IP54",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/cam-indoor-2": {
+  "video": "2 MP, 1080p mit 30 Bildern/s",
+  "size": "98 × 64 × 57 mm",
+  "weight": "393 g",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/cam-indoor-3": {
+  "video": "bis 2560 × 1440 mit 30 Bildern/s",
+  "size": "99 × 64 × 57 mm",
+  "weight": "393 g",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/cam-outdoor-2": {
+  "video": "bis 2560 × 1440 mit 30 Bildern/s",
+  "size": "68 × 77 × 77 mm",
+  "weight": "265 g",
+  "water": "IP65",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/hello": {
+  "video": "3 MP, bis 1600 × 1200 mit 30 Bildern/s",
+  "size": "117 × 43 × 26 mm",
+  "weight": "129 g",
+  "water": "IPX4",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/doorbell-battery": {
+  "video": "1,3 MP, bis 960 × 1280 mit 30 Bildern/s",
+  "size": "160 × 46 × 24 mm",
+  "weight": "206 g",
+  "water": "IP54",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/doorbell-2": {
+  "video": "1,3 MP, bis 960 × 1280 mit 30 Bildern/s",
+  "size": "131 × 42 × 28 mm",
+  "weight": "140 g",
+  "water": "IP54",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ },
+ "nest/doorbell-3": {
+  "video": "bis 2048 × 2048 mit 30 Bildern/s",
+  "size": "131 × 42 × 28 mm",
+  "weight": "140 g",
+  "water": "IP65",
+  "source": "https://support.google.com/googlenest/answer/9259110"
+ }
+}

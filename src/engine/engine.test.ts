@@ -42,7 +42,7 @@ function looksSame(a: Device, b: Device, color: DeviceColor): boolean {
 
 const NUMBER: Record<string, RegExp> = {
   apple: /^[AM]\d{4}$/, // vor 2003 begannen die Nummern mit M
-  google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$|^C\dA$/,
+  google: /^G[A-Z0-9]{4}$|^G-2PW\d{4}$|^C\dA$|^H[012][A-Z]$|^H0ME$|^A\d{4}$|^A1[34]$|^(NLS|AC)-1304(-25)?$|^H2G2-42$|^NC2-6A5(-D|B)?$|^RUX-J42$/, // ab 2019 fünf Zeichen mit G, davor je Reihe anders
   samsung: /^SM-[A-Z]\d{3,4}[A-Z]?$|^GT-[A-Z]\d{4}$/, // ohne die Buchstaben für Land und Netz
   amazon: /^D\d{5}$|^KF[A-Z]{2,5}$|^(?=.*\d)[A-Z\d]{4,7}$/, // D01100, dann KFTT oder gemischt wie DP75SDI und C2N6L4
   xiaomi: /^M\d{4}[A-Z0-9]{3,8}$|^\d{4,8}[A-Z0-9]{2,10}$|^M[DE][CEGIT]\dS?$/, // meist beginnt sie mit Jahr und Monat

@@ -7,14 +7,16 @@ import appleSpecs from './specs/apple.json'
 import consoleSpecs from './specs/consoles.json'
 import googleSpecs from './specs/google.json'
 import sonyAudioSpecs from './specs/sony-audio.json'
+import chromecastSpecs from './specs/chromecast.json'
 import jblSpecs from './specs/jbl.json'
+import nestSpecs from './specs/nest.json'
 import samsungSpecs from './specs/samsung.json'
 import samsungASpecs from './specs/samsung-a.json'
 import samsungWearSpecs from './specs/samsung-wear.json'
 import { catalogs } from './catalogs'
 import { community } from './community'
 
-const specs: Record<string, Record<string, string>> = { ...appleSpecs, ...googleSpecs, ...samsungSpecs, ...samsungASpecs, ...consoleSpecs, ...samsungWearSpecs, ...amazonEchoSpecs, ...amazonKindleSpecs, ...xiaomiSpecs, ...xiaomiRedmiSpecs, ...sonyAudioSpecs, ...jblSpecs }
+const specs: Record<string, Record<string, string>> = { ...appleSpecs, ...googleSpecs, ...samsungSpecs, ...samsungASpecs, ...consoleSpecs, ...samsungWearSpecs, ...amazonEchoSpecs, ...amazonKindleSpecs, ...xiaomiSpecs, ...xiaomiRedmiSpecs, ...sonyAudioSpecs, ...jblSpecs, ...nestSpecs, ...chromecastSpecs }
 const suggested = new Set(community.map((e) => `${e.series}/${e.device.id}`))
 const keys = catalogs.flatMap((c) => c.devices.map((d) => `${c.id}/${d.id}`))
 
