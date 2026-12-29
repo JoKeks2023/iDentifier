@@ -34,7 +34,6 @@ Diese Adresse zeigt immer den neuesten Stand. Wer einen festen braucht, kopiert 
 | `traits` | äußere Merkmale. Was die Werte bedeuten, steht unter `questions` in der Datei der Reihe |
 | `tip` | woran man das Gerät von ähnlichen unterscheidet |
 | `specs` | technische Daten als deutscher Text: `chip`, `gpu`, `ram`, `storage`, `media` (Spiele auf), `output`, `system`, `display`, `resolution`, `panel`, `refresh`, `brightness`, `camera`, `front`, `video`, `audio`, `battery`, `charging`, `ports`, `wireless`, `unlock`, `size` (Höhe × Breite × Tiefe), `weight`, `material`, `water`, `price` (zum Start), `released`, `ended`, `sold`. `source` ist die Seite, von der sie stammen. Leer, wenn noch nichts erfasst ist |
-| `ifixit` | Seite des Geräts bei iFixit, falls es dort eine gibt. Ähnliche Modelle können sich eine teilen |
 
 In der CSV trennt ` | ` mehrere Werte in einer Zelle. Fehlt ein Feld oder Merkmal, ist es nicht bekannt oder nicht gesichert. Merkmale an einer Farbe (`colors[].traits`) gelten nur für sie und gehen vor.
 

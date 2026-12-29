@@ -3,7 +3,7 @@ import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
 import { communityOf } from '../data/community'
 import { allDevices, deviceOf, keyOf, looksOf, searchDevices, searchedColor, similarDevices } from '../data/find'
 import { colorName, questionLabel } from '../data/facts'
-import { ifixitTitle, ifixitUrl } from '../data/ifixit'
+import { ifixitSearch, ifixitTitle, ifixitUrl } from '../data/ifixit'
 import { photoOf, photoPath, photoSource } from '../data/photos'
 import { loadSpecs, SPEC_GROUPS, specsOf, specsReady, unbroken, type SpecId } from '../data/specs'
 import type { Device } from '../data/types'
@@ -136,6 +136,21 @@ function DevicePhoto({ device }: { device: Device }) {
   )
 }
 
+/** Großer Verweis auf iFixit. Name ja, Logo nein: Das Logo erlaubt iFixit nur auf Anfrage. */
+function Repair({ device }: { device: Device }) {
+  const title = ifixitTitle(device)
+  return (
+    <a className="repair" href={title ? ifixitUrl(title) : ifixitSearch(t(device.name))}>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M30.5 6.6a11 11 0 0 0-12.9 14.1L6.9 31.4a5.2 5.2 0 0 0 0 7.4l2.3 2.3a5.2 5.2 0 0 0 7.4 0l10.7-10.7A11 11 0 0 0 41.4 17.5l-6.2 6.2-6.4-1.7-1.7-6.4Z" />
+        <circle cx="12.6" cy="35.4" r="2.3" />
+      </svg>
+      <span><b>{t('Reparieren mit iFixit')}</b><small>{title ? t('Anleitungen, Teile und Hilfe: {title}', { title }) : t('Dort nach diesem Gerät suchen')}</small></span>
+      <i aria-hidden="true">↗</i>
+    </a>
+  )
+}
+
 const SpecsMissing = ({ state }: { state: ReturnType<typeof useSpecs> }) => (
   <p className="help" role="status">
     {state === 'failed' ? <>{t('Die technischen Daten ließen sich nicht laden.')} <button onClick={() => window.location.reload()}>{t('Neu laden')}</button></> : t('Technische Daten werden geladen …')}
@@ -150,7 +165,6 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
   const fromCommunity = communityOf(device)
   const looks = looksOf(device)
   const similar = similarDevices(device)
-  const repair = ifixitTitle(device)
   const groups = SPEC_GROUPS.map((g) => ({ label: t(g.label), rows: Object.entries(g.fields).filter(([id]) => specs[id as SpecId]) })).filter((g) => g.rows.length)
   return (
     <>
@@ -173,6 +187,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
         <PageLink className="button primary" page={{ kind: 'compare', keys: [keyOf(device)] }} go={go}>{t('Vergleichen')}</PageLink>
         <button type="button" onClick={onQuiz}>{t('Ist es das wirklich?')}</button>
       </div>
+      <Repair device={device} />
 
       <DevicePhoto device={device} />
       {loaded !== 'ready' && <SpecsMissing state={loaded} />}
@@ -201,14 +216,6 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
         </dl>
         <p className="help">{t(catalog.numberHelp)}</p>
       </section>
-
-      {repair && (
-        <section className="facts repair">
-          <h2>{t('Reparieren')}</h2>
-          <p><a href={ifixitUrl(repair)}>{t('{title} bei iFixit', { title: repair })}</a></p>
-          <p className="help">{t('Dort gibt es, je nach Gerät, Anleitungen, Ersatzteile und Antworten auf Fragen, meist auf Englisch.')}</p>
-        </section>
-      )}
 
       <section className="facts">
         <h2>{t('Ähnliche Geräte')}</h2>
