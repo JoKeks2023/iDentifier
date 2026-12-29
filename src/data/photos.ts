@@ -13,6 +13,8 @@ export interface Photo {
   licenseUrl?: string
   /** Name des Geräts im Bild, wenn es ein baugleiches Modell ist */
   shows?: string
+  /** Wo das Gerät steht, wenn mehrere im Bild sind */
+  side?: 'left' | 'right' | 'top'
 }
 
 let all: Record<string, Photo> = {}

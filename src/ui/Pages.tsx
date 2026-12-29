@@ -119,6 +119,8 @@ function useSpecs() {
   return state
 }
 
+const PHOTO_SIDE = { left: 'Links im Bild.', right: 'Rechts im Bild.', top: 'Oben im Bild.' }
+
 /** Echtes Foto als Ergänzung zur Zeichnung, mit Urheber und Lizenz */
 function DevicePhoto({ device }: { device: Device }) {
   const [failed, setFailed] = useState(false)
@@ -130,6 +132,7 @@ function DevicePhoto({ device }: { device: Device }) {
       <img src={src} width={photo.width} height={photo.height} alt={t('Foto: {name}', { name: t(device.name) })} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       <figcaption>
         {photo.shows && <b>{t('Im Bild: das baugleiche {name}.', { name: photo.shows })} </b>}
+        {photo.side && <b>{t(PHOTO_SIDE[photo.side])} </b>}
         <a href={photoSource(photo)}>{t('Foto')}</a>: {photo.author}, {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : t(photo.license)}, {t('verkleinert')}
       </figcaption>
     </figure>
