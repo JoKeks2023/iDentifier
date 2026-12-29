@@ -1,4 +1,5 @@
 import { brandOf, catalogs } from './catalogs'
+import { ifixitTitle, ifixitUrl } from './ifixit'
 import { specsOf } from './specs'
 import './specs/all'
 import type { Catalog, Device } from './types'
@@ -19,6 +20,7 @@ const exportDevice = (d: Device) => ({
   traits: d.traits,
   tip: d.tip,
   specs: specsOf(d),
+  ifixit: ifixitTitle(d) && ifixitUrl(ifixitTitle(d)!),
 })
 
 const exportQuestion = ({ id, text, help, options }: Catalog['questions'][number]) => ({ id, text, help, options })

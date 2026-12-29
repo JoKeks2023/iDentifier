@@ -253,5 +253,8 @@
   "Der Vorschlag ist zu lang.": "The suggestion is too long.",
   "Die Angaben sind nicht lesbar.": "The entries cannot be read.",
   "Gerade kommen zu viele Vorschläge an. Versuch es später noch einmal.": "Too many suggestions are arriving right now. Try again later.",
-  "GitHub nimmt den Vorschlag gerade nicht an.": "GitHub is not accepting the suggestion right now."
+  "GitHub nimmt den Vorschlag gerade nicht an.": "GitHub is not accepting the suggestion right now.",
+  "Reparieren": "Repair",
+  "{title} bei iFixit": "{title} on iFixit",
+  "Dort gibt es, je nach Gerät, Anleitungen, Ersatzteile und Antworten auf Fragen, meist auf Englisch.": "Depending on the device, you’ll find guides, spare parts and answers to questions there."
 }

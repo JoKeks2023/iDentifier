@@ -3,6 +3,7 @@ import { brandOf, brands, catalogOf, catalogs } from '../data/catalogs'
 import { communityOf } from '../data/community'
 import { allDevices, deviceOf, keyOf, looksOf, searchDevices, searchedColor, similarDevices } from '../data/find'
 import { colorName, questionLabel } from '../data/facts'
+import { ifixitTitle, ifixitUrl } from '../data/ifixit'
 import { photoOf, photoPath, photoSource } from '../data/photos'
 import { loadSpecs, SPEC_GROUPS, specsOf, specsReady, unbroken, type SpecId } from '../data/specs'
 import type { Device } from '../data/types'
@@ -149,6 +150,7 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
   const fromCommunity = communityOf(device)
   const looks = looksOf(device)
   const similar = similarDevices(device)
+  const repair = ifixitTitle(device)
   const groups = SPEC_GROUPS.map((g) => ({ label: t(g.label), rows: Object.entries(g.fields).filter(([id]) => specs[id as SpecId]) })).filter((g) => g.rows.length)
   return (
     <>
@@ -199,6 +201,14 @@ export function DevicePage({ device, color, onColor, go, onQuiz }: { device: Dev
         </dl>
         <p className="help">{t(catalog.numberHelp)}</p>
       </section>
+
+      {repair && (
+        <section className="facts repair">
+          <h2>{t('Reparieren')}</h2>
+          <p><a href={ifixitUrl(repair)}>{t('{title} bei iFixit', { title: repair })}</a></p>
+          <p className="help">{t('Dort gibt es, je nach Gerät, Anleitungen, Ersatzteile und Antworten auf Fragen, meist auf Englisch.')}</p>
+        </section>
+      )}
 
       <section className="facts">
         <h2>{t('Ähnliche Geräte')}</h2>
