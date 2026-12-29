@@ -382,6 +382,9 @@ const plain = (n: string) => n.toUpperCase().replace(/\((EUR|USA|JPN|UKV|AUS|FRG
 function playstationFamily(text: string): [string, string] | null {
   const early = plain(text).match(/^(CECH[A-Q])\d\d[A-Z]?$/)
   if (early) return [early[1], '']
+  // Bei Controllern steht nach der Nummer nur noch das Land: CUH-ZCT2E, SCPH-10010U
+  const pad = plain(text).match(/^(SCPH10010|(?:CECH|CUH|CFI)Z[A-Z]{1,2}\d)[A-Z]\d{0,2}$/)
+  if (pad) return [pad[1], '']
   const m = plain(text).match(/^(SCPH|CECH|CUH|CFIY?|PSP[NE]?|PCH|VTE)(\d{3,5})([A-Z]?)[A-Z0-9]{0,3}$/)
   if (!m) return null
   const keep = m[1] === 'SCPH' && m[2].length < 5 ? m[2].length - 1 : m[2].length - 2

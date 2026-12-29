@@ -1,0 +1,19 @@
+{
+  "playstation-controller/ps1-1010": {"wireless": "mit Kabel", "released": "3. Dezember 1994 (Japan)", "source": "https://en.wikipedia.org/wiki/PlayStation_controller"},
+  "playstation-controller/ps1-1080": {"wireless": "mit Kabel", "released": "29. September 1995 (Europa)", "source": "https://en.wikipedia.org/wiki/PlayStation_controller"},
+  "playstation-controller/dual-analog": {"wireless": "mit Kabel", "released": "25. April 1997 (Japan), September 1997 (Europa)", "ended": "1998", "source": "https://en.wikipedia.org/wiki/Dual_Analog_Controller"},
+  "playstation-controller/dualshock": {"wireless": "mit Kabel", "size": "55 × 157 × 95 mm", "released": "20. November 1997 (Japan)", "source": "https://en.wikipedia.org/wiki/DualShock"},
+  "playstation-controller/dualshock-psone": {"wireless": "mit Kabel", "released": "2000", "source": "https://en.wikipedia.org/wiki/DualShock"},
+  "playstation-controller/dualshock-2": {"wireless": "mit Kabel, 2,4 m", "size": "55 × 157 × 95 mm", "weight": "210 g", "released": "24. November 2000 (Europa)", "source": "https://en.wikipedia.org/wiki/DualShock"},
+  "playstation-controller/sixaxis": {"charging": "Mini-USB", "wireless": "Bluetooth", "size": "55 × 157 × 95 mm", "weight": "137 g", "released": "11. November 2006 (Japan)", "source": "https://en.wikipedia.org/wiki/Sixaxis"},
+  "playstation-controller/dualshock-3": {"charging": "Mini-USB", "wireless": "Bluetooth", "size": "55 × 160 × 97 mm", "weight": "192 g", "released": "2. Juli 2008 (Europa)", "source": "https://en.wikipedia.org/wiki/DualShock"},
+  "playstation-controller/move": {"battery": "1350 mAh", "charging": "Mini-USB", "wireless": "Bluetooth", "released": "15. September 2010 (Europa)", "source": "https://en.wikipedia.org/wiki/PlayStation_Move"},
+  "playstation-controller/move-2": {"battery": "1900 mAh", "charging": "Micro-USB", "wireless": "Bluetooth", "released": "2017", "source": "https://en.wikipedia.org/wiki/PlayStation_Move"},
+  "playstation-controller/move-navigation": {"charging": "Mini-USB", "wireless": "Bluetooth", "released": "15. September 2010 (Europa)", "source": "https://en.wikipedia.org/wiki/PlayStation_Move"},
+  "playstation-controller/dualshock-4": {"battery": "1000 mAh", "charging": "Micro-USB", "ports": "Klinke", "wireless": "Bluetooth", "size": "52 × 162 × 98 mm", "weight": "210 g", "released": "29. November 2013 (Europa)", "source": "https://en.wikipedia.org/wiki/DualShock"},
+  "playstation-controller/dualshock-4-v2": {"battery": "1000 mAh", "charging": "Micro-USB", "ports": "Klinke", "wireless": "Bluetooth", "size": "52 × 162 × 98 mm", "released": "15. September 2016", "source": "https://en.wikipedia.org/wiki/DualShock"},
+  "playstation-controller/dualsense": {"battery": "1560 mAh", "charging": "USB-C", "ports": "Klinke", "wireless": "Bluetooth", "size": "66 × 160 × 106 mm", "weight": "280 g", "released": "19. November 2020 (Europa)", "source": "https://en.wikipedia.org/wiki/DualShock"},
+  "playstation-controller/dualsense-edge": {"charging": "USB-C", "ports": "Klinke", "wireless": "Bluetooth", "released": "26. Januar 2023", "source": "https://en.wikipedia.org/wiki/DualShock"},
+  "playstation-controller/vr2-sense": {"charging": "USB-C", "wireless": "Bluetooth", "released": "22. Februar 2023", "source": "https://en.wikipedia.org/wiki/PlayStation_VR2"},
+  "playstation-controller/access": {"charging": "USB-C", "size": "39 × 141 × 191 mm", "weight": "322 g", "released": "6. Dezember 2023", "source": "https://www.playstation.com/en-gb/accessories/access-controller/"}
+}

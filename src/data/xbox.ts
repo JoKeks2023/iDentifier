@@ -66,8 +66,9 @@ const TIP_ONE_S = 'Beide Ausführungen der One S haben dieselbe Modellnummer 168
 
 export const xboxCatalog: Catalog = {
   id: 'xbox',
-  label: 'Xbox',
-  plural: 'Xbox-Konsolen',
+  label: 'Konsole',
+  hint: 'Auch ROG Xbox Ally',
+  plural: 'Konsolen',
   article: 'eine',
   colorHelp: 'Es zählt das Gehäuse.',
   numberHelp: 'Es sind vier Ziffern auf dem Aufkleber hinten oder unten, zum Beispiel 1681. Bei der ersten Xbox und der ersten Xbox 360 hilft sie nicht weiter.',

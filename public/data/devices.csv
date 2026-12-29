@@ -1257,6 +1257,36 @@ nintendo-home,wii-mini,Wii mini,2012,RVL-201,,,,Rot und Schwarz,nintendo
 nintendo-home,wii-u,Wii U,2012,WUP-001 | WUP-101,,,,Schwarz | Weiß,nintendo
 nintendo-home,nes-mini,NES Classic Mini,2016,CLV-001,,,,Grau,nintendo
 nintendo-home,snes-mini,SNES Classic Mini,2017,CLV-301,,,,Grau,nintendo
+nintendo-controller,nes,NES-Controller,1987,NES-004,,,,Grau,nintendo
+nintendo-controller,nes-dogbone,NES-Controller (Dogbone),1993,NES-039,,,,Grau,nintendo
+nintendo-controller,nes-mini,Controller des NES Classic Mini,2016,,,,,Grau,nintendo
+nintendo-controller,nes-switch,NES-Controller für die Switch,2018,HAC-033 | HAC-034,,,,Grau,nintendo
+nintendo-controller,nes-advantage,NES Advantage,1987,NES-026,,,,Grau,nintendo
+nintendo-controller,nes-max,NES Max,1988,NES-027,,,,Grau,nintendo
+nintendo-controller,zapper,NES Zapper,1986,NES-005,,,,Grau | Orange,nintendo
+nintendo-controller,snes,Super-Nintendo-Controller,1992,SNSP-005 | SHVC-005,,,,Grau,nintendo
+nintendo-controller,snes-us,Super-Nintendo-Controller (USA),1991,SNS-005,,,,Grau,nintendo
+nintendo-controller,snes-mini,Controller des Super Nintendo Classic Mini,2017,,,,,Grau,nintendo
+nintendo-controller,snes-switch,Super-Nintendo-Controller für die Switch,2019,HAC-042,,,,Grau,nintendo
+nintendo-controller,n64,Nintendo-64-Controller,1997,NUS-005,,,,Grau | Schwarz | Rot | Blau | Gelb | Grün | Smoke Black | Watermelon Red | Jungle Green | Fire Orange | Ice Blue | Grape Purple | Gold,nintendo
+nintendo-controller,n64-switch,Nintendo-64-Controller für die Switch,2021,HAC-043,,,,Grau,nintendo
+nintendo-controller,gamecube,GameCube-Controller,2002,DOL-003,,,,Indigo | Schwarz | Platin | Orange (Spice) | Indigo mit klarer Unterseite | Weiß | Smaragdblau | Starlight Gold | Symphonic Green,nintendo
+nintendo-controller,wavebird,GameCube WaveBird,2002,DOL-004,,,,Hellgrau | Platin,nintendo
+nintendo-controller,gamecube-switch,GameCube-Controller für die Switch 2,2025,BEE-021,,,,Indigo,nintendo
+nintendo-controller,wii-remote,Wii-Fernbedienung,2006,RVL-003,,,,Weiß | Schwarz | Blau | Rosa,nintendo
+nintendo-controller,wii-remote-plus,Wii-Fernbedienung Plus,2010,RVL-036,,,,Weiß | Schwarz | Blau | Rosa | Rot | Gold (Zelda) | Rot (Mario) | Grün (Luigi) | Rosa (Peach),nintendo
+nintendo-controller,nunchuk,Wii Nunchuk,2006,RVL-004,,,,Weiß | Schwarz | Rot | Blau | Gold,nintendo
+nintendo-controller,classic,Wii Classic Controller,2006,RVL-005,,,,Weiß,nintendo
+nintendo-controller,classic-pro,Wii Classic Controller Pro,2009,,,,,Schwarz | Weiß | Gold (GoldenEye),nintendo
+nintendo-controller,gamepad,Wii U GamePad,2012,WUP-010,,,,Schwarz | Weiß,nintendo
+nintendo-controller,wiiu-pro,Wii U Pro Controller,2012,WUP-005,,,,Schwarz | Weiß,nintendo
+nintendo-controller,joycon-l,Joy-Con (links),2017,HAC-015 | HAC-015(-01),,,,Grau | Neon-Blau | Neon-Rot | Neon-Gelb | Neon-Grün | Neon-Pink | Rot | Blau | Neon-Lila | Weiß | Pastell-Rosa | Pastell-Lila | Mintgrün (Animal Crossing),nintendo
+nintendo-controller,joycon-r,Joy-Con (rechts),2017,HAC-016 | HAC-016(-01),,,,Grau | Neon-Rot | Neon-Blau | Neon-Gelb | Neon-Grün | Neon-Pink | Rot | Neon-Orange | Weiß | Pastell-Gelb | Pastell-Grün | Hellblau (Animal Crossing),nintendo
+nintendo-controller,switch-pro,Switch Pro Controller,2017,HAC-013,,,,Schwarz | Splatoon 2 | Xenoblade Chronicles 2,nintendo
+nintendo-controller,mega-drive,Mega-Drive-Controller für die Switch,2021,HAC-046,,,,Schwarz,nintendo
+nintendo-controller,joycon-2-l,Joy-Con 2 (links),2025,BEE-012 | BEE-012(-01),,,,Hellblau | Helllila | Blau,nintendo
+nintendo-controller,joycon-2-r,Joy-Con 2 (rechts),2025,BEE-014 | BEE-014(-01),,,,Hellrot | Hellgrün | Hellgelb,nintendo
+nintendo-controller,switch-2-pro,Switch 2 Pro Controller,2025,BEE-008 | BEE-008(-01),,,,Schwarz,nintendo
 playstation-home,ps1,PlayStation,1995,SCPH-1000 | SCPH-5500 | SCPH-5550 | SCPH-7000 | SCPH-7500 | SCPH-9000,,,,Grau,playstation
 playstation-home,psone,PS one,2000,SCPH-100,,,,Weiß,playstation
 playstation-home,ps2,PlayStation 2,2000,SCPH-30000 | SCPH-35000 | SCPH-39000 | SCPH-50000,,,,Schwarz | Silber | Aqua Blue,playstation
@@ -1285,6 +1315,23 @@ playstation-handheld,psp-street,PSP Street (PSP-E1000),2011,PSP-E1000,,,,Schwarz
 playstation-handheld,vita,PS Vita (PCH-1000),2012,PCH-1000 | PCH-1100,,,,Schwarz | Weiß | Rot | Saphirblau,playstation
 playstation-handheld,vita-slim,PS Vita Slim (PCH-2000),2014,PCH-2000,,,,Schwarz | Weiß | Aqua Blue | Rosa und Schwarz | Khaki | Rot,playstation
 playstation-handheld,portal,PlayStation Portal,2023,CFI-Y1000,,,,Weiß | Midnight Black,playstation
+playstation-controller,ps1-1010,PlayStation-Controller (SCPH-1010),1994,SCPH-1010,,,,Grau,playstation
+playstation-controller,ps1-1080,PlayStation-Controller (SCPH-1080),1995,SCPH-1080,,,,Grau,playstation
+playstation-controller,dual-analog,Dual Analog Controller,1997,SCPH-1150 | SCPH-1180,,,,Grau,playstation
+playstation-controller,dualshock,DualShock,1998,SCPH-1200,,,,Grau | Dunkelgrau | Durchsichtig | Island Blue,playstation
+playstation-controller,dualshock-psone,DualShock für die PS one,2000,SCPH-110,,,,Weiß,playstation
+playstation-controller,dualshock-2,DualShock 2,2000,SCPH-10010,,,,Schwarz | Satin Silver | Ceramic White | Slate Grey | Crystal (durchsichtig) | Ocean Blue | Emerald Green | Crimson Red | Lemon Yellow | Candy Pink,playstation
+playstation-controller,sixaxis,Sixaxis,2007,CECHZC1 | SCPH-98040,,,,Schwarz,playstation
+playstation-controller,dualshock-3,DualShock 3,2008,CECHZC2 | SCPH-98050,,,,Schwarz | Satin Silver | Ceramic White | Metallic Blue | Deep Red | Candy Pink | Jungle Green | Candy Blue | Urban Camouflage | Crimson Red (durchscheinend) | Cosmic Blue (durchscheinend) | Metallic Gold,playstation
+playstation-controller,move,PlayStation Move,2010,CECH-ZCM1,,,,Schwarz,playstation
+playstation-controller,move-2,PlayStation Move (2017),2017,CECH-ZCM2,,,,Schwarz,playstation
+playstation-controller,move-navigation,PlayStation Move Navigation-Controller,2010,CECH-ZCS1,,,,Schwarz,playstation
+playstation-controller,dualshock-4,DualShock 4 (2013),2013,CUH-ZCT1,,,,Jet Black | Glacier White | Urban Camouflage | Wave Blue | Magma Red | Gold | Silber | Steel Black,playstation
+playstation-controller,dualshock-4-v2,DualShock 4 (2016),2016,CUH-ZCT2,,,,Jet Black | Glacier White | Wave Blue | Magma Red | Gold | Silber | Steel Black | Green Camouflage | Blue Camouflage | Red Camouflage | Rose Gold | Electric Purple | Sunset Orange | Midnight Blue | Metallic Copper | Alpine Green | Berry Blue | Crystal | Blue Crystal | Red Crystal,playstation
+playstation-controller,dualsense,DualSense,2020,CFI-ZCT1,,,,Weiß | Midnight Black | Cosmic Red | Starlight Blue | Galactic Purple | Nova Pink | Gray Camouflage | Volcanic Red | Cobalt Blue | Sterling Silver | Chroma Pearl | Chroma Indigo | Chroma Teal | Techno Red | Remix Green | Rhythm Blue,playstation
+playstation-controller,dualsense-edge,DualSense Edge,2023,CFI-ZCP1 | CFI-ZCP2,,,,Weiß | Midnight Black,playstation
+playstation-controller,vr2-sense,PlayStation VR2 Sense Controller,2023,,,,,Weiß,playstation
+playstation-controller,access,Access Controller,2023,CFI-ZAC1,,,,Weiß,playstation
 xbox,xbox-2001,Xbox (2001),2001,,,,,Schwarz | Crystal,xbox
 xbox,xbox-360,Xbox 360,2005,,,,,Weiß | Schwarz,xbox
 xbox,xbox-360-s,Xbox 360 S,2010,1439,,,,Schwarz | Weiß,xbox
@@ -1298,3 +1345,17 @@ xbox,xbox-series-x,Xbox Series X,2020,1882,,,,Schwarz,xbox
 xbox,xbox-series-x-digital,Xbox Series X Digital Edition,2024,1882,,,,Robot White,xbox
 xbox,rog-ally,ROG Xbox Ally,2025,RC73YA,,,,Weiß,xbox
 xbox,rog-ally-x,ROG Xbox Ally X,2025,RC73XA,,,,Schwarz,xbox
+xbox-controller,duke,Xbox Controller (Duke),2001,,,,,Schwarz,xbox
+xbox-controller,controller-s,Xbox Controller S,2002,,,,,Schwarz,xbox
+xbox-controller,360-wired,Xbox 360 Controller mit Kabel,2005,,,,,Weiß | Schwarz,xbox
+xbox-controller,360-wireless,Xbox 360 Wireless Controller,2005,,,,,Weiß | Schwarz | Rosa | Hellblau | Dunkelblau | Rot | Grün,xbox
+xbox-controller,360-s,Xbox 360 S Wireless Controller,2010,,,,,Schwarz | Weiß,xbox
+xbox-controller,360-dpad,Xbox 360 Wireless Controller mit drehbarem Steuerkreuz,2010,,,,,Silber | Chrom-Rot | Chrom-Blau | Chrom-Silber | Chrom-Gold | Chrom-Lila,xbox
+xbox-controller,one-1537,Xbox One Wireless Controller (2013),2013,1537,,,,Schwarz | Weiß | Armed Forces (Camouflage) | Midnight Forces (Camouflage) | Titanfall,xbox
+xbox-controller,one-1697,Xbox One Wireless Controller (2015),2015,1697,,,,Schwarz | Lunar White | Covert Forces (Camouflage) | Armed Forces (Camouflage) | Copper Shadow | Dusk Shadow | Halo 5: Master Chief | Halo 5: Spartan Locke | Forza Motorsport 6,xbox
+xbox-controller,elite,Xbox Elite Wireless Controller,2015,1698,,,,Schwarz mit Silber | Weiß | Gears of War 4 (Dunkelrot),xbox
+xbox-controller,one-1708,Xbox Wireless Controller (2016),2016,1708,,,,Weiß | Schwarz | Rot | Blau | Grau mit Grün | Grau mit Blau | Grün mit Orange | Storm Grey | Deep Blue | Military Green | Dawn Shadow | Ocean Shadow | Volcano Shadow | Phantom Black | Phantom White | Phantom Magenta | Winter Forces (Camouflage) | Night Ops Camo | Arctic Camo | Midnight Forces II (Camouflage) | Recon Tech | Patrol Tech | Combat Tech,xbox
+xbox-controller,adaptive,Xbox Adaptive Controller,2018,,,,,Weiß,xbox
+xbox-controller,elite-2,Xbox Elite Wireless Controller Series 2,2019,1797,,,,Schwarz | Halo Infinite,xbox
+xbox-controller,elite-2-core,Xbox Elite Wireless Controller Series 2 Core,2022,1797,,,,Weiß | Rot | Blau,xbox
+xbox-controller,series,Xbox Wireless Controller (2020),2020,1914,,,,Robot White | Carbon Black | Shock Blue | Pulse Red | Electric Volt | Deep Pink | Velocity Green | Astral Purple | Daystrike Camo | Mineral Camo | Arctic Camo | Aqua Shift | Lunar Shift | Stellar Shift | Stormcloud Vapor | Gold Shadow | Remix | 20 Jahre Xbox,xbox

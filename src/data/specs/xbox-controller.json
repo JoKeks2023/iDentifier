@@ -1,0 +1,16 @@
+{
+  "xbox-controller/duke": {"wireless": "mit Kabel", "released": "15. November 2001 (USA), 14. März 2002 (Europa)", "source": "https://en.wikipedia.org/wiki/Xbox_controller"},
+  "xbox-controller/controller-s": {"wireless": "mit Kabel", "released": "22. Februar 2002 (Japan), 1. November 2002 (Europa)", "source": "https://en.wikipedia.org/wiki/Xbox_controller"},
+  "xbox-controller/360-wired": {"wireless": "mit Kabel, 3 m", "size": "54 × 152 × 107 mm", "weight": "300 g", "released": "2. Dezember 2005 (Europa)", "source": "https://en.wikipedia.org/wiki/Xbox_360_controller"},
+  "xbox-controller/360-wireless": {"battery": "2 AA-Batterien", "wireless": "2,4 GHz", "size": "61,3 × 154 × 105 mm", "weight": "265 g mit Batterien", "released": "2. Dezember 2005 (Europa)", "source": "https://en.wikipedia.org/wiki/Xbox_360_controller"},
+  "xbox-controller/360-s": {"battery": "2 AA-Batterien", "wireless": "2,4 GHz", "released": "2010", "source": "https://en.wikipedia.org/wiki/Xbox_360_controller"},
+  "xbox-controller/360-dpad": {"battery": "2 AA-Batterien", "wireless": "2,4 GHz", "released": "9. November 2010 (USA), Februar 2011 (Europa)", "source": "https://en.wikipedia.org/wiki/Xbox_360_controller"},
+  "xbox-controller/one-1537": {"battery": "2 AA-Batterien", "charging": "Micro-USB", "wireless": "2,4 GHz", "size": "61 × 153 × 102 mm", "released": "22. November 2013", "source": "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"},
+  "xbox-controller/one-1697": {"battery": "2 AA-Batterien", "charging": "Micro-USB", "ports": "Klinke", "wireless": "2,4 GHz", "released": "9. Juni 2015", "source": "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"},
+  "xbox-controller/elite": {"battery": "2 AA-Batterien", "charging": "Micro-USB", "ports": "Klinke", "wireless": "2,4 GHz", "released": "27. Oktober 2015", "source": "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"},
+  "xbox-controller/one-1708": {"battery": "2 AA-Batterien", "charging": "Micro-USB", "ports": "Klinke", "wireless": "Bluetooth", "released": "2016", "source": "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"},
+  "xbox-controller/adaptive": {"charging": "USB-C", "ports": "19 × Klinke, 2 × USB-A", "wireless": "Bluetooth", "size": "130 × 292 × 23 mm", "weight": "552 g", "price": "99,99 US-$", "released": "4. September 2018", "source": "https://en.wikipedia.org/wiki/Xbox_Adaptive_Controller"},
+  "xbox-controller/elite-2": {"battery": "fest eingebaut", "charging": "USB-C", "ports": "Klinke", "wireless": "Bluetooth", "released": "4. November 2019", "source": "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"},
+  "xbox-controller/elite-2-core": {"battery": "fest eingebaut", "charging": "USB-C", "ports": "Klinke", "wireless": "Bluetooth", "released": "September 2022", "source": "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"},
+  "xbox-controller/series": {"battery": "2 AA-Batterien", "charging": "USB-C", "ports": "Klinke", "wireless": "Bluetooth", "released": "10. November 2020", "source": "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"}
+}

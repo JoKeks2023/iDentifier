@@ -3,6 +3,7 @@ import { catalogOf } from '../data/catalogs'
 import { traitOf, type Device } from '../data/types'
 import { Chromecast, ChromecastOptionArt } from './Chromecast'
 import { Console, ConsoleOptionArt } from './Consoles'
+import { NintendoPad, NintendoPadOptionArt, PlaystationPad, PlaystationPadOptionArt, XboxPad, XboxPadOptionArt } from './Controllers'
 import { Desktop, DesktopOptionArt } from './Desktop'
 import { Display, DisplayOptionArt } from './Display'
 import { Echo, EchoOptionArt, FireTv, FireTvOptionArt } from './Echo'
@@ -148,6 +149,9 @@ const ART: Record<string, Art> = {
   },
   nest: simple(Nest, NestOptionArt),
   chromecast: simple(Chromecast, ChromecastOptionArt),
+  'nintendo-controller': simple(NintendoPad, NintendoPadOptionArt),
+  'playstation-controller': simple(PlaystationPad, PlaystationPadOptionArt),
+  'xbox-controller': simple(XboxPad, XboxPadOptionArt),
   firetv: simple(FireTv, FireTvOptionArt),
   kindle: {
     ...simple(KindlePair, KindleOptionArt),

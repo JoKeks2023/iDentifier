@@ -49,7 +49,7 @@ const NUMBER: Record<string, RegExp> = {
   sony: /^(MDR|WH|WF)-[A-Z0-9]+$|^YY\d{4}$/, // neuere tragen zusätzlich einen Code wie YY2954
   jbl: /^$/, // JBL druckt nur den Namen auf
   nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
-  playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$/,
+  playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$|^(CECH|CUH|CFI)-?ZC[MPST]\d$|^CECHZC\d$|^CFI-ZAC\d$/,
   xbox: /^\d{4}$|^RC73[XY]A$/,
 }
 
@@ -200,6 +200,12 @@ describe('Suche per Nummer', () => {
     expect(find('CFI-2016 B01Y')).toEqual(['ps5-slim-digital'])
     expect(find('CFI-1016')).toEqual(['ps5', 'ps5-digital'])
     expect(find('PSP-3004')).toEqual(['psp-3000'])
+    for (const input of ['CUH-ZCT2', 'CUH-ZCT2E', 'cuh zct2u']) expect(find(input)).toEqual(['dualshock-4-v2'])
+    expect(find('CECHZC2E')).toEqual(['dualshock-3'])
+    expect(find('SCPH-10010E')).toEqual(['dualshock-2'])
+    expect(find('CFI-ZCT1W')).toEqual(['dualsense'])
+    expect(find('HAC-013')).toEqual(['switch-pro'])
+    expect(find('1697')).toEqual(['one-1697'])
     expect(find('1681')).toEqual(['xbox-one-s', 'xbox-one-s-digital'])
   })
   it('liefert nichts bei unbekannten Eingaben', () => {
