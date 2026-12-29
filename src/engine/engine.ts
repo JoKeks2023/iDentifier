@@ -430,6 +430,10 @@ export function findByNumber(catalogs: Catalog[], input: string): Device[] {
   const xiaomi = text.match(/^((?:M\d{4}|\d{4})[A-Z0-9]{3,})[GYLRET]$/)
   const world = xiaomi ? devices.filter((d) => d.modelNumbers.includes(`${xiaomi[1]}G`)) : []
   if (world.length) return world
+  // Bei Huawei stehen die ersten drei Buchstaben für das Modell, der Rest für Region und Speicher.
+  const huawei = text.match(/^([A-Z]{3})-?(?:AL|AN|TL|CL|LX|NX|L|N)\d{1,2}[A-Z]{0,3}$/)
+  const regional = huawei ? devices.filter((d) => d.modelNumbers.some((n) => n.startsWith(`${huawei[1]}-`))) : []
+  if (regional.length) return regional
   const part = text.match(/^([A-Z0-9]{5})(?:[A-Z]{1,2}\/[A-Z])?$/)
   return part ? devices.filter((d) => d.partNumbers?.includes(part[1]) || d.modelNumbers.includes(part[1])) : []
 }

@@ -1,0 +1,326 @@
+{
+  "huaweiwear/watch": {
+    "chip": "Snapdragon 400",
+    "ram": "512 MB",
+    "storage": "4 GB",
+    "resolution": "400 × 400",
+    "display": "1,4 Zoll",
+    "material": "Edelstahl",
+    "released": "September 2015",
+    "source": "https://en.wikipedia.org/wiki/Huawei_Watch"
+  },
+  "huaweiwear/watch-2": {
+    "size": "48,9 × 45 × 12,6 mm",
+    "released": "2017",
+    "source": "https://m.gsmarena.com/huawei_watch_2-8585.php"
+  },
+  "huaweiwear/watch-gt": {
+    "display": "1,39 Zoll",
+    "size": "46,5 × 46,5 × 10,6 mm",
+    "weight": "46 g",
+    "material": "Edelstahl",
+    "released": "2018",
+    "source": "https://consumer.huawei.com/mu/wearables/watch-gt/specs/"
+  },
+  "huaweiwear/watch-gt-2-46": {
+    "display": "1,39 Zoll",
+    "size": "45,9 × 45,9 × 10,7 mm",
+    "material": "Edelstahl",
+    "released": "2019",
+    "source": "https://consumer.huawei.com/ca-fr/wearables/watch-gt2/specs/"
+  },
+  "huaweiwear/watch-gt-2-42": {
+    "display": "1,2 Zoll",
+    "size": "41,8 × 41,8 × 9,4 mm",
+    "material": "Edelstahl",
+    "released": "2019",
+    "source": "https://consumer.huawei.com/ca-fr/wearables/watch-gt2/specs/"
+  },
+  "huaweiwear/watch-gt-2e": {
+    "display": "1,39 Zoll",
+    "size": "53 × 46,8 × 10,8 mm",
+    "weight": "43 g",
+    "material": "Edelstahl",
+    "released": "März 2020",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-gt-2e/specs"
+  },
+  "huaweiwear/watch-gt-2-pro": {
+    "battery": "455 mAh",
+    "display": "1,39 Zoll",
+    "material": "Titan",
+    "released": "September 2020",
+    "source": "https://consumer.huawei.com/ie/wearables/watch-gt2-pro/specs/"
+  },
+  "huaweiwear/watch-3": {
+    "display": "1,43 Zoll",
+    "size": "46,2 × 46,2 × 12,2 mm",
+    "weight": "54 g",
+    "material": "Edelstahl",
+    "released": "Juni 2021",
+    "source": "https://consumer.huawei.com/ph/wearables/watch-3/specs"
+  },
+  "huaweiwear/watch-3-pro": {
+    "display": "1,43 Zoll",
+    "material": "Titan",
+    "released": "2021",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-3-pro/specs"
+  },
+  "huaweiwear/watch-gt-3-46": {
+    "water": "5 ATM",
+    "display": "1,43 Zoll",
+    "size": "45,9 × 45,9 × 11 mm",
+    "weight": "42,6 g",
+    "material": "Edelstahl",
+    "released": "2021",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-gt3/specs/"
+  },
+  "huaweiwear/watch-gt-3-42": {
+    "water": "5 ATM",
+    "display": "1,32 Zoll",
+    "size": "42,3 × 42,3 × 10,2 mm",
+    "weight": "35 g",
+    "material": "Edelstahl",
+    "released": "2021",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-gt3/specs/"
+  },
+  "huaweiwear/watch-gt-3-pro-titanium": {
+    "size": "46,6 × 46,6 × 10,9 mm",
+    "material": "Titan",
+    "released": "2022",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-gt3-pro-titanium/specs/"
+  },
+  "huaweiwear/watch-gt-3-pro-ceramic": {
+    "size": "42,9 × 42,9 × 10,5 mm",
+    "material": "Keramik",
+    "released": "2022",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-gt3-pro-ceramic/specs/"
+  },
+  "huaweiwear/watch-4": {
+    "size": "46,2 × 46,2 × 10,9 mm",
+    "weight": "48 g",
+    "material": "Edelstahl",
+    "released": "Juni 2023",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-4-series/specs/"
+  },
+  "huaweiwear/watch-4-pro": {
+    "size": "47,6 × 47,6 × 12,9 mm",
+    "weight": "65 g",
+    "material": "Titan",
+    "released": "Juni 2023",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-4-series/specs/"
+  },
+  "huaweiwear/watch-ultimate": {
+    "size": "48,5 × 48,5 × 13 mm",
+    "released": "2023",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-ultimate/specs"
+  },
+  "huaweiwear/watch-gt-4-46": {
+    "resolution": "466 × 466",
+    "water": "5 ATM",
+    "display": "1,43 Zoll",
+    "size": "46 × 46 × 10,9 mm",
+    "weight": "48 g",
+    "material": "Edelstahl",
+    "released": "September 2023",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-gt4/specs/"
+  },
+  "huaweiwear/watch-gt-4-41": {
+    "resolution": "466 × 466",
+    "water": "5 ATM",
+    "display": "1,32 Zoll",
+    "size": "41,3 × 41,3 × 9,8 mm",
+    "weight": "37 g",
+    "material": "Edelstahl",
+    "released": "September 2023",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-gt4/specs/"
+  },
+  "huaweiwear/watch-gt-5-46": {
+    "size": "45,8 × 45,8 × 10,7 mm",
+    "material": "Edelstahl",
+    "released": "September 2024",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-gt5/specs/"
+  },
+  "huaweiwear/watch-gt-5-41": {
+    "size": "41,3 × 41,3 × 9,5 mm",
+    "material": "Edelstahl",
+    "released": "September 2024",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-gt5/specs/"
+  },
+  "huaweiwear/watch-gt-5-pro-46": {
+    "water": "5 ATM, IP69K",
+    "display": "1,43 Zoll",
+    "size": "46,3 × 46,3 × 10,9 mm",
+    "weight": "53 g",
+    "material": "Titan, Rückseite Keramik",
+    "released": "September 2024",
+    "source": "https://consumer.huawei.com/en/wearables/watch-gt5-pro/specs/"
+  },
+  "huaweiwear/watch-gt-5-pro-42": {
+    "water": "5 ATM, IP69K",
+    "display": "1,32 Zoll",
+    "size": "42,5 × 42,5 × 9,6 mm",
+    "weight": "44 g",
+    "material": "Keramik",
+    "released": "September 2024",
+    "source": "https://consumer.huawei.com/en/wearables/watch-gt5-pro/specs/"
+  },
+  "huaweiwear/watch-5": {
+    "water": "5 ATM, IP69",
+    "size": "46 × 46,7 × 11,3 mm oder 42 × 42,5 × 10,5 mm",
+    "material": "Titan oder Edelstahl",
+    "released": "2025",
+    "source": "https://consumer.huawei.com/en/wearables/watch-5/specs/"
+  },
+  "huaweiwear/watch-gt-6-46": {
+    "size": "46 × 46 × 11 mm",
+    "material": "Edelstahl",
+    "released": "2025",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-gt6/specs/"
+  },
+  "huaweiwear/watch-gt-6-41": {
+    "size": "41,3 × 41,3 × 10 mm",
+    "material": "Edelstahl",
+    "released": "2025",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-gt6/specs/"
+  },
+  "huaweiwear/watch-gt-6-pro": {
+    "size": "45,6 × 45,6 × 11,3 mm",
+    "material": "Titan",
+    "released": "2025",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-gt6-pro/specs/"
+  },
+  "huaweiwear/watch-fit": {
+    "display": "1,64 Zoll",
+    "size": "46 × 30 × 10,7 mm",
+    "released": "2020",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-fit/specs"
+  },
+  "huaweiwear/watch-fit-2": {
+    "display": "1,74 Zoll",
+    "size": "46 × 33,5 × 10,8 mm",
+    "released": "2022",
+    "source": "https://consumer.huawei.com/ie/wearables/watch-fit2/specs"
+  },
+  "huaweiwear/watch-fit-3": {
+    "display": "1,82 Zoll",
+    "size": "43,2 × 36,3 × 9,9 mm",
+    "released": "Mai 2024",
+    "source": "https://consumer.huawei.com/fi/wearables/watch-fit3/specs"
+  },
+  "huaweiwear/watch-fit-4": {
+    "size": "43 × 38 × 9,5 mm",
+    "weight": "27 g",
+    "material": "Aluminium",
+    "released": "2025",
+    "source": "https://consumer.huawei.com/ae-en/wearables/watch-fit4/specs/"
+  },
+  "huaweiwear/watch-fit-4-pro": {
+    "resolution": "480 × 408",
+    "display": "1,82 Zoll",
+    "size": "44,5 × 40 × 9,3 mm",
+    "weight": "30,4 g",
+    "material": "Titan und Aluminium",
+    "released": "2025",
+    "source": "https://consumer.huawei.com/ca/wearables/watch-fit4-pro/specs/"
+  },
+  "huaweiwear/watch-fit-5-pro": {
+    "resolution": "480 × 408",
+    "display": "1,92 Zoll",
+    "size": "44,5 × 40,8 × 9,5 mm",
+    "weight": "30,4 g",
+    "released": "2026",
+    "source": "https://consumer.huawei.com/en/wearables/watch-fit5-pro/specs/"
+  },
+  "huaweiwear/freebuds-3": {
+    "chip": "Kirin A1",
+    "released": "2019",
+    "source": "https://en.wikipedia.org/wiki/Huawei_FreeBuds"
+  },
+  "huaweiwear/freebuds-3i": {
+    "released": "Mai 2020",
+    "source": "https://en.wikipedia.org/wiki/Huawei_FreeBuds"
+  },
+  "huaweiwear/freebuds-pro": {
+    "released": "September 2020",
+    "source": "https://en.wikipedia.org/wiki/Huawei_FreeBuds"
+  },
+  "huaweiwear/freebuds-4i": {
+    "size": "Case 48 × 61,8 × 27,5 mm",
+    "released": "2021",
+    "source": "https://consumer.huawei.com/pk/headphones/freebuds4i/specs"
+  },
+  "huaweiwear/freebuds-4": {
+    "size": "Case 58 × 21,2 mm",
+    "released": "Mai 2021",
+    "source": "https://consumer.huawei.com/gr/headphones/freebuds4/specs/"
+  },
+  "huaweiwear/freebuds-pro-2": {
+    "released": "Juni 2022",
+    "source": "https://en.wikipedia.org/wiki/Huawei_FreeBuds"
+  },
+  "huaweiwear/freebuds-5i": {
+    "released": "Januar 2023",
+    "source": "https://en.wikipedia.org/wiki/Huawei_FreeBuds"
+  },
+  "huaweiwear/freebuds-5": {
+    "size": "32,4 × 17,6 × 22,8 mm",
+    "released": "April 2023",
+    "source": "https://consumer.huawei.com/levant/headphones/freebuds5/specs/"
+  },
+  "huaweiwear/freebuds-se-2": {
+    "water": "IP54",
+    "size": "33,7 × 17,8 × 18,1 mm, Case 50,4 × 50,3 × 23,4 mm",
+    "weight": "je 3,8 g",
+    "released": "Juli 2023",
+    "source": "https://consumer.huawei.com/dk/headphones/freebuds-se-2/specs/"
+  },
+  "huaweiwear/freebuds-pro-3": {
+    "chip": "Kirin A2",
+    "size": "Case 46,9 × 65,9 × 24,5 mm",
+    "released": "November 2023",
+    "source": "https://en.wikipedia.org/wiki/Huawei_FreeBuds"
+  },
+  "huaweiwear/freebuds-6i": {
+    "size": "31,4 × 21,3 × 23,7 mm, Case 48,2 × 61,8 × 27 mm",
+    "weight": "je 5,4 g",
+    "released": "2024",
+    "source": "https://consumer.huawei.com/en/headphones/freebuds6i/specs/"
+  },
+  "huaweiwear/freebuds-se-3": {
+    "water": "IP54",
+    "weight": "je 3,8 g",
+    "released": "2024",
+    "source": "https://consumer.huawei.com/ae-en/headphones/freebuds-se-3/specs/"
+  },
+  "huaweiwear/freebuds-pro-4": {
+    "released": "2024",
+    "source": "https://consumer.huawei.com/ae-en/headphones/freebuds-pro-4/specs/"
+  },
+  "huaweiwear/freebuds-6": {
+    "released": "2025",
+    "source": "https://consumer.huawei.com/en/headphones/freebuds6/specs/"
+  },
+  "huaweiwear/freebuds-se-4-anc": {
+    "water": "IP54",
+    "size": "32,3 × 21,3 × 24 mm, Case 46,5 × 61,8 × 24,7 mm",
+    "weight": "je 4,3 g",
+    "released": "2025",
+    "source": "https://consumer.huawei.com/uk/headphones/freebuds-se-4-anc/specs"
+  },
+  "huaweiwear/freebuds-pro-5": {
+    "released": "November 2025 (China), Februar 2026 (weltweit)",
+    "source": "https://consumer.huawei.com/en/headphones/freebuds-pro-5/specs/"
+  },
+  "huaweiwear/freeclip": {
+    "weight": "je 5,6 g",
+    "released": "Dezember 2023",
+    "source": "https://en.wikipedia.org/wiki/Huawei_FreeBuds"
+  },
+  "huaweiwear/freeclip-2": {
+    "water": "IP57",
+    "size": "25,4 × 26,7 × 18,8 mm",
+    "weight": "je 5,1 g",
+    "released": "Dezember 2025",
+    "source": "https://consumer.huawei.com/ae-en/headphones/freeclip2/"
+  }
+}
