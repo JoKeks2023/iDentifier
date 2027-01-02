@@ -1,0 +1,716 @@
+{
+ "bosespeaker/soundlink-system": {
+  "battery": "bis zu 3 Std.",
+  "charging": "Eigenes Netzteil",
+  "ports": "Audioeingang",
+  "wireless": "Funk über USB-Stecker am Computer",
+  "size": "170 × 305 × 130 mm",
+  "price": "549,95 US-$",
+  "released": "August 2009",
+  "ended": "2011",
+  "source": "https://support.bose.com/article/slwms-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundlink-mobile": {
+  "charging": "Eigenes Netzteil",
+  "ports": "Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "130 × 244 × 48 mm",
+  "weight": "1,3 kg",
+  "price": "299,95 US-$",
+  "released": "September 2011",
+  "ended": "2014",
+  "source": "https://support.bose.com/article/slwm-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundlink-mobile-2": {
+  "battery": "bis zu 8 Std.",
+  "charging": "Eigenes Netzteil",
+  "ports": "Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "130 × 244 × 48 mm",
+  "weight": "1,3 kg",
+  "released": "2012",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/slbtmii-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundlink-3": {
+  "battery": "bis zu 14 Std.",
+  "charging": "Eigenes Netzteil",
+  "ports": "Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "135 × 256 × 48 mm",
+  "weight": "1,4 kg",
+  "released": "2014",
+  "ended": "2017",
+  "source": "https://support.bose.com/article/slbtiii-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundlink-mini": {
+  "charging": "Eigenes Netzteil",
+  "ports": "Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "51 × 180 × 58 mm",
+  "weight": "680 g",
+  "material": "Aluminium",
+  "released": "2013",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/slmin-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundlink-mini-2": {
+  "battery": "bis zu 10 Std.",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "51 × 180 × 58 mm",
+  "weight": "680 g",
+  "material": "Aluminium",
+  "price": "199,95 US-$",
+  "released": "Juni 2015",
+  "ended": "2024",
+  "source": "https://www.bose.com/pressroom/bose-introduces-new-soundlink-mini-bluetooth-speaker-ii"
+ },
+ "bosespeaker/soundlink-mini-2-se": {
+  "battery": "bis zu 12 Std.",
+  "ports": "USB-C, Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "51 × 180 × 58 mm",
+  "weight": "680 g",
+  "material": "Aluminium",
+  "released": "Oktober 2019",
+  "ended": "2025",
+  "source": "https://www.bose.com/p/service-service-all-products/bose-soundlink-mini-ii-special-edition/SLMINIISE-SPEAKERWIRELESS.html"
+ },
+ "bosespeaker/soundlink-color": {
+  "battery": "bis zu 8 Std.",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "135 × 127 × 54 mm",
+  "weight": "530 g",
+  "released": "2014",
+  "ended": "2019",
+  "source": "https://support.bose.com/article/slcolor-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundlink-color-2": {
+  "battery": "bis zu 8 Std.",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth, NFC",
+  "size": "133 × 127 × 57 mm",
+  "weight": "540 g",
+  "material": "Silikon",
+  "water": "IPX4",
+  "price": "129,95 US-$",
+  "released": "Oktober 2016",
+  "ended": "2023",
+  "source": "https://www.bose.com/pressroom/new-bose-soundlink-color-bluetooth-speaker-ii"
+ },
+ "bosespeaker/soundlink-micro": {
+  "battery": "bis zu 6 Std.",
+  "ports": "Micro-USB",
+  "wireless": "Bluetooth",
+  "size": "95 × 95 × 38 mm",
+  "weight": "290 g",
+  "material": "Silikon",
+  "water": "IPX7",
+  "price": "109,95 US-$",
+  "released": "September 2017",
+  "source": "https://www.bose.com/pressroom/meet-the-micro"
+ },
+ "bosespeaker/soundlink-micro-2": {
+  "battery": "bis zu 12 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.4",
+  "size": "103 × 103 × 39 mm",
+  "weight": "330 g",
+  "material": "Silikon",
+  "water": "IP67",
+  "price": "129 US-$",
+  "released": "2025",
+  "source": "https://www.bose.com/p/speakers/bose-soundlink-micro-portable-speaker-2nd-gen/SLMC2-SPEAKERWIRELESS.html"
+ },
+ "bosespeaker/soundlink-revolve": {
+  "battery": "bis zu 12 Std.",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth, NFC",
+  "size": "152 × 83 × 83 mm",
+  "weight": "680 g",
+  "material": "Aluminium",
+  "water": "IPX4",
+  "price": "199 US-$",
+  "released": "April 2017",
+  "ended": "2021",
+  "source": "https://www.bose.com/pressroom/bose-introduces-new-soundlink-revolve-bluetooth-speakers"
+ },
+ "bosespeaker/soundlink-revolve-plus": {
+  "battery": "bis zu 16 Std.",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth, NFC",
+  "size": "184 × 102 × 102 mm",
+  "weight": "910 g",
+  "material": "Aluminium",
+  "water": "IPX4",
+  "price": "299 US-$",
+  "released": "April 2017",
+  "ended": "2021",
+  "source": "https://www.bose.com/pressroom/bose-introduces-new-soundlink-revolve-bluetooth-speakers"
+ },
+ "bosespeaker/soundlink-revolve-2": {
+  "battery": "bis zu 13 Std.",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth 4.2, NFC",
+  "size": "152 × 82 × 82 mm",
+  "weight": "660 g",
+  "material": "Aluminium",
+  "water": "IP55",
+  "released": "2021",
+  "source": "https://www.bose.com/p/speakers/bose-soundlink-revolve-ii-bluetooth-speaker/SLRVII-SPEAKERWIRELESS.html"
+ },
+ "bosespeaker/soundlink-revolve-plus-2": {
+  "battery": "bis zu 17 Std.",
+  "ports": "Micro-USB, Audioeingang",
+  "wireless": "Bluetooth 4.2, NFC",
+  "size": "184 × 105 × 105 mm",
+  "weight": "910 g",
+  "material": "Aluminium",
+  "water": "IP55",
+  "released": "2021",
+  "source": "https://www.bose.com/p/speakers/bose-soundlink-revolve-ii-bluetooth-speaker/SLRVPII-SPEAKERWIRELESS.html"
+ },
+ "bosespeaker/soundlink-flex": {
+  "battery": "bis zu 12 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 4.2",
+  "size": "91 × 201 × 53 mm",
+  "material": "Silikon",
+  "water": "IP67",
+  "price": "149 US-$",
+  "released": "Oktober 2021",
+  "source": "https://www.bose.com/pressroom/soundlink-flex-bluetooth-speaker"
+ },
+ "bosespeaker/soundlink-flex-se": {
+  "battery": "bis zu 12 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 4.2",
+  "material": "Silikon",
+  "water": "IP67",
+  "released": "2022",
+  "source": "https://support.bose.com/article/soundlink-flex-se-bluetooth-speaker-specifications"
+ },
+ "bosespeaker/soundlink-flex-2": {
+  "battery": "bis zu 12 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.3",
+  "size": "90 × 201 × 52 mm",
+  "weight": "590 g",
+  "material": "Silikon",
+  "water": "IP67",
+  "released": "2024",
+  "source": "https://support.bose.com/article/product-specifications-bose-soundlink-flex-portable-speaker-2nd-gen"
+ },
+ "bosespeaker/soundlink-plus": {
+  "battery": "bis zu 20 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.4",
+  "size": "99 × 231 × 86 mm",
+  "weight": "1,5 kg",
+  "material": "Silikon",
+  "water": "IP67",
+  "price": "269 US-$",
+  "released": "Juni 2025",
+  "source": "https://www.bose.com/pressroom/new-bose-soundlink-plus-and-micro-speakers"
+ },
+ "bosespeaker/soundlink-max": {
+  "battery": "bis zu 20 Std.",
+  "ports": "USB-C, Audioeingang",
+  "wireless": "Bluetooth 5.4",
+  "size": "120 × 265 × 105 mm",
+  "weight": "2,2 kg",
+  "material": "Silikon",
+  "water": "IP67",
+  "price": "399 US-$",
+  "released": "Mai 2024",
+  "source": "https://www.bose.com/p/speakers/bose-soundlink-max-portable-speaker/SLMAX-SPEAKERWIRELESS.html"
+ },
+ "bosespeaker/soundlink-max-se": {
+  "battery": "bis zu 16 Std.",
+  "ports": "USB-C, Audioeingang",
+  "wireless": "Bluetooth 5.4",
+  "material": "Silikon",
+  "water": "IP67",
+  "released": "2026",
+  "source": "https://support.bose.com/article/soundlink-max-se-specifications"
+ },
+ "bosespeaker/soundlink-home": {
+  "battery": "bis zu 9 Std.",
+  "ports": "USB-C",
+  "wireless": "Bluetooth 5.3",
+  "size": "112 × 216 × 58 mm",
+  "weight": "880 g",
+  "material": "Aluminium, Stoff",
+  "released": "Oktober 2024",
+  "source": "https://www.bose.com/pressroom/bose-soundlink-home-speaker"
+ },
+ "bosespeaker/portable-smart-speaker": {
+  "battery": "bis zu 12 Std.",
+  "ports": "USB-C",
+  "wireless": "WLAN, Bluetooth 4.2",
+  "size": "192 × 119 × 104 mm",
+  "weight": "1,1 kg",
+  "material": "Aluminium",
+  "water": "IPX4",
+  "price": "349 US-$",
+  "released": "September 2019",
+  "source": "https://www.bose.com/p/speakers/bose-portable-smart-speaker/PORTSS-SPEAKERWIRELESS.html"
+ },
+ "bosespeaker/soundtouch-portable": {
+  "charging": "Eigenes Netzteil",
+  "ports": "Audioeingang",
+  "wireless": "WLAN",
+  "size": "147 × 249 × 64 mm",
+  "weight": "1,4 kg",
+  "released": "2013",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/stp-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundlink-air": {
+  "charging": "Eigenes Netzteil",
+  "ports": "Audioeingang",
+  "wireless": "WLAN",
+  "size": "173 × 307 × 102 mm",
+  "weight": "2,1 kg",
+  "released": "2012",
+  "ended": "2014",
+  "source": "https://support.bose.com/article/sla-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/home-speaker-300": {
+  "ports": "Audioeingang",
+  "wireless": "WLAN, Bluetooth",
+  "size": "160 × 142 × 102 mm",
+  "weight": "950 g",
+  "released": "2019",
+  "ended": "2022",
+  "source": "https://support.bose.com/article/hs300-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/home-speaker-450": {
+  "ports": "Audioeingang",
+  "wireless": "WLAN, Bluetooth",
+  "released": "2019",
+  "ended": "2021",
+  "source": "https://support.bose.com/article/hs450-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/home-speaker-500": {
+  "display": "Farbdisplay",
+  "ports": "Audioeingang",
+  "wireless": "WLAN, Bluetooth",
+  "size": "204 × 170 × 110 mm",
+  "weight": "2,2 kg",
+  "material": "Aluminium",
+  "price": "399,95 US-$",
+  "released": "Oktober 2018",
+  "ended": "2024",
+  "source": "https://www.bose.com/pressroom/bose-introduces-new-smart-speaker-and-soundbars"
+ },
+ "bosespeaker/lifestyle-ultra-speaker": {
+  "ports": "Audioeingang",
+  "wireless": "WLAN, Bluetooth 5.3",
+  "size": "185 × 121 × 167 mm",
+  "weight": "1,7 kg",
+  "material": "Kunststoff, Stoff",
+  "price": "299 US-$",
+  "released": "Mai 2026",
+  "source": "https://www.bose.com/p/speakers/bose-lifestyle-ultra-speaker/LSULT-SPEAKERWIRELESS.html"
+ },
+ "bosespeaker/soundtouch-10": {
+  "ports": "Audioeingang",
+  "wireless": "WLAN, Bluetooth",
+  "size": "212 × 141 × 87 mm",
+  "released": "September 2015",
+  "ended": "2020",
+  "source": "https://www.bose.com/pressroom/bose-announces-next-generation-soundtouch-wireless-systems-with-bluetooth-and-wi-fi"
+ },
+ "bosespeaker/soundtouch-20": {
+  "ports": "Audioeingang",
+  "wireless": "WLAN",
+  "size": "188 × 314 × 104 mm",
+  "weight": "3,2 kg",
+  "released": "2013",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/st20-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundtouch-20-3": {
+  "ports": "Audioeingang",
+  "wireless": "WLAN, Bluetooth",
+  "size": "188 × 314 × 104 mm",
+  "weight": "3,2 kg",
+  "released": "September 2015",
+  "ended": "2020",
+  "source": "https://www.bose.com/pressroom/bose-announces-next-generation-soundtouch-wireless-systems-with-bluetooth-and-wi-fi"
+ },
+ "bosespeaker/soundtouch-30": {
+  "ports": "Audioeingang",
+  "wireless": "WLAN",
+  "size": "247 × 435 × 181 mm",
+  "weight": "8,4 kg",
+  "released": "2013",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/st30-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/soundtouch-30-3": {
+  "ports": "Audioeingang",
+  "wireless": "WLAN, Bluetooth",
+  "size": "247 × 435 × 181 mm",
+  "weight": "8,4 kg",
+  "released": "September 2015",
+  "ended": "2020",
+  "source": "https://www.bose.com/pressroom/bose-announces-next-generation-soundtouch-wireless-systems-with-bluetooth-and-wi-fi"
+ },
+ "bosespeaker/sounddock": {
+  "charging": "Eigenes Netzteil",
+  "ports": "30-polig",
+  "size": "169 × 303 × 165 mm",
+  "weight": "2,1 kg",
+  "released": "2004",
+  "ended": "2008",
+  "source": "https://en.wikipedia.org/wiki/List_of_Bose_shelf_stereos"
+ },
+ "bosespeaker/sounddock-portable": {
+  "battery": "3 bis 14 Std.",
+  "charging": "Eigenes Netzteil",
+  "ports": "30-polig, Audioeingang",
+  "size": "171 × 306 × 154 mm",
+  "weight": "2,4 kg",
+  "released": "2007",
+  "ended": "2014",
+  "source": "https://support.bose.com/article/sdp-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/sounddock-2": {
+  "charging": "Eigenes Netzteil",
+  "ports": "30-polig, Audioeingang",
+  "size": "169 × 303 × 165 mm",
+  "weight": "2,1 kg",
+  "released": "2008",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/sdii-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/sounddock-10": {
+  "charging": "Netzkabel",
+  "ports": "30-polig, Audioeingang",
+  "size": "221 × 432 × 244 mm",
+  "weight": "8,4 kg",
+  "price": "599 US-$",
+  "released": "2009",
+  "ended": "2013",
+  "source": "https://support.bose.com/article/sd10-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/sounddock-3": {
+  "ports": "Lightning, Audioeingang",
+  "size": "171 × 305 × 165 mm",
+  "weight": "2,1 kg",
+  "price": "250 US-$",
+  "released": "Dezember 2012",
+  "ended": "2017",
+  "source": "https://support.bose.com/article/sdiii-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/sounddock-xt": {
+  "ports": "Lightning, Audioeingang",
+  "size": "132 × 300 × 86 mm",
+  "weight": "1,2 kg",
+  "released": "2014",
+  "ended": "2017",
+  "source": "https://support.bose.com/article/sdxt-speakerwireless-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/wave-radio": {
+  "ports": "Audioeingang",
+  "size": "102 × 362 × 210 mm",
+  "released": "1993",
+  "source": "https://en.wikipedia.org/wiki/List_of_Bose_shelf_stereos"
+ },
+ "bosespeaker/wave-radio-cd": {
+  "ports": "Audioeingang",
+  "media": "CD",
+  "size": "111 × 356 × 216 mm",
+  "weight": "3,4 kg",
+  "released": "1998",
+  "source": "https://en.wikipedia.org/wiki/List_of_Bose_shelf_stereos"
+ },
+ "bosespeaker/wave-radio-2": {
+  "released": "2005",
+  "ended": "2012",
+  "source": "https://support.bose.com/article/wrii-speakerwave-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/wave-radio-3": {
+  "size": "108 × 368 × 216 mm",
+  "weight": "3,4 kg",
+  "released": "2012",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/wave-radio-iii-specifications"
+ },
+ "bosespeaker/wave-radio-4": {
+  "size": "107 × 371 × 221 mm",
+  "weight": "3,4 kg",
+  "released": "2015",
+  "ended": "2017",
+  "source": "https://support.bose.com/article/wriv-speakerwave-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/wave-system": {
+  "media": "CD, MP3",
+  "released": "2004",
+  "ended": "2012",
+  "source": "https://support.bose.com/article/wms-speakerwave-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/wave-system-3": {
+  "media": "CD, MP3",
+  "released": "2012",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/wmsiii-speakerwave-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/wave-system-4": {
+  "media": "CD, MP3",
+  "size": "107 × 371 × 221 mm",
+  "weight": "3,8 kg",
+  "released": "2015",
+  "ended": "2023",
+  "source": "https://support.bose.com/article/wmsiv-speakerwave-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/wave-soundtouch": {
+  "media": "CD, MP3",
+  "wireless": "WLAN",
+  "released": "2013",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/wstms-speakerwave-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/wave-soundtouch-4": {
+  "media": "CD, MP3",
+  "wireless": "WLAN, Bluetooth",
+  "ports": "Audioeingang",
+  "size": "142 × 371 × 221 mm",
+  "released": "2015",
+  "ended": "2021",
+  "source": "https://support.bose.com/article/wstmsiv-speakerwave-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/solo": {
+  "ports": "optischer Eingang, Koaxial, Audioeingang",
+  "size": "74 × 525 × 309 mm",
+  "weight": "4,6 kg",
+  "released": "2012",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/solo-speakerped-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/solo-15": {
+  "ports": "optischer Eingang, Koaxial, Audioeingang",
+  "size": "76 × 628 × 356 mm",
+  "released": "2014",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/solo15-speakerped-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/solo-10": {
+  "ports": "optischer Eingang, Koaxial, Audioeingang",
+  "size": "76 × 628 × 356 mm",
+  "released": "2014",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/solo10-speakerped-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/solo-15-2": {
+  "ports": "optischer Eingang, Koaxial, Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "76 × 628 × 356 mm",
+  "price": "449,95 US-$",
+  "released": "2015",
+  "ended": "2017",
+  "source": "https://support.bose.com/article/solo15ii-speakerped-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/solo-10-2": {
+  "ports": "optischer Eingang, Koaxial, Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "76 × 628 × 356 mm",
+  "released": "2015",
+  "ended": "2017",
+  "source": "https://support.bose.com/article/solo10ii-speakerped-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/solo-5": {
+  "ports": "optischer Eingang, Koaxial, Audioeingang",
+  "wireless": "Bluetooth",
+  "size": "71 × 549 × 86 mm",
+  "price": "249,95 US-$",
+  "released": "2015",
+  "ended": "2021",
+  "source": "https://support.bose.com/article/solo5-speakerped-changing-audio-sources---ka08c000001pxduaau"
+ },
+ "bosespeaker/solo-soundbar-2": {
+  "ports": "optischer Eingang, Koaxial, Audioeingang",
+  "wireless": "Bluetooth 4.2",
+  "size": "71 × 549 × 86 mm",
+  "material": "Kunststoff, Metall",
+  "released": "2020",
+  "source": "https://support.bose.com/article/solo-soundbar-ii-specifications"
+ },
+ "bosespeaker/cinemate-1-sr": {
+  "size": "61 × 935 × 124 mm",
+  "weight": "3,5 kg",
+  "released": "2011",
+  "ended": "2014",
+  "source": "https://support.bose.com/article/cm1sr-soundbar-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/soundtouch-300": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth, NFC",
+  "size": "57 × 978 × 108 mm",
+  "material": "Glas, Metall",
+  "price": "699,95 US-$",
+  "released": "Oktober 2016",
+  "ended": "2020",
+  "source": "https://www.bose.com/pressroom/bose-introduces-new-wireless-soundbar-and-surround-sounds-systems"
+ },
+ "bosespeaker/soundbar-500": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth",
+  "size": "44 × 800 × 102 mm",
+  "price": "549,95 US-$",
+  "released": "Oktober 2018",
+  "ended": "2020",
+  "source": "https://www.bose.com/pressroom/bose-introduces-new-smart-speaker-and-soundbars"
+ },
+ "bosespeaker/soundbar-700": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth",
+  "size": "51 × 965 × 102 mm",
+  "material": "Glas, Metall",
+  "price": "799,95 US-$",
+  "released": "Oktober 2018",
+  "ended": "2023",
+  "source": "https://www.bose.com/pressroom/bose-introduces-new-smart-speaker-and-soundbars"
+ },
+ "bosespeaker/tv-speaker": {
+  "ports": "HDMI, optischer Eingang, Audioeingang",
+  "wireless": "Bluetooth 4.2",
+  "size": "56 × 594 × 102 mm",
+  "weight": "2,0 kg",
+  "material": "Kunststoff, Metall",
+  "released": "2020",
+  "source": "https://support.bose.com/article/tv-speaker-specifications"
+ },
+ "bosespeaker/tv-speaker-2": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "Bluetooth 5.1",
+  "size": "57 × 596 × 106 mm",
+  "weight": "2,0 kg",
+  "material": "Kunststoff",
+  "released": "2026",
+  "source": "https://support.bose.com/article/tv-speaker-2nd-gen-specifications"
+ },
+ "bosespeaker/soundbar-300": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth 4.2",
+  "size": "56 × 695 × 103 mm",
+  "weight": "3,2 kg",
+  "material": "Kunststoff, Metall",
+  "released": "2020",
+  "ended": "2024",
+  "source": "https://support.bose.com/article/smart-soundbar-300-specifications"
+ },
+ "bosespeaker/soundbar-900": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth 4.2",
+  "size": "58 × 1041 × 102 mm",
+  "material": "Glas, Metall",
+  "price": "899,95 US-$",
+  "released": "September 2021",
+  "ended": "2023",
+  "source": "https://support.bose.com/article/smart-soundbar-900-specifications"
+ },
+ "bosespeaker/soundbar-600": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth 4.2",
+  "size": "56 × 686 × 104 mm",
+  "material": "Kunststoff, Metall",
+  "price": "499 US-$",
+  "released": "Oktober 2022",
+  "ended": "2024",
+  "source": "https://support.bose.com/article/smart-soundbar-600-specifications"
+ },
+ "bosespeaker/soundbar-550": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth 4.2",
+  "size": "56 × 675 × 102 mm",
+  "weight": "3,2 kg",
+  "material": "Kunststoff, Metall",
+  "released": "2023",
+  "ended": "2025",
+  "source": "https://support.bose.com/article/soundbar-550-specifications"
+ },
+ "bosespeaker/smart-ultra-soundbar": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth 5.0",
+  "size": "58 × 1045 × 107 mm",
+  "weight": "5,8 kg",
+  "material": "Glas, Metall",
+  "released": "September 2023",
+  "source": "https://www.bose.com/p/home-theater/bose-smart-ultra-soundbar/SUSB-SOUNDBAR.html"
+ },
+ "bosespeaker/smart-soundbar": {
+  "ports": "HDMI, optischer Eingang",
+  "wireless": "WLAN, Bluetooth 5.0",
+  "size": "56 × 694 × 104 mm",
+  "weight": "3,1 kg",
+  "material": "Kunststoff, Metall",
+  "released": "September 2024",
+  "source": "https://www.bose.com/p/home-theater/bose-smart-soundbar/SSB-SOUNDBAR.html"
+ },
+ "bosespeaker/lifestyle-ultra-soundbar": {
+  "ports": "HDMI",
+  "wireless": "WLAN, Bluetooth 5.3",
+  "size": "67 × 1099 × 125 mm",
+  "weight": "6,5 kg",
+  "material": "Glas, Stoff",
+  "price": "1099 US-$",
+  "released": "Mai 2026",
+  "source": "https://www.bose.com/p/home-theater/bose-lifestyle-ultra-soundbar/LSULT-SOUNDBAR.html"
+ },
+ "bosespeaker/companion-2": {
+  "ports": "zweimal Audioeingang",
+  "released": "2004",
+  "ended": "2014",
+  "source": "https://support.bose.com/article/c2-speakercomputr-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/companion-2-2": {
+  "ports": "Audioeingang",
+  "size": "190 × 80 × 149 mm",
+  "weight": "1,0 kg",
+  "released": "2006",
+  "ended": "2015",
+  "source": "https://support.bose.com/article/c2ii-speakercomputr-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/companion-2-3": {
+  "ports": "zweimal Audioeingang",
+  "size": "190 × 79 × 150 mm",
+  "released": "2013",
+  "ended": "2023",
+  "source": "https://support.bose.com/article/c2iii-speakercomputr-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/companion-20": {
+  "size": "218 × 89 × 112 mm",
+  "released": "2011",
+  "ended": "2021",
+  "source": "https://support.bose.com/article/c20-speakercomputr-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/musicmonitor": {
+  "price": "399 US-$",
+  "released": "2007",
+  "ended": "2017",
+  "source": "https://support.bose.com/article/cmm-speakercomputr-serial-number-location---ka08c000001budwaaq"
+ },
+ "bosespeaker/s1-pro": {
+  "ports": "Audioeingang",
+  "wireless": "Bluetooth",
+  "released": "2018",
+  "ended": "2024",
+  "source": "https://www.bose.com/p/all-products/s1-pro-portable-bluetooth-speaker-system/S1PRO-SPEAKERWIRELESS.html"
+ },
+ "bosespeaker/s1-pro-plus": {
+  "battery": "bis zu 11 Std.",
+  "charging": "Netzkabel",
+  "ports": "USB-C, Audioeingang",
+  "wireless": "Bluetooth 5.0",
+  "size": "333 × 239 × 279 mm",
+  "weight": "6,5 kg",
+  "material": "Aluminium, Kunststoff",
+  "released": "2023",
+  "source": "https://www.bose.com/p/portable-pa/s1-pro-wireless-pa-system/S1PROP-SPEAKERWIRELESS.html"
+ }
+}

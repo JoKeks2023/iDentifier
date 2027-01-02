@@ -11,6 +11,7 @@ import chromecastSpecs from './specs/chromecast.json'
 import beatsSpecs from './specs/beats.json'
 import huaweiSpecs from './specs/huawei.json'
 import huaweiWearSpecs from './specs/huaweiwear.json'
+import boseSpeakerSpecs from './specs/bosespeaker.json'
 import jblSpecs from './specs/jbl.json'
 import nestSpecs from './specs/nest.json'
 import samsungSpecs from './specs/samsung.json'
@@ -23,7 +24,7 @@ import xboxControllerSpecs from './specs/xbox-controller.json'
 import { catalogs } from './catalogs'
 import { community } from './community'
 
-const specs: Record<string, Record<string, string>> = { ...appleSpecs, ...googleSpecs, ...samsungSpecs, ...samsungASpecs, ...consoleSpecs, ...samsungWearSpecs, ...amazonEchoSpecs, ...amazonKindleSpecs, ...xiaomiSpecs, ...xiaomiRedmiSpecs, ...sonyAudioSpecs, ...jblSpecs, ...nestSpecs, ...chromecastSpecs, ...nintendoControllerSpecs, ...playstationControllerSpecs, ...xboxControllerSpecs, ...beatsSpecs, ...surfaceSpecs, ...huaweiSpecs, ...huaweiWearSpecs }
+const specs: Record<string, Record<string, string>> = { ...appleSpecs, ...googleSpecs, ...samsungSpecs, ...samsungASpecs, ...consoleSpecs, ...samsungWearSpecs, ...amazonEchoSpecs, ...amazonKindleSpecs, ...xiaomiSpecs, ...xiaomiRedmiSpecs, ...sonyAudioSpecs, ...boseSpeakerSpecs, ...jblSpecs, ...nestSpecs, ...chromecastSpecs, ...nintendoControllerSpecs, ...playstationControllerSpecs, ...xboxControllerSpecs, ...beatsSpecs, ...surfaceSpecs, ...huaweiSpecs, ...huaweiWearSpecs }
 const suggested = new Set(community.map((e) => `${e.series}/${e.device.id}`))
 const keys = catalogs.flatMap((c) => c.devices.map((d) => `${c.id}/${d.id}`))
 

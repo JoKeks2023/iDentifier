@@ -77,6 +77,7 @@ describe('Technische Daten', () => {
       else if (brandOf(catalogOf(d)).id === 'amazon') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|developer\.amazon\.com|www\.(aboutamazon|aftvnews|androidcentral|bhphotovideo|ifixit|pocket-lint|soundguys|t3|techradar)\.com|www\.expertreviews\.co\.uk)\//)
       else if (brandOf(catalogOf(d)).id === 'xiaomi') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|www\.mi\.com)\//)
       else if (brandOf(catalogOf(d)).id === 'sony') expect(s.source, d.name).toMatch(/^https:\/\/(helpguide\.sony\.net|sony\.mediaroom\.com|www\.sony\.(ca|co\.uk|ee|eu|jp))\//)
+      else if (brandOf(catalogOf(d)).id === 'bose') expect(s.source, d.name).toMatch(/^https:\/\/((www|support|assets)\.bose\.(com|de)|en\.wikipedia\.org)\//)
       else if (brandOf(catalogOf(d)).id === 'jbl') expect(s.source, d.name).toMatch(/^https:\/\/([a-z]+\.)?jbl\.com\//)
       else if (brandOf(catalogOf(d)).id === 'playstation') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|www\.playstation\.com)\//)
       else if (brandOf(catalogOf(d)).id === 'huawei') expect(s.source, d.name).toMatch(/^https:\/\/(en\.wikipedia\.org|consumer\.huawei\.com|(www|m)\.gsmarena\.com)\//)

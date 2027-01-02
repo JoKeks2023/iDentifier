@@ -49,6 +49,7 @@ const NUMBER: Record<string, RegExp> = {
   sony: /^(MDR|WH|WF)-[A-Z0-9]+$|^YY\d{4}$/, // neuere tragen zusätzlich einen Code wie YY2954
   huawei: /^[A-Z]{3}-[A-Z]{1,2}\d{1,2}[A-Z]{0,2}$/, // drei Buchstaben für das Modell, dahinter die Region
   beats: /^[AB]\d{4}$|^190003-00$/, // B05xx bis 2014, danach wie bei Apple; nur der erste Studio weicht ab
+  bose: /^$/, // Bose druckt Namen und Seriennummer auf
   jbl: /^$/, // JBL druckt nur den Namen auf
   nintendo: /^[A-Z]{3,4}-\d{2,3}A?(\(-01\))?$/,
   playstation: /^(SCPH|CUH|CFI|CECH|PSP|PCH|VTE)-[NEY]?\d{3,5}[ABR]?$|^CECH[A-Q]$|^(CECH|CUH|CFI)-?ZC[MPST]\d$|^CECHZC\d$|^CFI-ZAC\d$/,

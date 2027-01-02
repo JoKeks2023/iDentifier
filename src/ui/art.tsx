@@ -19,6 +19,7 @@ import { FireTablet, FireTabletOptionArt, Kindle, KindleOptionArt } from './Kind
 import { Huawei, HuaweiOptionArt } from './Huawei'
 import { HuaweiWear, HuaweiWearOptionArt, HuaweiWearPair } from './HuaweiWear'
 import { Beats, BeatsOptionArt, BeatsPair } from './Beats'
+import { BoseSpeaker, BoseSpeakerOptionArt } from './BoseSpeaker'
 import { Jbl, JblOptionArt } from './Jbl'
 import { Laptop, laptopLook, laptopLookOf, LaptopOptionArt } from './Laptop'
 import { Nest, NestOptionArt } from './Nest'
@@ -162,6 +163,7 @@ const ART: Record<string, Art> = {
     device: (d, hex = d.colors[0].hex) => <BeatsPair trait={pixelTrait(d, hex)} hex={hex} />,
     thumb: (d, hex = d.colors[0].hex) => <Beats trait={pixelTrait(d, hex)} hex={hex} />,
   },
+  bosespeaker: simple(BoseSpeaker, BoseSpeakerOptionArt),
   jblspeaker: {
     ...simple(Jbl, JblOptionArt),
     device: (d, hex = d.colors[0].hex) => <Jbl trait={pixelTrait(d, hex)} hex={hex} />,
