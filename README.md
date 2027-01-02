@@ -8,7 +8,7 @@
 
 <h3 align="center"><a href="https://jokeks2023.github.io/iDentifier/">→ Jetzt ausprobieren</a></h3>
 
-„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Apple-Gerät, Pixel, Samsung Galaxy, Xiaomi, Amazon-Gerät, welche Sony-Kopfhörer, welchen JBL-Lautsprecher oder welche Spielkonsole du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
+„Hat es eine Dynamic Island?“ „Wie sehen die Kameras aus?“ „Welche Farbe hat es?“ iDentifier findet mit ein paar einfachen Fragen heraus, welches Handy, Tablet oder Notebook von Apple, Google, Samsung, Xiaomi, Huawei, Microsoft oder Amazon, welche Kopfhörer, welchen Lautsprecher oder welche Spielkonsole du vor dir hast. Ohne Anmeldung, und das Gerät muss dafür nicht einmal angehen.
 
 <p align="center">
   <img src="docs/start.png" alt="Startseite mit Auswahl der Marke" width="23%">
@@ -53,6 +53,8 @@
 | Fire TV | 18 | 2014 bis 2026 |
 | **Sony**: Kopfhörer mit Bügel und Ohrhörer | 38 | 2016 bis 2026 |
 | **Beats**: Kopfhörer, Ohrhörer, Pill und Beatbox | 41 | 2008 bis 2026 |
+| **Bose-Kopfhörer, Ohrhörer und Brillen**: QuietComfort, SoundLink, SoundSport, Ultra Open, Frames | 53 | 2000 bis 2026 |
+| **Bose-Lautsprecher und Soundbars**: SoundLink, SoundTouch, SoundDock, Wave, Solo | 77 | 1993 bis 2026 |
 | **JBL**: Flip, Charge, Xtreme, Clip, Go, Pulse und Boombox | 46 | 2012 bis 2026 |
 | **Nintendo** für den Fernseher: NES bis Wii U | 14 | 1987 bis 2017 |
 | Nintendo zum Mitnehmen: Game Boy, Virtual Boy, DS, 3DS, Switch | 24 | 1990 bis 2025 |
@@ -95,7 +97,7 @@ Dann [melde es bitte](https://github.com/JoKeks2023/iDentifier/issues/new?templa
 
 ## English
 
-iDentifier is also available in English: **[jokeks2023.github.io/iDentifier/en/](https://jokeks2023.github.io/iDentifier/en/)**. Answer a few simple questions about shape, cameras or color, and it tells you which iPhone, iPad, Mac, Pixel, Nest device, Samsung Galaxy, Microsoft Surface, Xiaomi, Huawei, Kindle, Echo, Sony and Beats headphones, JBL speakers, Nintendo, PlayStation or Xbox you have in front of you. No account needed, and the device doesn't even have to be switched on. Each device has its own page with specs, colors and model numbers, and you can compare up to four side by side.
+iDentifier is also available in English: **[jokeks2023.github.io/iDentifier/en/](https://jokeks2023.github.io/iDentifier/en/)**. Answer a few simple questions about shape, cameras or color, and it tells you which iPhone, iPad, Mac, Pixel, Nest device, Samsung Galaxy, Microsoft Surface, Xiaomi, Huawei, Kindle, Echo, headphones and speakers from Sony, Beats, Bose and JBL, Nintendo, PlayStation or Xbox you have in front of you. No account needed, and the device doesn't even have to be switched on. Each device has its own page with specs, colors and model numbers, and you can compare up to four side by side.
 
 Everything runs in your browser. The [open data](public/data/) is in German, with English keys. Found a mistake or a missing device? [Suggest a device](https://jokeks2023.github.io/iDentifier/en/suggest/) or [open an issue](https://github.com/JoKeks2023/iDentifier/issues/new/choose), English is fine.
 
@@ -117,4 +119,4 @@ Code und Daten stehen unter der [MIT-Lizenz](LICENSE): frei nutzbar, auch kommer
 
 ---
 
-<sub>Unabhängiges Projekt, nicht mit Apple, Google, Samsung, Xiaomi, Huawei, Amazon, Nintendo, Sony, Microsoft oder ASUS verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Beats, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google, Pixel, Nest und Chromecast sind Marken von Google LLC. Nintendo, Game Boy, Wii und Nintendo Switch sind Marken von Nintendo, PlayStation, PSP und PS Vita Marken von Sony Interactive Entertainment, Xbox und Surface Marken von Microsoft, ROG eine Marke von ASUS, Kindle, Echo, Alexa und Fire Marken von Amazon, Redmi und Poco Marken von Xiaomi, HUAWEI, FreeBuds und FreeClip Marken von Huawei, JBL eine Marke von Harman.</sub>
+<sub>Unabhängiges Projekt, nicht mit Apple, Google, Samsung, Xiaomi, Huawei, Amazon, Nintendo, Sony, Microsoft, Bose, Harman oder ASUS verbunden. iPhone, iPad, MacBook, iMac, Mac mini, Mac Studio, Mac Pro, Apple Watch, AirPods, iPod, Beats, Apple TV, HomePod, AirTag, Apple Pencil und Apple Vision Pro sind Marken von Apple Inc., Google, Pixel, Nest und Chromecast sind Marken von Google LLC. Nintendo, Game Boy, Wii und Nintendo Switch sind Marken von Nintendo, PlayStation, PSP und PS Vita Marken von Sony Interactive Entertainment, Xbox und Surface Marken von Microsoft, ROG eine Marke von ASUS, Kindle, Echo, Alexa und Fire Marken von Amazon, Redmi und Poco Marken von Xiaomi, HUAWEI, FreeBuds und FreeClip Marken von Huawei, JBL eine Marke von Harman, Bose, QuietComfort und SoundLink Marken der Bose Corporation.</sub>
