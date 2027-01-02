@@ -44,7 +44,7 @@ const index = () => (entries ??= allDevices.map((device) => {
   return {
     device,
     name: [...new Set(words(unabbreviate(`${device.name} ${t(device.name)}`)))],
-    rest: words([brandOf(c).label, c.label, t(c.label), c.plural, c.plural && t(c.plural), device.year, ...device.modelNumbers].join(' ')).concat(device.colors.flatMap((x) => colorWords(device, x))),
+    rest: [...new Set(words([brandOf(c).label, c.label, t(c.label), c.plural, c.plural && t(c.plural), device.year, ...device.modelNumbers].join(' ')).concat(device.colors.flatMap((x) => colorWords(device, x))))],
   }
 }))
 

@@ -378,6 +378,14 @@ export function getDoubts(catalog: Catalog, answers: Answer[]): Answer[] {
  */
 const plain = (n: string) => n.toUpperCase().replace(/\((EUR|USA|JPN|UKV|AUS|FRG)\)/, '').replace(/[^A-Z0-9]/g, '').replaceAll('O', '0')
 
+/** Umgeformte Nummern eines Geräts. Sie ändern sich nie, deshalb reicht einmal rechnen statt bei jeder Suche. */
+const plainNumbers = new WeakMap<Device, string[]>()
+const plainOf = (d: Device) => {
+  let known = plainNumbers.get(d)
+  if (!known) plainNumbers.set(d, (known = [...d.modelNumbers, ...(d.caseNumbers ?? [])].map(plain)))
+  return known
+}
+
 /** Bei PlayStations stehen die letzten Ziffern für Land und Ausstattung: CUH-1216A gehört zu CUH-1200, CECHC04 zu CECHC. */
 function playstationFamily(text: string): [string, string] | null {
   const early = plain(text).match(/^(CECH[A-Q])\d\d[A-Z]?$/)
@@ -412,7 +420,8 @@ export function findByNumber(catalogs: Catalog[], input: string): Device[] {
   const model = text.match(/^A?(\d{4})$/)
   if (model) return devices.filter((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])].some((n) => n === `A${model[1]}` || n === text))
   if (text.includes(',')) return devices.filter((d) => d.identifiers?.some((i) => i.toUpperCase() === text))
-  const exact = text ? devices.filter((d) => [...d.modelNumbers, ...(d.caseNumbers ?? [])].some((n) => plain(n) === plain(text))) : []
+  const wanted = plain(text)
+  const exact = text ? devices.filter((d) => plainOf(d).includes(wanted)) : []
   if (exact.length) return exact
   const family = playstationFamily(text)
   if (family) {
