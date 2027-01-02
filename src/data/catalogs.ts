@@ -21,6 +21,7 @@ import { nintendoHandheldCatalog, nintendoHomeCatalog } from './nintendo'
 import { ipodCatalog } from './ipod'
 import { jblSpeakerCatalog } from './jblspeaker'
 import { beatsCatalog } from './beats'
+import { boseAudioCatalog } from './boseaudio'
 import { huaweiCatalog } from './huawei'
 import { huaweiWearCatalog } from './huaweiwear'
 import { kindleCatalog } from './kindle'
@@ -59,6 +60,7 @@ const builtIn: Brand[] = [
   { id: 'huawei', label: 'Huawei', hint: 'P, Pura, Mate, nova, Watch und FreeBuds', plural: 'Huawei-Geräte', numberExample: 'VOG-L29', catalogs: [huaweiCatalog, huaweiWearCatalog] },
   { id: 'sony', label: 'Sony', hint: 'Kopfhörer mit Bügel und Ohrhörer', plural: 'Sony-Kopfhörer', numberExample: 'WH-1000XM4', catalogs: [sonyAudioCatalog] },
   { id: 'beats', label: 'Beats', hint: 'Studio, Solo, Powerbeats, Buds und Pill', plural: 'Beats-Geräte', numberExample: 'A1914', catalogs: [beatsCatalog] },
+  { id: 'bose', label: 'Bose', hint: 'Kopfhörer, Ohrhörer, Lautsprecher und Soundbars', plural: 'Bose-Geräte', numberExample: '', catalogs: [boseAudioCatalog] },
   { id: 'jbl', label: 'JBL', hint: 'Flip, Charge, Xtreme, Clip, Go, Pulse und Boombox', plural: 'JBL-Lautsprecher', numberExample: '', catalogs: [jblSpeakerCatalog] },
   { id: 'nintendo', label: 'Nintendo', hint: 'Game Boy bis Switch 2 und Controller', plural: 'Nintendo-Geräte', numberExample: 'HAC-001', catalogs: [nintendoHandheldCatalog, nintendoHomeCatalog, nintendoControllerCatalog] },
   { id: 'playstation', label: 'PlayStation', hint: 'PS1 bis PS5, PSP, Vita und Controller', plural: 'PlayStation-Geräte', numberExample: 'CUH-2016A', catalogs: [playstationHomeCatalog, playstationHandheldCatalog, playstationControllerCatalog] },

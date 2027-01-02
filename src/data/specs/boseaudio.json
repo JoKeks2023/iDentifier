@@ -1,0 +1,431 @@
+{
+  "boseaudio/qc": {
+    "battery": "Batterien",
+    "released": "2000",
+    "ended": "2004",
+    "source": "https://en.wikipedia.org/wiki/List_of_discontinued_Bose_headphones"
+  },
+  "boseaudio/triport": {
+    "ports": "festes Kabel",
+    "released": "2002",
+    "ended": "2013",
+    "source": "https://support.bose.com/product/bose-aroundear-headphones/01t8c00000OydAvAAJ"
+  },
+  "boseaudio/qc2": {
+    "battery": "1 × AAA, bis 40 Std.",
+    "ports": "Kopfhörer",
+    "released": "2003",
+    "ended": "2009",
+    "source": "https://en.wikipedia.org/wiki/List_of_discontinued_Bose_headphones"
+  },
+  "boseaudio/qc15": {
+    "battery": "1 × AAA",
+    "ports": "Kopfhörer",
+    "released": "2009",
+    "ended": "2015",
+    "source": "https://en.wikipedia.org/wiki/List_of_discontinued_Bose_headphones"
+  },
+  "boseaudio/ae2": {
+    "ports": "Kopfhörer",
+    "released": "2010",
+    "source": "https://support.bose.com/product/bose-ae2-headphones/01t8c00000OmP6HAAV"
+  },
+  "boseaudio/soundlink-around-ear": {
+    "ports": "Micro-USB, Kopfhörer",
+    "wireless": "Bluetooth",
+    "released": "2013",
+    "ended": "2015",
+    "source": "https://support.bose.com/product/soundlink-aroundear-headphones/01t8c00000OydNkAAJ"
+  },
+  "boseaudio/soundtrue-around-ear": {
+    "ports": "Kopfhörer",
+    "released": "2014",
+    "ended": "2015",
+    "source": "https://support.bose.com/product/soundtrue-aroundear-headphones/01t8c00000OydOhAAJ"
+  },
+  "boseaudio/qc25": {
+    "battery": "1 × AAA, bis 35 Std.",
+    "ports": "Kopfhörer",
+    "price": "299,95 US-$",
+    "released": "September 2014",
+    "source": "https://www.bose.com/pressroom/bose-quietcomfort-25-acoustic-noise-cancelling-headphones"
+  },
+  "boseaudio/soundtrue-around-ear-2": {
+    "ports": "Kopfhörer",
+    "released": "10. September 2015",
+    "ended": "2016",
+    "source": "https://support.bose.com/product/soundtrue-aroundear-headphones-ii/01t8c00000OydOjAAJ"
+  },
+  "boseaudio/soundlink-around-ear-2": {
+    "battery": "bis 15 Std.",
+    "ports": "Micro-USB, Kopfhörer",
+    "wireless": "Bluetooth, NFC",
+    "weight": "198 g",
+    "price": "279,95 US-$",
+    "released": "2. September 2015",
+    "ended": "2023",
+    "source": "https://www.bose.com/pressroom/new-bose-soundlink-around-ear-wireless-headphones-ii"
+  },
+  "boseaudio/qc35": {
+    "battery": "bis 20 Std.",
+    "ports": "Micro-USB, Kopfhörer",
+    "wireless": "Bluetooth, NFC",
+    "price": "349,95 US-$",
+    "released": "5. Juni 2016",
+    "source": "https://www.bose.com/pressroom/bose_introduces_wireless_qc_noise_cancelling_headphones_and_wireless_sport_headphones"
+  },
+  "boseaudio/qc35-2": {
+    "battery": "bis 20 Std.",
+    "ports": "Micro-USB, Kopfhörer",
+    "wireless": "Bluetooth, NFC",
+    "price": "349,95 US-$",
+    "released": "21. September 2017",
+    "ended": "2022",
+    "source": "https://support.bose.com/article/quietcomfort-35-ii-specifications"
+  },
+  "boseaudio/nc700": {
+    "battery": "bis 20 Std.",
+    "ports": "USB-C, Kopfhörer",
+    "wireless": "Bluetooth",
+    "price": "399 US-$",
+    "released": "30. Juni 2019",
+    "ended": "2024",
+    "source": "https://www.bose.com/pressroom/bose-new-era-headphones"
+  },
+  "boseaudio/qc45": {
+    "battery": "bis 24 Std.",
+    "ports": "USB-C, Kopfhörer",
+    "wireless": "Bluetooth 5.1",
+    "price": "329,95 US-$",
+    "released": "23. September 2021",
+    "ended": "2024",
+    "source": "https://www.bose.com/pressroom/bose-introduces-quietcomfort-45"
+  },
+  "boseaudio/qc-headphones": {
+    "battery": "bis 24 Std.",
+    "ports": "USB-C, Kopfhörer",
+    "wireless": "Bluetooth 5.1",
+    "size": "195 × 157 × 80 mm",
+    "weight": "236 g",
+    "released": "September 2023",
+    "source": "https://www.bose.com/p/headphones/quietcomfort-acoustic-noise-cancelling-headphones/QC-HEADPHONEARN.html"
+  },
+  "boseaudio/qc-ultra-headphones": {
+    "battery": "bis 24 Std.",
+    "ports": "USB-C, Kopfhörer",
+    "wireless": "Bluetooth 5.3",
+    "size": "196 × 140 × 51 mm",
+    "weight": "254 g",
+    "material": "Aluminium, Kunststoff",
+    "released": "Oktober 2023",
+    "source": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html"
+  },
+  "boseaudio/qc-ultra-headphones-2": {
+    "battery": "bis 30 Std.",
+    "ports": "USB-C, Kopfhörer",
+    "wireless": "Bluetooth 5.4",
+    "size": "205 × 160 × 45 mm",
+    "weight": "264 g",
+    "material": "Aluminium, Kunststoff",
+    "price": "449 US-$",
+    "released": "2. Oktober 2025",
+    "source": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html"
+  },
+  "boseaudio/qc-headphones-2": {
+    "battery": "bis 24 Std.",
+    "ports": "USB-C",
+    "wireless": "Bluetooth 5.4",
+    "weight": "230 g",
+    "material": "Kunststoff",
+    "price": "359 US-$",
+    "released": "13. August 2026",
+    "source": "https://www.bose.com/p/headphones/bose-quietcomfort-headphones-2nd-gen/QC2G-HEADPHONEARN.html"
+  },
+  "boseaudio/on-ear": {
+    "ports": "Kopfhörer",
+    "released": "2006",
+    "ended": "2011",
+    "source": "https://support.bose.com/product/bose-onear-headphones/01t8c00000OydJ6AAJ"
+  },
+  "boseaudio/qc3": {
+    "battery": "zum Herausnehmen, bis 25 Std.",
+    "ports": "Kopfhörer",
+    "released": "2006",
+    "ended": "2015",
+    "source": "https://en.wikipedia.org/wiki/List_of_discontinued_Bose_headphones"
+  },
+  "boseaudio/oe2": {
+    "ports": "Kopfhörer",
+    "released": "2011",
+    "ended": "2014",
+    "source": "https://support.bose.com/product/bose-oe2-headphones/01t8c00000OydJ9AAJ"
+  },
+  "boseaudio/soundtrue-on-ear": {
+    "ports": "Kopfhörer",
+    "released": "2014",
+    "ended": "2016",
+    "source": "https://support.bose.com/product/soundtrue-onear-headphones/01t8c00000OydOqAAJ"
+  },
+  "boseaudio/soundlink-on-ear": {
+    "ports": "Micro-USB, Kopfhörer",
+    "wireless": "Bluetooth",
+    "released": "2014",
+    "ended": "2016",
+    "source": "https://support.bose.com/product/soundlink-onear-wireless-headphones/01t8c00000OydNvAAJ"
+  },
+  "boseaudio/on-ear-wireless": {
+    "ports": "Micro-USB, Kopfhörer",
+    "wireless": "Bluetooth",
+    "released": "2017",
+    "ended": "2022",
+    "source": "https://support.bose.com/product/bose-onear-wireless-headphones/01t8c00000OydABAAZ"
+  },
+  "boseaudio/soundsport-free": {
+    "battery": "bis 5 Std., mit Case 15",
+    "ports": "Case: Micro-USB",
+    "wireless": "Bluetooth",
+    "water": "IPX4",
+    "price": "249,95 US-$",
+    "released": "Oktober 2017",
+    "ended": "2020",
+    "source": "https://www.bose.com/pressroom/bose-updates-its-most-loved-headphones"
+  },
+  "boseaudio/qc-earbuds": {
+    "battery": "bis 6 Std., mit Case 18",
+    "charging": "Case kabellos (Qi)",
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth 5.1",
+    "weight": "je 8,5 g",
+    "water": "IPX4",
+    "price": "279 US-$",
+    "released": "29. September 2020",
+    "ended": "2023",
+    "source": "https://www.bose.com/pressroom/bose-introduces-quietcomfort-earbuds-and-sport-earbuds"
+  },
+  "boseaudio/sport-earbuds": {
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth 5.1",
+    "weight": "je 6,8 g",
+    "water": "IPX4",
+    "price": "179 US-$",
+    "released": "29. September 2020",
+    "ended": "2023",
+    "source": "https://support.bose.com/article/sport-earbuds-specifications"
+  },
+  "boseaudio/sport-open-2021": {
+    "battery": "bis 8 Std.",
+    "wireless": "Bluetooth 5.1",
+    "weight": "je 14 g",
+    "water": "IPX4",
+    "price": "199,95 US-$",
+    "released": "Januar 2021",
+    "ended": "2023",
+    "source": "https://www.bose.com/pressroom/bose-sport-open-earbuds"
+  },
+  "boseaudio/qc-earbuds-2": {
+    "battery": "bis 6 Std.",
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth 5.3",
+    "water": "IPX4",
+    "price": "299 US-$",
+    "released": "15. September 2022",
+    "ended": "2025",
+    "source": "https://www.bose.com/pressroom/quietcomfort-earbuds-ii"
+  },
+  "boseaudio/qc-ultra-earbuds": {
+    "battery": "bis 6 Std.",
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth 5.3",
+    "size": "Case 66,3 × 59,4 × 26,7 mm",
+    "weight": "je 7,7 g",
+    "water": "IPX4",
+    "released": "Oktober 2023",
+    "source": "https://www.bose.com/p/refurbished/bose-quietcomfort-ultra-earbuds/QCUE-HEADPHONEIN-FR.html"
+  },
+  "boseaudio/ultra-open": {
+    "battery": "bis 7,5 Std.",
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth 5.3",
+    "size": "Case 41,9 × 65 × 26,4 mm",
+    "weight": "je 6,4 g",
+    "water": "IPX4",
+    "price": "299 US-$",
+    "released": "15. Februar 2024",
+    "source": "https://www.bose.com/p/earbuds/bose-ultra-open-earbuds/ULT-HEADPHONEOPN.html"
+  },
+  "boseaudio/qc-earbuds-2024": {
+    "battery": "bis 8,5 Std.",
+    "charging": "Case kabellos",
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth 5.3",
+    "size": "Case 35,1 × 70,1 × 48,3 mm",
+    "weight": "je 10,9 g",
+    "water": "IPX4",
+    "released": "18. September 2024",
+    "source": "https://www.bose.com/p/earbuds/bose-quietcomfort-headphones/QCEARB24-HEADPHONEIN.html"
+  },
+  "boseaudio/qc-ultra-earbuds-2": {
+    "battery": "bis 6 Std.",
+    "charging": "Case kabellos",
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth",
+    "size": "Case 66 × 59,7 × 26,9 mm",
+    "weight": "je 7,3 g",
+    "water": "IPX4",
+    "price": "299 US-$",
+    "released": "2025",
+    "source": "https://www.bose.com/p/earbuds/bose-quietcomfort-ultra-earbuds-2nd-gen/QCUE2-HEADPHONEIN.html"
+  },
+  "boseaudio/ultra-open-2": {
+    "battery": "bis 9 Std.",
+    "charging": "Case kabellos",
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth 5.4",
+    "size": "Case 47,5 × 66 × 26,8 mm",
+    "weight": "je 5,9 g",
+    "water": "IPX4",
+    "price": "299 US-$",
+    "released": "1. Oktober 2026",
+    "source": "https://www.bose.com/p/earbuds/bose-ultra-open-earbuds-2nd-gen/ULT2-HEADPHONEOPN.html"
+  },
+  "boseaudio/sport-open-2026": {
+    "battery": "bis 7 Std.",
+    "charging": "Case kabellos",
+    "ports": "Case: USB-C",
+    "wireless": "Bluetooth 5.4",
+    "size": "Case 48,3 × 67,9 × 29,6 mm",
+    "weight": "je 5,9 g",
+    "water": "IP54",
+    "price": "199 US-$",
+    "released": "1. Oktober 2026",
+    "source": "https://www.bose.com/p/earbuds/bose-open-earbuds/SPORTOPN26-HEADPHONEOPN.html"
+  },
+  "boseaudio/in-ear": {
+    "ports": "festes Kabel",
+    "released": "2006",
+    "source": "https://en.wikipedia.org/wiki/List_of_discontinued_Bose_headphones"
+  },
+  "boseaudio/ie2": {
+    "ports": "festes Kabel",
+    "released": "2010",
+    "ended": "2012",
+    "source": "https://support.bose.com/product/bose-ie2-headphones/01t8c00000OydB0AAJ"
+  },
+  "boseaudio/sie2": {
+    "ports": "festes Kabel",
+    "released": "2012",
+    "ended": "2014",
+    "source": "https://support.bose.com/product/bose-sie2-sport-headphones/01t8c00000OydMvAAJ"
+  },
+  "boseaudio/qc20": {
+    "battery": "bis 16 Std.",
+    "ports": "Micro-USB, festes Kabel",
+    "weight": "43 g",
+    "price": "299,95 US-$",
+    "released": "2013",
+    "source": "https://www.bose.com/pressroom/bose-quietcomfort-20-acoustic-noise-cancelling-headphones"
+  },
+  "boseaudio/freestyle": {
+    "ports": "festes Kabel",
+    "released": "2014",
+    "ended": "2015",
+    "source": "https://support.bose.com/product/freestyle-earbuds/01t8c00000OydFBAAZ"
+  },
+  "boseaudio/soundtrue-in-ear": {
+    "ports": "festes Kabel",
+    "released": "2014",
+    "ended": "2015",
+    "source": "https://support.bose.com/product/soundtrue-inear-headphones/01t8c00000OydOoAAJ"
+  },
+  "boseaudio/soundsport-in-ear": {
+    "ports": "festes Kabel",
+    "released": "2014",
+    "ended": "2020",
+    "source": "https://support.bose.com/product/soundsport-inear-headphones-apple-devices-2014/01t8c00000OydO8AAJ"
+  },
+  "boseaudio/soundtrue-ultra": {
+    "ports": "festes Kabel",
+    "released": "10. September 2015",
+    "ended": "2018",
+    "source": "https://support.bose.com/product/soundtrue-ultra-inear-headphones-apple-devices/01t8c00000OydOrAAJ"
+  },
+  "boseaudio/soundsport-wireless": {
+    "battery": "bis 6 Std.",
+    "ports": "Micro-USB",
+    "wireless": "Bluetooth, NFC",
+    "price": "149,95 US-$",
+    "released": "5. Juni 2016",
+    "ended": "2021",
+    "source": "https://support.bose.com/product/soundsport-wireless-headphones/01t8c00000OydOAAAZ"
+  },
+  "boseaudio/soundsport-pulse": {
+    "battery": "bis 5 Std.",
+    "ports": "Micro-USB",
+    "wireless": "Bluetooth, NFC",
+    "price": "199,95 US-$",
+    "released": "September 2016",
+    "ended": "2020",
+    "source": "https://support.bose.com/product/soundsport-pulse-wireless-headphones/01t8c00000OydO3AAJ"
+  },
+  "boseaudio/nc-wired": {
+    "ports": "Stecker: USB-C",
+    "water": "IPX4",
+    "price": "99 US-$",
+    "released": "Oktober 2026",
+    "source": "https://www.bose.com/p/earbuds/bose-noise-cancelling-wired-earbuds/NCWEARB-HEADPHONEIN.html"
+  },
+  "boseaudio/qc30": {
+    "battery": "bis 10 Std.",
+    "ports": "Micro-USB",
+    "wireless": "Bluetooth, NFC",
+    "price": "299,95 US-$",
+    "released": "September 2016",
+    "ended": "2020",
+    "source": "https://support.bose.com/product/quietcontrol-30-wireless-headphones/01t8c00000OydL6AAJ"
+  },
+  "boseaudio/soundwear": {
+    "wireless": "Bluetooth",
+    "source": "https://www.bose.com/p/soundwear-companion-speaker/SNDWEAR-HEADPHONEOPN.html"
+  },
+  "boseaudio/frames-alto": {
+    "battery": "bis 3,5 Std.",
+    "wireless": "Bluetooth",
+    "weight": "45 g",
+    "price": "199 US-$",
+    "released": "Januar 2019",
+    "source": "https://www.bose.com/pressroom/bose-announces-frames-a-revolutionary"
+  },
+  "boseaudio/frames-rondo": {
+    "battery": "bis 3,5 Std.",
+    "wireless": "Bluetooth",
+    "weight": "45 g",
+    "price": "199 US-$",
+    "released": "Januar 2019",
+    "source": "https://www.bose.com/pressroom/bose-announces-frames-a-revolutionary"
+  },
+  "boseaudio/frames-tempo": {
+    "battery": "bis 8 Std.",
+    "ports": "USB-C",
+    "wireless": "Bluetooth",
+    "price": "249 US-$",
+    "released": "10. September 2020",
+    "ended": "2023",
+    "source": "https://www.bose.com/pressroom/new-bose-frames"
+  },
+  "boseaudio/frames-tenor": {
+    "battery": "bis 5,5 Std.",
+    "wireless": "Bluetooth",
+    "price": "249 US-$",
+    "released": "10. September 2020",
+    "ended": "2023",
+    "source": "https://www.bose.com/pressroom/new-bose-frames"
+  },
+  "boseaudio/frames-soprano": {
+    "battery": "bis 5,5 Std.",
+    "wireless": "Bluetooth",
+    "price": "249 US-$",
+    "released": "10. September 2020",
+    "ended": "2023",
+    "source": "https://www.bose.com/pressroom/new-bose-frames"
+  }
+}
