@@ -1373,6 +1373,59 @@ beats,pill-2,Beats Pill 2.0,2013,B0513,,,,Black | White | Red | Blue | White / R
 beats,pill-xl,Beats Pill XL,2013,B0514,,,,Black | Metallic Sky | Pink | Titanium | White,beats
 beats,pill-plus,Beats Pill+,2015,A1680,,,,Black | White | Red,beats
 beats,pill-2024,Beats Pill (2024),2024,A3211,,,,Matte Black | Statement Red | Champagne Gold | Navy Blue | Blush Pink | Light Gray | Dark Gray,beats
+boseaudio,qc,Bose QuietComfort (2000),2000,,,,,Silver,bose
+boseaudio,triport,Bose TriPort Around-Ear,2002,,,,,Silver | Black,bose
+boseaudio,qc2,Bose QuietComfort 2,2003,,,,,Silver | Champagne,bose
+boseaudio,qc15,Bose QuietComfort 15,2009,,,,,Silver,bose
+boseaudio,ae2,Bose AE2,2010,,,,,Black | White,bose
+boseaudio,soundlink-around-ear,Bose SoundLink Around-Ear,2013,,,,,Black,bose
+boseaudio,soundtrue-around-ear,Bose SoundTrue Around-Ear,2014,,,,,Black | White | Mint,bose
+boseaudio,qc25,Bose QuietComfort 25,2014,,,,,Black | White | Triple Black | Dark Blue,bose
+boseaudio,soundtrue-around-ear-2,Bose SoundTrue Around-Ear II,2015,,,,,Charcoal Black | Navy Blue,bose
+boseaudio,soundlink-around-ear-2,Bose SoundLink Around-Ear II,2015,,,,,Black | White,bose
+boseaudio,qc35,Bose QuietComfort 35,2016,,,,,Black | Silver,bose
+boseaudio,qc35-2,Bose QuietComfort 35 II,2017,,,,,Black | Silver | Rose Gold | Triple Midnight,bose
+boseaudio,nc700,Bose Noise Cancelling Headphones 700,2019,,,,,Black | Silver | Soapstone | Triple Midnight,bose
+boseaudio,qc45,Bose QuietComfort 45 / SE,2021,,,,,Black | White Smoke | Eclipse Gray | Midnight Blue,bose
+boseaudio,qc-headphones,Bose QuietComfort Headphones,2023,,,,,Black | White Smoke | Cypress Green | Moonlight Grey | Twilight Blue | Blue Dusk | Moonstone Blue | Ice Blue | Sandstone | Chilled Lilac | Petal Pink,bose
+boseaudio,qc-ultra-headphones,Bose QuietComfort Ultra Headphones,2023,,,,,Black | White Smoke | Sandstone | Lunar Blue | Deep Plum | Diamond,bose
+boseaudio,qc-ultra-headphones-2,Bose QuietComfort Ultra Headphones (2nd Gen),2025,,,,,Black | White Smoke | Midnight Violet | Driftwood Sand | Desert Gold | Cherry Chocolate | Olive Green | Moonstone Blue,bose
+boseaudio,qc-headphones-2,Bose QuietComfort Headphones (2nd Gen),2026,,,,,Black | White Smoke | Dewdrop Mint | Rosewood Mauve | Eucalyptus Green | Sky Pink | Hazelnut Taupe | Vanilla Cream,bose
+boseaudio,on-ear,Bose On-Ear Headphones,2006,,,,,Black,bose
+boseaudio,qc3,Bose QuietComfort 3,2006,,,,,Silver,bose
+boseaudio,oe2,Bose OE2,2011,,,,,Black | White,bose
+boseaudio,soundtrue-on-ear,Bose SoundTrue On-Ear,2014,,,,,Black | White | Purple / Mint,bose
+boseaudio,soundlink-on-ear,Bose SoundLink On-Ear,2014,,,,,Black | White | Triple Black,bose
+boseaudio,on-ear-wireless,Bose On-Ear Wireless,2017,,,,,Black,bose
+boseaudio,soundsport-free,Bose SoundSport Free,2017,,,,,Triple Black | Midnight Blue / Yellow Citron | Bright Orange / Midnight Blue | Ultraviolet / Midnight Blue,bose
+boseaudio,qc-earbuds,Bose QuietComfort Earbuds (2020),2020,,,,,Triple Black | Soapstone | Stone Blue | Sandstone,bose
+boseaudio,sport-earbuds,Bose Sport Earbuds,2020,,,,,Triple Black | Baltic Blue | Glacier White,bose
+boseaudio,sport-open-2021,Bose Sport Open Earbuds (2021),2021,,,,,Triple Black,bose
+boseaudio,qc-earbuds-2,Bose QuietComfort Earbuds II,2022,,,,,Triple Black | Soapstone | Eclipse Gray | Midnight Blue,bose
+boseaudio,qc-ultra-earbuds,Bose QuietComfort Ultra Earbuds,2023,,,,,Black | White Smoke | Moonstone Blue | Lunar Blue | Diamond | Gold | Silver,bose
+boseaudio,ultra-open,Bose Ultra Open Earbuds,2024,,,,,Black | White Smoke | Moonstone Blue | Lunar Blue | Chilled Lilac | Sandstone | Deep Plum | Carbon Blue | Desert Gold | Midnight Violet | Moonlight Grey | Driftwood Sand | Diamond | Sunset Iridescent | Gold Filigree | Ivory Mother of Pearl,bose
+boseaudio,qc-earbuds-2024,Bose QuietComfort Earbuds (2024),2024,,,,,Black | White Smoke | Chilled Lilac | Petal Pink | Twilight Blue | Ice Blue | Dewdrop Mint | Rosewood Mauve,bose
+boseaudio,qc-ultra-earbuds-2,Bose QuietComfort Ultra Earbuds (2nd Gen),2025,,,,,Black | White Smoke | Deep Plum | Desert Gold | Midnight Violet,bose
+boseaudio,ultra-open-2,Bose Ultra Open Earbuds (2nd Gen),2026,,,,,Black | White Smoke | Cherry Chocolate | Olive Green | Sky Pink,bose
+boseaudio,sport-open-2026,Bose Sport Open Earbuds (2026),2026,,,,,Black | White Smoke | Eucalyptus Green | Coastal Blue | Ice Blue,bose
+boseaudio,in-ear,Bose In-Ear Headphones,2006,,,,,Black / White,bose
+boseaudio,ie2,Bose IE2,2010,,,,,Black / White,bose
+boseaudio,sie2,Bose SIE2,2012,,,,,Green | Orange | Purple,bose
+boseaudio,qc20,Bose QuietComfort 20,2013,,,,,Black | White,bose
+boseaudio,freestyle,Bose FreeStyle Earbuds,2014,,,,,Ice Blue | Indigo,bose
+boseaudio,soundtrue-in-ear,Bose SoundTrue In-Ear,2014,,,,,Black | White | Cranberry,bose
+boseaudio,soundsport-in-ear,Bose SoundSport In-Ear,2014,,,,,Charcoal | Frost | Energy Green | Neon Blue | Power Red | Orange,bose
+boseaudio,soundtrue-ultra,Bose SoundTrue Ultra In-Ear,2015,,,,,Charcoal | Frost,bose
+boseaudio,soundsport-wireless,Bose SoundSport Wireless,2016,,,,,Black | Aqua | Citron,bose
+boseaudio,soundsport-pulse,Bose SoundSport Pulse,2016,,,,,Power Red,bose
+boseaudio,nc-wired,Bose Noise Cancelling Wired Earbuds,2026,,,,,Black | White Smoke | Dewdrop Mint | Lavender Vibe | Pop Pink,bose
+boseaudio,qc30,Bose QuietControl 30,2016,,,,,Black,bose
+boseaudio,soundwear,Bose SoundWear Companion,2017,,,,,Black,bose
+boseaudio,frames-alto,Bose Frames Alto,2019,,,,,Black,bose
+boseaudio,frames-rondo,Bose Frames Rondo,2019,,,,,Black,bose
+boseaudio,frames-tempo,Bose Frames Tempo,2020,,,,,Black,bose
+boseaudio,frames-tenor,Bose Frames Tenor,2020,,,,,Black,bose
+boseaudio,frames-soprano,Bose Frames Soprano,2020,,,,,Black,bose
 jblspeaker,flip-1,JBL Flip (1. Generation),2012,,,,,Schwarz | Weiß | Grün,jbl
 jblspeaker,flip-2,JBL Flip 2,2014,,,,,Schwarz | Weiß | Rot | Gelb | Blau,jbl
 jblspeaker,flip-3,JBL Flip 3,2015,,,,,Schwarz | Grau | Blau | Türkis | Rot | Rosa | Orange | Gelb | Camouflage,jbl
