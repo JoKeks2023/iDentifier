@@ -68,13 +68,18 @@ const Pack = ({ x, y, w = 24, h = 15 }: { x: number; y: number; w?: number; h?: 
 
 const SHINE = '#d3d6dc'
 
+/** Bei den frühen Modellen in Silber (QuietComfort bis 15, TriPort) ist nur die Muschel farbig, Bügel und Gabel sind schwarz. */
+const bandOf = (trait: Trait, hex: string) =>
+  trait('jack') === 'fixed' || trait('box') === 'yes' || trait('power') === 'pack' || (trait('power') === 'cells' && trait('fold') === 'flat') ? '#2b2c30' : hex
+
 function Headphones({ trait, hex = '#ffffff' }: Props) {
   const small = trait('kind') === 'on'
   // Beim Headphones 700 läuft ein schmaler Stahlbügel durch, die Muscheln gleiten darauf.
   const steel = trait('controls') === 'swipe'
   const shiny = trait('yoke') === 'shiny'
   const [cy, rx, ry, thick] = small ? [103, 12, 20, 7.5] : [98, 16, 28, 10]
-  const fork = shiny ? SHINE : hex
+  const band = bandOf(trait, hex)
+  const fork = shiny ? SHINE : band
   const jack = trait('jack')
   const box = trait('box') === 'yes'
   return (
@@ -84,7 +89,7 @@ function Headphones({ trait, hex = '#ffffff' }: Props) {
       {steel ? (
         <><path d="M22 90C10 -8 120 -8 108 90" fill="none" {...rim(hex)} strokeWidth="6" /><path d="M22 90C10 -8 120 -8 108 90" fill="none" stroke={hex} strokeWidth="4.2" /><path d="M24 46C34 8 96 8 106 46" fill="none" stroke={RUBBER} strokeWidth="6" transform="translate(0 2)" /><path d="M21 52C26 8 104 8 109 52" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="1.4" strokeLinecap="round" /></>
       ) : (
-        <><path d="M23 66C16 0 114 0 107 66" fill="none" {...rim(hex)} strokeWidth={thick + 2} /><path d="M23 66C16 0 114 0 107 66" fill="none" stroke={hex} strokeWidth={thick} /><path d="M28 52C34 12 96 12 102 52" fill="none" stroke={RUBBER} strokeWidth={thick * 0.55} transform="translate(0 4)" /><path d="M22 46C28 8 102 8 108 46" fill="none" stroke="#fff" strokeOpacity=".42" strokeWidth="1.8" strokeLinecap="round" /></>
+        <><path d="M23 66C16 0 114 0 107 66" fill="none" {...rim(band)} strokeWidth={thick + 2} /><path d="M23 66C16 0 114 0 107 66" fill="none" stroke={band} strokeWidth={thick} /><path d="M28 52C34 12 96 12 102 52" fill="none" stroke={RUBBER} strokeWidth={thick * 0.55} transform="translate(0 4)" /><path d="M22 46C28 8 102 8 108 46" fill="none" stroke="#fff" strokeOpacity=".42" strokeWidth="1.8" strokeLinecap="round" /></>
       )}
       <Both>
         {() => (
@@ -120,7 +125,7 @@ function Cups({ trait, hex = '#ffffff', single }: Props & { single?: number }) {
   const shiny = trait('yoke') === 'shiny'
   const controls = trait('controls')
   const steel = controls === 'swipe'
-  const fork = shiny ? SHINE : hex
+  const fork = shiny ? SHINE : bandOf(trait, hex)
   const power = trait('power')
   const kinds = [power && PORTS[power] ? power : undefined, trait('jack') === 'yes' ? 'jack' : undefined].filter((p): p is string => !!p)
   const logo = trait('logo')
